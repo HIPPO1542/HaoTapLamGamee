@@ -16,6 +16,8 @@ namespace MaPhap.Editor
         public Sprite Panel;
         public Sprite Button;
         public Sprite Slot;
+        public Sprite Wood;
+        public Sprite Paper;
         public Sprite Portrait;
         public Sprite Skill1Icon;
         public Sprite Lock;
@@ -29,6 +31,10 @@ namespace MaPhap.Editor
         private static readonly Color HpRed = new Color32(0xE8, 0x3A, 0x30, 0xFF);
         private static readonly Color KiBlue = new Color32(0x3A, 0x8C, 0xF0, 0xFF);
         private static readonly Color BarBack = new Color32(0x0A, 0x0E, 0x1C, 0xE6);
+        private static readonly Color Ink = new Color32(0x4A, 0x2A, 0x10, 0xFF);
+        private static readonly Color InkSoft = new Color32(0x86, 0x5E, 0x36, 0xFF);
+        private static readonly Color RowLight = new Color32(0xFF, 0xF6, 0xDC, 0xFF);
+        private static readonly Color RowDark = new Color32(0xEF, 0xDB, 0xAE, 0xFF);
 
         private static readonly (StatType type, string label)[] StatLabels =
         {
@@ -124,76 +130,139 @@ namespace MaPhap.Editor
                 slots.Add(new SkillSlotView(icon, cd, lockBg.gameObject));
             }
 
-            // ---------- Bảng Menu ----------
-            RectTransform menu = Img("MenuPanel", r, sp.Panel, Color.white, true).rectTransform;
-            Place(menu, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(680, 460), new Vector2(0.5f, 0.5f));
+            // ---------- Bảng Menu: dọc bên trái màn hình, khung gỗ, nội dung nền giấy ----------
+            const float menuW = 520f;
+            RectTransform menu = Img("MenuPanel", r, sp.Wood, Color.white, true).rectTransform;
+            menu.anchorMin = new Vector2(0, 0);
+            menu.anchorMax = new Vector2(0, 1);
+            menu.pivot = new Vector2(0, 1);
+            menu.anchoredPosition = Vector2.zero;
+            menu.sizeDelta = new Vector2(menuW, 0);
+            menu.GetComponent<Image>().raycastTarget = true; // chặn bấm xuyên xuống màn chơi
 
+            // Đầu bảng: chân dung, tên, Tinh Lực / Tinh Năng
+            RectTransform mPortraitFrame = Img("PortraitFrame", menu, sp.Slot, Color.white, true).rectTransform;
+            Place(mPortraitFrame, new Vector2(0, 1), new Vector2(16, -14), new Vector2(84, 84));
+            var mMask = Node("PortraitMask", mPortraitFrame);
+            Stretch(mMask, 5);
+            mMask.gameObject.AddComponent<RectMask2D>();
+            Image mPortrait = Img("Portrait", mMask, sp.Portrait, Color.white, false);
+            Place(mPortrait.rectTransform, new Vector2(0.5f, 1), new Vector2(0, 6), new Vector2(92, 138), new Vector2(0.5f, 1));
+
+            Text mName = Txt("Name", menu, "M1", 20, Gold, TextAnchor.MiddleLeft, FontStyle.Bold);
+            Place(mName.rectTransform, new Vector2(0, 1), new Vector2(114, -16), new Vector2(300, 26));
+            Text tinhHeader = Txt("Tinh", menu, "Tinh Lực: 0\nTinh Năng: 0", 16, Color.white, TextAnchor.UpperLeft, FontStyle.Bold);
+            Place(tinhHeader.rectTransform, new Vector2(0, 1), new Vector2(114, -46), new Vector2(340, 50));
+            tinhHeader.lineSpacing = 1.15f;
+
+            Button close = Btn("Close", menu, "X", sp.Button);
+            Place((RectTransform)close.transform, new Vector2(1, 1), new Vector2(-14, -14), new Vector2(44, 40), new Vector2(1, 1));
+
+            // Tab: tab đang mở sáng (dính vào nền giấy), tab khác tối hơn
             string[] tabNames = { "Nhân vật", "Hành trang", "Kỹ năng" };
             var tabButtons = new List<Button>();
+            const float tabW = 158f, tabGap = 6f;
             for (int i = 0; i < tabNames.Length; i++)
             {
                 Button tab = Btn($"Tab_{i}", menu, tabNames[i], sp.Button);
-                Place((RectTransform)tab.transform, new Vector2(0, 1), new Vector2(16 + i * 148, -14), new Vector2(140, 38));
+                Place((RectTransform)tab.transform, new Vector2(0, 1), new Vector2(16 + i * (tabW + tabGap), -110), new Vector2(tabW, 42));
+                ColorBlock tc = tab.colors;
+                tc.normalColor = new Color(0.62f, 0.5f, 0.42f);
+                tc.highlightedColor = new Color(0.85f, 0.72f, 0.6f);
+                tc.pressedColor = new Color(0.95f, 0.85f, 0.7f);
+                tc.selectedColor = tc.normalColor;
+                tc.disabledColor = Color.white; // tab đang mở
+                tab.colors = tc;
                 tabButtons.Add(tab);
             }
-            Button close = Btn("Close", menu, "X", sp.Button);
-            Place((RectTransform)close.transform, new Vector2(1, 1), new Vector2(-14, -14), new Vector2(40, 38), new Vector2(1, 1));
+
+            const float contentTop = -150f;
+            Image paper = Img("Paper", menu, sp.Paper, Color.white, true);
+            paper.rectTransform.anchorMin = Vector2.zero;
+            paper.rectTransform.anchorMax = Vector2.one;
+            paper.rectTransform.offsetMin = new Vector2(14, 14);
+            paper.rectTransform.offsetMax = new Vector2(-14, contentTop);
 
             var pages = new List<GameObject>();
-            RectTransform pageChar = Page("Page_NhanVat", menu);
-            RectTransform pageBag = Page("Page_HanhTrang", menu);
-            RectTransform pageSkill = Page("Page_KyNang", menu);
+            RectTransform pageChar = Page("Page_NhanVat", menu, contentTop);
+            RectTransform pageBag = Page("Page_HanhTrang", menu, contentTop);
+            RectTransform pageSkill = Page("Page_KyNang", menu, contentTop);
             pages.Add(pageChar.gameObject);
             pages.Add(pageBag.gameObject);
             pages.Add(pageSkill.gameObject);
 
-            Text tinhHeader = Txt("Tinh", pageChar, "Tinh Lực: 0     Tinh Năng: 0", 16, Gold, TextAnchor.MiddleLeft, FontStyle.Bold);
-            Place(tinhHeader.rectTransform, new Vector2(0, 1), new Vector2(0, 0), new Vector2(648, 28));
+            // Tab Nhân vật: danh sách chỉ số sọc kem, mỗi dòng có nút "+"
             var rows = new List<StatRowView>();
+            const float rowH = 74f;
             for (int i = 0; i < StatLabels.Length; i++)
             {
-                float y = -40 - i * 60;
-                RectTransform row = Img($"Row_{StatLabels[i].type}", pageChar, sp.Slot, new Color(1, 1, 1, 0.5f), true).rectTransform;
-                Place(row, new Vector2(0, 1), new Vector2(0, y), new Vector2(648, 52));
-                Text label = Txt("Label", row, StatLabels[i].label, 15, Color.white, TextAnchor.MiddleLeft, FontStyle.Bold);
-                Place(label.rectTransform, new Vector2(0, 1), new Vector2(12, 0), new Vector2(130, 52));
-                Text value = Txt("Value", row, "0", 16, Gold, TextAnchor.MiddleLeft, FontStyle.Bold);
-                Place(value.rectTransform, new Vector2(0, 1), new Vector2(140, 0), new Vector2(120, 52));
-                Text cost = Txt("Cost", row, "", 13, new Color(0.8f, 0.9f, 1f), TextAnchor.MiddleLeft, FontStyle.Normal);
-                Place(cost.rectTransform, new Vector2(0, 1), new Vector2(262, 0), new Vector2(160, 52));
-                Button b1 = Btn("Add1", row, "+1", sp.Button);
-                Place((RectTransform)b1.transform, new Vector2(0, 1), new Vector2(428, -8), new Vector2(58, 36));
-                Button b10 = Btn("Add10", row, "+10", sp.Button);
-                Place((RectTransform)b10.transform, new Vector2(0, 1), new Vector2(492, -8), new Vector2(64, 36));
-                Button b100 = Btn("Add100", row, "+100", sp.Button);
-                Place((RectTransform)b100.transform, new Vector2(0, 1), new Vector2(562, -8), new Vector2(76, 36));
-                rows.Add(new StatRowView(StatLabels[i].type, value, cost, b1, b10, b100));
+                Image rowImg = Img($"Row_{StatLabels[i].type}", pageChar, sp.White, i % 2 == 0 ? RowLight : RowDark, false);
+                RectTransform row = rowImg.rectTransform;
+                row.anchorMin = new Vector2(0, 1);
+                row.anchorMax = new Vector2(1, 1);
+                row.pivot = new Vector2(0.5f, 1);
+                row.anchoredPosition = new Vector2(0, -i * (rowH + 4));
+                row.sizeDelta = new Vector2(0, rowH);
+
+                Text value = Txt("Value", row, StatLabels[i].label, 19, Ink, TextAnchor.MiddleLeft, FontStyle.Bold, false);
+                Place(value.rectTransform, new Vector2(0, 1), new Vector2(14, -8), new Vector2(360, 30));
+                Text info = Txt("Info", row, "", 15, InkSoft, TextAnchor.MiddleLeft, FontStyle.Normal, false);
+                Place(info.rectTransform, new Vector2(0, 1), new Vector2(14, -40), new Vector2(360, 26));
+
+                Button open = Btn("Open", row, "+", sp.Button, 30);
+                Place((RectTransform)open.transform, new Vector2(1, 0.5f), new Vector2(-10, 0), new Vector2(56, 56), new Vector2(1, 0.5f));
+                rows.Add(new StatRowView(StatLabels[i].type, StatLabels[i].label, value, info, open));
             }
 
-            Text bagText = Txt("Text", pageBag, "Hành trang sẽ có ở phần túi đồ và vật phẩm.", 16, Color.white, TextAnchor.UpperLeft, FontStyle.Normal);
-            Stretch(bagText.rectTransform, 0);
+            Text bagText = Txt("Text", pageBag, "Hành trang sẽ có ở phần túi đồ và vật phẩm.", 17, Ink, TextAnchor.UpperLeft, FontStyle.Normal, false);
+            Stretch(bagText.rectTransform, 8);
             Text skillText = Txt("Text", pageSkill,
                 "1. Đấm/Đá (tay không, bọc nguyên tố): tốn 1 KI, hồi 0,7 giây, 100% Công Lực\n" +
                 "2 – 5. Học qua nhiệm vụ và NPC Đạo Sư\n" +
                 "6 – 7. Mở khi Đột phá 2\n" +
                 "8. Lĩnh Vực: mở khi Đột phá 3",
-                16, Color.white, TextAnchor.UpperLeft, FontStyle.Normal);
-            Stretch(skillText.rectTransform, 0);
+                17, Ink, TextAnchor.UpperLeft, FontStyle.Normal, false);
+            Stretch(skillText.rectTransform, 8);
             skillText.lineSpacing = 1.4f;
+
+            // ---------- Bảng nhỏ cộng điểm (+1 / +10 / +100) ----------
+            Image dim = Img("UpgradePopup", r, sp.White, new Color(0, 0, 0, 0.45f), false);
+            Stretch(dim.rectTransform, 0);
+            dim.raycastTarget = true;
+            RectTransform box = Img("Box", dim.transform, sp.Wood, Color.white, true).rectTransform;
+            Place(box, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(460, 330), new Vector2(0.5f, 0.5f));
+            Text pTitle = Txt("Title", box, "Cộng HP gốc", 21, Gold, TextAnchor.MiddleCenter, FontStyle.Bold);
+            Place(pTitle.rectTransform, new Vector2(0.5f, 1), new Vector2(0, -16), new Vector2(360, 30), new Vector2(0.5f, 1));
+            Text pInfo = Txt("Info", box, "", 15, Color.white, TextAnchor.MiddleCenter, FontStyle.Normal);
+            Place(pInfo.rectTransform, new Vector2(0.5f, 1), new Vector2(0, -52), new Vector2(420, 24), new Vector2(0.5f, 1));
+            var pButtons = new Button[UpgradePopupView.Counts.Length];
+            var pTexts = new Text[UpgradePopupView.Counts.Length];
+            for (int i = 0; i < pButtons.Length; i++)
+            {
+                Button b = Btn($"Add{UpgradePopupView.Counts[i]}", box, "", sp.Button, 17);
+                Place((RectTransform)b.transform, new Vector2(0.5f, 1), new Vector2(0, -92 - i * 72), new Vector2(400, 60), new Vector2(0.5f, 1));
+                pButtons[i] = b;
+                pTexts[i] = b.GetComponentInChildren<Text>();
+            }
+            Button pClose = Btn("Close", box, "X", sp.Button);
+            Place((RectTransform)pClose.transform, new Vector2(1, 1), new Vector2(-12, -12), new Vector2(40, 38), new Vector2(1, 1));
+            var popup = new UpgradePopupView(dim.gameObject, pTitle, pInfo, pButtons, pTexts, pClose);
 
             // Giá trị ban đầu (để thấy ngay trong Editor; khi chơi HudController tự cập nhật)
             CharacterStats s = player.Stats;
             hpText.text = $"{NumberFormat.Full(s.Hp)}/{NumberFormat.Full(s.MaxHp)}";
             kiText.text = $"{NumberFormat.Full(s.Ki)}/{NumberFormat.Full(s.MaxKi)}";
-            tinhHeader.text = $"Tinh Lực: {NumberFormat.Full(s.TinhLuc)}     Tinh Năng: {NumberFormat.Full(s.TinhNang)}";
+            tinhHeader.text = HudController.MenuTinhText(s);
             foreach (StatRowView row in rows) row.Refresh(s);
+            popup.Refresh(s, StatType.Hp, StatLabels[0].label);
 
             hud.Bind(player, skill1, hpFill, hpText, kiFill, kiText, tinhLuc, slots, menu.gameObject, menuButton, close,
-                tabButtons, pages, tinhHeader, rows);
+                tabButtons, pages, tinhHeader, rows, popup);
             pageBag.gameObject.SetActive(false);
             pageSkill.gameObject.SetActive(false);
             tabButtons[0].interactable = false;
             menu.gameObject.SetActive(false);
+            dim.gameObject.SetActive(false);
             return hud;
         }
 
@@ -216,13 +285,13 @@ namespace MaPhap.Editor
             Stretch(text.rectTransform, 0);
         }
 
-        private static RectTransform Page(string name, Transform menu)
+        private static RectTransform Page(string name, Transform menu, float top)
         {
             RectTransform page = Node(name, menu);
             page.anchorMin = Vector2.zero;
             page.anchorMax = Vector2.one;
-            page.offsetMin = new Vector2(16, 16);
-            page.offsetMax = new Vector2(-16, -64);
+            page.offsetMin = new Vector2(24, 24);
+            page.offsetMax = new Vector2(-24, top - 10);
             return page;
         }
 
@@ -244,7 +313,8 @@ namespace MaPhap.Editor
             return img;
         }
 
-        private static Text Txt(string name, Transform parent, string value, int size, Color color, TextAnchor align, FontStyle style)
+        private static Text Txt(string name, Transform parent, string value, int size, Color color, TextAnchor align, FontStyle style,
+            bool outline = true)
         {
             RectTransform rt = Node(name, parent);
             var t = rt.gameObject.AddComponent<Text>();
@@ -257,13 +327,16 @@ namespace MaPhap.Editor
             t.raycastTarget = false;
             t.horizontalOverflow = HorizontalWrapMode.Wrap;
             t.verticalOverflow = VerticalWrapMode.Overflow;
-            var outline = rt.gameObject.AddComponent<Outline>();
-            outline.effectColor = new Color(0, 0, 0, 0.85f);
-            outline.effectDistance = new Vector2(1, -1);
+            if (outline)
+            {
+                var o = rt.gameObject.AddComponent<Outline>();
+                o.effectColor = new Color(0, 0, 0, 0.85f);
+                o.effectDistance = new Vector2(1, -1);
+            }
             return t;
         }
 
-        private static Button Btn(string name, Transform parent, string label, Sprite sprite)
+        private static Button Btn(string name, Transform parent, string label, Sprite sprite, int fontSize = 15)
         {
             Image img = Img(name, parent, sprite, Color.white, true);
             img.raycastTarget = true;
@@ -272,7 +345,7 @@ namespace MaPhap.Editor
             colors.disabledColor = new Color(0.55f, 0.55f, 0.55f, 0.8f);
             colors.highlightedColor = new Color(1f, 0.95f, 0.8f);
             b.colors = colors;
-            Text t = Txt("Text", img.transform, label, 15, Color.white, TextAnchor.MiddleCenter, FontStyle.Bold);
+            Text t = Txt("Text", img.transform, label, fontSize, Color.white, TextAnchor.MiddleCenter, FontStyle.Bold);
             Stretch(t.rectTransform, 0);
             return b;
         }

@@ -5,41 +5,59 @@ using UnityEngine.UI;
 
 namespace MaPhap.UI
 {
-    /// <summary>Một dòng chỉ số trong tab Nhân vật: tên, giá trị gốc, giá cộng, nút +1/+10/+100.</summary>
+    /// <summary>
+    /// Một dòng chỉ số trong tab Nhân vật: dòng 1 "Tên: giá trị", dòng 2 "+20 HP cần 1.200 TN",
+    /// nút "+" bên phải mở bảng cộng điểm (+1/+10/+100).
+    /// </summary>
     [Serializable]
     public class StatRowView
     {
         [SerializeField] private StatType _stat;
+        [SerializeField] private string _label;
         [SerializeField] private Text _value;
-        [SerializeField] private Text _cost;
-        [SerializeField] private Button _add1;
-        [SerializeField] private Button _add10;
-        [SerializeField] private Button _add100;
+        [SerializeField] private Text _info;
+        [SerializeField] private Button _open;
 
         public StatType Stat => _stat;
-        public Button Add1 => _add1;
-        public Button Add10 => _add10;
-        public Button Add100 => _add100;
+        public string Label => _label;
+        public Button Open => _open;
+        public string ValueText => _value != null ? _value.text : "";
+        public string InfoText => _info != null ? _info.text : "";
 
-        public StatRowView(StatType stat, Text value, Text cost, Button add1, Button add10, Button add100)
+        public StatRowView(StatType stat, string label, Text value, Text info, Button open)
         {
             _stat = stat;
+            _label = label;
             _value = value;
-            _cost = cost;
-            _add1 = add1;
-            _add10 = add10;
-            _add100 = add100;
+            _info = info;
+            _open = open;
         }
 
         public void Refresh(CharacterStats s)
         {
             long v = s.GetBase(_stat);
-            _value.text = _stat == StatType.ChiMang ? $"{v}%" : NumberFormat.Full(v);
+            _value.text = $"{_label}: {FormatValue(_stat, v)}";
             bool capped = v + StatUpgradeRules.Step(_stat) > s.CurrentCaps.Get(_stat);
-            _cost.text = capped ? "Đã đạt giới hạn" : $"Cần {NumberFormat.Short(s.GetUpgradeCost(_stat))} TN";
-            _add1.interactable = s.CanUpgrade(_stat, 1);
-            _add10.interactable = s.CanUpgrade(_stat, 10);
-            _add100.interactable = s.CanUpgrade(_stat, 100);
+            _info.text = capped
+                ? "Đã đạt giới hạn, cần Đột phá"
+                : $"{FormatGain(_stat, 1)} cần {NumberFormat.Full(s.GetUpgradeCost(_stat))} Tinh Năng";
+        }
+
+        public static string FormatValue(StatType stat, long v) =>
+            stat == StatType.ChiMang ? $"{v}%" : NumberFormat.Full(v);
+
+        /// <summary>"+20 HP", "+200 KI", "+1 Công Lực", "+1% Chí Mạng".</summary>
+        public static string FormatGain(StatType stat, int count)
+        {
+            long amount = StatUpgradeRules.Step(stat) * count;
+            return stat switch
+            {
+                StatType.Hp => $"+{NumberFormat.Full(amount)} HP",
+                StatType.Ki => $"+{NumberFormat.Full(amount)} KI",
+                StatType.CongLuc => $"+{NumberFormat.Full(amount)} Công Lực",
+                StatType.Giap => $"+{NumberFormat.Full(amount)} Giáp",
+                _ => $"+{NumberFormat.Full(amount)}% Chí Mạng",
+            };
         }
     }
 }

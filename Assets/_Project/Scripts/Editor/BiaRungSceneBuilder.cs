@@ -201,6 +201,8 @@ namespace MaPhap.Editor
                 Panel = EnsurePlaceholder("UI_Panel", PlaceholderArt.UiPanel(), false, UiArtDir, PlaceholderArt.UiBorder),
                 Button = EnsurePlaceholder("UI_Button", PlaceholderArt.UiButton(), false, UiArtDir, PlaceholderArt.UiBorder),
                 Slot = EnsurePlaceholder("UI_Slot", PlaceholderArt.UiSlot(), false, UiArtDir, PlaceholderArt.UiBorder),
+                Wood = EnsurePlaceholder("UI_MenuWood", PlaceholderArt.UiWood(), false, UiArtDir, PlaceholderArt.UiBorder),
+                Paper = EnsurePlaceholder("UI_MenuPaper", PlaceholderArt.UiPaper(), false, UiArtDir, PlaceholderArt.UiBorder),
                 Skill1Icon = EnsurePlaceholder("Icon_Skill1_DamDa", PlaceholderArt.IconFist(), false, UiArtDir),
                 Lock = EnsurePlaceholder("Icon_Lock", PlaceholderArt.IconLock(), false, UiArtDir),
                 Portrait = m1,
@@ -348,6 +350,12 @@ namespace MaPhap.Editor
                 {
                     menu.gameObject.SetActive(true);
                     RenderShot(cam, Path.ChangeExtension(outPath, null) + "_menu.png");
+                }
+                Transform popup = hudCanvas.transform.Find("UpgradePopup");
+                if (popup != null)
+                {
+                    popup.gameObject.SetActive(true);
+                    RenderShot(cam, Path.ChangeExtension(outPath, null) + "_popup.png");
                 }
             }
         }

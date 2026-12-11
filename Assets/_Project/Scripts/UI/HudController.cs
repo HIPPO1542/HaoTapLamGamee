@@ -9,7 +9,8 @@ namespace MaPhap.UI
 {
     /// <summary>
     /// HUD bố cục kiểu MMORPG chibi: khung nhân vật góc trên trái (chân dung, HP, KI, Tinh Lực),
-    /// tên map + nút Menu góc trên phải, 8 ô kỹ năng ở dưới, bảng Menu (Nhân vật / Hành trang / Kỹ năng).
+    /// tên map + nút Menu góc trên phải, 8 ô kỹ năng ở dưới, bảng Menu bên trái màn hình
+    /// (Nhân vật / Hành trang / Kỹ năng) và bảng nhỏ cộng điểm.
     /// Giao diện dựng bằng uGUI (tool Editor tạo), script này chỉ cập nhật số liệu.
     /// </summary>
     public class HudController : MonoBehaviour
@@ -38,10 +39,13 @@ namespace MaPhap.UI
         [SerializeField] private List<GameObject> _tabPages = new List<GameObject>();
         [SerializeField] private Text _menuTinhText;
         [SerializeField] private List<StatRowView> _statRows = new List<StatRowView>();
+        [SerializeField] private UpgradePopupView _popup;
 
         private InputAction _menuAction;
         private CharacterStats _stats;
         private int _currentTab;
+        private StatType _popupStat;
+        private string _popupLabel = "";
 
         public bool MenuOpen => _menuPanel != null && _menuPanel.activeSelf;
         public int CurrentTab => _currentTab;
@@ -51,17 +55,21 @@ namespace MaPhap.UI
         public float KiFill => _kiFill != null ? _kiFill.fillAmount : 0f;
         public IReadOnlyList<SkillSlotView> Slots => _slots;
         public IReadOnlyList<StatRowView> StatRows => _statRows;
+        public UpgradePopupView Popup => _popup;
+        public bool PopupOpen => _popup != null && _popup.IsOpen;
 
         /// <summary>Tool Editor gán tham chiếu khi dựng giao diện.</summary>
         public void Bind(CharacterStatsComponent player, MeleeStrikeSkill skill1,
             Image hpFill, Text hpText, Image kiFill, Text kiText, Text tinhLucText,
             List<SkillSlotView> slots, GameObject menuPanel, Button menuButton, Button closeButton,
-            List<Button> tabButtons, List<GameObject> tabPages, Text menuTinhText, List<StatRowView> statRows)
+            List<Button> tabButtons, List<GameObject> tabPages, Text menuTinhText, List<StatRowView> statRows,
+            UpgradePopupView popup)
         {
             _player = player; _skill1 = skill1;
             _hpFill = hpFill; _hpText = hpText; _kiFill = kiFill; _kiText = kiText; _tinhLucText = tinhLucText;
             _slots = slots; _menuPanel = menuPanel; _menuButton = menuButton; _closeButton = closeButton;
             _tabButtons = tabButtons; _tabPages = tabPages; _menuTinhText = menuTinhText; _statRows = statRows;
+            _popup = popup;
         }
 
         private void Awake()
@@ -97,9 +105,16 @@ namespace MaPhap.UI
             foreach (StatRowView row in _statRows)
             {
                 StatType stat = row.Stat;
-                row.Add1.onClick.AddListener(() => Upgrade(stat, 1));
-                row.Add10.onClick.AddListener(() => Upgrade(stat, 10));
-                row.Add100.onClick.AddListener(() => Upgrade(stat, 100));
+                row.Open.onClick.AddListener(() => OpenUpgrade(stat));
+            }
+            if (_popup != null)
+            {
+                for (int i = 0; i < UpgradePopupView.Counts.Length; i++)
+                {
+                    int n = UpgradePopupView.Counts[i];
+                    _popup.GetButton(i).onClick.AddListener(() => Upgrade(_popupStat, n));
+                }
+                _popup.Close.onClick.AddListener(CloseUpgrade);
             }
 
             for (int i = 0; i < _slots.Count; i++) _slots[i].SetLocked(i >= _unlockedSlots);
@@ -110,7 +125,11 @@ namespace MaPhap.UI
 
         private void Update()
         {
-            if (_menuAction.WasPressedThisFrame()) ToggleMenu();
+            if (_menuAction.WasPressedThisFrame())
+            {
+                if (PopupOpen) CloseUpgrade(); // K/Esc đóng bảng cộng điểm trước, rồi mới đóng menu
+                else ToggleMenu();
+            }
 
             if (_skill1 != null && _skill1.Definition != null && _slots.Count > 0)
             {
@@ -125,7 +144,8 @@ namespace MaPhap.UI
         {
             if (_menuPanel == null) return;
             _menuPanel.SetActive(open);
-            if (open) RefreshMenu();
+            if (!open) CloseUpgrade();
+            else RefreshMenu();
         }
 
         public void ShowTab(int tab)
@@ -133,7 +153,24 @@ namespace MaPhap.UI
             _currentTab = Mathf.Clamp(tab, 0, Mathf.Max(0, _tabPages.Count - 1));
             for (int i = 0; i < _tabPages.Count; i++) _tabPages[i].SetActive(i == _currentTab);
             for (int i = 0; i < _tabButtons.Count; i++) _tabButtons[i].interactable = i != _currentTab;
+            CloseUpgrade();
             RefreshMenu();
+        }
+
+        /// <summary>Mở bảng cộng điểm cho một chỉ số (bấm nút + trên dòng chỉ số).</summary>
+        public void OpenUpgrade(StatType stat)
+        {
+            if (_popup == null) return;
+            _popupStat = stat;
+            _popupLabel = stat.ToString();
+            foreach (StatRowView row in _statRows) if (row.Stat == stat) _popupLabel = row.Label;
+            _popup.SetOpen(true);
+            RefreshMenu();
+        }
+
+        public void CloseUpgrade()
+        {
+            if (_popup != null) _popup.SetOpen(false);
         }
 
         public bool Upgrade(StatType stat, int count)
@@ -157,9 +194,12 @@ namespace MaPhap.UI
         private void RefreshMenu()
         {
             if (_stats == null || !MenuOpen) return;
-            if (_menuTinhText != null)
-                _menuTinhText.text = $"Tinh Lực: {NumberFormat.Full(_stats.TinhLuc)}     Tinh Năng: {NumberFormat.Full(_stats.TinhNang)}";
+            if (_menuTinhText != null) _menuTinhText.text = MenuTinhText(_stats);
             foreach (StatRowView row in _statRows) row.Refresh(_stats);
+            if (PopupOpen) _popup.Refresh(_stats, _popupStat, _popupLabel);
         }
+
+        public static string MenuTinhText(CharacterStats s) =>
+            $"Tinh Lực: {NumberFormat.Full(s.TinhLuc)}\nTinh Năng: {NumberFormat.Full(s.TinhNang)}";
     }
 }

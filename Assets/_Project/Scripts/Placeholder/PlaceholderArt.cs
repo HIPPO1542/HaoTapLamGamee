@@ -314,6 +314,17 @@ namespace MaPhap.Placeholder
         /// <summary>Ô kỹ năng / khung chân dung: nền tối, viền sáng. 24x24.</summary>
         public static PixelCanvas UiSlot() => Frame(C("#10182E"), 235, C("#BFD3FF"), C("#3A4C7A"));
 
+        /// <summary>Khung bảng Menu: gỗ nâu đậm, viền vàng. 24x24.</summary>
+        public static PixelCanvas UiWood()
+        {
+            PixelCanvas c = Frame(C("#5B3A1F"), 255, C("#F0C66A"), C("#2E1A0A"));
+            for (int y = 4; y < 20; y += 5) c.FillRect(2, y, 20, 1, C("#4E3119")); // vân gỗ
+            return c;
+        }
+
+        /// <summary>Nền giấy kem trong bảng Menu, viền nâu nhạt. 24x24.</summary>
+        public static PixelCanvas UiPaper() => Frame(C("#F6E7C1"), 255, C("#FFF8E2"), C("#9C7442"));
+
         private static PixelCanvas Frame(Color32 fill, byte alpha, Color32 light, Color32 dark)
         {
             var c = new PixelCanvas(24, 24);

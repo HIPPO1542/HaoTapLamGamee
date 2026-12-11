@@ -67,16 +67,30 @@ namespace MaPhap.Tests
             StatRowView hpRow = null;
             foreach (StatRowView r in _hud.StatRows) if (r.Stat == StatType.Hp) hpRow = r;
             Assert.IsNotNull(hpRow);
-            Assert.IsFalse(hpRow.Add1.interactable, "Chưa có Tinh Năng thì không cộng được");
+            Assert.AreEqual("HP gốc: 200", hpRow.ValueText);
+            StringAssert.Contains("+20 HP cần 1.200 Tinh Năng", hpRow.InfoText);
+
+            // Bấm "+" trên dòng HP mở bảng cộng điểm
+            Assert.IsFalse(_hud.PopupOpen);
+            hpRow.Open.onClick.Invoke();
+            Assert.IsTrue(_hud.PopupOpen);
+            Assert.IsFalse(_hud.Popup.GetButton(0).interactable, "Chưa có Tinh Năng thì không cộng được");
 
             _stats.GainTinh(5000);
             yield return null;
-            Assert.IsTrue(hpRow.Add1.interactable);
-            hpRow.Add1.onClick.Invoke();
+            Assert.IsTrue(_hud.Popup.GetButton(0).interactable);
+            Assert.IsFalse(_hud.Popup.GetButton(1).interactable, "+200 HP cần nhiều hơn 5.000 TN");
+            StringAssert.Contains("+20 HP", _hud.Popup.GetButtonText(0));
+            _hud.Popup.GetButton(0).onClick.Invoke();
             Assert.AreEqual(220, _stats.MaxHp);
             Assert.AreEqual(3800, _stats.TinhNang);
             yield return null;
             Assert.AreEqual("220/220", _hud.HpText);
+            Assert.AreEqual("HP gốc: 220", hpRow.ValueText);
+
+            _hud.Popup.Close.onClick.Invoke();
+            Assert.IsFalse(_hud.PopupOpen);
+            Assert.IsTrue(_hud.MenuOpen, "Đóng bảng cộng điểm không đóng menu");
 
             _hud.ShowTab(2);
             Assert.AreEqual(2, _hud.CurrentTab);
