@@ -8,9 +8,9 @@ Ký hiệu: `[ ]` chưa làm · `[~]` đang làm · `[x]` xong (đã kiểm th�
 ## Giai đoạn 0 — Chuẩn bị
 - [x] Folder `H:\Game`, git init
 - [x] `.gitignore`, `.gitattributes`, `PLAN.md`, `AGENTS.md`
-- [ ] Cài Unity Hub + Unity 6 LTS
-- [ ] Tạo project Universal 2D ngay tại `H:\Game`, commit bản trống
-- [ ] Tạo cấu trúc thư mục `Assets/_Project/` theo `AGENTS.md`
+- [x] Cài Unity Hub + Unity 6000.7.0f1
+- [x] Tạo project Universal 2D ngay tại `H:\Game`, commit bản trống
+- [x] Tạo cấu trúc thư mục `Assets/_Project/` theo `AGENTS.md`
 
 ## Giai đoạn 1 — Bản chơi thử một người (prototype)
 Hình tạm vẽ bằng code, dễ thay bằng sprite thật.
