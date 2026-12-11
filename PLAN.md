@@ -14,8 +14,8 @@ Ký hiệu: `[ ]` chưa làm · `[~]` đang làm · `[x]` xong (đã kiểm th�
 
 ## Giai đoạn 1 — Bản chơi thử một người (prototype)
 Hình tạm vẽ bằng code, dễ thay bằng sprite thật.
-- [ ] 1.1 Scene Bìa rừng: mặt đất + parallax đơn giản (L1, L2, L3, L6), camera bám theo
-- [ ] 1.2 M1: đi, nhảy, bay (input bàn phím)
+- [x] 1.1 Scene Bìa rừng: mặt đất + parallax đơn giản (L1, L2, L3, L6), camera bám theo
+- [x] 1.2 M1: đi, nhảy, bay (A/D đi, Space nhảy, F bật/tắt bay, W/S lên xuống khi bay; phím tạm, chờ Hào duyệt)
 - [ ] 1.3 Chỉ số HP, KI, Công Lực, Giáp; hồi KI
 - [ ] 1.4 Chiêu 1 đấm/đá bọc nguyên tố: tốn 1 KI, hồi 0,7 s, tầm 48px phía trước; không vũ khí, không vệt chém
 - [ ] 1.5 Đổi 5 nguyên tố Kim/Mộc/Thủy/Hỏa/Thổ bằng phím, mỗi nguyên tố hiệu ứng riêng

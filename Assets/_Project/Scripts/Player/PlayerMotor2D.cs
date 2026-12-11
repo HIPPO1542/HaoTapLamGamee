@@ -1,0 +1,71 @@
+using MaPhap.Input;
+using UnityEngine;
+
+namespace MaPhap.Player
+{
+    /// <summary>Di chuyển nhân vật: đi, nhảy, bay. Logic tính vận tốc nằm ở PlayerMovementLogic.</summary>
+    [RequireComponent(typeof(Rigidbody2D))]
+    public class PlayerMotor2D : MonoBehaviour
+    {
+        [SerializeField] private PlayerMovementConfig _config;
+        [SerializeField] private PlayerInputReader _inputReader;
+        [SerializeField] private SpriteRenderer _visual;
+        [SerializeField] private float _groundCheckDistance = 0.05f;
+
+        private Rigidbody2D _body;
+        private IPlayerInput _input;
+        private readonly RaycastHit2D[] _hits = new RaycastHit2D[4];
+        private ContactFilter2D _groundFilter;
+        private bool _jumpQueued;
+
+        public bool IsGrounded { get; private set; }
+        public bool IsFlying { get; private set; }
+        public bool FacingRight { get; private set; } = true;
+
+        private MovementSettings Settings => _config != null ? _config.Settings : MovementSettings.Default;
+
+        /// <summary>Thay nguồn input (dùng cho test, AI hoặc mạng).</summary>
+        public void SetInput(IPlayerInput input) => _input = input;
+
+        public void SetFlying(bool flying)
+        {
+            IsFlying = flying;
+            if (_body != null)
+                _body.gravityScale = flying ? 0f : Settings.GravityScale;
+        }
+
+        private void Awake()
+        {
+            _body = GetComponent<Rigidbody2D>();
+            _body.freezeRotation = true;
+            if (_input == null) _input = _inputReader;
+
+            // Chỉ coi là đất khi mặt tiếp xúc hướng lên (không tính tường).
+            _groundFilter = new ContactFilter2D { useTriggers = false };
+            _groundFilter.SetNormalAngle(45f, 135f);
+            SetFlying(false);
+        }
+
+        private void Update()
+        {
+            if (_input == null) return;
+            if (_input.ConsumeJump()) _jumpQueued = true;
+            if (_input.ConsumeFlyToggle()) SetFlying(!IsFlying);
+
+            float x = _input.Move.x;
+            if (x > 0.01f) FacingRight = true;
+            else if (x < -0.01f) FacingRight = false;
+            if (_visual != null) _visual.flipX = !FacingRight;
+        }
+
+        private void FixedUpdate()
+        {
+            IsGrounded = _body.Cast(Vector2.down, _groundFilter, _hits, _groundCheckDistance) > 0;
+
+            Vector2 move = _input != null ? _input.Move : Vector2.zero;
+            _body.linearVelocity = PlayerMovementLogic.Step(_body.linearVelocity, move, IsGrounded, IsFlying,
+                _jumpQueued, Settings, Time.fixedDeltaTime);
+            _jumpQueued = false;
+        }
+    }
+}

@@ -1,0 +1,276 @@
+using System;
+using System.IO;
+using System.Linq;
+using MaPhap.Input;
+using MaPhap.Placeholder;
+using MaPhap.Player;
+using MaPhap.World;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.Rendering.Universal;
+using UnityEngine.SceneManagement;
+
+namespace MaPhap.Editor
+{
+    /// <summary>
+    /// Dựng scene Bìa rừng (bản chơi thử) từ đầu: hình tạm, parallax, mặt đất, M1, camera.
+    /// Menu: MaPhap > Dựng lại scene Bìa rừng.
+    /// Hình tạm chỉ được ghi khi file PNG chưa có, nên asset thật đã thay vào sẽ không bị ghi đè.
+    /// </summary>
+    public static class BiaRungSceneBuilder
+    {
+        public const string ScenePath = "Assets/_Project/Scenes/Map_BiaRung.unity";
+        private const string ArtDir = "Assets/_Project/Art/Placeholder/BiaRung";
+        private const string DataDir = "Assets/_Project/Data";
+        private const string MovementConfigPath = DataDir + "/M1_Movement.asset";
+        private const string PhysicsMaterialPath = DataDir + "/NoFriction.physicsMaterial2D";
+
+        // Biên map (unit thế giới). 1 unit = 32px.
+        public const float MapMinX = -10f;
+        public const float MapMaxX = 70f;
+        private const float CameraSize = 6f;
+        private const float AssumedAspect = 16f / 9f;
+        private const float CameraMinY = 4f;
+        private const float CameraMaxY = 20f;
+
+        [MenuItem("MaPhap/Dựng lại scene Bìa rừng")]
+        public static void BuildFromMenu()
+        {
+            if (File.Exists(ScenePath) &&
+                !EditorUtility.DisplayDialog("Dựng lại scene Bìa rừng",
+                    "Scene Map_BiaRung đã có. Dựng lại sẽ ghi đè các chỉnh sửa trong scene (hình PNG và dữ liệu giữ nguyên). Tiếp tục?",
+                    "Dựng lại", "Hủy"))
+                return;
+            Build();
+        }
+
+        /// <summary>Gọi từ dòng lệnh: -executeMethod MaPhap.Editor.BiaRungSceneBuilder.Build</summary>
+        public static void Build()
+        {
+            EnsureFolder(ArtDir);
+            EnsureFolder(DataDir);
+
+            Sprite sky = EnsurePlaceholder("L1_Sky", PlaceholderArt.Sky(), true);
+            Sprite sun = EnsurePlaceholder("L1_Sun", PlaceholderArt.Sun(), false);
+            Sprite mountains = EnsurePlaceholder("L2_Mountains", PlaceholderArt.Mountains(), true);
+            Sprite hills = EnsurePlaceholder("L3_Hills", PlaceholderArt.Hills(), true);
+            Sprite ground = EnsurePlaceholder("L6_Ground", PlaceholderArt.Ground(), true);
+            Sprite platform = EnsurePlaceholder("L6_Platform", PlaceholderArt.Platform(), true);
+            Sprite m1 = EnsurePlaceholder("M1_Idle", PlaceholderArt.CharacterM1(), false);
+
+            var movement = LoadOrCreate<PlayerMovementConfig>(MovementConfigPath);
+            PhysicsMaterial2D noFriction = AssetDatabase.LoadAssetAtPath<PhysicsMaterial2D>(PhysicsMaterialPath);
+            if (noFriction == null)
+            {
+                noFriction = new PhysicsMaterial2D("NoFriction") { friction = 0f, bounciness = 0f };
+                AssetDatabase.CreateAsset(noFriction, PhysicsMaterialPath);
+            }
+
+            Scene scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+
+            // Camera + ánh sáng 2D toàn cục
+            var camGo = new GameObject("Main Camera") { tag = "MainCamera" };
+            var cam = camGo.AddComponent<Camera>();
+            cam.orthographic = true;
+            cam.orthographicSize = CameraSize;
+            cam.clearFlags = CameraClearFlags.SolidColor;
+            cam.backgroundColor = new Color32(0x3E, 0x9B, 0xEA, 0xFF);
+            camGo.AddComponent<AudioListener>();
+            float viewW = CameraSize * 2f * AssumedAspect;
+            float camStartX = MapMinX + viewW * 0.5f;
+            camGo.transform.position = new Vector3(camStartX, CameraMinY, -10f);
+
+            var lightGo = new GameObject("Global Light 2D");
+            var light = lightGo.AddComponent<Light2D>();
+            light.lightType = Light2D.LightType.Global;
+            light.intensity = 1f;
+
+            var map = new GameObject("Map_BiaRung").transform;
+
+            // Parallax: L1 trời, L2 núi/lâu đài xa, L3 đồi/rừng gần.
+            var parallaxRoot = new GameObject("Parallax").transform;
+            parallaxRoot.SetParent(map);
+            Transform skyLayer = CreateParallaxLayer("L1_Sky", sky, parallaxRoot, cam.transform, new Vector2(1f, 1f), -100,
+                CameraMinY - CameraSize, CameraSize * 2f, viewW, camStartX);
+            var sunGo = CreateSprite("Sun", sun, skyLayer, -99);
+            sunGo.transform.position = new Vector3(camStartX + 6f, CameraMinY + 3.5f, 0f);
+            CreateParallaxLayer("L2_Mountains", mountains, parallaxRoot, cam.transform, new Vector2(0.85f, 0.2f), -90,
+                0.5f, mountains.rect.height / PlaceholderArt.PixelsPerUnit, viewW, camStartX);
+            CreateParallaxLayer("L3_Hills", hills, parallaxRoot, cam.transform, new Vector2(0.6f, 0.1f), -80,
+                -0.5f, hills.rect.height / PlaceholderArt.PixelsPerUnit, viewW, camStartX);
+
+            // L6 mặt đất: giữ tọa độ thế giới, KHÔNG có ParallaxLayer.
+            var groundRoot = new GameObject("L6_Ground").transform;
+            groundRoot.SetParent(map);
+            float mapW = MapMaxX - MapMinX;
+            CreateSolid("Ground", ground, groundRoot, new Vector2((MapMinX + MapMaxX) * 0.5f, -1.5f), new Vector2(mapW, 3f), false);
+            CreateSolid("Platform_1", platform, groundRoot, new Vector2(8f, 1.8f), new Vector2(4f, 1f), true);
+            CreateSolid("Platform_2", platform, groundRoot, new Vector2(13f, 3.8f), new Vector2(3f, 1f), true);
+            CreateSolid("Platform_3", platform, groundRoot, new Vector2(22f, 2.0f), new Vector2(5f, 1f), true);
+
+            var bounds = new GameObject("MapBounds").transform;
+            bounds.SetParent(map);
+            CreateWall("Wall_Left", bounds, MapMinX - 0.5f);
+            CreateWall("Wall_Right", bounds, MapMaxX + 0.5f);
+
+            // Nhân vật M1
+            var player = new GameObject("M1");
+            player.transform.position = new Vector3(0f, 1f, 0f);
+            var body = player.AddComponent<Rigidbody2D>();
+            body.interpolation = RigidbodyInterpolation2D.Interpolate;
+            body.collisionDetectionMode = CollisionDetectionMode2D.Continuous;
+            body.freezeRotation = true;
+            var capsule = player.AddComponent<CapsuleCollider2D>();
+            capsule.size = new Vector2(0.6f, 1.4f);
+            capsule.offset = new Vector2(0f, -0.05f);
+            capsule.sharedMaterial = noFriction;
+            var inputReader = player.AddComponent<PlayerInputReader>();
+            var visual = CreateSprite("Visual", m1, player.transform, 10);
+            var motor = player.AddComponent<PlayerMotor2D>();
+            var so = new SerializedObject(motor);
+            so.FindProperty("_config").objectReferenceValue = movement;
+            so.FindProperty("_inputReader").objectReferenceValue = inputReader;
+            so.FindProperty("_visual").objectReferenceValue = visual;
+            so.ApplyModifiedPropertiesWithoutUndo();
+
+            var follow = camGo.AddComponent<CameraFollow2D>();
+            follow.Setup(player.transform, new Vector2(MapMinX, MapMaxX), new Vector2(CameraMinY, CameraMaxY));
+
+            EditorSceneManager.SaveScene(scene, ScenePath);
+            AddToBuildSettings(ScenePath);
+            AssetDatabase.SaveAssets();
+            Debug.Log($"[MaPhap] Đã dựng scene {ScenePath}");
+        }
+
+        private static Transform CreateParallaxLayer(string name, Sprite sprite, Transform parent, Transform cam,
+            Vector2 factor, int order, float bottomY, float height, float viewW, float camStartX)
+        {
+            float mapW = MapMaxX - MapMinX;
+            float travel = Mathf.Max(0f, mapW - viewW);
+            float width = viewW + (1f - factor.x) * travel + 12f;
+            float centerX = camStartX + (1f - factor.x) * travel * 0.5f;
+
+            var go = CreateSprite(name, sprite, parent, order);
+            go.transform.position = new Vector3(centerX, bottomY + height * 0.5f, 0f);
+            go.drawMode = SpriteDrawMode.Tiled;
+            go.tileMode = SpriteTileMode.Continuous;
+            go.size = new Vector2(width, height);
+            var layer = go.gameObject.AddComponent<ParallaxLayer>();
+            layer.Setup(cam, factor);
+            return go.transform;
+        }
+
+        private static void CreateSolid(string name, Sprite sprite, Transform parent, Vector2 center, Vector2 size, bool oneWay)
+        {
+            var sr = CreateSprite(name, sprite, parent, 0);
+            sr.transform.position = center;
+            sr.drawMode = SpriteDrawMode.Tiled;
+            sr.tileMode = SpriteTileMode.Continuous;
+            sr.size = size;
+            var box = sr.gameObject.AddComponent<BoxCollider2D>();
+            box.size = size;
+            if (oneWay)
+            {
+                box.usedByEffector = true;
+                var effector = sr.gameObject.AddComponent<PlatformEffector2D>();
+                effector.useOneWay = true;
+                effector.surfaceArc = 160f;
+            }
+        }
+
+        private static void CreateWall(string name, Transform parent, float x)
+        {
+            var go = new GameObject(name);
+            go.transform.SetParent(parent);
+            go.transform.position = new Vector3(x, 15f, 0f);
+            go.AddComponent<BoxCollider2D>().size = new Vector2(1f, 60f);
+        }
+
+        private static SpriteRenderer CreateSprite(string name, Sprite sprite, Transform parent, int order)
+        {
+            var go = new GameObject(name);
+            go.transform.SetParent(parent, false);
+            var sr = go.AddComponent<SpriteRenderer>();
+            sr.sprite = sprite;
+            sr.sortingOrder = order;
+            return sr;
+        }
+
+        private static Sprite EnsurePlaceholder(string fileName, PixelCanvas canvas, bool repeat)
+        {
+            string path = $"{ArtDir}/{fileName}.png";
+            if (!File.Exists(path))
+            {
+                File.WriteAllBytes(path, canvas.EncodeToPNG());
+                AssetDatabase.ImportAsset(path, ImportAssetOptions.ForceSynchronousImport);
+                var importer = (TextureImporter)AssetImporter.GetAtPath(path);
+                importer.textureType = TextureImporterType.Sprite;
+                importer.spriteImportMode = SpriteImportMode.Single;
+                importer.spritePixelsPerUnit = PlaceholderArt.PixelsPerUnit;
+                importer.filterMode = FilterMode.Point;
+                importer.textureCompression = TextureImporterCompression.Uncompressed;
+                importer.mipmapEnabled = false;
+                importer.alphaIsTransparency = true;
+                importer.wrapMode = repeat ? TextureWrapMode.Repeat : TextureWrapMode.Clamp;
+                var settings = new TextureImporterSettings();
+                importer.ReadTextureSettings(settings);
+                settings.spriteMeshType = SpriteMeshType.FullRect;
+                settings.spriteAlignment = (int)SpriteAlignment.Center;
+                importer.SetTextureSettings(settings);
+                importer.SaveAndReimport();
+            }
+            var sprite = AssetDatabase.LoadAssetAtPath<Sprite>(path);
+            if (sprite == null) throw new InvalidOperationException($"Không tải được sprite {path}");
+            return sprite;
+        }
+
+        private static T LoadOrCreate<T>(string path) where T : ScriptableObject
+        {
+            var asset = AssetDatabase.LoadAssetAtPath<T>(path);
+            if (asset != null) return asset;
+            asset = ScriptableObject.CreateInstance<T>();
+            AssetDatabase.CreateAsset(asset, path);
+            return asset;
+        }
+
+        private static void EnsureFolder(string path)
+        {
+            if (AssetDatabase.IsValidFolder(path)) return;
+            string parent = Path.GetDirectoryName(path).Replace('\\', '/');
+            EnsureFolder(parent);
+            AssetDatabase.CreateFolder(parent, Path.GetFileName(path));
+        }
+
+        private static void AddToBuildSettings(string path)
+        {
+            var scenes = EditorBuildSettings.scenes.Where(s => s.path != path).ToList();
+            scenes.Insert(0, new EditorBuildSettingsScene(path, true));
+            EditorBuildSettings.scenes = scenes.ToArray();
+        }
+
+        /// <summary>Chụp ảnh scene (để kiểm tra). Tham số dòng lệnh: -shotPath &lt;file.png&gt;</summary>
+        public static void CaptureScreenshot()
+        {
+            string[] args = Environment.GetCommandLineArgs();
+            int idx = Array.IndexOf(args, "-shotPath");
+            string outPath = idx >= 0 && idx + 1 < args.Length ? args[idx + 1] : "Map_BiaRung.png";
+
+            EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Single);
+            Camera cam = Camera.main;
+            var rt = new RenderTexture(1280, 720, 24);
+            cam.targetTexture = rt;
+            cam.aspect = 16f / 9f;
+            cam.Render();
+            cam.Render();
+            RenderTexture.active = rt;
+            var tex = new Texture2D(1280, 720, TextureFormat.RGB24, false);
+            tex.ReadPixels(new Rect(0, 0, 1280, 720), 0, 0);
+            tex.Apply();
+            File.WriteAllBytes(outPath, tex.EncodeToPNG());
+            RenderTexture.active = null;
+            cam.targetTexture = null;
+            Debug.Log($"[MaPhap] Đã chụp {outPath}");
+        }
+    }
+}

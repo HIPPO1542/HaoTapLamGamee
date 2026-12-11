@@ -43,7 +43,8 @@ Assets/_Project/
 - Code **không** tham chiếu trực tiếp tới file hình. Hình được gắn qua ScriptableObject hoặc field `Sprite` trên prefab, để thay asset thật chỉ cần đổi sprite.
 - Hình tạm sinh bằng code đặt trong `Scripts/Placeholder/`, file hình tạm trong `Art/Placeholder/`.
 - Không gọi hình tạm là asset hoàn thành. Asset vào `Art/Final/` chỉ khi Hào duyệt.
-- Pixel art: Filter Mode = Point, Compression = None, Pixels Per Unit thống nhất (chốt khi tạo project).
+- Pixel art: Filter Mode = Point, Compression = None, Pixels Per Unit = **32** (1 unit = 32px; M1 cao 48px = 1,5 unit).
+- Scene Bìa rừng được dựng bằng menu **MaPhap > Dựng lại scene Bìa rừng** (`Scripts/Editor/BiaRungSceneBuilder.cs`). PNG hình tạm chỉ được ghi khi file chưa có, nên thay asset thật = ghi đè PNG cùng tên trong `Art/Placeholder/BiaRung/` hoặc gán sprite khác.
 
 ## 4. Quy tắc code C#
 - Namespace: `MaPhap.<Thư mục>` (ví dụ `MaPhap.Player`).
@@ -65,6 +66,7 @@ Assets/_Project/
 ## 6. Kiểm thử
 - Mỗi việc phải có cách kiểm thử ghi trong đặc tả (Unity Test Framework hoặc các bước chơi thử).
 - Chạy test EditMode/PlayMode liên quan trước khi bàn giao, dán kết quả vào báo cáo.
+- Khi Hào đang mở Unity, chạy batchmode trên một bản sao project (copy `Assets`, `Packages`, `ProjectSettings`) rồi chép kết quả về, không đụng vào Editor đang mở.
 
 ## 7. Git và commit
 - Git local, nhánh `main`. Không push lên GitHub ở giai đoạn đầu.
