@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using MaPhap.Input;
 using MaPhap.Player;
 using MaPhap.Stats;
@@ -125,7 +125,7 @@ namespace MaPhap.Tests
         }
 
         [UnityTest]
-        public IEnumerator M1_HasStats_AndKiRegenerates()
+        public IEnumerator M1_HasStats_AndKiDoesNotAutoRegenerate()
         {
             var comp = _motor.GetComponent<CharacterStatsComponent>();
             Assert.IsNotNull(comp, "M1 phải có CharacterStatsComponent");
@@ -137,8 +137,8 @@ namespace MaPhap.Tests
 
             Assert.IsTrue(s.TrySpendKi(20));
             long afterSpend = s.Ki;
-            yield return new WaitForSeconds(s.RegenDelay + 1.5f);
-            Assert.Greater(s.Ki, afterSpend, "KI phải tự hồi");
+            yield return new WaitForSeconds(4f);
+            Assert.AreEqual(afterSpend, s.Ki, "KI chỉ hồi bằng vật phẩm, không tự hồi");
         }
 
         [UnityTest]

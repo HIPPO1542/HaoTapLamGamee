@@ -16,7 +16,7 @@ Ký hiệu: `[ ]` chưa làm · `[~]` đang làm · `[x]` xong (đã kiểm th�
 Hình tạm vẽ bằng code, dễ thay bằng sprite thật.
 - [x] 1.1 Scene Bìa rừng: mặt đất + parallax đơn giản (L1, L2, L3, L6), camera bám theo
 - [x] 1.2 M1: đi, nhảy, bay (A/D đi, Space nhảy, W bật bay và bay lên, S hạ xuống, chạm đất bấm S thì đáp)
-- [x] 1.3 Chỉ số kiểu NRO (Hào duyệt 2026-12-11): HP, KI, Công Lực, Giáp, Chí Mạng; Tinh Lực + Tinh Năng nhận theo sát thương; cộng chỉ số bằng Tinh Năng (HP/KI +20, Công Lực/Giáp/Chí Mạng +1, giá tăng dần, x1/x10/x100); giới hạn chỉ số theo mốc đột phá; sát thương = Công Lực × % chiêu ±10%, chí mạng ×2, trừ thẳng Giáp, tối thiểu 1; HP/KI tự hồi sau 3 giây không giao chiến. Số liệu tạm trong Data/M1_Stats.asset
+- [x] 1.3 Chỉ số kiểu NRO (Hào duyệt 2026-12-11): HP, KI, Công Lực, Giáp, Chí Mạng; Tinh Lực + Tinh Năng nhận theo sát thương; cộng chỉ số bằng Tinh Năng (HP/KI +20, Công Lực/Giáp/Chí Mạng +1, giá tăng dần, x1/x10/x100); giới hạn chỉ số theo mốc đột phá; sát thương = Công Lực × % chiêu ±10%, chí mạng ×2, trừ thẳng Giáp, tối thiểu 1; HP/KI chỉ hồi bằng vật phẩm (Hào chốt), không tự hồi. Chỉ số ban đầu HP 200, KI 100, Công Lực 10 (Hào duyệt). Số liệu tạm trong Data/M1_Stats.asset
 - [ ] 1.4 Chiêu 1 đấm/đá bọc nguyên tố: tốn 1 KI, hồi 0,7 s, tầm 48px phía trước; không vũ khí, không vệt chém
 - [ ] 1.5 Đổi 5 nguyên tố Kim/Mộc/Thủy/Hỏa/Thổ bằng phím, mỗi nguyên tố hiệu ứng riêng
 - [ ] 1.6 2–3 loại quái: tuần tra, nhận đòn, chết, hồi sinh

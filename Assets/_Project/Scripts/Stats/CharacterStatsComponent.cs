@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace MaPhap.Stats
 {
-    /// <summary>Gắn chỉ số vào GameObject (M1, quái). Hồi HP/KI mỗi frame.</summary>
+    /// <summary>Gắn chỉ số vào GameObject (M1, quái). HP/KI không tự hồi (chỉ hồi bằng vật phẩm).</summary>
     public class CharacterStatsComponent : MonoBehaviour
     {
         [SerializeField] private CharacterStatsConfig _config;
@@ -26,11 +26,6 @@ namespace MaPhap.Stats
         private void Awake()
         {
             _ = Stats;
-        }
-
-        private void Update()
-        {
-            Stats.Tick(Time.deltaTime);
         }
     }
 }

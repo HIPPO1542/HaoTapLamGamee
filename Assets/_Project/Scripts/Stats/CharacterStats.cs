@@ -6,20 +6,14 @@ namespace MaPhap.Stats
     /// Chỉ số đang chạy của một nhân vật (cơ chế kiểu MMORPG chibi cổ điển, tên gọi riêng của game):
     /// - Đánh quái nhận Tinh Lực (chỉ tăng, dùng cho đột phá) và Tinh Năng (tiêu để cộng chỉ số).
     /// - Cộng chỉ số gốc bằng Tinh Năng, giá tăng dần, có giới hạn theo mốc đột phá.
-    /// - Giáp trừ thẳng sát thương nhận. HP/KI tự hồi sau một lúc không giao chiến.
+    /// - Giáp trừ thẳng sát thương nhận. HP/KI KHÔNG tự hồi, chỉ hồi bằng vật phẩm (Heal/RestoreKi/RestoreAll).
     /// Lớp C# thuần để test được và sau này server dùng lại. Dùng long vì số sẽ rất lớn.
     /// </summary>
     public class CharacterStats
     {
         private readonly UpgradeCostSettings _costs;
         private readonly StatCaps[] _capsByTier;
-        private readonly float _regenDelay;
-        private readonly float _hpRegenPercent;
-        private readonly float _kiRegenPercent;
 
-        private double _hpRegenRemainder;
-        private double _kiRegenRemainder;
-        private float _sinceCombat;
 
         // Chỉ số gốc (sau này trang bị cộng thêm ở lớp khác)
         public long MaxHp { get; private set; }
@@ -36,7 +30,6 @@ namespace MaPhap.Stats
         /// <summary>0 = khởi đầu, 1 = đã đột phá 2, 2 = đã đột phá 3.</summary>
         public int CapTier { get; private set; }
 
-        public float RegenDelay => _regenDelay;
         public bool IsDead => Hp <= 0;
 
         /// <summary>(hiện tại, tối đa)</summary>
@@ -56,9 +49,7 @@ namespace MaPhap.Stats
             CongLuc = Math.Max(0, s.BaseCongLuc);
             Giap = Math.Max(0, s.BaseGiap);
             ChiMang = Math.Max(0, s.BaseChiMang);
-            _regenDelay = Math.Max(0f, s.RegenDelay);
-            _hpRegenPercent = Math.Max(0f, s.HpRegenPercentPerSecond);
-            _kiRegenPercent = Math.Max(0f, s.KiRegenPercentPerSecond);
+
             _costs = costs;
             _capsByTier = capsByTier != null && capsByTier.Length > 0 ? capsByTier : StatCaps.DefaultTiers;
             Hp = MaxHp;
@@ -134,15 +125,12 @@ namespace MaPhap.Stats
 
         // ---------- Chiến đấu ----------
 
-        /// <summary>Đánh dấu vừa giao chiến: tạm dừng hồi HP/KI.</summary>
-        public void MarkCombat() => _sinceCombat = 0f;
 
         /// <summary>Trừ KI nếu đủ. Trả false và không trừ nếu thiếu.</summary>
         public bool TrySpendKi(long amount)
         {
             if (amount < 0) throw new ArgumentOutOfRangeException(nameof(amount));
             if (IsDead || Ki < amount) return false;
-            MarkCombat();
             if (amount == 0) return true;
             Ki -= amount;
             KiChanged?.Invoke(Ki, MaxKi);
@@ -153,7 +141,6 @@ namespace MaPhap.Stats
         public long TakeDamage(long rawDamage)
         {
             if (IsDead || rawDamage <= 0) return 0;
-            MarkCombat();
             long dmg = Math.Min(Hp, DamageCalculator.ApplyGiap(rawDamage, Giap));
             Hp -= dmg;
             HpChanged?.Invoke(Hp, MaxHp);
@@ -180,34 +167,9 @@ namespace MaPhap.Stats
         {
             Hp = MaxHp;
             Ki = MaxKi;
-            _hpRegenRemainder = 0;
-            _kiRegenRemainder = 0;
+
             HpChanged?.Invoke(Hp, MaxHp);
             KiChanged?.Invoke(Ki, MaxKi);
-        }
-
-        /// <summary>Gọi mỗi frame: hồi HP/KI khi đã đủ lâu không giao chiến.</summary>
-        public void Tick(float deltaTime)
-        {
-            if (IsDead || deltaTime <= 0f) return;
-            float before = _sinceCombat;
-            _sinceCombat += deltaTime;
-            if (_sinceCombat < _regenDelay) return;
-            float regenTime = before >= _regenDelay ? deltaTime : _sinceCombat - _regenDelay;
-
-            long hpGain = Accumulate(ref _hpRegenRemainder, MaxHp * _hpRegenPercent / 100.0 * regenTime, Hp >= MaxHp);
-            long kiGain = Accumulate(ref _kiRegenRemainder, MaxKi * _kiRegenPercent / 100.0 * regenTime, Ki >= MaxKi);
-            if (hpGain > 0) Heal(hpGain);
-            if (kiGain > 0) RestoreKi(kiGain);
-        }
-
-        private static long Accumulate(ref double remainder, double amount, bool full)
-        {
-            if (full) { remainder = 0; return 0; }
-            remainder += amount;
-            long whole = (long)Math.Floor(remainder + 1e-6); // bù sai số float khi cộng dồn
-            if (whole > 0) remainder -= whole;
-            return whole;
         }
 
         private static long SatAdd(long a, long b) => a > long.MaxValue - b ? long.MaxValue : a + b;

@@ -18,9 +18,6 @@ MonoBehaviour:
     BaseCongLuc: 10
     BaseGiap: 0
     BaseChiMang: 0
-    RegenDelay: 3
-    HpRegenPercentPerSecond: 1
-    KiRegenPercentPerSecond: 2
   _upgradeCosts:
     HpKiCostOffset: 1000
     CongLucCostMultiplier: 100

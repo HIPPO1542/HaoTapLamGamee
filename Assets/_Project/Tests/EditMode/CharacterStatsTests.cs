@@ -6,16 +6,15 @@ namespace MaPhap.Tests
 {
     public class CharacterStatsTests
     {
-        private static StatSettings Settings(float regenDelay = 3f) => new StatSettings
+        private static StatSettings Settings() => new StatSettings
         {
             BaseHp = 200, BaseKi = 100, BaseCongLuc = 10, BaseGiap = 0, BaseChiMang = 0,
-            RegenDelay = regenDelay, HpRegenPercentPerSecond = 1f, KiRegenPercentPerSecond = 2f,
         };
 
         private static readonly UpgradeCostSettings Costs = UpgradeCostSettings.Default;
 
-        private static CharacterStats New(float regenDelay = 3f) =>
-            new CharacterStats(Settings(regenDelay), Costs, StatCaps.DefaultTiers);
+        private static CharacterStats New() =>
+            new CharacterStats(Settings(), Costs, StatCaps.DefaultTiers);
 
         [Test]
         public void StartsWithBaseStats_Full()
@@ -147,23 +146,18 @@ namespace MaPhap.Tests
         }
 
         [Test]
-        public void Regen_OnlyAfterDelayWithoutCombat()
+        public void HpKi_RestoreOnlyThroughItemCalls()
         {
-            var s = New(regenDelay: 3f);
+            var s = New();
             s.TakeDamage(100);
             s.TrySpendKi(50);
-            s.Tick(2.5f);
-            Assert.AreEqual(100, s.Hp, "Chưa đủ 3 giây thì chưa hồi");
+            Assert.AreEqual(100, s.Hp);
             Assert.AreEqual(50, s.Ki);
-            s.Tick(1.5f); // 1 giây hồi: HP 1% của 200 = 2, KI 2% của 100 = 2
-            Assert.AreEqual(102, s.Hp);
-            Assert.AreEqual(52, s.Ki);
-            s.TakeDamage(10); // bị đánh: dừng hồi lại
-            long hp = s.Hp;
-            s.Tick(2f);
-            Assert.AreEqual(hp, s.Hp);
+            s.Heal(30);         // vật phẩm hồi HP
+            s.RestoreKi(1000);  // vật phẩm hồi KI, không vượt tối đa
+            Assert.AreEqual(130, s.Hp);
+            Assert.AreEqual(100, s.Ki);
         }
-
         [Test]
         public void TakeDamage_DiesAtZero_AndFiresEventOnce()
         {

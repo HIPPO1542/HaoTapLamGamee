@@ -12,7 +12,7 @@ namespace MaPhap.Stats
         ChiMang,
     }
 
-    /// <summary>Chỉ số gốc ban đầu và tốc độ hồi. Số liệu tạm cho bản chơi thử.</summary>
+    /// <summary>Chỉ số gốc ban đầu (Hào duyệt: HP 200, KI 100, Công Lực 10). HP/KI chỉ hồi bằng vật phẩm.</summary>
     [Serializable]
     public struct StatSettings
     {
@@ -21,9 +21,6 @@ namespace MaPhap.Stats
         [Tooltip("Công Lực gốc ban đầu")] public long BaseCongLuc;
         [Tooltip("Giáp gốc ban đầu (trừ thẳng vào sát thương nhận)")] public long BaseGiap;
         [Tooltip("Chí Mạng gốc ban đầu (%)")] public long BaseChiMang;
-        [Tooltip("Số giây không đánh/không trúng đòn thì bắt đầu hồi HP, KI")] public float RegenDelay;
-        [Tooltip("% HP tối đa hồi mỗi giây khi được hồi")] public float HpRegenPercentPerSecond;
-        [Tooltip("% KI tối đa hồi mỗi giây khi được hồi")] public float KiRegenPercentPerSecond;
 
         public static StatSettings Default => new StatSettings
         {
@@ -32,9 +29,6 @@ namespace MaPhap.Stats
             BaseCongLuc = 10,
             BaseGiap = 0,
             BaseChiMang = 0,
-            RegenDelay = 3f,
-            HpRegenPercentPerSecond = 1f,
-            KiRegenPercentPerSecond = 2f,
         };
     }
 
