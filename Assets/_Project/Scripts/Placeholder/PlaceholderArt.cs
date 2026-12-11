@@ -156,6 +156,13 @@ namespace MaPhap.Placeholder
         /// <summary>Nhân vật M1 (hình tạm): nam chibi, tóc đen dựng, quần đen, đai đỏ. 32x48, đứng giữa, quay phải.</summary>
         public static PixelCanvas CharacterM1()
         {
+            PixelCanvas c = CharacterM1Raw();
+            c.Outline(C("#0B0B12"));
+            return c;
+        }
+
+        private static PixelCanvas CharacterM1Raw()
+        {
             var c = new PixelCanvas(32, 48);
             Color32 skin = C("#FFD2A8");
             Color32 skinShade = C("#E9AD84");
@@ -213,8 +220,81 @@ namespace MaPhap.Placeholder
             Spike(c, 23, 43, 3, 4, hair);
             for (int x = 11; x <= 21; x += 3) c.FillRect(x, 38, 2, 3, hair);
             c.FillRect(13, 43, 4, 1, hairHi);
+            return c;
+        }
 
+        /// <summary>M1 đấm (hình tạm): tay phải duỗi thẳng ra trước, nắm tay trần. 32x48.</summary>
+        public static PixelCanvas CharacterM1Punch()
+        {
+            PixelCanvas c = CharacterM1Body(withRightArm: false);
+            Color32 shirt = C("#F2F2F2");
+            Color32 skin = C("#FFD2A8");
+            c.FillRect(22, 21, 6, 4, shirt);   // cánh tay duỗi
+            c.FillRect(28, 20, 4, 6, skin);    // nắm đấm
+            c.FillRect(28, 22, 1, 2, C("#E9AD84"));
             c.Outline(C("#0B0B12"));
+            return c;
+        }
+
+        /// <summary>M1 đá (hình tạm): chân phải đá ngang ra trước. 32x48.</summary>
+        public static PixelCanvas CharacterM1Kick()
+        {
+            PixelCanvas c = CharacterM1Body(withRightArm: true, withRightLeg: false);
+            Color32 pants = C("#1C1C24");
+            Color32 shoe = C("#5A3A22");
+            c.FillRect(17, 10, 10, 5, pants);  // đùi + ống quyển nằm ngang
+            c.FillRect(27, 9, 4, 6, shoe);     // bàn chân
+            c.Outline(C("#0B0B12"));
+            return c;
+        }
+
+        /// <summary>Quầng năng lượng bọc nắm đấm/chân (trắng xám để tô màu theo nguyên tố). 32x32. Không phải vệt chém.</summary>
+        public static PixelCanvas StrikeEnergy()
+        {
+            var c = new PixelCanvas(32, 32);
+            c.FillEllipse(16, 16, 15, 15, new Color32(255, 255, 255, 70));
+            c.FillEllipse(16, 16, 11, 11, new Color32(255, 255, 255, 140));
+            c.FillEllipse(16, 16, 7, 7, new Color32(255, 255, 255, 220));
+            c.FillEllipse(16, 16, 4, 4, new Color32(255, 255, 255, 255));
+            for (int k = 0; k < 8; k++)
+            {
+                float a = k * Mathf.PI / 4f;
+                for (int r = 9; r < 15; r++)
+                    c.Set(16 + Mathf.RoundToInt(Mathf.Cos(a) * r), 16 + Mathf.RoundToInt(Mathf.Sin(a) * r), new Color32(255, 255, 255, 200));
+            }
+            return c;
+        }
+
+        /// <summary>Cọc tập bằng gỗ (vật thử tạm). 24x48.</summary>
+        public static PixelCanvas TrainingDummy()
+        {
+            var c = new PixelCanvas(24, 48);
+            Color32 wood = C("#A86E3C");
+            Color32 woodDark = C("#7A4C26");
+            Color32 rope = C("#E8D18A");
+            Color32 straw = C("#E9C25A");
+            c.FillRect(9, 0, 6, 34, wood);
+            c.FillRect(9, 0, 2, 34, woodDark);
+            c.FillRect(3, 24, 18, 4, wood);           // tay ngang
+            c.FillRect(3, 24, 18, 1, woodDark);
+            c.FillRect(8, 12, 8, 2, rope);
+            c.FillRect(8, 20, 8, 2, rope);
+            c.FillEllipse(12, 39, 8, 8, straw);      // đầu rơm
+            c.FillRect(9, 39, 2, 2, woodDark);
+            c.FillRect(14, 39, 2, 2, woodDark);
+            c.Outline(C("#2A1A0E"));
+            return c;
+        }
+
+        private static PixelCanvas CharacterM1Body(bool withRightArm, bool withRightLeg = true)
+        {
+            PixelCanvas c = CharacterM1Raw();
+            var clear = new Color32(0, 0, 0, 0);
+            if (!withRightArm) c.FillRect(23, 17, 3, 9, clear);
+            if (!withRightLeg)
+            {
+                c.FillRect(17, 0, 6, 11, clear);
+            }
             return c;
         }
 

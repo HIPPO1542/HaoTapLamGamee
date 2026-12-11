@@ -1,0 +1,57 @@
+using System;
+using System.Collections;
+using MaPhap.Stats;
+using UnityEngine;
+
+namespace MaPhap.Combat
+{
+    /// <summary>Vật có thể nhận đòn (M1, quái, cọc tập). Giáp được trừ trong CharacterStats.</summary>
+    public class Damageable : MonoBehaviour
+    {
+        [SerializeField] private CharacterStatsComponent _stats;
+        [Tooltip("Sprite nháy màu khi trúng đòn (để trống thì không nháy)")]
+        [SerializeField] private SpriteRenderer _flashRenderer;
+        [SerializeField] private Color _flashColor = new Color(1f, 0.45f, 0.45f);
+        [SerializeField] private float _flashDuration = 0.1f;
+
+        private Coroutine _flash;
+
+        public CharacterStats Stats => _stats.Stats;
+
+        /// <summary>(sát thương thực nhận, có chí mạng không)</summary>
+        public event Action<long, bool> Damaged;
+
+        public void Setup(CharacterStatsComponent stats, SpriteRenderer flashRenderer)
+        {
+            _stats = stats;
+            _flashRenderer = flashRenderer;
+        }
+
+        private void Awake()
+        {
+            if (_stats == null) _stats = GetComponent<CharacterStatsComponent>();
+        }
+
+        /// <summary>Nhận một đòn đã tính chí mạng. Trả về sát thương thực nhận sau Giáp.</summary>
+        public long ReceiveHit(long rawDamage, bool critical)
+        {
+            long dealt = Stats.TakeDamage(rawDamage);
+            if (dealt <= 0) return 0;
+            if (_flashRenderer != null && isActiveAndEnabled)
+            {
+                if (_flash != null) StopCoroutine(_flash);
+                _flash = StartCoroutine(Flash());
+            }
+            Damaged?.Invoke(dealt, critical);
+            return dealt;
+        }
+
+        private IEnumerator Flash()
+        {
+            _flashRenderer.color = _flashColor;
+            yield return new WaitForSeconds(_flashDuration);
+            _flashRenderer.color = Color.white;
+            _flash = null;
+        }
+    }
+}

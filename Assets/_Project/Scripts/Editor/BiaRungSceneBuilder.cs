@@ -1,9 +1,11 @@
 using System;
 using System.IO;
 using System.Linq;
+using MaPhap.Combat;
 using MaPhap.Input;
 using MaPhap.Placeholder;
 using MaPhap.Player;
+using MaPhap.Skills;
 using MaPhap.Stats;
 using MaPhap.World;
 using UnityEditor;
@@ -26,6 +28,8 @@ namespace MaPhap.Editor
         private const string DataDir = "Assets/_Project/Data";
         private const string MovementConfigPath = DataDir + "/M1_Movement.asset";
         private const string StatsConfigPath = DataDir + "/M1_Stats.asset";
+        private const string DummyStatsPath = DataDir + "/CocTap_Stats.asset";
+        private const string Skill1Path = DataDir + "/Skill1_DamDa.asset";
         private const string PhysicsMaterialPath = DataDir + "/NoFriction.physicsMaterial2D";
 
         // Biên map (unit thế giới). 1 unit = 32px.
@@ -60,9 +64,25 @@ namespace MaPhap.Editor
             Sprite ground = EnsurePlaceholder("L6_Ground", PlaceholderArt.Ground(), true);
             Sprite platform = EnsurePlaceholder("L6_Platform", PlaceholderArt.Platform(), true);
             Sprite m1 = EnsurePlaceholder("M1_Idle", PlaceholderArt.CharacterM1(), false);
+            Sprite m1Punch = EnsurePlaceholder("M1_Punch", PlaceholderArt.CharacterM1Punch(), false);
+            Sprite m1Kick = EnsurePlaceholder("M1_Kick", PlaceholderArt.CharacterM1Kick(), false);
+            Sprite energy = EnsurePlaceholder("FX_StrikeEnergy", PlaceholderArt.StrikeEnergy(), false);
+            Sprite dummySprite = EnsurePlaceholder("CocTap", PlaceholderArt.TrainingDummy(), false);
 
             var movement = LoadOrCreate<PlayerMovementConfig>(MovementConfigPath);
             var stats = LoadOrCreate<CharacterStatsConfig>(StatsConfigPath);
+            var skill1 = LoadOrCreate<SkillDefinition>(Skill1Path);
+            bool newDummyStats = AssetDatabase.LoadAssetAtPath<CharacterStatsConfig>(DummyStatsPath) == null;
+            var dummyStats = LoadOrCreate<CharacterStatsConfig>(DummyStatsPath);
+            if (newDummyStats)
+            {
+                var dso = new SerializedObject(dummyStats);
+                dso.FindProperty("_settings.BaseHp").longValue = 100_000;
+                dso.FindProperty("_settings.BaseKi").longValue = 0;
+                dso.FindProperty("_settings.BaseCongLuc").longValue = 0;
+                dso.ApplyModifiedPropertiesWithoutUndo();
+                EditorUtility.SetDirty(dummyStats);
+            }
             PhysicsMaterial2D noFriction = AssetDatabase.LoadAssetAtPath<PhysicsMaterial2D>(PhysicsMaterialPath);
             if (noFriction == null)
             {
@@ -71,6 +91,12 @@ namespace MaPhap.Editor
             }
 
             Scene scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+            // NewScene giải phóng asset chưa được tham chiếu: tải lại để không bị tham chiếu rỗng.
+            movement = AssetDatabase.LoadAssetAtPath<PlayerMovementConfig>(MovementConfigPath);
+            stats = AssetDatabase.LoadAssetAtPath<CharacterStatsConfig>(StatsConfigPath);
+            skill1 = AssetDatabase.LoadAssetAtPath<SkillDefinition>(Skill1Path);
+            dummyStats = AssetDatabase.LoadAssetAtPath<CharacterStatsConfig>(DummyStatsPath);
+            noFriction = AssetDatabase.LoadAssetAtPath<PhysicsMaterial2D>(PhysicsMaterialPath);
 
             // Camera + ánh sáng 2D toàn cục
             var camGo = new GameObject("Main Camera") { tag = "MainCamera" };
@@ -140,6 +166,31 @@ namespace MaPhap.Editor
             var statsSo = new SerializedObject(statsComp);
             statsSo.FindProperty("_config").objectReferenceValue = stats;
             statsSo.ApplyModifiedPropertiesWithoutUndo();
+            player.AddComponent<Damageable>().Setup(statsComp, visual);
+            var strike = player.AddComponent<MeleeStrikeSkill>();
+            var strikeSo = new SerializedObject(strike);
+            strikeSo.FindProperty("_skill").objectReferenceValue = skill1;
+            strikeSo.FindProperty("_motor").objectReferenceValue = motor;
+            strikeSo.FindProperty("_stats").objectReferenceValue = statsComp;
+            strikeSo.FindProperty("_body").objectReferenceValue = visual;
+            strikeSo.FindProperty("_punchSprite").objectReferenceValue = m1Punch;
+            strikeSo.FindProperty("_kickSprite").objectReferenceValue = m1Kick;
+            strikeSo.FindProperty("_energySprite").objectReferenceValue = energy;
+            strikeSo.ApplyModifiedPropertiesWithoutUndo();
+
+            // Cọc tập (vật thử tạm thời để đánh thử Chiêu 1)
+            var dummy = new GameObject("CocTap");
+            dummy.transform.position = new Vector3(4f, 0.75f, 0f);
+            var dummyVisual = CreateSprite("Visual", dummySprite, dummy.transform, 5);
+            var dummyCol = dummy.AddComponent<BoxCollider2D>();
+            dummyCol.isTrigger = true;
+            dummyCol.size = new Vector2(0.6f, 1.5f);
+            var dummyStatsComp = dummy.AddComponent<CharacterStatsComponent>();
+            var dsComp = new SerializedObject(dummyStatsComp);
+            dsComp.FindProperty("_config").objectReferenceValue = dummyStats;
+            dsComp.ApplyModifiedPropertiesWithoutUndo();
+            dummy.AddComponent<Damageable>().Setup(dummyStatsComp, dummyVisual);
+            dummy.AddComponent<TrainingDummy>();
 
             var follow = camGo.AddComponent<CameraFollow2D>();
             follow.Setup(player.transform, new Vector2(MapMinX, MapMaxX), new Vector2(CameraMinY, CameraMaxY));

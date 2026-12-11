@@ -21,6 +21,7 @@ namespace MaPhap.Player
         public bool IsGrounded { get; private set; }
         public bool IsFlying { get; private set; }
         public bool FacingRight { get; private set; } = true;
+        public IPlayerInput Input => _input;
 
         private MovementSettings Settings => _config != null ? _config.Settings : MovementSettings.Default;
 

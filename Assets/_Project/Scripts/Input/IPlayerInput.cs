@@ -10,5 +10,8 @@ namespace MaPhap.Input
 
         /// <summary>Trả true một lần cho mỗi lần bấm nhảy.</summary>
         bool ConsumeJump();
+
+        /// <summary>Trả true một lần cho mỗi lần bấm Chiêu 1 (đấm/đá).</summary>
+        bool ConsumeAttack();
     }
 }

@@ -1,0 +1,142 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using MaPhap.Combat;
+using MaPhap.Player;
+using MaPhap.Stats;
+using UnityEngine;
+
+namespace MaPhap.Skills
+{
+    public readonly struct StrikeResult
+    {
+        public readonly bool Kick;
+        public readonly int Hits;
+        public readonly long TotalDamage;
+
+        public StrikeResult(bool kick, int hits, long totalDamage)
+        {
+            Kick = kick;
+            Hits = hits;
+            TotalDamage = totalDamage;
+        }
+    }
+
+    /// <summary>
+    /// Chiêu 1: đấm/đá tay không bọc năng lượng nguyên tố (KHÔNG vũ khí, KHÔNG vệt chém).
+    /// Bấm lần lượt: đấm, đá, đấm... Tốn KI, có hồi chiêu, đánh mọi mục tiêu trong vùng phía trước.
+    /// </summary>
+    public class MeleeStrikeSkill : MonoBehaviour
+    {
+        [SerializeField] private SkillDefinition _skill;
+        [SerializeField] private PlayerMotor2D _motor;
+        [SerializeField] private CharacterStatsComponent _stats;
+
+        [Header("Hình (hình tạm, thay được)")]
+        [SerializeField] private SpriteRenderer _body;
+        [SerializeField] private Sprite _punchSprite;
+        [SerializeField] private Sprite _kickSprite;
+        [SerializeField] private float _poseDuration = 0.2f;
+        [SerializeField] private Sprite _energySprite;
+        [Tooltip("Màu năng lượng bọc nắm đấm/chân (1.5 sẽ đổi theo nguyên tố)")]
+        [SerializeField] private Color _energyColor = new Color(1f, 0.85f, 0.5f);
+
+        private readonly SkillCooldown _cooldown = new SkillCooldown();
+        private readonly List<Collider2D> _overlaps = new List<Collider2D>();
+        private readonly HashSet<Damageable> _hitThisStrike = new HashSet<Damageable>();
+        private System.Random _rng = new System.Random();
+        private Sprite _idleSprite;
+        private bool _nextIsKick;
+        private Coroutine _poseRoutine;
+
+        public SkillDefinition Definition => _skill;
+        public float CooldownRemaining => _cooldown.Remaining(Time.time);
+        public Color EnergyColor { get => _energyColor; set => _energyColor = value; }
+
+        public event Action<StrikeResult> Struck;
+
+        /// <summary>Cố định nguồn ngẫu nhiên (test).</summary>
+        public void SetRandom(System.Random rng) => _rng = rng;
+
+        private void Awake()
+        {
+            if (_body != null) _idleSprite = _body.sprite;
+        }
+
+        private void Update()
+        {
+            if (_motor == null || _motor.Input == null) return;
+            if (_motor.Input.ConsumeAttack()) TryStrike();
+        }
+
+        /// <summary>Thực hiện chiêu nếu hết hồi chiêu và đủ KI.</summary>
+        public bool TryStrike()
+        {
+            if (_skill == null || _stats == null) return false;
+            CharacterStats me = _stats.Stats;
+            if (!_cooldown.IsReady(Time.time) || !me.TrySpendKi(_skill.KiCost)) return false;
+            _cooldown.Trigger(Time.time, _skill.Cooldown);
+
+            bool kick = _nextIsKick;
+            _nextIsKick = !_nextIsKick;
+            bool facingRight = _motor == null || _motor.FacingRight;
+
+            MeleeHitbox.Compute(transform.position, facingRight, _skill.RangeUnits, _skill.HitHeight,
+                out Vector2 center, out Vector2 size);
+
+            _overlaps.Clear();
+            _hitThisStrike.Clear();
+            ContactFilter2D filter = ContactFilter2D.noFilter;
+            Physics2D.OverlapBox(center, size, 0f, filter, _overlaps);
+
+            int hits = 0;
+            long total = 0;
+            foreach (Collider2D col in _overlaps)
+            {
+                Damageable target = col.GetComponentInParent<Damageable>();
+                if (target == null || target.transform == transform || !_hitThisStrike.Add(target)) continue;
+                if (target.Stats.IsDead) continue;
+                DamageRoll roll = DamageCalculator.Roll(me.CongLuc, _skill.DamagePercent, me.ChiMang, _rng);
+                total += target.ReceiveHit(roll.Amount, roll.Critical);
+                hits++;
+            }
+
+            ShowPose(kick);
+            SpawnEnergy(facingRight, kick);
+            Struck?.Invoke(new StrikeResult(kick, hits, total));
+            return true;
+        }
+
+        private void ShowPose(bool kick)
+        {
+            if (_body == null) return;
+            Sprite pose = kick ? _kickSprite : _punchSprite;
+            if (pose == null) return;
+            if (_poseRoutine != null) StopCoroutine(_poseRoutine);
+            _poseRoutine = StartCoroutine(PoseRoutine(pose));
+        }
+
+        private IEnumerator PoseRoutine(Sprite pose)
+        {
+            _body.sprite = pose;
+            yield return new WaitForSeconds(_poseDuration);
+            _body.sprite = _idleSprite;
+            _poseRoutine = null;
+        }
+
+        private void SpawnEnergy(bool facingRight, bool kick)
+        {
+            if (_energySprite == null) return;
+            float dir = facingRight ? 1f : -1f;
+            // Nắm đấm ngang ngực, cú đá thấp hơn.
+            Vector3 pos = transform.position + new Vector3(dir * _skill.RangeUnits * 0.75f, kick ? -0.3f : 0.05f, 0f);
+            var go = new GameObject("Strike_Energy");
+            go.transform.position = pos;
+            var sr = go.AddComponent<SpriteRenderer>();
+            sr.sprite = _energySprite;
+            sr.color = _energyColor;
+            sr.sortingOrder = 20;
+            go.AddComponent<FadeAndGrow>();
+        }
+    }
+}

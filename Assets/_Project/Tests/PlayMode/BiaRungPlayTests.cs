@@ -19,6 +19,8 @@ namespace MaPhap.Tests
             public bool Jump;
             public Vector2 Move => MoveValue;
             public bool ConsumeJump() { bool v = Jump; Jump = false; return v; }
+            public bool Attack;
+            public bool ConsumeAttack() { bool v = Attack; Attack = false; return v; }
         }
 
         private PlayerMotor2D _motor;
