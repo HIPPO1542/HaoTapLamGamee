@@ -26,18 +26,19 @@ MonoBehaviour:
     ChiMangCostBase: 50000000
     ChiMangCostGrowth: 5
   _capsByTier:
-  - MaxHp: 20000
-    MaxKi: 20000
-    MaxCongLuc: 1000
-    MaxGiap: 100
-    MaxChiMang: 5
+  - MaxHp: 60000
+    MaxKi: 60000
+    MaxCongLuc: 2500
+    MaxGiap: 50
+    MaxChiMang: 2
   - MaxHp: 200000
     MaxKi: 200000
-    MaxCongLuc: 10000
-    MaxGiap: 500
-    MaxChiMang: 8
-  - MaxHp: 1000000
-    MaxKi: 1000000
-    MaxCongLuc: 50000
-    MaxGiap: 1500
-    MaxChiMang: 10
+    MaxCongLuc: 9000
+    MaxGiap: 150
+    MaxChiMang: 3
+  - MaxHp: 500000
+    MaxKi: 500000
+    MaxCongLuc: 25000
+    MaxGiap: 300
+    MaxChiMang: 4
+  _capsVersion: 2

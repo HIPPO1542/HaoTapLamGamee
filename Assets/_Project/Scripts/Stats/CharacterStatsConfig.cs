@@ -14,5 +14,17 @@ namespace MaPhap.Stats
         public StatSettings Settings => _settings;
         public UpgradeCostSettings UpgradeCosts => _upgradeCosts;
         public StatCaps[] CapsByTier => _capsByTier;
+
+        [SerializeField, HideInInspector] private int _capsVersion;
+        /// <summary>Tăng khi bảng trần mặc định đổi, để tool cập nhật asset cũ.</summary>
+        public const int CurrentCapsVersion = 2;
+        public int CapsVersion => _capsVersion;
+
+        /// <summary>Tool Editor ghi bảng trần mặc định vào asset.</summary>
+        public void ResetCapsToDefault()
+        {
+            _capsByTier = StatCaps.DefaultTiers;
+            _capsVersion = CurrentCapsVersion;
+        }
     }
 }

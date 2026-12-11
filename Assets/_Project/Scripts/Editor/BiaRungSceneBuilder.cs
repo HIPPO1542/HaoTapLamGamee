@@ -77,6 +77,11 @@ namespace MaPhap.Editor
 
             var movement = LoadOrCreate<PlayerMovementConfig>(MovementConfigPath);
             var stats = LoadOrCreate<CharacterStatsConfig>(StatsConfigPath);
+            if (stats.CapsVersion < CharacterStatsConfig.CurrentCapsVersion)
+            {
+                stats.ResetCapsToDefault();
+                EditorUtility.SetDirty(stats);
+            }
             var skill1 = LoadOrCreate<SkillDefinition>(Skill1Path);
             bool newDummyStats = AssetDatabase.LoadAssetAtPath<CharacterStatsConfig>(DummyStatsPath) == null;
             var dummyStats = LoadOrCreate<CharacterStatsConfig>(DummyStatsPath);

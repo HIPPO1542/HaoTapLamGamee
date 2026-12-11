@@ -28,5 +28,5 @@ Số liệu nằm trong `Assets/_Project/Data/Elements/Element_*.asset` (chỉnh
 ## Tương khắc ngũ hành (tài liệu Co_Che_Tuong_Khac_Ngu_Hanh_v3 của Hào)
 Kim khắc Mộc, Mộc khắc Thổ, Thổ khắc Thủy, Thủy khắc Hỏa, Hỏa khắc Kim.
 - Hệ khắc đánh hệ bị khắc: +12% sát thương, +5% cơ hội gây hiệu ứng. Bị khắc đánh ngược: -10% sát thương.
-- Không áp lên Boss (tạm chọn 0%, tài liệu ghi "hoặc 5%").
+- Không áp lên Boss (Hào chốt 0%).
 - Đã làm cho Chiêu 1. Quái có hệ thì gắn component ElementAffinity. Phần phá chiêu ô 4, ô 5 làm khi có các chiêu đó.

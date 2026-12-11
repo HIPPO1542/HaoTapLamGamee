@@ -73,12 +73,12 @@ namespace MaPhap.Stats
             _ => MaxChiMang,
         };
 
-        /// <summary>[TẠM] Giới hạn từng mốc: [0] khởi đầu, [1] Đột phá lần 1, [2] Đột phá lần 2.</summary>
+        /// <summary>Giới hạn chỉ số gốc Hào chốt 2026-12-11 (docs/TRAN_CHI_SO.md): [0] khởi đầu, [1] Đột phá lần 1, [2] Đột phá lần 2.</summary>
         public static StatCaps[] DefaultTiers => new[]
         {
-            new StatCaps { MaxHp = 20_000, MaxKi = 20_000, MaxCongLuc = 1_000, MaxGiap = 100, MaxChiMang = 5 },
-            new StatCaps { MaxHp = 200_000, MaxKi = 200_000, MaxCongLuc = 10_000, MaxGiap = 500, MaxChiMang = 8 },
-            new StatCaps { MaxHp = 1_000_000, MaxKi = 1_000_000, MaxCongLuc = 50_000, MaxGiap = 1_500, MaxChiMang = 10 },
+            new StatCaps { MaxHp = 60_000, MaxKi = 60_000, MaxCongLuc = 2_500, MaxGiap = 50, MaxChiMang = 2 },
+            new StatCaps { MaxHp = 200_000, MaxKi = 200_000, MaxCongLuc = 9_000, MaxGiap = 150, MaxChiMang = 3 },
+            new StatCaps { MaxHp = 500_000, MaxKi = 500_000, MaxCongLuc = 25_000, MaxGiap = 300, MaxChiMang = 4 },
         };
     }
 }
