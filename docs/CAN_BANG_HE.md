@@ -8,7 +8,7 @@ Số liệu nằm trong `Assets/_Project/Data/Elements/Element_*.asset` (chỉnh
 | Mộc | 15% | Trúng độc | +10% HP |
 | Thủy | 12% | Đóng băng | +10% KI |
 | Hỏa | 15% | Thiêu đốt | +4% sát thương, +5% KI |
-| Thổ | 12% | Choáng | +5% HP, +8% Giáp |
+| Thổ | 15% | Choáng | +5% HP, +8% Giáp |
 
 - **Chảy máu (4s):** +25% sát thương chí mạng nhận vào; mỗi giây mất máu vật lý (bị Giáp trừ).
 - **Trúng độc (4s):** -25% Giáp, -30% hồi phục.
