@@ -14,8 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: MaPhap.Runtime::MaPhap.Skills.SkillDefinition
   _displayName: "\u0110\u1EA5m/\u0110\xE1"
   _slot: 1
-  _kiCost: 1
-  _cooldown: 0.7
+  _kiCostMode: 0
+  _kiCostByLevel: 0100000000000000020000000000000005000000000000000c000000000000001e000000000000004b00000000000000b400000000000000l
+  _kiPercentOfMax: 0
+  _cooldown: 0.6
+  _damagePercent: 100
   _rangePixels: 48
   _hitHeight: 1.2
-  _damagePercent: 100
+  _dataVersion: 2

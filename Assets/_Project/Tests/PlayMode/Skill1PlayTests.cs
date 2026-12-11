@@ -118,5 +118,20 @@ namespace MaPhap.Tests
             Assert.IsFalse(_skill.TryStrike(), "Hết KI thì không đánh được");
             Assert.AreEqual(hp, _dummy.Hp);
         }
+
+        [UnityTest]
+        public IEnumerator Level_CappedByBreakthrough_ChangesKiAndCooldown()
+        {
+            Assert.AreEqual(4, _skill.SetLevel(7), "Khởi đầu: tối đa cấp 4");
+            Assert.AreEqual(12, _skill.CurrentKiCost);
+            Assert.AreEqual(0.54f, _skill.CurrentCooldown, 1e-4f);
+            yield return PlaceAt(3f, true);
+            long ki = _me.Ki;
+            Assert.IsTrue(_skill.TryStrike());
+            Assert.AreEqual(ki - 12, _me.Ki);
+            _me.SetCapTier(2);
+            Assert.AreEqual(7, _skill.SetLevel(7), "Đột phá lần 2: mở cấp 7");
+            Assert.AreEqual(180, _skill.CurrentKiCost);
+        }
     }
 }

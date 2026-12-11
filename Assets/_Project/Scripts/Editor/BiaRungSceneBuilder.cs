@@ -102,6 +102,13 @@ namespace MaPhap.Editor
             stats = AssetDatabase.LoadAssetAtPath<CharacterStatsConfig>(StatsConfigPath);
             skill1 = AssetDatabase.LoadAssetAtPath<SkillDefinition>(Skill1Path);
             List<ElementDefinition> elements = EnsureElements();
+            if (skill1.DataVersion < SkillDefinition.CurrentDataVersion)
+            {
+                // Ô 1: KI cố định theo cấp, hồi chiêu 0,6s theo tài liệu kỹ năng.
+                skill1.SetupLevels(KiCostMode.Fixed, new long[] { 1, 2, 5, 12, 30, 75, 180 }, 0f, 0.6f, 100f);
+                EditorUtility.SetDirty(skill1);
+                AssetDatabase.SaveAssets();
+            }
             dummyStats = AssetDatabase.LoadAssetAtPath<CharacterStatsConfig>(DummyStatsPath);
             noFriction = AssetDatabase.LoadAssetAtPath<PhysicsMaterial2D>(PhysicsMaterialPath);
 

@@ -41,14 +41,12 @@ namespace MaPhap.Skills
                     status.ApplyPoison(c.Duration, (int)c.Value1, (int)c.Value2);
                     return true;
                 case ElementEffectKind.Freeze:
-                    status.ApplyFreeze(c.Duration, (int)c.Value1, c.AfterDuration);
-                    return true;
+                    return status.ApplyFreeze(c.Duration, (int)c.Value1, c.AfterDuration);
                 case ElementEffectKind.Burn:
                     status.ApplyBurn(c.Duration, c.Value1, PercentOf(congLuc, c.Value2));
                     return true;
                 case ElementEffectKind.Stun:
-                    status.ApplyStun(c.Duration, c.AfterDuration);
-                    return true;
+                    return status.ApplyStun(c.Duration, c.AfterDuration);
             }
             return false;
         }

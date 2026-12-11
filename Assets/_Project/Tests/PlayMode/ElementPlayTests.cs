@@ -71,7 +71,7 @@ namespace MaPhap.Tests
             Assert.AreEqual(ElementEffectKind.Freeze, Def(ElementType.Thuy).Combat.Effect);
             Assert.AreEqual(15, Def(ElementType.Hoa).Combat.ProcChance);
             Assert.AreEqual(ElementEffectKind.Burn, Def(ElementType.Hoa).Combat.Effect);
-            Assert.AreEqual(12, Def(ElementType.Tho).Combat.ProcChance);
+            Assert.AreEqual(15, Def(ElementType.Tho).Combat.ProcChance, "Thổ 15% (Hào chốt)");
             Assert.AreEqual(ElementEffectKind.Stun, Def(ElementType.Tho).Combat.Effect);
             yield break;
         }

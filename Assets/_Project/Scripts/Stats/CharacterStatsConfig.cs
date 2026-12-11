@@ -8,7 +8,7 @@ namespace MaPhap.Stats
     {
         [SerializeField] private StatSettings _settings = StatSettings.Default;
         [SerializeField] private UpgradeCostSettings _upgradeCosts = UpgradeCostSettings.Default;
-        [Tooltip("[0] khởi đầu, [1] đột phá 2, [2] đột phá 3")]
+        [Tooltip("[0] khởi đầu, [1] Đột phá lần 1, [2] Đột phá lần 2")]
         [SerializeField] private StatCaps[] _capsByTier = StatCaps.DefaultTiers;
 
         public StatSettings Settings => _settings;

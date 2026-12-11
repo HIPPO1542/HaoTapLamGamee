@@ -9,7 +9,7 @@ namespace MaPhap.Elements
     public static class ElementPresets
     {
         /// <summary>Tăng khi bảng số đổi, để tool cập nhật lại asset cũ.</summary>
-        public const int DataVersion = 2;
+        public const int DataVersion = 3;
 
         public static ElementCombat Combat(ElementType t) => t switch
         {
@@ -21,8 +21,8 @@ namespace MaPhap.Elements
             ElementType.Thuy => new ElementCombat(12, ElementEffectKind.Freeze, 1.5f, 35f, 0f, 2.5f),
             // Hỏa: 15% thiêu đốt 4s, mỗi giây 1,5% máu tối đa; Boss mỗi giây tối đa 200% Công Lực người đánh (tạm)
             ElementType.Hoa => new ElementCombat(15, ElementEffectKind.Burn, 4f, 1.5f, 200f, 0f),
-            // Thổ: 12% choáng 1,2s, sau đó mất bay 2,5s
-            _ => new ElementCombat(12, ElementEffectKind.Stun, 1.2f, 0f, 0f, 2.5f),
+            // Thổ: 15% choáng 1,2s, sau đó mất bay 2,5s (Hào đổi từ 12% sang 15%)
+            _ => new ElementCombat(15, ElementEffectKind.Stun, 1.2f, 0f, 0f, 2.5f),
         };
 
         public static StatBonus Bonus(ElementType t) => t switch

@@ -37,12 +37,12 @@ namespace MaPhap.Stats
         public long TinhLuc { get; private set; }
         public long TinhNang { get; private set; }
 
-        /// <summary>0 = khởi đầu, 1 = đã đột phá 2, 2 = đã đột phá 3.</summary>
+        /// <summary>0 = khởi đầu, 1 = đã Đột phá lần 1 (1 tỷ TL), 2 = đã Đột phá lần 2 (10 tỷ TL).</summary>
         public int CapTier { get; private set; }
 
         public bool IsDead => Hp <= 0;
 
-        /// <summary>% giảm hồi phục (Trúng độc). Áp vào Heal.</summary>
+        /// <summary>% giảm hồi phục máu và KI (Trúng độc). Áp vào Heal và RestoreKi.</summary>
         public int HealReductionPercent { get; set; }
 
         /// <summary>(hiện tại, tối đa)</summary>
@@ -204,6 +204,8 @@ namespace MaPhap.Stats
         public void RestoreKi(long amount)
         {
             if (IsDead || amount <= 0 || Ki == MaxKi) return;
+            if (HealReductionPercent > 0)
+                amount = Math.Max(1, amount * (100 - Math.Min(100, HealReductionPercent)) / 100);
             Ki = Math.Min(MaxKi, Ki + amount);
             KiChanged?.Invoke(Ki, MaxKi);
         }

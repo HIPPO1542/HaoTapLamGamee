@@ -33,11 +33,11 @@ namespace MaPhap.Combat
             _state.ApplyPoison(duration, giapPercent, healPercent, Time.time);
             SyncHealReduction();
         }
-        public void ApplyFreeze(float duration, int slowPercent, float slowDuration) =>
+        public bool ApplyFreeze(float duration, int slowPercent, float slowDuration) =>
             _state.ApplyFreeze(duration, slowPercent, slowDuration, Time.time);
         public void ApplyBurn(float duration, float maxHpPercent, long bossCap) =>
             _state.ApplyBurn(duration, maxHpPercent, bossCap, Time.time);
-        public void ApplyStun(float duration, float noFlyDuration) =>
+        public bool ApplyStun(float duration, float noFlyDuration) =>
             _state.ApplyStun(duration, noFlyDuration, Time.time);
 
         private void Update()

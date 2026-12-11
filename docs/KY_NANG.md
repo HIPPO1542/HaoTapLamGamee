@@ -1,0 +1,38 @@
+# Hệ thống kỹ năng (bản làm việc trong repo)
+
+Nguồn: tài liệu "Thiết kế hệ thống kỹ năng" Hào tải lên ngày 2026-12-11 (thư viện project), cộng các quyết định Hào chốt cùng ngày.
+Bảng hiệu ứng 5 hệ: xem `CAN_BANG_HE.md`.
+
+## Quyết định Hào chốt 2026-12-11
+1. Kỹ năng có **7 cấp** (thay cho 5 cấp trong bàn giao).
+2. Thổ gây choáng **15%**.
+3. Tên mốc: **Đột phá lần 1** = 1 tỷ Tinh Lực (mở ô 6–7, Dị Biến); **Đột phá lần 2** = 10 tỷ Tinh Lực (mở ô 8, Lĩnh Vực).
+4. Tốn KI: **ô 6, 7, 8 theo % KI tối đa** như tài liệu; **ô 1–5 tốn số KI cố định tăng theo cấp** (cộng điểm KI có ý nghĩa).
+5. Thiêu đốt 1,5% máu tối đa: giữ, chỉ giới hạn với Boss.
+6. Dùng chữ **Tinh Năng** (không dùng "Tiềm năng"). Lướt ô 3 hệ Kim (Ảnh Kim Độn) để lại **tàn ảnh đấm**, không phải "chém phụ" (đúng phong cách tay không).
+
+## Cấp kỹ năng (đã làm trong code: `SkillLevelRules`)
+| Cấp | Sát thương | Hệ số KI (ô 6–8) | Hồi chiêu | Mốc |
+|---|---|---|---|---|
+| 1 | 100% | 100% | 100% | Mở kỹ năng |
+| 2 | 115% | 105% | 97% | +5% tầm |
+| 3 | 130% | 110% | 94% | +2% cơ hội hiệu ứng |
+| 4 | 150% | 115% | 90% | Đột biến bậc 1 |
+| 5 | 170% | 122% | 87% | +5% cơ hội hiệu ứng (tổng) |
+| 6 | 195% | 130% | 84% | Ra chiêu nhanh, +10% tầm |
+| 7 | 225% | 140% | 80% | Đột biến bậc 2 |
+
+Trần cấp: khởi đầu ô 1–5 tối đa cấp 4; Đột phá lần 1 ô 1–5 cấp 6, ô 6–7 cấp 5; Đột phá lần 2 mở cấp 7 tất cả.
+Khống chế cứng (đóng băng, choáng): cùng mục tiêu không dính lại trong 6 giây.
+
+## KI cố định cho ô 1–5 (Claude đề xuất, Hào cho chỉnh)
+| Ô | C1 | C2 | C3 | C4 | C5 | C6 | C7 | Hồi chiêu C1 → C7 |
+|---|---|---|---|---|---|---|---|---|
+| 1 Cận chiến | 1 | 2 | 5 | 12 | 30 | 75 | 180 | 0,6s → 0,48s |
+| 2 Đơn mục tiêu | 5 | 12 | 30 | 75 | 180 | 450 | 1.100 | 3,5s → 2,8s |
+| 3 Cơ động | 6 | 15 | 36 | 90 | 220 | 550 | 1.300 | 6s → 4,8s |
+| 4 Chuyên biệt | 12 | 30 | 72 | 180 | 450 | 1.100 | 2.700 | 11s → 8,8s |
+| 5 Hỗ trợ | 15 | 36 | 90 | 220 | 550 | 1.300 | 3.300 | 16s → 12,8s |
+
+Mỗi cấp tăng khoảng ×2,4 vì cấp cao chỉ mở ở giai đoạn sau, khi KI tối đa đã lớn hơn nhiều. Ô 1 đã dùng bảng này.
+Ô 6–8 theo % KI tối đa (cấp 1): ô 6 16%, ô 7 20%, ô 8 35%; Lôi tốn thêm 20%. Hệ Kim giảm 15% KI ô 1–2 (làm khi có ô 2).

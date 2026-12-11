@@ -229,8 +229,8 @@ namespace MaPhap.Editor
             Text skillText = Txt("Text", pageSkill,
                 "1. Đấm/Đá (tay không, bọc nguyên tố): tốn 1 KI, hồi 0,7 giây, 100% Công Lực\n" +
                 "2 – 5. Học qua nhiệm vụ và NPC Đạo Sư\n" +
-                "6 – 7. Mở khi Đột phá 2\n" +
-                "8. Lĩnh Vực: mở khi Đột phá 3",
+                "6 – 7. Mở khi Đột phá lần 1\n" +
+                "8. Lĩnh Vực: mở khi Đột phá lần 2",
                 15, Ink, TextAnchor.UpperLeft, FontStyle.Normal, false);
             Stretch(skillText.rectTransform, 8);
             skillText.lineSpacing = 1.25f;

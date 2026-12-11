@@ -34,7 +34,7 @@ namespace MaPhap.Tests
             var s = ScriptableObject.CreateInstance<SkillDefinition>();
             Assert.AreEqual(1, s.Slot);
             Assert.AreEqual(1, s.KiCost);
-            Assert.AreEqual(0.7f, s.Cooldown, 1e-5f);
+            Assert.AreEqual(0.6f, s.Cooldown, 1e-5f, "Tài liệu kỹ năng: Ô 1 hồi 0,6s ở cấp 1");
             Assert.AreEqual(48f, s.RangePixels);
             Assert.AreEqual(1.5f, s.RangeUnits, 1e-5f);
             Assert.AreEqual(100f, s.DamagePercent);

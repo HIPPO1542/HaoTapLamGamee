@@ -153,7 +153,7 @@ namespace MaPhap.UI
 
             if (_skill1 != null && _skill1.Definition != null && _slots.Count > 0)
             {
-                float cd = _skill1.Definition.Cooldown;
+                float cd = _skill1.CurrentCooldown;
                 _slots[0].SetCooldown(cd > 0f ? _skill1.CooldownRemaining / cd : 0f);
             }
         }
@@ -244,10 +244,10 @@ namespace MaPhap.UI
             ElementDefinition cur = element != null ? element.Current : null;
             if (def != null)
             {
-                int pct = Mathf.RoundToInt(def.DamagePercent * (100 + (cur != null ? cur.Bonus.DamagePercent : 0)) / 100f);
-                sb.Append($"1. Đấm/Đá tay không bọc nguyên tố: {pct}% Công Lực, tốn {def.KiCost} KI, hồi {def.Cooldown:0.0#} giây\n");
+                int pct = Mathf.RoundToInt(skill1.CurrentDamagePercent * (100 + (cur != null ? cur.Bonus.DamagePercent : 0)) / 100f);
+                sb.Append($"1. Đấm/Đá tay không bọc nguyên tố (cấp {skill1.Level}/7): {pct}% Công Lực, tốn {skill1.CurrentKiCost} KI, hồi {skill1.CurrentCooldown:0.0#} giây\n");
             }
-            sb.Append("2 – 5. Học qua nhiệm vụ và NPC Đạo Sư   6 – 7. Đột phá 2   8. Lĩnh Vực (Đột phá 3)\n\n");
+            sb.Append("2 – 5. Học qua nhiệm vụ và NPC Đạo Sư   6 – 7. Đột phá lần 1   8. Lĩnh Vực (Đột phá lần 2)\n\n");
             if (element != null)
             {
                 sb.Append("Các hệ (bản thử: Q đổi hệ)\n");

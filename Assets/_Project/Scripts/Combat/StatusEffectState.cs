@@ -25,6 +25,10 @@ namespace MaPhap.Combat
     public class StatusEffectState
     {
         public const float TickInterval = 1f;
+        /// <summary>Chống khóa chết: sau khi bị đóng băng/choáng, cùng hiệu ứng đó không dính lại trong 6 giây (tính từ lúc dính).</summary>
+        public const float HardControlImmunity = 6f;
+
+        private float _freezeImmuneUntil, _stunImmuneUntil;
 
         // Chảy máu
         private float _bleedUntil, _bleedNextTick;
@@ -61,12 +65,14 @@ namespace MaPhap.Combat
         }
 
         /// <summary>Tê cứng <paramref name="duration"/> giây, sau đó chậm <paramref name="slowPercent"/>% trong <paramref name="slowDuration"/> giây.</summary>
-        public void ApplyFreeze(float duration, int slowPercent, float slowDuration, float now)
+        public bool ApplyFreeze(float duration, int slowPercent, float slowDuration, float now)
         {
-            if (duration <= 0f) return;
+            if (duration <= 0f || now < _freezeImmuneUntil) return false;
+            _freezeImmuneUntil = now + HardControlImmunity;
             _frozenUntil = now + duration;
             _slowUntil = _frozenUntil + Math.Max(0f, slowDuration);
             _slowPercent = Clamp(slowPercent);
+            return true;
         }
 
         /// <summary>Mỗi giây mất <paramref name="maxHpPercent"/>% máu tối đa; với Boss mỗi giây không quá <paramref name="bossCap"/> (0 = không giới hạn).</summary>
@@ -80,11 +86,13 @@ namespace MaPhap.Combat
         }
 
         /// <summary>Choáng <paramref name="duration"/> giây, sau đó không bay được trong <paramref name="noFlyDuration"/> giây.</summary>
-        public void ApplyStun(float duration, float noFlyDuration, float now)
+        public bool ApplyStun(float duration, float noFlyDuration, float now)
         {
-            if (duration <= 0f) return;
+            if (duration <= 0f || now < _stunImmuneUntil) return false;
+            _stunImmuneUntil = now + HardControlImmunity;
             _stunnedUntil = now + duration;
             _noFlyUntil = _stunnedUntil + Math.Max(0f, noFlyDuration);
+            return true;
         }
 
         public bool IsBleeding(float now) => now < _bleedUntil;
@@ -132,6 +140,7 @@ namespace MaPhap.Combat
         public void Clear()
         {
             _bleedUntil = _poisonUntil = _frozenUntil = _slowUntil = _burnUntil = _stunnedUntil = _noFlyUntil = 0f;
+            _freezeImmuneUntil = _stunImmuneUntil = 0f;
             _bleedNextTick = _burnNextTick = 0f;
         }
 

@@ -43,8 +43,8 @@ Hình tạm vẽ bằng code, dễ thay bằng sprite thật.
 
 ## Giai đoạn 5 — Tinh Lực, Tinh Năng, đột phá
 - [ ] Tinh Năng, thức tỉnh
-- [ ] Đột phá 2: 1 tỷ Tinh Lực + 99 Tinh Chất Dị Biến → mở phím 6–7
-- [ ] Đột phá 3: 10 tỷ Tinh Lực + 99 Tinh Chất Cấm Chú → mở phím 8
+- [ ] Đột phá lần 1: 1 tỷ Tinh Lực + 99 Tinh Chất Dị Biến → mở phím 6–7
+- [ ] Đột phá lần 2: 10 tỷ Tinh Lực + 99 Tinh Chất Cấm Chú → mở phím 8
 - [ ] Túi đồ, vật phẩm, lưu game
 
 ## Giai đoạn 6 — Server online

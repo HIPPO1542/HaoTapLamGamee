@@ -54,7 +54,7 @@ namespace MaPhap.Stats
         };
     }
 
-    /// <summary>Giới hạn chỉ số gốc ở một mốc (khởi đầu, đột phá 2, đột phá 3).</summary>
+    /// <summary>Giới hạn chỉ số gốc ở một mốc (khởi đầu, Đột phá lần 1, Đột phá lần 2).</summary>
     [Serializable]
     public struct StatCaps
     {
@@ -73,7 +73,7 @@ namespace MaPhap.Stats
             _ => MaxChiMang,
         };
 
-        /// <summary>[TẠM] Giới hạn từng mốc: [0] khởi đầu, [1] đột phá 2, [2] đột phá 3.</summary>
+        /// <summary>[TẠM] Giới hạn từng mốc: [0] khởi đầu, [1] Đột phá lần 1, [2] Đột phá lần 2.</summary>
         public static StatCaps[] DefaultTiers => new[]
         {
             new StatCaps { MaxHp = 20_000, MaxKi = 20_000, MaxCongLuc = 1_000, MaxGiap = 100, MaxChiMang = 5 },

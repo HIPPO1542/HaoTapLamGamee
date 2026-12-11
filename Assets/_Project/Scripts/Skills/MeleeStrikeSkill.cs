@@ -33,6 +33,8 @@ namespace MaPhap.Skills
     public class MeleeStrikeSkill : MonoBehaviour
     {
         [SerializeField] private SkillDefinition _skill;
+        [Tooltip("Cấp kỹ năng 1–7 (trần theo đột phá)")]
+        [SerializeField, Range(1, 7)] private int _level = 1;
         [SerializeField] private PlayerMotor2D _motor;
         [SerializeField] private CharacterStatsComponent _stats;
         [Tooltip("Hệ đang dùng: đổi sát thương, hiệu ứng lên mục tiêu và hình hiệu ứng")]
@@ -56,6 +58,21 @@ namespace MaPhap.Skills
         private Coroutine _poseRoutine;
 
         public SkillDefinition Definition => _skill;
+        public int Level => _level;
+        /// <summary>KI tốn ở cấp hiện tại.</summary>
+        public long CurrentKiCost => _skill != null && _stats != null ? _skill.GetKiCost(_level, _stats.Stats.MaxKi) : 0;
+        /// <summary>Hồi chiêu ở cấp hiện tại (chưa tính bị làm chậm).</summary>
+        public float CurrentCooldown => _skill != null ? _skill.GetCooldown(_level) : 0f;
+        public float CurrentDamagePercent => _skill != null ? _skill.GetDamagePercent(_level) : 0f;
+
+        /// <summary>Đặt cấp, bị kẹp theo trần cấp của giai đoạn đột phá hiện tại. Trả về cấp thực tế.</summary>
+        public int SetLevel(int level)
+        {
+            int tier = _stats != null ? _stats.Stats.CapTier : 0;
+            int max = _skill != null ? SkillLevelRules.MaxLevelFor(_skill.Slot, tier) : SkillLevelRules.MaxLevel;
+            _level = Mathf.Clamp(level, 1, Mathf.Max(1, max));
+            return _level;
+        }
         public float CooldownRemaining => _cooldown.Remaining(Time.time);
         public Color EnergyColor { get => _energyColor; set => _energyColor = value; }
         public PlayerElement Element => _element;
@@ -89,10 +106,10 @@ namespace MaPhap.Skills
             var myStatus = GetComponent<StatusEffects>();
             if (myStatus != null && !myStatus.CanAct) return false; // đóng băng / choáng
             CharacterStats me = _stats.Stats;
-            if (!_cooldown.IsReady(Time.time) || !me.TrySpendKi(_skill.KiCost)) return false;
+            if (!_cooldown.IsReady(Time.time) || !me.TrySpendKi(_skill.GetKiCost(_level, me.MaxKi))) return false;
             // Bị chậm tốc đánh thì hồi chiêu lâu hơn.
             float attackSpeed = myStatus != null ? Mathf.Max(0.1f, myStatus.AttackSpeedMultiplier) : 1f;
-            _cooldown.Trigger(Time.time, _skill.Cooldown / attackSpeed);
+            _cooldown.Trigger(Time.time, _skill.GetCooldown(_level) / attackSpeed);
 
             bool kick = _nextIsKick;
             _nextIsKick = !_nextIsKick;
@@ -109,7 +126,8 @@ namespace MaPhap.Skills
             ElementDefinition element = _element != null ? _element.Current : null;
             ElementCombat combat = element != null ? element.Combat : default;
             // Buff "% sát thương" của hệ nhân vào % Công Lực của chiêu.
-            float percent = _skill.DamagePercent * (100 + me.Bonus.DamagePercent) / 100f;
+            float percent = _skill.GetDamagePercent(_level) * (100 + me.Bonus.DamagePercent) / 100f;
+            if (combat.Effect != ElementEffectKind.None) combat.ProcChance += SkillLevelRules.ProcChanceBonus(_level);
 
             int hits = 0, procs = 0;
             long total = 0;
