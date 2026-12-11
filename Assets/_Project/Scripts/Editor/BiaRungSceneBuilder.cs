@@ -329,10 +329,10 @@ namespace MaPhap.Editor
                     def.Setup(t, PlaceholderElementArt.DisplayName(t), PlaceholderElementArt.EnergyColor(t), fx, icon);
                     AssetDatabase.CreateAsset(def, path);
                 }
-                if (def.Combat.Effect == ElementEffectKind.None)
+                if (def.DataVersion < ElementPresets.DataVersion)
                 {
-                    // Asset cũ chưa có số liệu chiến đấu: gán bảng cân bằng ban đầu.
-                    def.SetupCombat(ElementPresets.Combat(t), ElementPresets.Bonus(t));
+                    // Asset cũ theo bảng số trước: cập nhật theo bảng Hào chốt mới nhất.
+                    def.SetupCombat(ElementPresets.Combat(t), ElementPresets.Bonus(t), ElementPresets.DataVersion);
                     EditorUtility.SetDirty(def);
                 }
                 list.Add(def);

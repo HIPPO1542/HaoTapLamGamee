@@ -5,37 +5,52 @@ using MaPhap.Stats;
 
 namespace MaPhap.Skills
 {
-    /// <summary>Áp hiệu ứng hệ sau khi đòn trúng (Kim xuyên giáp được tính trước, lúc trừ Giáp).</summary>
+    /// <summary>Đòn trúng có <see cref="ElementCombat.ProcChance"/>% cơ hội gây hiệu ứng hệ lên mục tiêu.</summary>
     public static class ElementOnHit
     {
-        /// <summary>X% của giá trị, làm tròn, tối thiểu 1 nếu có gây sát thương.</summary>
-        public static long PercentOf(long value, int percent)
+        /// <summary>X% của giá trị, làm tròn, tối thiểu 1 nếu giá trị và % dương.</summary>
+        public static long PercentOf(long value, float percent)
         {
-            if (value <= 0 || percent <= 0) return 0;
+            if (value <= 0 || percent <= 0f) return 0;
             return Math.Max(1, (long)Math.Round(value * percent / 100.0));
         }
 
-        public static void Apply(in ElementCombat combat, CharacterStats attacker, Damageable target, long dealt)
+        public static bool RollProc(int chancePercent, Random rng) =>
+            chancePercent > 0 && rng.NextDouble() * 100.0 < chancePercent;
+
+        /// <summary>Gieo cơ hội và áp hiệu ứng. Trả về true nếu hiệu ứng được gây.</summary>
+        public static bool TryApply(in ElementCombat c, CharacterStats attacker, Damageable target, long dealt, Random rng)
         {
-            if (dealt <= 0 || target == null) return;
-            switch (combat.Effect)
+            if (dealt <= 0 || target == null || c.Effect == ElementEffectKind.None) return false;
+            if (!RollProc(c.ProcChance, rng)) return false;
+            return Apply(c, attacker, target);
+        }
+
+        /// <summary>Áp hiệu ứng ngay (không gieo cơ hội).</summary>
+        public static bool Apply(in ElementCombat c, CharacterStats attacker, Damageable target)
+        {
+            var status = target != null ? target.GetComponent<StatusEffects>() : null;
+            if (status == null) return false;
+            long congLuc = attacker != null ? attacker.CongLuc : 0;
+            switch (c.Effect)
             {
-                case ElementEffectKind.Lifesteal:
-                    attacker?.Heal(PercentOf(dealt, combat.EffectPercent));
-                    break;
+                case ElementEffectKind.Bleed:
+                    status.ApplyBleed(c.Duration, (int)c.Value1, PercentOf(congLuc, c.Value2));
+                    return true;
+                case ElementEffectKind.Poison:
+                    status.ApplyPoison(c.Duration, (int)c.Value1, (int)c.Value2);
+                    return true;
+                case ElementEffectKind.Freeze:
+                    status.ApplyFreeze(c.Duration, (int)c.Value1, c.AfterDuration);
+                    return true;
                 case ElementEffectKind.Burn:
-                case ElementEffectKind.Slow:
-                case ElementEffectKind.Weaken:
-                    var status = target.GetComponent<StatusEffects>();
-                    if (status == null) return;
-                    if (combat.Effect == ElementEffectKind.Burn)
-                        status.ApplyBurn(PercentOf(dealt, combat.EffectPercent), combat.EffectDuration);
-                    else if (combat.Effect == ElementEffectKind.Slow)
-                        status.ApplySlow(combat.EffectPercent, combat.EffectDuration);
-                    else
-                        status.ApplyWeaken(combat.EffectPercent, combat.EffectDuration);
-                    break;
+                    status.ApplyBurn(c.Duration, c.Value1, PercentOf(congLuc, c.Value2));
+                    return true;
+                case ElementEffectKind.Stun:
+                    status.ApplyStun(c.Duration, c.AfterDuration);
+                    return true;
             }
+            return false;
         }
     }
 }

@@ -36,6 +36,14 @@ namespace MaPhap.Combat
         /// <param name="giapIgnorePercent">% Giáp bị bỏ qua (Kim xuyên giáp, đốt bỏ qua hết = 100).</param>
         public long ReceiveHit(long rawDamage, bool critical, int giapIgnorePercent = 0)
         {
+            var status = GetComponent<StatusEffects>();
+            if (status != null)
+            {
+                if (critical) rawDamage = (long)System.Math.Round(rawDamage * (double)status.CritTakenMultiplier);
+                // Trúng độc giảm Giáp: gộp với phần xuyên giáp sẵn có.
+                int poison = status.GiapReducePercent;
+                if (poison > 0) giapIgnorePercent = 100 - (100 - giapIgnorePercent) * (100 - poison) / 100;
+            }
             long dealt = Stats.TakeDamage(rawDamage, giapIgnorePercent);
             if (dealt <= 0) return 0;
             if (_flashRenderer != null && isActiveAndEnabled)

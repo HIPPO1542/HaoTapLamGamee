@@ -1,0 +1,101 @@
+using MaPhap.Combat;
+using MaPhap.Elements;
+using MaPhap.Stats;
+using NUnit.Framework;
+
+namespace MaPhap.Tests
+{
+    public class StatusEffectTests
+    {
+        [Test]
+        public void Presets_MatchHaoTable()
+        {
+            Assert.AreEqual(6, ElementPresets.Bonus(ElementType.Kim).DamagePercent);
+            Assert.AreEqual(10, ElementPresets.Bonus(ElementType.Moc).HpPercent);
+            Assert.AreEqual(10, ElementPresets.Bonus(ElementType.Thuy).KiPercent);
+            Assert.AreEqual(4, ElementPresets.Bonus(ElementType.Hoa).DamagePercent);
+            Assert.AreEqual(5, ElementPresets.Bonus(ElementType.Hoa).KiPercent);
+            Assert.AreEqual(5, ElementPresets.Bonus(ElementType.Tho).HpPercent);
+            Assert.AreEqual(8, ElementPresets.Bonus(ElementType.Tho).GiapPercent);
+            Assert.AreEqual(4f, ElementPresets.Combat(ElementType.Kim).Duration);
+            Assert.AreEqual(1.5f, ElementPresets.Combat(ElementType.Thuy).Duration);
+            Assert.AreEqual(1.2f, ElementPresets.Combat(ElementType.Tho).Duration);
+        }
+
+        [Test]
+        public void Bleed_TicksEachSecondFor4s_AndRaisesCritTaken()
+        {
+            var s = new StatusEffectState();
+            s.ApplyBleed(4f, 25, 7, 0f);
+            Assert.AreEqual(1.25f, s.CritTakenMultiplier(0.5f), 1e-5f);
+            long total = 0;
+            for (float t = 0.1f; t < 6f; t += 0.1f) total += s.Tick(t, 1000, false).Physical;
+            Assert.AreEqual(28, total, "4 lần × 7");
+            Assert.AreEqual(1f, s.CritTakenMultiplier(4.1f));
+        }
+
+        [Test]
+        public void Poison_ReducesGiapAndHealing()
+        {
+            var s = new StatusEffectState();
+            s.ApplyPoison(4f, 25, 30, 0f);
+            Assert.AreEqual(25, s.GiapReducePercent(1f));
+            Assert.AreEqual(30, s.HealReducePercent(1f));
+            Assert.AreEqual(0, s.GiapReducePercent(4.1f));
+
+            var st = new CharacterStats(new StatSettings { BaseHp = 1000, BaseGiap = 40 });
+            Assert.AreEqual(70, st.TakeDamage(100, 25), "Giáp 40 bị giảm 25% còn 30");
+            st.HealReductionPercent = 30;
+            long hp = st.Hp;
+            st.Heal(100);
+            Assert.AreEqual(hp + 70, st.Hp);
+        }
+
+        [Test]
+        public void Freeze_ThenSlow35()
+        {
+            var s = new StatusEffectState();
+            s.ApplyFreeze(1.5f, 35, 2.5f, 0f);
+            Assert.IsFalse(s.CanAct(1f));
+            Assert.AreEqual(0f, s.MoveSpeedMultiplier(1f));
+            Assert.IsTrue(s.CanAct(1.6f));
+            Assert.AreEqual(0.65f, s.MoveSpeedMultiplier(2f), 1e-5f);
+            Assert.AreEqual(0.65f, s.AttackSpeedMultiplier(2f), 1e-5f);
+            Assert.AreEqual(1f, s.MoveSpeedMultiplier(4.1f));
+        }
+
+        [Test]
+        public void Burn_1_5PercentMaxHp_CappedOnBoss()
+        {
+            Assert.AreEqual(1500, StatusEffectState.BurnTickDamage(100_000, 1.5f, false, 20));
+            Assert.AreEqual(20, StatusEffectState.BurnTickDamage(100_000, 1.5f, true, 20));
+            var s = new StatusEffectState();
+            s.ApplyBurn(4f, 1.5f, 0, 0f);
+            long total = 0;
+            for (float t = 0.1f; t < 6f; t += 0.1f) total += s.Tick(t, 1000, false).True;
+            Assert.AreEqual(60, total, "4 lần × 15");
+        }
+
+        [Test]
+        public void Stun_ThenNoFly()
+        {
+            var s = new StatusEffectState();
+            s.ApplyStun(1.2f, 2.5f, 0f);
+            Assert.IsFalse(s.CanAct(1f));
+            Assert.IsFalse(s.CanFly(1f));
+            Assert.IsTrue(s.CanAct(1.3f));
+            Assert.IsFalse(s.CanFly(3.6f));
+            Assert.IsTrue(s.CanFly(3.8f));
+        }
+
+        [Test]
+        public void StatBonus_DamageAndGiap()
+        {
+            var st = new CharacterStats(new StatSettings { BaseHp = 200, BaseGiap = 100 });
+            st.SetBonus(new StatBonus(5, 0, 0, 8, 0));
+            Assert.AreEqual(210, st.MaxHp);
+            Assert.AreEqual(108, st.Giap);
+            Assert.AreEqual(100, st.GetBase(StatType.Giap));
+        }
+    }
+}

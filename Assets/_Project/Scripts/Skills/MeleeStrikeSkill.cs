@@ -14,9 +14,12 @@ namespace MaPhap.Skills
         public readonly bool Kick;
         public readonly int Hits;
         public readonly long TotalDamage;
+        /// <summary>Số mục tiêu bị dính hiệu ứng hệ.</summary>
+        public readonly int Procs;
 
-        public StrikeResult(bool kick, int hits, long totalDamage)
+        public StrikeResult(bool kick, int hits, long totalDamage, int procs = 0)
         {
+            Procs = procs;
             Kick = kick;
             Hits = hits;
             TotalDamage = totalDamage;
@@ -83,9 +86,13 @@ namespace MaPhap.Skills
         public bool TryStrike()
         {
             if (_skill == null || _stats == null) return false;
+            var myStatus = GetComponent<StatusEffects>();
+            if (myStatus != null && !myStatus.CanAct) return false; // đóng băng / choáng
             CharacterStats me = _stats.Stats;
             if (!_cooldown.IsReady(Time.time) || !me.TrySpendKi(_skill.KiCost)) return false;
-            _cooldown.Trigger(Time.time, _skill.Cooldown);
+            // Bị chậm tốc đánh thì hồi chiêu lâu hơn.
+            float attackSpeed = myStatus != null ? Mathf.Max(0.1f, myStatus.AttackSpeedMultiplier) : 1f;
+            _cooldown.Trigger(Time.time, _skill.Cooldown / attackSpeed);
 
             bool kick = _nextIsKick;
             _nextIsKick = !_nextIsKick;
@@ -100,13 +107,11 @@ namespace MaPhap.Skills
             Physics2D.OverlapBox(center, size, 0f, filter, _overlaps);
 
             ElementDefinition element = _element != null ? _element.Current : null;
-            ElementCombat combat = element != null ? element.Combat : new ElementCombat(100, ElementEffectKind.None, 0, 0f);
-            var myStatus = GetComponent<StatusEffects>();
-            float outgoing = myStatus != null ? myStatus.OutgoingDamageMultiplier : 1f;
-            float percent = _skill.DamagePercent * combat.DamagePercent / 100f * outgoing;
-            int pierce = combat.Effect == ElementEffectKind.ArmorPierce ? combat.EffectPercent : 0;
+            ElementCombat combat = element != null ? element.Combat : default;
+            // Buff "% sát thương" của hệ nhân vào % Công Lực của chiêu.
+            float percent = _skill.DamagePercent * (100 + me.Bonus.DamagePercent) / 100f;
 
-            int hits = 0;
+            int hits = 0, procs = 0;
             long total = 0;
             foreach (Collider2D col in _overlaps)
             {
@@ -114,15 +119,15 @@ namespace MaPhap.Skills
                 if (target == null || target.transform == transform || !_hitThisStrike.Add(target)) continue;
                 if (target.Stats.IsDead) continue;
                 DamageRoll roll = DamageCalculator.Roll(me.CongLuc, percent, me.ChiMang, _rng);
-                long dealt = target.ReceiveHit(roll.Amount, roll.Critical, pierce);
-                ElementOnHit.Apply(combat, me, target, dealt);
+                long dealt = target.ReceiveHit(roll.Amount, roll.Critical);
+                if (ElementOnHit.TryApply(combat, me, target, dealt, _rng)) procs++;
                 total += dealt;
                 hits++;
             }
 
             ShowPose(kick);
             SpawnEnergy(facingRight, kick);
-            Struck?.Invoke(new StrikeResult(kick, hits, total));
+            Struck?.Invoke(new StrikeResult(kick, hits, total, procs));
             return true;
         }
 

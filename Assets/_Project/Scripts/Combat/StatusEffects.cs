@@ -2,22 +2,43 @@ using UnityEngine;
 
 namespace MaPhap.Combat
 {
-    /// <summary>Gắn lên vật nhận đòn để chịu hiệu ứng hệ (đốt, chậm, yếu). Đốt bỏ qua Giáp.</summary>
+    /// <summary>
+    /// Gắn lên nhân vật/quái để chịu hiệu ứng hệ. Chảy máu là sát thương vật lý (bị Giáp trừ),
+    /// thiêu đốt bỏ qua Giáp. Di chuyển và kỹ năng đọc CanAct / CanFly / hệ số tốc độ ở đây.
+    /// </summary>
     [RequireComponent(typeof(Damageable))]
     public class StatusEffects : MonoBehaviour
     {
+        [Tooltip("Boss: thiêu đốt mỗi giây bị giới hạn")]
+        [SerializeField] private bool _isBoss;
+
         private readonly StatusEffectState _state = new StatusEffectState();
         private Damageable _damageable;
 
         public StatusEffectState State => _state;
+        public bool IsBoss { get => _isBoss; set => _isBoss = value; }
+        public bool CanAct => _state.CanAct(Time.time);
+        public bool CanFly => _state.CanFly(Time.time);
         public float MoveSpeedMultiplier => _state.MoveSpeedMultiplier(Time.time);
-        public float OutgoingDamageMultiplier => _state.OutgoingDamageMultiplier(Time.time);
+        public float AttackSpeedMultiplier => _state.AttackSpeedMultiplier(Time.time);
+        public float CritTakenMultiplier => _state.CritTakenMultiplier(Time.time);
+        public int GiapReducePercent => _state.GiapReducePercent(Time.time);
 
         private void Awake() => _damageable = GetComponent<Damageable>();
 
-        public void ApplyBurn(long totalDamage, float duration) => _state.ApplyBurn(totalDamage, duration, Time.time);
-        public void ApplySlow(int percent, float duration) => _state.ApplySlow(percent, duration, Time.time);
-        public void ApplyWeaken(int percent, float duration) => _state.ApplyWeaken(percent, duration, Time.time);
+        public void ApplyBleed(float duration, int critTakenPercent, long tickDamage) =>
+            _state.ApplyBleed(duration, critTakenPercent, tickDamage, Time.time);
+        public void ApplyPoison(float duration, int giapPercent, int healPercent)
+        {
+            _state.ApplyPoison(duration, giapPercent, healPercent, Time.time);
+            SyncHealReduction();
+        }
+        public void ApplyFreeze(float duration, int slowPercent, float slowDuration) =>
+            _state.ApplyFreeze(duration, slowPercent, slowDuration, Time.time);
+        public void ApplyBurn(float duration, float maxHpPercent, long bossCap) =>
+            _state.ApplyBurn(duration, maxHpPercent, bossCap, Time.time);
+        public void ApplyStun(float duration, float noFlyDuration) =>
+            _state.ApplyStun(duration, noFlyDuration, Time.time);
 
         private void Update()
         {
@@ -25,10 +46,18 @@ namespace MaPhap.Combat
             if (_damageable.Stats.IsDead)
             {
                 _state.Clear();
+                SyncHealReduction();
                 return;
             }
-            long burn = _state.TickBurn(Time.time);
-            if (burn > 0) _damageable.ReceiveHit(burn, false, 100);
+            DotDamage dot = _state.Tick(Time.time, _damageable.Stats.MaxHp, _isBoss);
+            if (dot.Physical > 0) _damageable.ReceiveHit(dot.Physical, false);
+            if (dot.True > 0) _damageable.ReceiveHit(dot.True, false, 100);
+            SyncHealReduction();
+        }
+
+        private void SyncHealReduction()
+        {
+            if (_damageable != null) _damageable.Stats.HealReductionPercent = _state.HealReducePercent(Time.time);
         }
     }
 }

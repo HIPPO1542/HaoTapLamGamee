@@ -18,13 +18,17 @@ MonoBehaviour:
   _strikeSprite: {fileID: 21300000, guid: 531b140d8cc814b4ea7b409b3e84362d, type: 3}
   _icon: {fileID: 21300000, guid: c39f4b92a29e93a4ca6c5056aa93fb74, type: 3}
   _combat:
-    DamagePercent: 90
-    Effect: 4
-    EffectPercent: 15
-    EffectDuration: 0
+    ProcChance: 15
+    Effect: 11
+    Duration: 4
+    Value1: 25
+    Value2: 30
+    AfterDuration: 0
   _bonus:
-    HpPercent: 30
+    HpPercent: 10
     KiPercent: 0
     CongLucPercent: 0
     GiapPercent: 0
     ChiMangFlat: 0
+    DamagePercent: 0
+  _dataVersion: 2

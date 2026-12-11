@@ -1,3 +1,4 @@
+using MaPhap.Combat;
 using MaPhap.Input;
 using UnityEngine;
 
@@ -13,6 +14,7 @@ namespace MaPhap.Player
         [SerializeField] private float _groundCheckDistance = 0.05f;
 
         private Rigidbody2D _body;
+        private StatusEffects _status;
         private IPlayerInput _input;
         private readonly RaycastHit2D[] _hits = new RaycastHit2D[4];
         private ContactFilter2D _groundFilter;
@@ -39,6 +41,7 @@ namespace MaPhap.Player
         {
             _body = GetComponent<Rigidbody2D>();
             _body.freezeRotation = true;
+            _status = GetComponent<StatusEffects>();
             if (_input == null) _input = _inputReader;
 
             // Chỉ coi là đất khi mặt tiếp xúc hướng lên (không tính tường).
@@ -63,7 +66,15 @@ namespace MaPhap.Player
             IsGrounded = _body.Cast(Vector2.down, _groundFilter, _hits, _groundCheckDistance) > 0;
 
             Vector2 move = _input != null ? _input.Move : Vector2.zero;
-            bool nextFlying = PlayerMovementLogic.NextFlying(IsFlying, IsGrounded, move);
+            bool canFly = true;
+            if (_status != null)
+            {
+                // Đóng băng/choáng: đứng yên, không nhảy. Bị chậm: đi chậm. Choáng xong: mất bay một lúc.
+                if (!_status.CanAct) _jumpQueued = false;
+                move *= _status.MoveSpeedMultiplier;
+                canFly = _status.CanFly;
+            }
+            bool nextFlying = canFly && PlayerMovementLogic.NextFlying(IsFlying, IsGrounded, move);
             if (nextFlying != IsFlying) SetFlying(nextFlying);
             _body.linearVelocity = PlayerMovementLogic.Step(_body.linearVelocity, move, IsGrounded, IsFlying,
                 _jumpQueued, Settings, Time.fixedDeltaTime);

@@ -42,6 +42,9 @@ namespace MaPhap.Stats
 
         public bool IsDead => Hp <= 0;
 
+        /// <summary>% giảm hồi phục (Trúng độc). Áp vào Heal.</summary>
+        public int HealReductionPercent { get; set; }
+
         /// <summary>(hiện tại, tối đa)</summary>
         public event Action<long, long> HpChanged;
         public event Action<long, long> KiChanged;
@@ -192,6 +195,8 @@ namespace MaPhap.Stats
         public void Heal(long amount)
         {
             if (IsDead || amount <= 0 || Hp == MaxHp) return;
+            if (HealReductionPercent > 0)
+                amount = Math.Max(1, amount * (100 - Math.Min(100, HealReductionPercent)) / 100);
             Hp = Math.Min(MaxHp, Hp + amount);
             HpChanged?.Invoke(Hp, MaxHp);
         }

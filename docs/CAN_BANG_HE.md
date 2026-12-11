@@ -1,25 +1,26 @@
-# Cân bằng 5 hệ cho Chiêu 1 (bản đầu, 2026-12-11)
+# 5 hệ cho Chiêu 1 (bản Hào chốt 2026-12-11)
 
-Hào yêu cầu: mỗi hệ sát thương khác nhau, hiệu ứng lên mục tiêu khác nhau, buff chỉ số khác nhau, nhưng cân bằng.
-Số liệu nằm trong `Assets/_Project/Data/Elements/Element_*.asset` (chỉnh trực tiếp trong Inspector).
+Số liệu nằm trong `Assets/_Project/Data/Elements/Element_*.asset` (chỉnh trong Inspector). Bảng khởi tạo: `Scripts/Elements/ElementPresets.cs`.
 
-| Hệ | Sát thương Chiêu 1 | Hiệu ứng lên mục tiêu | Buff nhân vật | Lối chơi |
-|---|---|---|---|---|
-| Hỏa | 115% | Đốt thêm 20% sát thương đòn đó trong 2 giây, bỏ qua Giáp | +10% KI | Dồn sát thương |
-| Kim | 110% | Xuyên 40% Giáp mục tiêu | +5% Công Lực, +3% Chí Mạng | Phá Giáp, chí mạng |
-| Thổ | 105% | Mục tiêu giảm 15% sát thương gây ra trong 2 giây | +15% HP | Đỡ đòn |
-| Thủy | 95% | Làm chậm 30% trong 1,5 giây | +30% KI, +10% HP | Khống chế, đánh bền |
-| Mộc | 90% | Hồi HP bằng 15% sát thương gây ra | +30% HP | Hồi phục, trâu |
+| Hệ | Cơ hội mỗi đòn trúng | Hiệu ứng | Buff nhân vật |
+|---|---|---|---|
+| Kim | 15% | Chảy máu | +6% sát thương |
+| Mộc | 15% | Trúng độc | +10% HP |
+| Thủy | 12% | Đóng băng | +10% KI |
+| Hỏa | 15% | Thiêu đốt | +4% sát thương, +5% KI |
+| Thổ | 12% | Choáng | +5% HP, +8% Giáp |
 
-## Cách cân bằng
-Điểm = % sát thương + giá trị hiệu ứng + giá trị buff, mỗi hệ ~140 điểm (`Scripts/Elements/ElementBalance.cs`, test `ElementBalanceTests`).
+- **Chảy máu (4s):** +25% sát thương chí mạng nhận vào; mỗi giây mất máu vật lý (bị Giáp trừ).
+- **Trúng độc (4s):** -25% Giáp, -30% hồi phục.
+- **Đóng băng (1,5s):** tê cứng (không đi, không đánh), hết băng thì chậm 35% tốc chạy và tốc đánh trong 2,5s.
+- **Thiêu đốt (4s):** mỗi giây mất 1,5% máu tối đa, bỏ qua Giáp; với Boss có giới hạn.
+- **Choáng (1,2s):** không cử động, không dùng kỹ năng; hết choáng thì không bay được trong 2,5s.
 
-- Hiệu ứng: Đốt = % đốt; Xuyên giáp = % × 0,5; Làm chậm = % × giây × 0,444; Hút máu = % × 4/3; Làm yếu = % × giây × 0,667.
-- Buff: 1% HP = 1; 1% KI = 0,5; 1% Công Lực = 1,1; 1% Giáp = 0,5; 1% Chí Mạng = 1.
-
-Trọng số là ước lượng ban đầu, sẽ chỉnh khi có quái (1.6) và chơi thử.
+## Số Claude tạm chọn (chờ Hào xác nhận)
+- Chảy máu mỗi giây: **10% Công Lực người đánh**.
+- Giới hạn thiêu đốt lên Boss: **mỗi giây tối đa 200% Công Lực người đánh**.
 
 ## Quy tắc
-- Buff cộng vào chỉ số thực; giá cộng điểm và giới hạn vẫn tính theo chỉ số gốc.
-- Hiệu ứng cùng loại không cộng dồn (đòn mới làm mới thời gian).
-- Làm chậm và làm yếu đã có trên mục tiêu; quái (1.6) sẽ đọc để chạy chậm và đánh yếu đi.
+- Cùng hiệu ứng không cộng dồn, trúng lại thì làm mới thời gian.
+- "+% sát thương" nhân vào sát thương mọi kỹ năng. Buff cộng vào chỉ số thực; giá cộng điểm và giới hạn tính theo chỉ số gốc.
+- Tốc đánh chậm = hồi chiêu dài ra (0,7s / 0,65).

@@ -31,14 +31,14 @@ namespace MaPhap.Tests
         public IEnumerator Bars_ShowHpAndKi_AndUpdateOnChange()
         {
             Assert.AreEqual("200/200", _hud.HpText);
-            Assert.AreEqual("110/110", _hud.KiText, "Hệ Hỏa +10% KI");
+            Assert.AreEqual("105/105", _hud.KiText, "Hệ Hỏa +5% KI");
             _stats.TakeDamage(50);
             _stats.TrySpendKi(25);
             yield return null;
             Assert.AreEqual("150/200", _hud.HpText);
             Assert.AreEqual(0.75f, _hud.HpFill, 1e-4f);
-            Assert.AreEqual("85/110", _hud.KiText);
-            Assert.AreEqual(85f / 110f, _hud.KiFill, 1e-4f);
+            Assert.AreEqual("80/105", _hud.KiText);
+            Assert.AreEqual(80f / 105f, _hud.KiFill, 1e-4f);
         }
 
         [UnityTest]

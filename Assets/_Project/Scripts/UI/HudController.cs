@@ -244,7 +244,7 @@ namespace MaPhap.UI
             ElementDefinition cur = element != null ? element.Current : null;
             if (def != null)
             {
-                int pct = cur != null ? Mathf.RoundToInt(def.DamagePercent * cur.Combat.DamagePercent / 100f) : Mathf.RoundToInt(def.DamagePercent);
+                int pct = Mathf.RoundToInt(def.DamagePercent * (100 + (cur != null ? cur.Bonus.DamagePercent : 0)) / 100f);
                 sb.Append($"1. Đấm/Đá tay không bọc nguyên tố: {pct}% Công Lực, tốn {def.KiCost} KI, hồi {def.Cooldown:0.0#} giây\n");
             }
             sb.Append("2 – 5. Học qua nhiệm vụ và NPC Đạo Sư   6 – 7. Đột phá 2   8. Lĩnh Vực (Đột phá 3)\n\n");
@@ -255,7 +255,7 @@ namespace MaPhap.UI
                 {
                     if (e == null) continue;
                     string mark = e == cur ? "► " : "   ";
-                    sb.Append($"{mark}{e.DisplayName}: {e.Combat.DamagePercent}% sát thương. {e.Combat.DescribeEffect()}. Buff {e.Bonus.Describe()}\n");
+                    sb.Append($"{mark}{e.DisplayName}: {e.Combat.ProcChance}% gây {e.Combat.DescribeEffect()}. Buff {e.Bonus.Describe()}\n");
                 }
             }
             return sb.ToString().TrimEnd();

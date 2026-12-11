@@ -5,7 +5,7 @@ namespace MaPhap.Elements
 {
     /// <summary>
     /// Dữ liệu một hệ: tên, màu, hình hiệu ứng, icon, số liệu Chiêu 1 (sát thương, hiệu ứng lên mục tiêu)
-    /// và chỉ số buff cho nhân vật. Các hệ khác nhau nhưng cân bằng theo ElementBalance.
+    /// và chỉ số buff cho nhân vật. Số liệu theo bảng Hào chốt (docs/CAN_BANG_HE.md).
     /// </summary>
     [CreateAssetMenu(menuName = "MaPhap/Nguyên tố", fileName = "Element_")]
     public class ElementDefinition : ScriptableObject
@@ -20,9 +20,10 @@ namespace MaPhap.Elements
         [SerializeField] private Sprite _icon;
 
         [Header("Chiến đấu")]
-        [SerializeField] private ElementCombat _combat = new ElementCombat(100, ElementEffectKind.None, 0, 0f);
+        [SerializeField] private ElementCombat _combat;
         [Tooltip("Chỉ số cộng thêm cho nhân vật khi dùng hệ này")]
         [SerializeField] private StatBonus _bonus;
+        [SerializeField, HideInInspector] private int _dataVersion;
 
         public ElementType Type => _type;
         public string DisplayName => _displayName;
@@ -31,7 +32,7 @@ namespace MaPhap.Elements
         public Sprite Icon => _icon;
         public ElementCombat Combat => _combat;
         public StatBonus Bonus => _bonus;
-        public float BalanceScore => ElementBalance.Score(_combat, _bonus);
+        public int DataVersion => _dataVersion;
 
         /// <summary>Tool Editor gán dữ liệu khi tạo asset.</summary>
         public void Setup(ElementType type, string displayName, Color energyColor, Sprite strikeSprite, Sprite icon)
@@ -44,10 +45,11 @@ namespace MaPhap.Elements
         }
 
         /// <summary>Tool Editor gán số liệu chiến đấu.</summary>
-        public void SetupCombat(in ElementCombat combat, in StatBonus bonus)
+        public void SetupCombat(in ElementCombat combat, in StatBonus bonus, int dataVersion)
         {
             _combat = combat;
             _bonus = bonus;
+            _dataVersion = dataVersion;
         }
     }
 }

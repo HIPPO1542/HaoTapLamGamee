@@ -6,46 +6,62 @@ namespace MaPhap.Elements
     public enum ElementEffectKind
     {
         None = 0,
-        /// <summary>Hỏa: đốt thêm X% sát thương đòn đánh, chia đều trong N giây, bỏ qua Giáp.</summary>
-        Burn = 1,
-        /// <summary>Kim: bỏ qua X% Giáp mục tiêu.</summary>
-        ArmorPierce = 2,
-        /// <summary>Thủy: mục tiêu chạy chậm X% trong N giây.</summary>
-        Slow = 3,
-        /// <summary>Mộc: hồi HP bằng X% sát thương gây ra.</summary>
-        Lifesteal = 4,
-        /// <summary>Thổ: mục tiêu gây ít hơn X% sát thương trong N giây.</summary>
-        Weaken = 5,
+        /// <summary>Kim — Chảy máu: tăng sát thương chí mạng nhận vào, mất máu vật lý mỗi giây.</summary>
+        Bleed = 10,
+        /// <summary>Mộc — Trúng độc: giảm Giáp và giảm hồi phục.</summary>
+        Poison = 11,
+        /// <summary>Thủy — Đóng băng: tê cứng, hết băng thì chậm tốc chạy và tốc đánh.</summary>
+        Freeze = 12,
+        /// <summary>Hỏa — Thiêu đốt: mỗi giây mất % máu tối đa (giới hạn với Boss).</summary>
+        Burn = 13,
+        /// <summary>Thổ — Choáng: không cử động, không dùng kỹ năng; hết choáng thì mất bay một lúc.</summary>
+        Stun = 14,
     }
 
-    /// <summary>Số liệu chiến đấu của một hệ khi dùng Chiêu 1. Chỉnh trong asset Element_*.</summary>
+    /// <summary>Hiệu ứng hệ gây lên mục tiêu khi đánh trúng. Chỉnh trong asset Element_*.</summary>
     [Serializable]
     public struct ElementCombat
     {
-        [Tooltip("% sát thương Chiêu 1 so với mức gốc của kỹ năng (100 = giữ nguyên)")]
-        public int DamagePercent;
+        [Tooltip("% cơ hội gây hiệu ứng mỗi lần đánh trúng")]
+        [Range(0, 100)] public int ProcChance;
         public ElementEffectKind Effect;
-        [Tooltip("Độ mạnh hiệu ứng (%): đốt % sát thương, xuyên % Giáp, chậm %, hút %, yếu %")]
-        public int EffectPercent;
-        [Tooltip("Thời gian hiệu ứng (giây), dùng cho Đốt, Làm chậm, Làm yếu")]
-        public float EffectDuration;
+        [Tooltip("Thời gian hiệu ứng chính (giây)")]
+        public float Duration;
+        [Tooltip("Chảy máu: % sát thương chí mạng nhận thêm. Trúng độc: % giảm Giáp. Đóng băng: % chậm sau băng. Thiêu đốt: % máu tối đa mỗi giây")]
+        public float Value1;
+        [Tooltip("Chảy máu: sát thương mỗi giây = % Công Lực người đánh. Trúng độc: % giảm hồi phục. Thiêu đốt: với Boss mỗi giây tối đa = % Công Lực người đánh")]
+        public float Value2;
+        [Tooltip("Đóng băng: thời gian bị chậm sau băng. Choáng: thời gian mất bay sau choáng (giây)")]
+        public float AfterDuration;
 
-        public ElementCombat(int damagePercent, ElementEffectKind effect, int effectPercent, float effectDuration)
+        public ElementCombat(int procChance, ElementEffectKind effect, float duration, float value1, float value2, float afterDuration)
         {
-            DamagePercent = damagePercent;
+            ProcChance = procChance;
             Effect = effect;
-            EffectPercent = effectPercent;
-            EffectDuration = effectDuration;
+            Duration = duration;
+            Value1 = value1;
+            Value2 = value2;
+            AfterDuration = afterDuration;
         }
+
+        public string EffectName => Effect switch
+        {
+            ElementEffectKind.Bleed => "Chảy máu",
+            ElementEffectKind.Poison => "Trúng độc",
+            ElementEffectKind.Freeze => "Đóng băng",
+            ElementEffectKind.Burn => "Thiêu đốt",
+            ElementEffectKind.Stun => "Choáng",
+            _ => "Không",
+        };
 
         /// <summary>Mô tả hiệu ứng cho giao diện.</summary>
         public string DescribeEffect() => Effect switch
         {
-            ElementEffectKind.Burn => $"Đốt {EffectPercent}% sát thương trong {EffectDuration:0.#} giây (bỏ qua Giáp)",
-            ElementEffectKind.ArmorPierce => $"Xuyên {EffectPercent}% Giáp",
-            ElementEffectKind.Slow => $"Làm chậm {EffectPercent}% trong {EffectDuration:0.#} giây",
-            ElementEffectKind.Lifesteal => $"Hồi HP bằng {EffectPercent}% sát thương gây ra",
-            ElementEffectKind.Weaken => $"Mục tiêu giảm {EffectPercent}% sát thương trong {EffectDuration:0.#} giây",
+            ElementEffectKind.Bleed => $"Chảy máu {Duration:0.#}s: +{Value1:0.#}% sát thương chí mạng nhận vào, mỗi giây mất máu vật lý {Value2:0.#}% Công Lực người đánh",
+            ElementEffectKind.Poison => $"Trúng độc {Duration:0.#}s: -{Value1:0.#}% Giáp, -{Value2:0.#}% hồi phục",
+            ElementEffectKind.Freeze => $"Đóng băng {Duration:0.#}s, sau đó chậm {Value1:0.#}% tốc chạy và tốc đánh trong {AfterDuration:0.#}s",
+            ElementEffectKind.Burn => $"Thiêu đốt {Duration:0.#}s: mỗi giây mất {Value1:0.#}% máu tối đa (Boss có giới hạn)",
+            ElementEffectKind.Stun => $"Choáng {Duration:0.#}s, sau đó mất khả năng bay {AfterDuration:0.#}s",
             _ => "Không",
         };
     }
