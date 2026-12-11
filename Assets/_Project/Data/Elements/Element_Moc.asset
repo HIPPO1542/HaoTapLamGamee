@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 79832b9f595b33745bf4054c40fa1690, type: 3}
+  m_Name: Element_Moc
+  m_EditorClassIdentifier: MaPhap.Runtime::MaPhap.Elements.ElementDefinition
+  _type: 1
+  _displayName: "M\u1ED9c"
+  _energyColor: {r: 0.36078432, g: 0.79607844, b: 0.23529412, a: 1}
+  _strikeSprite: {fileID: 21300000, guid: 531b140d8cc814b4ea7b409b3e84362d, type: 3}
+  _icon: {fileID: 21300000, guid: c39f4b92a29e93a4ca6c5056aa93fb74, type: 3}

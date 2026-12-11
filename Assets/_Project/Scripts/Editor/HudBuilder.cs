@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using MaPhap.Elements;
 using MaPhap.Skills;
 using MaPhap.Stats;
 using MaPhap.UI;
@@ -45,7 +46,7 @@ namespace MaPhap.Editor
             (StatType.ChiMang, "Chí Mạng gốc"),
         };
 
-        public static HudController Build(CharacterStatsComponent player, MeleeStrikeSkill skill1, string mapName, HudSprites sp)
+        public static HudController Build(CharacterStatsComponent player, MeleeStrikeSkill skill1, PlayerElement element, string mapName, HudSprites sp)
         {
             _font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
 
@@ -84,7 +85,16 @@ namespace MaPhap.Editor
             Bar("KI", frame, new Vector2(108, -58), KiBlue, sp, out Image kiFill, out Text kiText);
 
             Text tinhLuc = Txt("TinhLuc", frame, "Tinh Lực: 0", 14, Color.white, TextAnchor.MiddleLeft, FontStyle.Normal);
-            Place(tinhLuc.rectTransform, new Vector2(0, 1), new Vector2(108, -82), new Vector2(240, 20));
+            Place(tinhLuc.rectTransform, new Vector2(0, 1), new Vector2(108, -82), new Vector2(136, 20));
+
+            // Hệ đang dùng (bản thử: phím Q đổi hệ)
+            ElementDefinition el = element != null ? element.Current : null;
+            Image elementIcon = Img("ElementIcon", frame, el != null ? el.Icon : null, Color.white, false);
+            Place(elementIcon.rectTransform, new Vector2(0, 1), new Vector2(250, -81), new Vector2(20, 20));
+            elementIcon.preserveAspect = true;
+            Text elementText = Txt("ElementName", frame, el != null ? "Hệ " + el.DisplayName : "", 14,
+                el != null ? el.EnergyColor : Color.white, TextAnchor.MiddleLeft, FontStyle.Bold);
+            Place(elementText.rectTransform, new Vector2(0, 1), new Vector2(274, -82), new Vector2(80, 20));
 
             // ---------- Tên map + nút Menu (trên phải) ----------
             RectTransform mapPanel = Img("MapName", r, sp.Panel, Color.white, true).rectTransform;
@@ -258,6 +268,7 @@ namespace MaPhap.Editor
 
             hud.Bind(player, skill1, hpFill, hpText, kiFill, kiText, tinhLuc, slots, menu.gameObject, menuButton, close,
                 tabButtons, pages, tinhHeader, rows, popup);
+            hud.BindElement(element, elementIcon, elementText);
             pageBag.gameObject.SetActive(false);
             pageSkill.gameObject.SetActive(false);
             tabButtons[0].interactable = false;

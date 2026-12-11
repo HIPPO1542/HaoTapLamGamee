@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using MaPhap.Elements;
 using MaPhap.Skills;
 using MaPhap.Stats;
 using UnityEngine;
@@ -27,6 +28,9 @@ namespace MaPhap.UI
         [SerializeField] private Image _kiFill;
         [SerializeField] private Text _kiText;
         [SerializeField] private Text _tinhLucText;
+        [SerializeField] private PlayerElement _element;
+        [SerializeField] private Image _elementIcon;
+        [SerializeField] private Text _elementText;
 
         [Header("Thanh kỹ năng")]
         [SerializeField] private List<SkillSlotView> _slots = new List<SkillSlotView>();
@@ -56,6 +60,7 @@ namespace MaPhap.UI
         public IReadOnlyList<SkillSlotView> Slots => _slots;
         public IReadOnlyList<StatRowView> StatRows => _statRows;
         public UpgradePopupView Popup => _popup;
+        public string ElementText => _elementText != null ? _elementText.text : "";
         public bool PopupOpen => _popup != null && _popup.IsOpen;
 
         /// <summary>Tool Editor gán tham chiếu khi dựng giao diện.</summary>
@@ -70,6 +75,14 @@ namespace MaPhap.UI
             _slots = slots; _menuPanel = menuPanel; _menuButton = menuButton; _closeButton = closeButton;
             _tabButtons = tabButtons; _tabPages = tabPages; _menuTinhText = menuTinhText; _statRows = statRows;
             _popup = popup;
+        }
+
+        /// <summary>Tool Editor gán phần hiển thị hệ nguyên tố.</summary>
+        public void BindElement(PlayerElement element, Image icon, Text text)
+        {
+            _element = element;
+            _elementIcon = icon;
+            _elementText = text;
         }
 
         private void Awake()
@@ -94,6 +107,9 @@ namespace MaPhap.UI
                 _stats.TinhChanged += (_, __) => { RefreshBars(); RefreshMenu(); };
                 _stats.StatUpgraded += _ => RefreshMenu();
             }
+
+            if (_element != null) _element.Changed += _ => RefreshElement();
+            RefreshElement();
 
             if (_menuButton != null) _menuButton.onClick.AddListener(ToggleMenu);
             if (_closeButton != null) _closeButton.onClick.AddListener(() => SetMenuOpen(false));
@@ -179,6 +195,21 @@ namespace MaPhap.UI
             bool ok = _stats.TryUpgrade(stat, count);
             RefreshMenu();
             return ok;
+        }
+
+        private void RefreshElement()
+        {
+            ElementDefinition el = _element != null ? _element.Current : null;
+            if (_elementIcon != null)
+            {
+                _elementIcon.sprite = el != null ? el.Icon : null;
+                _elementIcon.enabled = el != null && el.Icon != null;
+            }
+            if (_elementText != null)
+            {
+                _elementText.text = el != null ? "Hệ " + el.DisplayName : "";
+                if (el != null) _elementText.color = el.EnergyColor;
+            }
         }
 
         private void RefreshBars()

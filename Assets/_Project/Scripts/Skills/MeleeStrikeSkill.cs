@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using MaPhap.Combat;
+using MaPhap.Elements;
 using MaPhap.Player;
 using MaPhap.Stats;
 using UnityEngine;
@@ -31,6 +32,8 @@ namespace MaPhap.Skills
         [SerializeField] private SkillDefinition _skill;
         [SerializeField] private PlayerMotor2D _motor;
         [SerializeField] private CharacterStatsComponent _stats;
+        [Tooltip("Hệ đang dùng: đổi màu/hình hiệu ứng. Không đổi sát thương (cân bằng giữa các hệ).")]
+        [SerializeField] private PlayerElement _element;
 
         [Header("Hình (hình tạm, thay được)")]
         [SerializeField] private SpriteRenderer _body;
@@ -38,7 +41,7 @@ namespace MaPhap.Skills
         [SerializeField] private Sprite _kickSprite;
         [SerializeField] private float _poseDuration = 0.2f;
         [SerializeField] private Sprite _energySprite;
-        [Tooltip("Màu năng lượng bọc nắm đấm/chân (1.5 sẽ đổi theo nguyên tố)")]
+        [Tooltip("Màu năng lượng khi chưa có hệ")]
         [SerializeField] private Color _energyColor = new Color(1f, 0.85f, 0.5f);
 
         private readonly SkillCooldown _cooldown = new SkillCooldown();
@@ -52,6 +55,13 @@ namespace MaPhap.Skills
         public SkillDefinition Definition => _skill;
         public float CooldownRemaining => _cooldown.Remaining(Time.time);
         public Color EnergyColor { get => _energyColor; set => _energyColor = value; }
+        public PlayerElement Element => _element;
+
+        /// <summary>Màu năng lượng thực tế: theo hệ đang dùng, không có hệ thì dùng màu mặc định.</summary>
+        public Color CurrentEnergyColor => _element != null && _element.Current != null ? _element.Current.EnergyColor : _energyColor;
+
+        public Sprite CurrentStrikeSprite =>
+            _element != null && _element.Current != null && _element.Current.StrikeSprite != null ? _element.Current.StrikeSprite : _energySprite;
 
         public event Action<StrikeResult> Struck;
 
@@ -126,15 +136,17 @@ namespace MaPhap.Skills
 
         private void SpawnEnergy(bool facingRight, bool kick)
         {
-            if (_energySprite == null) return;
+            Sprite sprite = CurrentStrikeSprite;
+            if (sprite == null) return;
             float dir = facingRight ? 1f : -1f;
             // Nắm đấm ngang ngực, cú đá thấp hơn.
             Vector3 pos = transform.position + new Vector3(dir * _skill.RangeUnits * 0.75f, kick ? -0.3f : 0.05f, 0f);
             var go = new GameObject("Strike_Energy");
             go.transform.position = pos;
             var sr = go.AddComponent<SpriteRenderer>();
-            sr.sprite = _energySprite;
-            sr.color = _energyColor;
+            sr.sprite = sprite;
+            // Hình riêng của hệ đã có màu sẵn; hình chung (trắng) thì tô màu hệ.
+            sr.color = sprite == _energySprite ? CurrentEnergyColor : Color.white;
             sr.sortingOrder = 20;
             go.AddComponent<FadeAndGrow>();
         }

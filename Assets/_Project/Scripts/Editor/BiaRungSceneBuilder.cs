@@ -1,7 +1,9 @@
 using System;
 using System.IO;
 using System.Linq;
+using System.Collections.Generic;
 using MaPhap.Combat;
+using MaPhap.Elements;
 using MaPhap.Input;
 using MaPhap.Placeholder;
 using MaPhap.Player;
@@ -32,6 +34,8 @@ namespace MaPhap.Editor
         private const string DummyStatsPath = DataDir + "/CocTap_Stats.asset";
         private const string Skill1Path = DataDir + "/Skill1_DamDa.asset";
         private const string PhysicsMaterialPath = DataDir + "/NoFriction.physicsMaterial2D";
+        private const string ElementDataDir = DataDir + "/Elements";
+        private const string ElementArtDir = "Assets/_Project/Art/Placeholder/Elements";
 
         // Biên map (unit thế giới). 1 unit = 32px.
         public const float MapMinX = -10f;
@@ -97,6 +101,7 @@ namespace MaPhap.Editor
             movement = AssetDatabase.LoadAssetAtPath<PlayerMovementConfig>(MovementConfigPath);
             stats = AssetDatabase.LoadAssetAtPath<CharacterStatsConfig>(StatsConfigPath);
             skill1 = AssetDatabase.LoadAssetAtPath<SkillDefinition>(Skill1Path);
+            List<ElementDefinition> elements = EnsureElements();
             dummyStats = AssetDatabase.LoadAssetAtPath<CharacterStatsConfig>(DummyStatsPath);
             noFriction = AssetDatabase.LoadAssetAtPath<PhysicsMaterial2D>(PhysicsMaterialPath);
 
@@ -178,6 +183,9 @@ namespace MaPhap.Editor
             strikeSo.FindProperty("_punchSprite").objectReferenceValue = m1Punch;
             strikeSo.FindProperty("_kickSprite").objectReferenceValue = m1Kick;
             strikeSo.FindProperty("_energySprite").objectReferenceValue = energy;
+            var playerElement = player.AddComponent<PlayerElement>();
+            playerElement.Setup(elements, (int)ElementType.Hoa);
+            strikeSo.FindProperty("_element").objectReferenceValue = playerElement;
             strikeSo.ApplyModifiedPropertiesWithoutUndo();
 
             // Cọc tập (vật thử tạm thời để đánh thử Chiêu 1)
@@ -207,7 +215,7 @@ namespace MaPhap.Editor
                 Lock = EnsurePlaceholder("Icon_Lock", PlaceholderArt.IconLock(), false, UiArtDir),
                 Portrait = m1,
             };
-            HudBuilder.Build(statsComp, strike, "Bìa rừng", hudSprites);
+            HudBuilder.Build(statsComp, strike, playerElement, "Bìa rừng", hudSprites);
 
             var follow = camGo.AddComponent<CameraFollow2D>();
             follow.Setup(player.transform, new Vector2(MapMinX, MapMaxX), new Vector2(CameraMinY, CameraMaxY));
@@ -301,6 +309,30 @@ namespace MaPhap.Editor
             return sprite;
         }
 
+        /// <summary>Tạo 5 asset hệ (Kim, Mộc, Thủy, Hỏa, Thổ). Asset đã có thì giữ nguyên chỉnh sửa của Hào.</summary>
+        private static List<ElementDefinition> EnsureElements()
+        {
+            EnsureFolder(ElementDataDir);
+            EnsureFolder(ElementArtDir);
+            var list = new List<ElementDefinition>();
+            foreach (ElementType t in Enum.GetValues(typeof(ElementType)))
+            {
+                string path = $"{ElementDataDir}/Element_{t}.asset";
+                var def = AssetDatabase.LoadAssetAtPath<ElementDefinition>(path);
+                if (def == null)
+                {
+                    Sprite fx = EnsurePlaceholder($"FX_Strike_{t}", PlaceholderElementArt.Strike(t), false, ElementArtDir);
+                    Sprite icon = EnsurePlaceholder($"Icon_Element_{t}", PlaceholderElementArt.Icon(t), false, ElementArtDir);
+                    def = ScriptableObject.CreateInstance<ElementDefinition>();
+                    def.Setup(t, PlaceholderElementArt.DisplayName(t), PlaceholderElementArt.EnergyColor(t), fx, icon);
+                    AssetDatabase.CreateAsset(def, path);
+                }
+                list.Add(def);
+            }
+            AssetDatabase.SaveAssets();
+            return list;
+        }
+
         private static T LoadOrCreate<T>(string path) where T : ScriptableObject
         {
             var asset = AssetDatabase.LoadAssetAtPath<T>(path);
@@ -343,6 +375,28 @@ namespace MaPhap.Editor
                 hudCanvas.planeDistance = 1f;
             }
             RenderShot(cam, outPath);
+
+            // Ảnh so sánh hiệu ứng 5 hệ (đặt tạm cạnh nhân vật, không lưu scene)
+            var playerElement = UnityEngine.Object.FindAnyObjectByType<PlayerElement>();
+            if (playerElement != null)
+            {
+                var temp = new System.Collections.Generic.List<GameObject>();
+                Vector3 basePos = playerElement.transform.position;
+                for (int i = 0; i < playerElement.Elements.Count; i++)
+                {
+                    ElementDefinition e = playerElement.Elements[i];
+                    var go = new GameObject("FX_Preview_" + e.Type);
+                    go.transform.position = basePos + new Vector3(-4f + i * 2.2f, 2.6f, 0f);
+                    go.transform.localScale = Vector3.one * 1.5f;
+                    var sr = go.AddComponent<SpriteRenderer>();
+                    sr.sprite = e.StrikeSprite;
+                    sr.sortingOrder = 30;
+                    temp.Add(go);
+                }
+                RenderShot(cam, Path.ChangeExtension(outPath, null) + "_elements.png");
+                foreach (GameObject go in temp) UnityEngine.Object.DestroyImmediate(go);
+            }
+
             if (hudCanvas != null)
             {
                 Transform menu = hudCanvas.transform.Find("MenuPanel");
