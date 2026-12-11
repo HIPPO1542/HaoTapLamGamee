@@ -24,3 +24,9 @@ Số liệu nằm trong `Assets/_Project/Data/Elements/Element_*.asset` (chỉnh
 - Cùng hiệu ứng không cộng dồn, trúng lại thì làm mới thời gian.
 - "+% sát thương" nhân vào sát thương mọi kỹ năng. Buff cộng vào chỉ số thực; giá cộng điểm và giới hạn tính theo chỉ số gốc.
 - Tốc đánh chậm = hồi chiêu dài ra (0,7s / 0,65).
+
+## Tương khắc ngũ hành (tài liệu Co_Che_Tuong_Khac_Ngu_Hanh_v3 của Hào)
+Kim khắc Mộc, Mộc khắc Thổ, Thổ khắc Thủy, Thủy khắc Hỏa, Hỏa khắc Kim.
+- Hệ khắc đánh hệ bị khắc: +12% sát thương, +5% cơ hội gây hiệu ứng. Bị khắc đánh ngược: -10% sát thương.
+- Không áp lên Boss (tạm chọn 0%, tài liệu ghi "hoặc 5%").
+- Đã làm cho Chiêu 1. Quái có hệ thì gắn component ElementAffinity. Phần phá chiêu ô 4, ô 5 làm khi có các chiêu đó.

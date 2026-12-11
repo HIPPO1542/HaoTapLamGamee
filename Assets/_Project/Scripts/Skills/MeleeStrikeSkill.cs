@@ -136,9 +136,20 @@ namespace MaPhap.Skills
                 Damageable target = col.GetComponentInParent<Damageable>();
                 if (target == null || target.transform == transform || !_hitThisStrike.Add(target)) continue;
                 if (target.Stats.IsDead) continue;
-                DamageRoll roll = DamageCalculator.Roll(me.CongLuc, percent, me.ChiMang, _rng);
+                // Tương khắc ngũ hành theo hệ mục tiêu (không áp lên Boss).
+                float hitPercent = percent;
+                ElementCombat hitCombat = combat;
+                if (element != null && ElementAffinity.TryGet(target, out ElementType targetType))
+                {
+                    StatusEffects ts = target.GetComponent<StatusEffects>();
+                    bool boss = ts != null && ts.IsBoss;
+                    hitPercent = percent * (100 + ElementCounter.DamagePercent(element.Type, targetType, boss)) / 100f;
+                    if (hitCombat.Effect != ElementEffectKind.None)
+                        hitCombat.ProcChance += ElementCounter.ProcBonus(element.Type, targetType, boss);
+                }
+                DamageRoll roll = DamageCalculator.Roll(me.CongLuc, hitPercent, me.ChiMang, _rng);
                 long dealt = target.ReceiveHit(roll.Amount, roll.Critical);
-                if (ElementOnHit.TryApply(combat, me, target, dealt, _rng)) procs++;
+                if (ElementOnHit.TryApply(hitCombat, me, target, dealt, _rng)) procs++;
                 total += dealt;
                 hits++;
             }
