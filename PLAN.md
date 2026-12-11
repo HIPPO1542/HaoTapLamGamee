@@ -1,0 +1,59 @@
+# PLAN — Ma Pháp Huyễn Giới 2D
+
+MMORPG 2D cuộn ngang, Unity 6 LTS (Universal 2D, C#). Folder: `H:\Game`.
+Thiết kế đã chốt nằm trong file bàn giao. Không tự ý đổi lối chơi; ý tưởng mới ghi rõ **[ĐỀ XUẤT]** và chờ Hào duyệt.
+
+Ký hiệu: `[ ]` chưa làm · `[~]` đang làm · `[x]` xong (đã kiểm thử và commit).
+
+## Giai đoạn 0 — Chuẩn bị
+- [x] Folder `H:\Game`, git init
+- [x] `.gitignore`, `.gitattributes`, `PLAN.md`, `AGENTS.md`
+- [ ] Cài Unity Hub + Unity 6 LTS
+- [ ] Tạo project Universal 2D ngay tại `H:\Game`, commit bản trống
+- [ ] Tạo cấu trúc thư mục `Assets/_Project/` theo `AGENTS.md`
+
+## Giai đoạn 1 — Bản chơi thử một người (prototype)
+Hình tạm vẽ bằng code, dễ thay bằng sprite thật.
+- [ ] 1.1 Scene Bìa rừng: mặt đất + parallax đơn giản (L1, L2, L3, L6), camera bám theo
+- [ ] 1.2 M1: đi, nhảy, bay (input bàn phím)
+- [ ] 1.3 Chỉ số HP, KI, Công Lực, Giáp; hồi KI
+- [ ] 1.4 Chiêu 1 đấm/đá bọc nguyên tố: tốn 1 KI, hồi 0,7 s, tầm 48px phía trước; không vũ khí, không vệt chém
+- [ ] 1.5 Đổi 5 nguyên tố Kim/Mộc/Thủy/Hỏa/Thổ bằng phím, mỗi nguyên tố hiệu ứng riêng
+- [ ] 1.6 2–3 loại quái: tuần tra, nhận đòn, chết, hồi sinh
+- [ ] 1.7 Đánh quái nhận Tinh Lực
+- [ ] 1.8 HUD (UI engine): HP, KI, Tinh Lực, nguyên tố đang dùng
+- [ ] 1.9 Kiểm thử tổng, Hào chơi thử và duyệt
+
+## Giai đoạn 2 — Hệ kỹ năng
+- [ ] Khung kỹ năng chung (ScriptableObject): tốn KI, hồi chiêu, 5 cấp nâng cấp
+- [ ] Phím 2 tầm xa một mục tiêu · 3 lướt/né · 4 AOE · 5 buff/khiên
+- [ ] Khóa/mở kỹ năng (phím 1 có từ đầu)
+- [ ] Phím 6–7 (Dị Biến: Lôi, Phong, Ám Ảnh, Triệu Hoán) và 8 (Lĩnh Vực) dựng khung, chưa mở
+
+## Giai đoạn 3 — Map và parallax
+- [ ] Hệ parallax đủ lớp L1, L2, L2.5, L3, L4, L5, L6, FX
+- [ ] Mặt đất và vật gắn đất giữ tọa độ thế giới, không trôi theo parallax
+- [ ] 7 map: Bìa rừng, Thác nước, Làng, Nhà, Cầu, Rừng sâu, Thành phố
+- [ ] Chuyển map
+
+## Giai đoạn 4 — NPC và nhiệm vụ
+- [ ] Hệ hội thoại, hệ nhiệm vụ
+- [ ] NPC Đạo Sư: dạy và nâng cấp kỹ năng (không nâng chỉ số)
+- [ ] Chuỗi nhiệm vụ mở phím 2–5
+
+## Giai đoạn 5 — Tinh Lực, Tinh Năng, đột phá
+- [ ] Tinh Năng, thức tỉnh
+- [ ] Đột phá 2: 1 tỷ Tinh Lực + 99 Tinh Chất Dị Biến → mở phím 6–7
+- [ ] Đột phá 3: 10 tỷ Tinh Lực + 99 Tinh Chất Cấm Chú → mở phím 8
+- [ ] Túi đồ, vật phẩm, lưu game
+
+## Giai đoạn 6 — Server online
+- [ ] Server tách riêng (Node.js hoặc C#, chốt sau)
+- [ ] Đăng nhập, đồng bộ người chơi, server quyết định sát thương
+- [ ] Lĩnh Vực: tranh chấp giữa người chơi, server quyết định; đổi nền chỉ ở client
+
+## Giai đoạn 7 — Bản điện thoại (Android)
+- [ ] Điều khiển cảm ứng, tối ưu, build Android
+
+## Asset
+Hình tạm (placeholder) và asset thật để riêng thư mục. Asset chỉ được ghi "xong" khi Hào duyệt.
