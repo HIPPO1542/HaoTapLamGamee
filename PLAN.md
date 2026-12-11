@@ -21,7 +21,7 @@ Hình tạm vẽ bằng code, dễ thay bằng sprite thật.
 - [ ] 1.5 Đổi 5 nguyên tố Kim/Mộc/Thủy/Hỏa/Thổ bằng phím, mỗi nguyên tố hiệu ứng riêng
 - [ ] 1.6 2–3 loại quái: tuần tra, nhận đòn, chết, hồi sinh
 - [ ] 1.7 Đánh quái nhận Tinh Lực
-- [ ] 1.8 HUD (UI engine): HP, KI, Tinh Lực, nguyên tố đang dùng
+- [~] 1.8 HUD (UI engine) bố cục kiểu NRO (Hào yêu cầu): khung nhân vật trên trái (chân dung, HP, KI, Tinh Lực), tên map + nút Menu trên phải, 8 ô kỹ năng dưới, Menu (Nhân vật: cộng điểm Tinh Năng; Hành trang; Kỹ năng) — đã xong; còn thiếu: nguyên tố đang dùng (làm cùng 1.5)
 - [ ] 1.9 Kiểm thử tổng, Hào chơi thử và duyệt
 
 ## Giai đoạn 2 — Hệ kỹ năng

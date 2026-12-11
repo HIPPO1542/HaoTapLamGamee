@@ -286,6 +286,80 @@ namespace MaPhap.Placeholder
             return c;
         }
 
+        // ---------- Giao diện (hình tạm, 9-slice viền 8px) ----------
+
+        public const int UiBorder = 8;
+
+        /// <summary>Ô trắng 4x4 để tô màu (thanh HP/KI, lớp phủ hồi chiêu).</summary>
+        public static PixelCanvas UiWhite()
+        {
+            var c = new PixelCanvas(4, 4);
+            c.FillRect(0, 0, 4, 4, new Color32(255, 255, 255, 255));
+            return c;
+        }
+
+        /// <summary>Khung bảng: nền xanh đậm trong mờ, viền vàng đồng. 24x24.</summary>
+        public static PixelCanvas UiPanel() => Frame(C("#1C2747"), 225, C("#E3B85A"), C("#8A6420"));
+
+        /// <summary>Nút bấm: cam sáng viền nâu. 24x24.</summary>
+        public static PixelCanvas UiButton()
+        {
+            PixelCanvas c = Frame(C("#F29A2E"), 255, C("#FFE2A0"), C("#7A3E0C"));
+            for (int y = 3; y < 12; y++)
+            for (int x = 3; x < 21; x++)
+                c.Set(x, y, C("#D6741C"));
+            return c;
+        }
+
+        /// <summary>Ô kỹ năng / khung chân dung: nền tối, viền sáng. 24x24.</summary>
+        public static PixelCanvas UiSlot() => Frame(C("#10182E"), 235, C("#BFD3FF"), C("#3A4C7A"));
+
+        private static PixelCanvas Frame(Color32 fill, byte alpha, Color32 light, Color32 dark)
+        {
+            var c = new PixelCanvas(24, 24);
+            fill.a = alpha;
+            c.FillRect(2, 2, 20, 20, fill);
+            c.FillRect(2, 0, 20, 2, dark);       // viền dưới
+            c.FillRect(2, 22, 20, 2, light);     // viền trên
+            c.FillRect(0, 2, 2, 20, dark);
+            c.FillRect(22, 2, 2, 20, light);
+            c.Set(1, 1, dark); c.Set(22, 1, dark); c.Set(1, 22, light); c.Set(22, 22, light);
+            c.FillRect(2, 21, 20, 1, new Color32(255, 255, 255, 60));
+            return c;
+        }
+
+        /// <summary>Icon Chiêu 1: nắm đấm trần có quầng năng lượng. 32x32.</summary>
+        public static PixelCanvas IconFist()
+        {
+            var c = new PixelCanvas(32, 32);
+            c.FillEllipse(16, 16, 15, 15, new Color32(255, 214, 120, 110));
+            c.FillEllipse(16, 16, 11, 11, new Color32(255, 236, 170, 150));
+            Color32 skin = C("#FFD2A8");
+            Color32 shade = C("#E9AD84");
+            c.FillRect(9, 10, 14, 12, skin);       // nắm tay
+            c.FillRect(9, 10, 14, 2, shade);
+            for (int k = 0; k < 4; k++) c.FillRect(10 + k * 3, 19, 2, 3, shade); // khớp ngón
+            c.FillRect(6, 13, 4, 6, skin);         // ngón cái
+            c.FillRect(12, 4, 8, 6, C("#F2F2F2")); // cổ tay áo
+            c.Outline(C("#3A1E0E"));
+            return c;
+        }
+
+        /// <summary>Ổ khóa cho ô kỹ năng chưa mở. 16x16.</summary>
+        public static PixelCanvas IconLock()
+        {
+            var c = new PixelCanvas(16, 16);
+            Color32 metal = C("#C9CED8");
+            Color32 dark = C("#5A6070");
+            c.FillRect(4, 8, 2, 5, metal);
+            c.FillRect(10, 8, 2, 5, metal);
+            c.FillRect(4, 12, 8, 2, metal);
+            c.FillRect(2, 1, 12, 8, C("#E8B640"));
+            c.FillRect(7, 3, 2, 3, dark);
+            c.Outline(C("#20222A"));
+            return c;
+        }
+
         private static PixelCanvas CharacterM1Body(bool withRightArm, bool withRightLeg = true)
         {
             PixelCanvas c = CharacterM1Raw();

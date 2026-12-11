@@ -1,0 +1,91 @@
+using System.Collections;
+using MaPhap.Skills;
+using MaPhap.Stats;
+using MaPhap.UI;
+using NUnit.Framework;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.TestTools;
+
+namespace MaPhap.Tests
+{
+    public class HudPlayTests
+    {
+        private HudController _hud;
+        private CharacterStats _stats;
+        private MeleeStrikeSkill _skill;
+
+        [UnitySetUp]
+        public IEnumerator LoadScene()
+        {
+            yield return SceneManager.LoadSceneAsync("Map_BiaRung", LoadSceneMode.Single);
+            yield return null;
+            _hud = Object.FindAnyObjectByType<HudController>();
+            Assert.IsNotNull(_hud, "Scene phải có HUD");
+            var player = Object.FindAnyObjectByType<CharacterStatsComponent>();
+            _skill = Object.FindAnyObjectByType<MeleeStrikeSkill>();
+            _stats = _skill.GetComponent<CharacterStatsComponent>().Stats;
+        }
+
+        [UnityTest]
+        public IEnumerator Bars_ShowHpAndKi_AndUpdateOnChange()
+        {
+            Assert.AreEqual("200/200", _hud.HpText);
+            Assert.AreEqual("100/100", _hud.KiText);
+            _stats.TakeDamage(50);
+            _stats.TrySpendKi(25);
+            yield return null;
+            Assert.AreEqual("150/200", _hud.HpText);
+            Assert.AreEqual(0.75f, _hud.HpFill, 1e-4f);
+            Assert.AreEqual("75/100", _hud.KiText);
+            Assert.AreEqual(0.75f, _hud.KiFill, 1e-4f);
+        }
+
+        [UnityTest]
+        public IEnumerator SkillBar_Slot1Open_OthersLocked_ShowsCooldown()
+        {
+            Assert.AreEqual(8, _hud.Slots.Count);
+            Assert.IsFalse(_hud.Slots[0].Locked);
+            for (int i = 1; i < 8; i++) Assert.IsTrue(_hud.Slots[i].Locked, $"Ô {i + 1} phải khóa");
+            Assert.IsTrue(_skill.TryStrike());
+            yield return null;
+            var cd = GameObject.Find("HUD/SkillBar/Slot_1/Cooldown").GetComponent<UnityEngine.UI.Image>();
+            Assert.IsTrue(cd.enabled);
+            Assert.Greater(cd.fillAmount, 0.5f);
+            yield return new WaitForSeconds(0.8f);
+            Assert.IsFalse(cd.enabled, "Hết hồi chiêu thì lớp phủ biến mất");
+        }
+
+        [UnityTest]
+        public IEnumerator Menu_OpensTabs_AndUpgradesStatWithTinhNang()
+        {
+            Assert.IsFalse(_hud.MenuOpen);
+            _hud.ToggleMenu();
+            Assert.IsTrue(_hud.MenuOpen);
+            Assert.AreEqual(0, _hud.CurrentTab);
+
+            StatRowView hpRow = null;
+            foreach (StatRowView r in _hud.StatRows) if (r.Stat == StatType.Hp) hpRow = r;
+            Assert.IsNotNull(hpRow);
+            Assert.IsFalse(hpRow.Add1.interactable, "Chưa có Tinh Năng thì không cộng được");
+
+            _stats.GainTinh(5000);
+            yield return null;
+            Assert.IsTrue(hpRow.Add1.interactable);
+            hpRow.Add1.onClick.Invoke();
+            Assert.AreEqual(220, _stats.MaxHp);
+            Assert.AreEqual(3800, _stats.TinhNang);
+            yield return null;
+            Assert.AreEqual("220/220", _hud.HpText);
+
+            _hud.ShowTab(2);
+            Assert.AreEqual(2, _hud.CurrentTab);
+            Transform menu = GameObject.Find("HUD").transform.Find("MenuPanel");
+            Assert.IsTrue(menu.Find("Page_KyNang").gameObject.activeSelf);
+            Assert.IsFalse(menu.Find("Page_NhanVat").gameObject.activeSelf, "Tab khác phải ẩn");
+
+            _hud.SetMenuOpen(false);
+            Assert.IsFalse(_hud.MenuOpen);
+        }
+    }
+}

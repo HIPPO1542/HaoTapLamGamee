@@ -1,0 +1,298 @@
+using System.Collections.Generic;
+using MaPhap.Skills;
+using MaPhap.Stats;
+using MaPhap.UI;
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.InputSystem.UI;
+using UnityEngine.UI;
+
+namespace MaPhap.Editor
+{
+    /// <summary>Sprite giao diện (hình tạm, thay được bằng cách ghi đè PNG).</summary>
+    public struct HudSprites
+    {
+        public Sprite White;
+        public Sprite Panel;
+        public Sprite Button;
+        public Sprite Slot;
+        public Sprite Portrait;
+        public Sprite Skill1Icon;
+        public Sprite Lock;
+    }
+
+    /// <summary>Dựng HUD + Menu bằng uGUI, bố cục kiểu MMORPG chibi cổ điển. Gọi từ BiaRungSceneBuilder.</summary>
+    public static class HudBuilder
+    {
+        private static Font _font;
+        private static readonly Color Gold = new Color32(0xFF, 0xE0, 0x6A, 0xFF);
+        private static readonly Color HpRed = new Color32(0xE8, 0x3A, 0x30, 0xFF);
+        private static readonly Color KiBlue = new Color32(0x3A, 0x8C, 0xF0, 0xFF);
+        private static readonly Color BarBack = new Color32(0x0A, 0x0E, 0x1C, 0xE6);
+
+        private static readonly (StatType type, string label)[] StatLabels =
+        {
+            (StatType.Hp, "HP gốc"),
+            (StatType.Ki, "KI gốc"),
+            (StatType.CongLuc, "Công Lực gốc"),
+            (StatType.Giap, "Giáp gốc"),
+            (StatType.ChiMang, "Chí Mạng gốc"),
+        };
+
+        public static HudController Build(CharacterStatsComponent player, MeleeStrikeSkill skill1, string mapName, HudSprites sp)
+        {
+            _font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+
+            var es = new GameObject("EventSystem");
+            es.AddComponent<EventSystem>();
+            es.AddComponent<InputSystemUIInputModule>();
+
+            var root = new GameObject("HUD");
+            var canvas = root.AddComponent<Canvas>();
+            canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+            canvas.sortingOrder = 10;
+            var scaler = root.AddComponent<CanvasScaler>();
+            scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+            scaler.referenceResolution = new Vector2(1280, 720);
+            scaler.matchWidthOrHeight = 0.5f;
+            root.AddComponent<GraphicRaycaster>();
+            var hud = root.AddComponent<HudController>();
+            Transform r = root.transform;
+
+            // ---------- Khung nhân vật (trên trái) ----------
+            RectTransform frame = Img("PlayerFrame", r, sp.Panel, Color.white, true).rectTransform;
+            Place(frame, new Vector2(0, 1), new Vector2(10, -10), new Vector2(360, 108));
+
+            RectTransform portraitFrame = Img("PortraitFrame", frame, sp.Slot, Color.white, true).rectTransform;
+            Place(portraitFrame, new Vector2(0, 1), new Vector2(10, -10), new Vector2(88, 88));
+            var mask = Node("PortraitMask", portraitFrame);
+            Stretch(mask, 5);
+            mask.gameObject.AddComponent<RectMask2D>();
+            Image portrait = Img("Portrait", mask, sp.Portrait, Color.white, false);
+            Place(portrait.rectTransform, new Vector2(0.5f, 1), new Vector2(0, 6), new Vector2(96, 144), new Vector2(0.5f, 1));
+
+            Text name = Txt("Name", frame, "M1", 18, Gold, TextAnchor.MiddleLeft, FontStyle.Bold);
+            Place(name.rectTransform, new Vector2(0, 1), new Vector2(108, -8), new Vector2(240, 22));
+
+            Bar("HP", frame, new Vector2(108, -34), HpRed, sp, out Image hpFill, out Text hpText);
+            Bar("KI", frame, new Vector2(108, -58), KiBlue, sp, out Image kiFill, out Text kiText);
+
+            Text tinhLuc = Txt("TinhLuc", frame, "Tinh Lực: 0", 14, Color.white, TextAnchor.MiddleLeft, FontStyle.Normal);
+            Place(tinhLuc.rectTransform, new Vector2(0, 1), new Vector2(108, -82), new Vector2(240, 20));
+
+            // ---------- Tên map + nút Menu (trên phải) ----------
+            RectTransform mapPanel = Img("MapName", r, sp.Panel, Color.white, true).rectTransform;
+            Place(mapPanel, new Vector2(1, 1), new Vector2(-112, -10), new Vector2(200, 38), new Vector2(1, 1));
+            Text mapText = Txt("Text", mapPanel, mapName, 16, Gold, TextAnchor.MiddleCenter, FontStyle.Bold);
+            Stretch(mapText.rectTransform, 0);
+            Button menuButton = Btn("MenuButton", r, "Menu", sp.Button);
+            Place((RectTransform)menuButton.transform, new Vector2(1, 1), new Vector2(-10, -10), new Vector2(94, 38), new Vector2(1, 1));
+
+            // ---------- Thanh kỹ năng (dưới giữa) ----------
+            const int slotCount = 8, slotSize = 60, gap = 6, pad = 8;
+            float barW = slotCount * slotSize + (slotCount - 1) * gap + pad * 2;
+            RectTransform skillBar = Img("SkillBar", r, sp.Panel, Color.white, true).rectTransform;
+            Place(skillBar, new Vector2(0.5f, 0), new Vector2(0, 10), new Vector2(barW, slotSize + pad * 2), new Vector2(0.5f, 0));
+            var slots = new List<SkillSlotView>();
+            for (int i = 0; i < slotCount; i++)
+            {
+                RectTransform slot = Img($"Slot_{i + 1}", skillBar, sp.Slot, Color.white, true).rectTransform;
+                Place(slot, new Vector2(0, 0), new Vector2(pad + i * (slotSize + gap), pad), new Vector2(slotSize, slotSize), Vector2.zero);
+
+                Image icon = Img("Icon", slot, i == 0 ? sp.Skill1Icon : null, Color.white, false);
+                Stretch(icon.rectTransform, 7);
+                icon.enabled = i == 0;
+
+                Image cd = Img("Cooldown", slot, sp.White, new Color(0f, 0f, 0f, 0.6f), false);
+                Stretch(cd.rectTransform, 4);
+                cd.type = Image.Type.Filled;
+                cd.fillMethod = Image.FillMethod.Radial360;
+                cd.fillOrigin = (int)Image.Origin360.Top;
+                cd.fillClockwise = false;
+                cd.fillAmount = 0f;
+                cd.enabled = false;
+
+                Image lockBg = Img("Lock", slot, sp.White, new Color(0f, 0f, 0f, 0.55f), false);
+                Stretch(lockBg.rectTransform, 4);
+                Image lockIcon = Img("Icon", lockBg.transform, sp.Lock, Color.white, false);
+                Place(lockIcon.rectTransform, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(24, 24), new Vector2(0.5f, 0.5f));
+                lockBg.gameObject.SetActive(i != 0);
+
+                Text key = Txt("Key", slot, (i + 1).ToString(), 13, Color.white, TextAnchor.UpperLeft, FontStyle.Bold);
+                Place(key.rectTransform, new Vector2(0, 1), new Vector2(5, -2), new Vector2(20, 18));
+
+                slots.Add(new SkillSlotView(icon, cd, lockBg.gameObject));
+            }
+
+            // ---------- Bảng Menu ----------
+            RectTransform menu = Img("MenuPanel", r, sp.Panel, Color.white, true).rectTransform;
+            Place(menu, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(680, 460), new Vector2(0.5f, 0.5f));
+
+            string[] tabNames = { "Nhân vật", "Hành trang", "Kỹ năng" };
+            var tabButtons = new List<Button>();
+            for (int i = 0; i < tabNames.Length; i++)
+            {
+                Button tab = Btn($"Tab_{i}", menu, tabNames[i], sp.Button);
+                Place((RectTransform)tab.transform, new Vector2(0, 1), new Vector2(16 + i * 148, -14), new Vector2(140, 38));
+                tabButtons.Add(tab);
+            }
+            Button close = Btn("Close", menu, "X", sp.Button);
+            Place((RectTransform)close.transform, new Vector2(1, 1), new Vector2(-14, -14), new Vector2(40, 38), new Vector2(1, 1));
+
+            var pages = new List<GameObject>();
+            RectTransform pageChar = Page("Page_NhanVat", menu);
+            RectTransform pageBag = Page("Page_HanhTrang", menu);
+            RectTransform pageSkill = Page("Page_KyNang", menu);
+            pages.Add(pageChar.gameObject);
+            pages.Add(pageBag.gameObject);
+            pages.Add(pageSkill.gameObject);
+
+            Text tinhHeader = Txt("Tinh", pageChar, "Tinh Lực: 0     Tinh Năng: 0", 16, Gold, TextAnchor.MiddleLeft, FontStyle.Bold);
+            Place(tinhHeader.rectTransform, new Vector2(0, 1), new Vector2(0, 0), new Vector2(648, 28));
+            var rows = new List<StatRowView>();
+            for (int i = 0; i < StatLabels.Length; i++)
+            {
+                float y = -40 - i * 60;
+                RectTransform row = Img($"Row_{StatLabels[i].type}", pageChar, sp.Slot, new Color(1, 1, 1, 0.5f), true).rectTransform;
+                Place(row, new Vector2(0, 1), new Vector2(0, y), new Vector2(648, 52));
+                Text label = Txt("Label", row, StatLabels[i].label, 15, Color.white, TextAnchor.MiddleLeft, FontStyle.Bold);
+                Place(label.rectTransform, new Vector2(0, 1), new Vector2(12, 0), new Vector2(130, 52));
+                Text value = Txt("Value", row, "0", 16, Gold, TextAnchor.MiddleLeft, FontStyle.Bold);
+                Place(value.rectTransform, new Vector2(0, 1), new Vector2(140, 0), new Vector2(120, 52));
+                Text cost = Txt("Cost", row, "", 13, new Color(0.8f, 0.9f, 1f), TextAnchor.MiddleLeft, FontStyle.Normal);
+                Place(cost.rectTransform, new Vector2(0, 1), new Vector2(262, 0), new Vector2(160, 52));
+                Button b1 = Btn("Add1", row, "+1", sp.Button);
+                Place((RectTransform)b1.transform, new Vector2(0, 1), new Vector2(428, -8), new Vector2(58, 36));
+                Button b10 = Btn("Add10", row, "+10", sp.Button);
+                Place((RectTransform)b10.transform, new Vector2(0, 1), new Vector2(492, -8), new Vector2(64, 36));
+                Button b100 = Btn("Add100", row, "+100", sp.Button);
+                Place((RectTransform)b100.transform, new Vector2(0, 1), new Vector2(562, -8), new Vector2(76, 36));
+                rows.Add(new StatRowView(StatLabels[i].type, value, cost, b1, b10, b100));
+            }
+
+            Text bagText = Txt("Text", pageBag, "Hành trang sẽ có ở phần túi đồ và vật phẩm.", 16, Color.white, TextAnchor.UpperLeft, FontStyle.Normal);
+            Stretch(bagText.rectTransform, 0);
+            Text skillText = Txt("Text", pageSkill,
+                "1. Đấm/Đá (tay không, bọc nguyên tố): tốn 1 KI, hồi 0,7 giây, 100% Công Lực\n" +
+                "2 – 5. Học qua nhiệm vụ và NPC Đạo Sư\n" +
+                "6 – 7. Mở khi Đột phá 2\n" +
+                "8. Lĩnh Vực: mở khi Đột phá 3",
+                16, Color.white, TextAnchor.UpperLeft, FontStyle.Normal);
+            Stretch(skillText.rectTransform, 0);
+            skillText.lineSpacing = 1.4f;
+
+            // Giá trị ban đầu (để thấy ngay trong Editor; khi chơi HudController tự cập nhật)
+            CharacterStats s = player.Stats;
+            hpText.text = $"{NumberFormat.Full(s.Hp)}/{NumberFormat.Full(s.MaxHp)}";
+            kiText.text = $"{NumberFormat.Full(s.Ki)}/{NumberFormat.Full(s.MaxKi)}";
+            tinhHeader.text = $"Tinh Lực: {NumberFormat.Full(s.TinhLuc)}     Tinh Năng: {NumberFormat.Full(s.TinhNang)}";
+            foreach (StatRowView row in rows) row.Refresh(s);
+
+            hud.Bind(player, skill1, hpFill, hpText, kiFill, kiText, tinhLuc, slots, menu.gameObject, menuButton, close,
+                tabButtons, pages, tinhHeader, rows);
+            pageBag.gameObject.SetActive(false);
+            pageSkill.gameObject.SetActive(false);
+            tabButtons[0].interactable = false;
+            menu.gameObject.SetActive(false);
+            return hud;
+        }
+
+        // ---------- Tiện ích dựng UI ----------
+
+        private static void Bar(string label, Transform parent, Vector2 pos, Color fillColor, HudSprites sp, out Image fill, out Text text)
+        {
+            Image back = Img($"{label}Bar", parent, sp.White, BarBack, false);
+            Place(back.rectTransform, new Vector2(0, 1), pos, new Vector2(240, 20));
+            fill = Img("Fill", back.transform, sp.White, fillColor, false);
+            Stretch(fill.rectTransform, 2);
+            fill.type = Image.Type.Filled;
+            fill.fillMethod = Image.FillMethod.Horizontal;
+            fill.fillOrigin = (int)Image.OriginHorizontal.Left;
+            fill.fillAmount = 1f;
+            Text tag = Txt("Label", back.transform, label, 12, Color.white, TextAnchor.MiddleLeft, FontStyle.Bold);
+            Stretch(tag.rectTransform, 0);
+            tag.rectTransform.offsetMin = new Vector2(6, 0);
+            text = Txt("Value", back.transform, "0/0", 13, Color.white, TextAnchor.MiddleCenter, FontStyle.Bold);
+            Stretch(text.rectTransform, 0);
+        }
+
+        private static RectTransform Page(string name, Transform menu)
+        {
+            RectTransform page = Node(name, menu);
+            page.anchorMin = Vector2.zero;
+            page.anchorMax = Vector2.one;
+            page.offsetMin = new Vector2(16, 16);
+            page.offsetMax = new Vector2(-16, -64);
+            return page;
+        }
+
+        private static RectTransform Node(string name, Transform parent)
+        {
+            var go = new GameObject(name, typeof(RectTransform));
+            go.transform.SetParent(parent, false);
+            return (RectTransform)go.transform;
+        }
+
+        private static Image Img(string name, Transform parent, Sprite sprite, Color color, bool sliced)
+        {
+            RectTransform rt = Node(name, parent);
+            var img = rt.gameObject.AddComponent<Image>();
+            img.sprite = sprite;
+            img.color = color;
+            img.type = sliced ? Image.Type.Sliced : Image.Type.Simple;
+            img.raycastTarget = false;
+            return img;
+        }
+
+        private static Text Txt(string name, Transform parent, string value, int size, Color color, TextAnchor align, FontStyle style)
+        {
+            RectTransform rt = Node(name, parent);
+            var t = rt.gameObject.AddComponent<Text>();
+            t.font = _font;
+            t.text = value;
+            t.fontSize = size;
+            t.color = color;
+            t.alignment = align;
+            t.fontStyle = style;
+            t.raycastTarget = false;
+            t.horizontalOverflow = HorizontalWrapMode.Wrap;
+            t.verticalOverflow = VerticalWrapMode.Overflow;
+            var outline = rt.gameObject.AddComponent<Outline>();
+            outline.effectColor = new Color(0, 0, 0, 0.85f);
+            outline.effectDistance = new Vector2(1, -1);
+            return t;
+        }
+
+        private static Button Btn(string name, Transform parent, string label, Sprite sprite)
+        {
+            Image img = Img(name, parent, sprite, Color.white, true);
+            img.raycastTarget = true;
+            var b = img.gameObject.AddComponent<Button>();
+            ColorBlock colors = b.colors;
+            colors.disabledColor = new Color(0.55f, 0.55f, 0.55f, 0.8f);
+            colors.highlightedColor = new Color(1f, 0.95f, 0.8f);
+            b.colors = colors;
+            Text t = Txt("Text", img.transform, label, 15, Color.white, TextAnchor.MiddleCenter, FontStyle.Bold);
+            Stretch(t.rectTransform, 0);
+            return b;
+        }
+
+        private static void Place(RectTransform rt, Vector2 anchor, Vector2 pos, Vector2 size, Vector2? pivot = null)
+        {
+            rt.anchorMin = anchor;
+            rt.anchorMax = anchor;
+            rt.pivot = pivot ?? new Vector2(0, 1);
+            rt.anchoredPosition = pos;
+            rt.sizeDelta = size;
+        }
+
+        private static void Stretch(RectTransform rt, float inset)
+        {
+            rt.anchorMin = Vector2.zero;
+            rt.anchorMax = Vector2.one;
+            rt.pivot = new Vector2(0.5f, 0.5f);
+            rt.offsetMin = new Vector2(inset, inset);
+            rt.offsetMax = new Vector2(-inset, -inset);
+        }
+    }
+}

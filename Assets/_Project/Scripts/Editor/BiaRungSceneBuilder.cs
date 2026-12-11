@@ -25,6 +25,7 @@ namespace MaPhap.Editor
     {
         public const string ScenePath = "Assets/_Project/Scenes/Map_BiaRung.unity";
         private const string ArtDir = "Assets/_Project/Art/Placeholder/BiaRung";
+        private const string UiArtDir = "Assets/_Project/Art/Placeholder/UI";
         private const string DataDir = "Assets/_Project/Data";
         private const string MovementConfigPath = DataDir + "/M1_Movement.asset";
         private const string StatsConfigPath = DataDir + "/M1_Stats.asset";
@@ -55,6 +56,7 @@ namespace MaPhap.Editor
         public static void Build()
         {
             EnsureFolder(ArtDir);
+            EnsureFolder(UiArtDir);
             EnsureFolder(DataDir);
 
             Sprite sky = EnsurePlaceholder("L1_Sky", PlaceholderArt.Sky(), true);
@@ -192,6 +194,19 @@ namespace MaPhap.Editor
             dummy.AddComponent<Damageable>().Setup(dummyStatsComp, dummyVisual);
             dummy.AddComponent<TrainingDummy>();
 
+            // HUD + Menu (uGUI, bố cục kiểu MMORPG chibi)
+            var hudSprites = new HudSprites
+            {
+                White = EnsurePlaceholder("UI_White", PlaceholderArt.UiWhite(), false, UiArtDir),
+                Panel = EnsurePlaceholder("UI_Panel", PlaceholderArt.UiPanel(), false, UiArtDir, PlaceholderArt.UiBorder),
+                Button = EnsurePlaceholder("UI_Button", PlaceholderArt.UiButton(), false, UiArtDir, PlaceholderArt.UiBorder),
+                Slot = EnsurePlaceholder("UI_Slot", PlaceholderArt.UiSlot(), false, UiArtDir, PlaceholderArt.UiBorder),
+                Skill1Icon = EnsurePlaceholder("Icon_Skill1_DamDa", PlaceholderArt.IconFist(), false, UiArtDir),
+                Lock = EnsurePlaceholder("Icon_Lock", PlaceholderArt.IconLock(), false, UiArtDir),
+                Portrait = m1,
+            };
+            HudBuilder.Build(statsComp, strike, "Bìa rừng", hudSprites);
+
             var follow = camGo.AddComponent<CameraFollow2D>();
             follow.Setup(player.transform, new Vector2(MapMinX, MapMaxX), new Vector2(CameraMinY, CameraMaxY));
 
@@ -255,9 +270,9 @@ namespace MaPhap.Editor
             return sr;
         }
 
-        private static Sprite EnsurePlaceholder(string fileName, PixelCanvas canvas, bool repeat)
+        private static Sprite EnsurePlaceholder(string fileName, PixelCanvas canvas, bool repeat, string dir = ArtDir, int border = 0)
         {
-            string path = $"{ArtDir}/{fileName}.png";
+            string path = $"{dir}/{fileName}.png";
             if (!File.Exists(path))
             {
                 File.WriteAllBytes(path, canvas.EncodeToPNG());
@@ -275,6 +290,7 @@ namespace MaPhap.Editor
                 importer.ReadTextureSettings(settings);
                 settings.spriteMeshType = SpriteMeshType.FullRect;
                 settings.spriteAlignment = (int)SpriteAlignment.Center;
+                if (border > 0) settings.spriteBorder = new Vector4(border, border, border, border);
                 importer.SetTextureSettings(settings);
                 importer.SaveAndReimport();
             }
@@ -316,6 +332,29 @@ namespace MaPhap.Editor
 
             EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Single);
             Camera cam = Camera.main;
+            // HUD dạng Overlay không vào Camera.Render: chuyển tạm sang Screen Space - Camera (không lưu scene).
+            var hudCanvas = UnityEngine.Object.FindAnyObjectByType<Canvas>();
+            if (hudCanvas != null)
+            {
+                hudCanvas.renderMode = RenderMode.ScreenSpaceCamera;
+                hudCanvas.worldCamera = cam;
+                hudCanvas.planeDistance = 1f;
+            }
+            RenderShot(cam, outPath);
+            if (hudCanvas != null)
+            {
+                Transform menu = hudCanvas.transform.Find("MenuPanel");
+                if (menu != null)
+                {
+                    menu.gameObject.SetActive(true);
+                    RenderShot(cam, Path.ChangeExtension(outPath, null) + "_menu.png");
+                }
+            }
+        }
+
+        private static void RenderShot(Camera cam, string outPath)
+        {
+            Canvas.ForceUpdateCanvases();
             var rt = new RenderTexture(1280, 720, 24);
             cam.targetTexture = rt;
             cam.aspect = 16f / 9f;
