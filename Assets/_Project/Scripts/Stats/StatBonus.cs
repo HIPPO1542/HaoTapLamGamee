@@ -1,0 +1,52 @@
+using System;
+using UnityEngine;
+
+namespace MaPhap.Stats
+{
+    /// <summary>
+    /// Chỉ số cộng thêm (theo hệ nguyên tố; sau này trang bị dùng chung).
+    /// HP/KI/Công Lực/Giáp cộng theo % chỉ số gốc; Chí Mạng cộng thẳng điểm %.
+    /// </summary>
+    [Serializable]
+    public struct StatBonus
+    {
+        [Tooltip("% HP gốc")] public int HpPercent;
+        [Tooltip("% KI gốc")] public int KiPercent;
+        [Tooltip("% Công Lực gốc")] public int CongLucPercent;
+        [Tooltip("% Giáp gốc")] public int GiapPercent;
+        [Tooltip("Điểm Chí Mạng cộng thẳng (3 = +3%)")] public int ChiMangFlat;
+
+        public static readonly StatBonus None = default;
+
+        public StatBonus(int hpPercent, int kiPercent, int congLucPercent, int giapPercent, int chiMangFlat)
+        {
+            HpPercent = hpPercent;
+            KiPercent = kiPercent;
+            CongLucPercent = congLucPercent;
+            GiapPercent = giapPercent;
+            ChiMangFlat = chiMangFlat;
+        }
+
+        /// <summary>base × (100 + %) / 100, làm tròn.</summary>
+        public static long ApplyPercent(long baseValue, int percent)
+        {
+            if (percent == 0) return baseValue;
+            long v = (baseValue * (100 + percent) + 50) / 100;
+            return Math.Max(0, v);
+        }
+
+        /// <summary>Mô tả ngắn để hiện trên giao diện, ví dụ "+10% KI, +3% Chí Mạng".</summary>
+        public string Describe()
+        {
+            var parts = new System.Collections.Generic.List<string>();
+            if (HpPercent != 0) parts.Add($"{Sign(HpPercent)}% HP");
+            if (KiPercent != 0) parts.Add($"{Sign(KiPercent)}% KI");
+            if (CongLucPercent != 0) parts.Add($"{Sign(CongLucPercent)}% Công Lực");
+            if (GiapPercent != 0) parts.Add($"{Sign(GiapPercent)}% Giáp");
+            if (ChiMangFlat != 0) parts.Add($"{Sign(ChiMangFlat)}% Chí Mạng");
+            return parts.Count == 0 ? "Không" : string.Join(", ", parts);
+        }
+
+        private static string Sign(int v) => v > 0 ? "+" + v : v.ToString();
+    }
+}

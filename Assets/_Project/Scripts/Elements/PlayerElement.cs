@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using MaPhap.Stats;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -13,6 +14,8 @@ namespace MaPhap.Elements
     {
         [SerializeField] private List<ElementDefinition> _elements = new List<ElementDefinition>();
         [SerializeField] private int _startIndex;
+        [Tooltip("Nhận buff chỉ số của hệ")]
+        [SerializeField] private CharacterStatsComponent _stats;
         [Tooltip("Chỉ dùng cho bản thử: phím Q đổi lần lượt Kim → Mộc → Thủy → Hỏa → Thổ")]
         [SerializeField] private bool _allowKeySwitch = true;
 
@@ -26,9 +29,10 @@ namespace MaPhap.Elements
         public event Action<ElementDefinition> Changed;
 
         /// <summary>Tool Editor gán danh sách hệ.</summary>
-        public void Setup(List<ElementDefinition> elements, int startIndex)
+        public void Setup(List<ElementDefinition> elements, int startIndex, CharacterStatsComponent stats)
         {
             _elements = elements;
+            _stats = stats;
             _startIndex = startIndex;
             _index = Mathf.Clamp(startIndex, 0, Mathf.Max(0, elements.Count - 1));
         }
@@ -40,6 +44,8 @@ namespace MaPhap.Elements
             _switchAction.AddBinding("<Keyboard>/q");
             _switchAction.AddBinding("<Gamepad>/rightShoulder");
         }
+
+        private void Start() => ApplyBonus();
 
         private void OnEnable() { if (_allowKeySwitch) _switchAction.Enable(); }
         private void OnDisable() => _switchAction.Disable();
@@ -69,7 +75,13 @@ namespace MaPhap.Elements
         {
             if (_elements.Count == 0) return;
             _index = index;
+            ApplyBonus();
             Changed?.Invoke(Current);
+        }
+
+        private void ApplyBonus()
+        {
+            if (_stats != null && Current != null) _stats.Stats.SetBonus(Current.Bonus);
         }
 
         public static int NextIndex(int index, int count) => count <= 0 ? 0 : (index + 1) % count;

@@ -31,6 +31,7 @@ namespace MaPhap.UI
         [SerializeField] private PlayerElement _element;
         [SerializeField] private Image _elementIcon;
         [SerializeField] private Text _elementText;
+        [SerializeField] private Text _skillInfoText;
 
         [Header("Thanh kỹ năng")]
         [SerializeField] private List<SkillSlotView> _slots = new List<SkillSlotView>();
@@ -78,12 +79,15 @@ namespace MaPhap.UI
         }
 
         /// <summary>Tool Editor gán phần hiển thị hệ nguyên tố.</summary>
-        public void BindElement(PlayerElement element, Image icon, Text text)
+        public void BindElement(PlayerElement element, Image icon, Text text, Text skillInfo)
         {
             _element = element;
             _elementIcon = icon;
             _elementText = text;
+            _skillInfoText = skillInfo;
         }
+
+        public string SkillInfoText => _skillInfoText != null ? _skillInfoText.text : "";
 
         private void Awake()
         {
@@ -210,6 +214,8 @@ namespace MaPhap.UI
                 _elementText.text = el != null ? "Hệ " + el.DisplayName : "";
                 if (el != null) _elementText.color = el.EnergyColor;
             }
+            if (_skillInfoText != null) _skillInfoText.text = SkillInfo(_skill1, _element);
+            RefreshMenu();
         }
 
         private void RefreshBars()
@@ -228,6 +234,31 @@ namespace MaPhap.UI
             if (_menuTinhText != null) _menuTinhText.text = MenuTinhText(_stats);
             foreach (StatRowView row in _statRows) row.Refresh(_stats);
             if (PopupOpen) _popup.Refresh(_stats, _popupStat, _popupLabel);
+        }
+
+        /// <summary>Nội dung tab Kỹ năng: Chiêu 1 theo hệ đang dùng và bảng so sánh 5 hệ.</summary>
+        public static string SkillInfo(MeleeStrikeSkill skill1, PlayerElement element)
+        {
+            var sb = new System.Text.StringBuilder();
+            SkillDefinition def = skill1 != null ? skill1.Definition : null;
+            ElementDefinition cur = element != null ? element.Current : null;
+            if (def != null)
+            {
+                int pct = cur != null ? Mathf.RoundToInt(def.DamagePercent * cur.Combat.DamagePercent / 100f) : Mathf.RoundToInt(def.DamagePercent);
+                sb.Append($"1. Đấm/Đá tay không bọc nguyên tố: {pct}% Công Lực, tốn {def.KiCost} KI, hồi {def.Cooldown:0.0#} giây\n");
+            }
+            sb.Append("2 – 5. Học qua nhiệm vụ và NPC Đạo Sư   6 – 7. Đột phá 2   8. Lĩnh Vực (Đột phá 3)\n\n");
+            if (element != null)
+            {
+                sb.Append("Các hệ (bản thử: Q đổi hệ)\n");
+                foreach (ElementDefinition e in element.Elements)
+                {
+                    if (e == null) continue;
+                    string mark = e == cur ? "► " : "   ";
+                    sb.Append($"{mark}{e.DisplayName}: {e.Combat.DamagePercent}% sát thương. {e.Combat.DescribeEffect()}. Buff {e.Bonus.Describe()}\n");
+                }
+            }
+            return sb.ToString().TrimEnd();
         }
 
         public static string MenuTinhText(CharacterStats s) =>

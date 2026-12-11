@@ -32,7 +32,7 @@ namespace MaPhap.Skills
         [SerializeField] private SkillDefinition _skill;
         [SerializeField] private PlayerMotor2D _motor;
         [SerializeField] private CharacterStatsComponent _stats;
-        [Tooltip("Hệ đang dùng: đổi màu/hình hiệu ứng. Không đổi sát thương (cân bằng giữa các hệ).")]
+        [Tooltip("Hệ đang dùng: đổi sát thương, hiệu ứng lên mục tiêu và hình hiệu ứng")]
         [SerializeField] private PlayerElement _element;
 
         [Header("Hình (hình tạm, thay được)")]
@@ -99,6 +99,13 @@ namespace MaPhap.Skills
             ContactFilter2D filter = ContactFilter2D.noFilter;
             Physics2D.OverlapBox(center, size, 0f, filter, _overlaps);
 
+            ElementDefinition element = _element != null ? _element.Current : null;
+            ElementCombat combat = element != null ? element.Combat : new ElementCombat(100, ElementEffectKind.None, 0, 0f);
+            var myStatus = GetComponent<StatusEffects>();
+            float outgoing = myStatus != null ? myStatus.OutgoingDamageMultiplier : 1f;
+            float percent = _skill.DamagePercent * combat.DamagePercent / 100f * outgoing;
+            int pierce = combat.Effect == ElementEffectKind.ArmorPierce ? combat.EffectPercent : 0;
+
             int hits = 0;
             long total = 0;
             foreach (Collider2D col in _overlaps)
@@ -106,8 +113,10 @@ namespace MaPhap.Skills
                 Damageable target = col.GetComponentInParent<Damageable>();
                 if (target == null || target.transform == transform || !_hitThisStrike.Add(target)) continue;
                 if (target.Stats.IsDead) continue;
-                DamageRoll roll = DamageCalculator.Roll(me.CongLuc, _skill.DamagePercent, me.ChiMang, _rng);
-                total += target.ReceiveHit(roll.Amount, roll.Critical);
+                DamageRoll roll = DamageCalculator.Roll(me.CongLuc, percent, me.ChiMang, _rng);
+                long dealt = target.ReceiveHit(roll.Amount, roll.Critical, pierce);
+                ElementOnHit.Apply(combat, me, target, dealt);
+                total += dealt;
                 hits++;
             }
 

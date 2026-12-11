@@ -35,6 +35,14 @@ namespace MaPhap.Stats
             return new DamageRoll(amount, crit);
         }
 
+        /// <summary>Giáp còn lại sau khi bị xuyên một phần (làm tròn xuống).</summary>
+        public static long PiercedGiap(long giap, int ignorePercent)
+        {
+            if (giap <= 0) return 0;
+            int p = Math.Max(0, Math.Min(100, ignorePercent));
+            return giap - giap * p / 100;
+        }
+
         /// <summary>Sát thương thực nhận sau khi trừ thẳng Giáp, tối thiểu 1.</summary>
         public static long ApplyGiap(long rawDamage, long giap)
         {

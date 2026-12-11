@@ -17,3 +17,14 @@ MonoBehaviour:
   _energyColor: {r: 0.24705882, g: 0.6509804, b: 0.9490196, a: 1}
   _strikeSprite: {fileID: 21300000, guid: 6ca4e6b60126c41428a0b723e602ff9a, type: 3}
   _icon: {fileID: 21300000, guid: d72433dda9c71644aafdfdc9c88e332e, type: 3}
+  _combat:
+    DamagePercent: 95
+    Effect: 3
+    EffectPercent: 30
+    EffectDuration: 1.5
+  _bonus:
+    HpPercent: 10
+    KiPercent: 30
+    CongLucPercent: 0
+    GiapPercent: 0
+    ChiMangFlat: 0

@@ -33,9 +33,10 @@ namespace MaPhap.Combat
         }
 
         /// <summary>Nhận một đòn đã tính chí mạng. Trả về sát thương thực nhận sau Giáp.</summary>
-        public long ReceiveHit(long rawDamage, bool critical)
+        /// <param name="giapIgnorePercent">% Giáp bị bỏ qua (Kim xuyên giáp, đốt bỏ qua hết = 100).</param>
+        public long ReceiveHit(long rawDamage, bool critical, int giapIgnorePercent = 0)
         {
-            long dealt = Stats.TakeDamage(rawDamage);
+            long dealt = Stats.TakeDamage(rawDamage, giapIgnorePercent);
             if (dealt <= 0) return 0;
             if (_flashRenderer != null && isActiveAndEnabled)
             {

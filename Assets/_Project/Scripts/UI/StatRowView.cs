@@ -36,7 +36,10 @@ namespace MaPhap.UI
         public void Refresh(CharacterStats s)
         {
             long v = s.GetBase(_stat);
-            _value.text = $"{_label}: {FormatValue(_stat, v)}";
+            long total = s.GetTotal(_stat);
+            _value.text = total == v
+                ? $"{_label}: {FormatValue(_stat, v)}"
+                : $"{_label}: {FormatValue(_stat, v)}   (+{FormatValue(_stat, total - v)} từ hệ)";
             bool capped = v + StatUpgradeRules.Step(_stat) > s.CurrentCaps.Get(_stat);
             _info.text = capped
                 ? "Đã đạt giới hạn, cần Đột phá"

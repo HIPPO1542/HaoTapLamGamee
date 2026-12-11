@@ -15,12 +15,22 @@ namespace MaPhap.Stats
         private readonly StatCaps[] _capsByTier;
 
 
-        // Chỉ số gốc (sau này trang bị cộng thêm ở lớp khác)
-        public long MaxHp { get; private set; }
-        public long MaxKi { get; private set; }
-        public long CongLuc { get; private set; }
-        public long Giap { get; private set; }
-        public long ChiMang { get; private set; }
+        // Chỉ số gốc: cộng bằng Tinh Năng, giá và giới hạn tính theo chỉ số gốc.
+        public long BaseHp { get; private set; }
+        public long BaseKi { get; private set; }
+        public long BaseCongLuc { get; private set; }
+        public long BaseGiap { get; private set; }
+        public long BaseChiMang { get; private set; }
+
+        /// <summary>Chỉ số cộng thêm đang áp dụng (buff hệ nguyên tố).</summary>
+        public StatBonus Bonus { get; private set; }
+
+        // Chỉ số thực = gốc + cộng thêm. Dùng trong chiến đấu và hiển thị.
+        public long MaxHp => Math.Max(1, StatBonus.ApplyPercent(BaseHp, Bonus.HpPercent));
+        public long MaxKi => StatBonus.ApplyPercent(BaseKi, Bonus.KiPercent);
+        public long CongLuc => StatBonus.ApplyPercent(BaseCongLuc, Bonus.CongLucPercent);
+        public long Giap => StatBonus.ApplyPercent(BaseGiap, Bonus.GiapPercent);
+        public long ChiMang => Math.Max(0, BaseChiMang + Bonus.ChiMangFlat);
 
         public long Hp { get; private set; }
         public long Ki { get; private set; }
@@ -44,11 +54,11 @@ namespace MaPhap.Stats
 
         public CharacterStats(in StatSettings s, in UpgradeCostSettings costs, StatCaps[] capsByTier)
         {
-            MaxHp = Math.Max(1, s.BaseHp);
-            MaxKi = Math.Max(0, s.BaseKi);
-            CongLuc = Math.Max(0, s.BaseCongLuc);
-            Giap = Math.Max(0, s.BaseGiap);
-            ChiMang = Math.Max(0, s.BaseChiMang);
+            BaseHp = Math.Max(1, s.BaseHp);
+            BaseKi = Math.Max(0, s.BaseKi);
+            BaseCongLuc = Math.Max(0, s.BaseCongLuc);
+            BaseGiap = Math.Max(0, s.BaseGiap);
+            BaseChiMang = Math.Max(0, s.BaseChiMang);
 
             _costs = costs;
             _capsByTier = capsByTier != null && capsByTier.Length > 0 ? capsByTier : StatCaps.DefaultTiers;
@@ -58,12 +68,39 @@ namespace MaPhap.Stats
 
         public long GetBase(StatType type) => type switch
         {
+            StatType.Hp => BaseHp,
+            StatType.Ki => BaseKi,
+            StatType.CongLuc => BaseCongLuc,
+            StatType.Giap => BaseGiap,
+            _ => BaseChiMang,
+        };
+
+        /// <summary>Chỉ số thực (gốc + cộng thêm).</summary>
+        public long GetTotal(StatType type) => type switch
+        {
             StatType.Hp => MaxHp,
             StatType.Ki => MaxKi,
             StatType.CongLuc => CongLuc,
             StatType.Giap => Giap,
             _ => ChiMang,
         };
+
+        /// <summary>
+        /// Đổi chỉ số cộng thêm. HP/KI tối đa tăng thì HP/KI hiện tại tăng theo phần chênh;
+        /// giảm thì HP/KI hiện tại bị kẹp lại (không chết vì đổi buff).
+        /// </summary>
+        public void SetBonus(in StatBonus bonus)
+        {
+            long oldMaxHp = MaxHp, oldMaxKi = MaxKi;
+            Bonus = bonus;
+            if (!IsDead)
+            {
+                Hp = Math.Max(1, Math.Min(MaxHp, Hp + Math.Max(0, MaxHp - oldMaxHp)));
+                Ki = Math.Max(0, Math.Min(MaxKi, Ki + Math.Max(0, MaxKi - oldMaxKi)));
+            }
+            HpChanged?.Invoke(Hp, MaxHp);
+            KiChanged?.Invoke(Ki, MaxKi);
+        }
 
         public StatCaps CurrentCaps => _capsByTier[Math.Min(CapTier, _capsByTier.Length - 1)];
 
@@ -105,18 +142,20 @@ namespace MaPhap.Stats
             switch (type)
             {
                 case StatType.Hp:
-                    MaxHp += add;
-                    if (!IsDead) Hp += add;
+                    long oldMaxHp = MaxHp;
+                    BaseHp += add;
+                    if (!IsDead) Hp += MaxHp - oldMaxHp;
                     HpChanged?.Invoke(Hp, MaxHp);
                     break;
                 case StatType.Ki:
-                    MaxKi += add;
-                    if (!IsDead) Ki += add;
+                    long oldMaxKi = MaxKi;
+                    BaseKi += add;
+                    if (!IsDead) Ki += MaxKi - oldMaxKi;
                     KiChanged?.Invoke(Ki, MaxKi);
                     break;
-                case StatType.CongLuc: CongLuc += add; break;
-                case StatType.Giap: Giap += add; break;
-                case StatType.ChiMang: ChiMang += add; break;
+                case StatType.CongLuc: BaseCongLuc += add; break;
+                case StatType.Giap: BaseGiap += add; break;
+                case StatType.ChiMang: BaseChiMang += add; break;
             }
             TinhChanged?.Invoke(TinhLuc, TinhNang);
             StatUpgraded?.Invoke(type);
@@ -138,10 +177,12 @@ namespace MaPhap.Stats
         }
 
         /// <summary>Nhận sát thương thô (đã tính chí mạng). Giáp trừ thẳng, tối thiểu 1. Trả về sát thương thực nhận.</summary>
-        public long TakeDamage(long rawDamage)
+        /// <param name="giapIgnorePercent">% Giáp bị bỏ qua (hệ Kim xuyên giáp). 100 = bỏ qua hết Giáp.</param>
+        public long TakeDamage(long rawDamage, int giapIgnorePercent = 0)
         {
             if (IsDead || rawDamage <= 0) return 0;
-            long dmg = Math.Min(Hp, DamageCalculator.ApplyGiap(rawDamage, Giap));
+            long giap = DamageCalculator.PiercedGiap(Giap, giapIgnorePercent);
+            long dmg = Math.Min(Hp, DamageCalculator.ApplyGiap(rawDamage, giap));
             Hp -= dmg;
             HpChanged?.Invoke(Hp, MaxHp);
             if (Hp == 0) Died?.Invoke();

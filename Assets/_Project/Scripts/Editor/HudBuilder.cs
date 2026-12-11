@@ -231,9 +231,9 @@ namespace MaPhap.Editor
                 "2 – 5. Học qua nhiệm vụ và NPC Đạo Sư\n" +
                 "6 – 7. Mở khi Đột phá 2\n" +
                 "8. Lĩnh Vực: mở khi Đột phá 3",
-                17, Ink, TextAnchor.UpperLeft, FontStyle.Normal, false);
+                15, Ink, TextAnchor.UpperLeft, FontStyle.Normal, false);
             Stretch(skillText.rectTransform, 8);
-            skillText.lineSpacing = 1.4f;
+            skillText.lineSpacing = 1.25f;
 
             // ---------- Bảng nhỏ cộng điểm (+1 / +10 / +100) ----------
             Image dim = Img("UpgradePopup", r, sp.White, new Color(0, 0, 0, 0.45f), false);
@@ -268,7 +268,8 @@ namespace MaPhap.Editor
 
             hud.Bind(player, skill1, hpFill, hpText, kiFill, kiText, tinhLuc, slots, menu.gameObject, menuButton, close,
                 tabButtons, pages, tinhHeader, rows, popup);
-            hud.BindElement(element, elementIcon, elementText);
+            hud.BindElement(element, elementIcon, elementText, skillText);
+            skillText.text = HudController.SkillInfo(skill1, element);
             pageBag.gameObject.SetActive(false);
             pageSkill.gameObject.SetActive(false);
             tabButtons[0].interactable = false;

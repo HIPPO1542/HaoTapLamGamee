@@ -68,7 +68,7 @@ namespace MaPhap.Tests
             yield return PressAttack();
             Assert.AreEqual(ki0 - 1, _me.Ki, "Chiêu 1 tốn 1 KI");
             long dmg = hp0 - _dummy.Hp;
-            Assert.That(dmg, Is.InRange(9, 11), "Sát thương = Công Lực 10 × 100% ±10%, cọc Giáp 0");
+            Assert.That(dmg, Is.InRange(10, 13), "Sát thương = Công Lực 10 × 100% × 115% (hệ Hỏa) ±10%, cọc Giáp 0");
         }
 
         [UnityTest]

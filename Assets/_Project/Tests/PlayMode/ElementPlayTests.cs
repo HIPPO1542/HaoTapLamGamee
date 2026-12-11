@@ -76,27 +76,84 @@ namespace MaPhap.Tests
             Assert.AreSame(_element.Current.StrikeSprite, fx.GetComponent<SpriteRenderer>().sprite);
         }
 
-        [UnityTest]
-        public IEnumerator AllElements_SameDamageKiAndCooldown()
+        private IEnumerator StrikeAs(ElementType t)
         {
-            // Cân bằng: cùng một lần tung xúc xắc thì mọi hệ gây đúng cùng sát thương, tốn cùng KI, cùng hồi chiêu.
+            Assert.IsTrue(_element.Set(t));
+            yield return new WaitForSeconds(_skill.Definition.Cooldown + 0.05f);
+            _dummy.RestoreAll();
+            Assert.IsTrue(_skill.TryStrike(), $"Hệ {t} phải đánh được");
+        }
+
+        [UnityTest]
+        public IEnumerator Elements_DifferentDamage_SameKiAndCooldown()
+        {
             _me.GainTinh(10_000_000);
-            Assert.IsTrue(_me.TryUpgrade(StatType.CongLuc, 100), "Tăng Công Lực để thấy rõ chênh lệch nếu có");
-            var damages = new List<long>();
+            Assert.IsTrue(_me.TryUpgrade(StatType.CongLuc, 100)); // Công Lực gốc 110
             foreach (ElementType t in System.Enum.GetValues(typeof(ElementType)))
             {
-                Assert.IsTrue(_element.Set(t));
-                _dummy.RestoreAll();
+                ElementDefinition e = null;
+                foreach (ElementDefinition d in _element.Elements) if (d.Type == t) e = d;
                 _skill.SetRandom(new System.Random(42));
-                long ki = _me.Ki, hp = _dummy.Hp;
-                Assert.IsTrue(_skill.TryStrike(), $"Hệ {t} phải đánh được");
+                Assert.IsTrue(_element.Set(t)); // đổi hệ có thể đổi KI tối đa, nên đo KI sau khi đổi
+                long ki = _me.Ki;
+                yield return StrikeAs(t);
+                long dmg = _dummy.MaxHp - _dummy.Hp;
+                double expected = _me.CongLuc * _skill.Definition.DamagePercent / 100.0 * e.Combat.DamagePercent / 100.0;
+                if (dmg > expected * 1.11 + 1) dmg /= 2; // chí mạng (Kim +3%) gấp đôi
+                Assert.That(dmg, Is.InRange((long)(expected * 0.89), (long)(expected * 1.11) + 1), $"Hệ {t}: {e.Combat.DamagePercent}% sát thương");
                 Assert.AreEqual(ki - _skill.Definition.KiCost, _me.Ki, $"Hệ {t} tốn KI như nhau");
-                Assert.AreEqual(_skill.Definition.Cooldown, _skill.CooldownRemaining, 0.02f, $"Hệ {t} hồi chiêu như nhau");
-                damages.Add(hp - _dummy.Hp);
-                yield return new WaitForSeconds(_skill.Definition.Cooldown + 0.05f);
+                Assert.AreEqual(_skill.Definition.Cooldown, _skill.CooldownRemaining, 0.02f);
             }
-            Assert.Greater(damages[0], 0);
-            for (int i = 1; i < damages.Count; i++) Assert.AreEqual(damages[0], damages[i], "Mọi hệ cùng sát thương");
         }
+
+        [UnityTest]
+        public IEnumerator Hoa_BurnsTargetOverTime()
+        {
+            yield return StrikeAs(ElementType.Hoa);
+            long afterHit = _dummy.Hp;
+            Assert.IsTrue(_dummy_status().State.Burning, "Hỏa đốt mục tiêu");
+            yield return new WaitForSeconds(2.2f);
+            Assert.Less(_dummy.Hp, afterHit, "Đốt gây thêm sát thương sau 2 giây");
+            Assert.IsFalse(_dummy_status().State.Burning);
+        }
+
+        [UnityTest]
+        public IEnumerator Thuy_Slows_Tho_Weakens_Moc_Heals()
+        {
+            yield return StrikeAs(ElementType.Thuy);
+            Assert.AreEqual(0.7f, _dummy_status().MoveSpeedMultiplier, 1e-4f, "Thủy làm chậm 30%");
+
+            yield return StrikeAs(ElementType.Tho);
+            Assert.AreEqual(0.85f, _dummy_status().OutgoingDamageMultiplier, 1e-4f, "Thổ làm yếu 15%");
+
+            Assert.IsTrue(_element.Set(ElementType.Moc));
+            _me.TakeDamage(100);
+            long hp = _me.Hp;
+            yield return StrikeAs(ElementType.Moc);
+            Assert.Greater(_me.Hp, hp, "Mộc hồi HP khi đánh trúng");
+        }
+
+        [UnityTest]
+        public IEnumerator Elements_BuffDifferentStats()
+        {
+            Assert.AreEqual(110, _me.MaxKi, "Hỏa +10% KI");
+            Assert.AreEqual(200, _me.MaxHp);
+            _element.Set(ElementType.Moc);
+            Assert.AreEqual(260, _me.MaxHp, "Mộc +30% HP");
+            Assert.AreEqual(100, _me.MaxKi);
+            _element.Set(ElementType.Thuy);
+            Assert.AreEqual(220, _me.MaxHp, "Thủy +10% HP");
+            Assert.AreEqual(130, _me.MaxKi, "Thủy +30% KI");
+            _element.Set(ElementType.Kim);
+            Assert.AreEqual(11, _me.CongLuc, "Kim +5% Công Lực (10 → 10,5 làm tròn 11)");
+            Assert.AreEqual(3, _me.ChiMang, "Kim +3% Chí Mạng");
+            Assert.AreEqual(10, _me.GetBase(StatType.CongLuc), "Chỉ số gốc không đổi");
+            _element.Set(ElementType.Tho);
+            Assert.AreEqual(230, _me.MaxHp, "Thổ +15% HP");
+            Assert.LessOrEqual(_me.Hp, _me.MaxHp);
+            yield break;
+        }
+
+        private StatusEffects _dummy_status() => GameObject.Find("CocTap").GetComponent<StatusEffects>();
     }
 }

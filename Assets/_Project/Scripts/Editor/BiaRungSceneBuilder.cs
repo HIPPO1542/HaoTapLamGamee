@@ -174,6 +174,7 @@ namespace MaPhap.Editor
             statsSo.FindProperty("_config").objectReferenceValue = stats;
             statsSo.ApplyModifiedPropertiesWithoutUndo();
             player.AddComponent<Damageable>().Setup(statsComp, visual);
+            player.AddComponent<StatusEffects>();
             var strike = player.AddComponent<MeleeStrikeSkill>();
             var strikeSo = new SerializedObject(strike);
             strikeSo.FindProperty("_skill").objectReferenceValue = skill1;
@@ -184,7 +185,7 @@ namespace MaPhap.Editor
             strikeSo.FindProperty("_kickSprite").objectReferenceValue = m1Kick;
             strikeSo.FindProperty("_energySprite").objectReferenceValue = energy;
             var playerElement = player.AddComponent<PlayerElement>();
-            playerElement.Setup(elements, (int)ElementType.Hoa);
+            playerElement.Setup(elements, (int)ElementType.Hoa, statsComp);
             strikeSo.FindProperty("_element").objectReferenceValue = playerElement;
             strikeSo.ApplyModifiedPropertiesWithoutUndo();
 
@@ -200,6 +201,7 @@ namespace MaPhap.Editor
             dsComp.FindProperty("_config").objectReferenceValue = dummyStats;
             dsComp.ApplyModifiedPropertiesWithoutUndo();
             dummy.AddComponent<Damageable>().Setup(dummyStatsComp, dummyVisual);
+            dummy.AddComponent<StatusEffects>();
             dummy.AddComponent<TrainingDummy>();
 
             // HUD + Menu (uGUI, bố cục kiểu MMORPG chibi)
@@ -326,6 +328,12 @@ namespace MaPhap.Editor
                     def = ScriptableObject.CreateInstance<ElementDefinition>();
                     def.Setup(t, PlaceholderElementArt.DisplayName(t), PlaceholderElementArt.EnergyColor(t), fx, icon);
                     AssetDatabase.CreateAsset(def, path);
+                }
+                if (def.Combat.Effect == ElementEffectKind.None)
+                {
+                    // Asset cũ chưa có số liệu chiến đấu: gán bảng cân bằng ban đầu.
+                    def.SetupCombat(ElementPresets.Combat(t), ElementPresets.Bonus(t));
+                    EditorUtility.SetDirty(def);
                 }
                 list.Add(def);
             }
