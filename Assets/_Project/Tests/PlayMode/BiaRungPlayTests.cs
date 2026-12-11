@@ -1,4 +1,4 @@
-using System.Collections;
+﻿using System.Collections;
 using MaPhap.Input;
 using MaPhap.Player;
 using MaPhap.Stats;
@@ -137,7 +137,7 @@ namespace MaPhap.Tests
 
             Assert.IsTrue(s.TrySpendKi(20));
             long afterSpend = s.Ki;
-            yield return new WaitForSeconds(s.KiRegenDelay + 1.5f);
+            yield return new WaitForSeconds(s.RegenDelay + 1.5f);
             Assert.Greater(s.Ki, afterSpend, "KI phải tự hồi");
         }
 

@@ -13,9 +13,34 @@ MonoBehaviour:
   m_Name: M1_Stats
   m_EditorClassIdentifier: MaPhap.Runtime::MaPhap.Stats.CharacterStatsConfig
   _settings:
-    MaxHp: 100
-    MaxKi: 50
-    CongLuc: 10
-    Giap: 2
-    KiRegenPerSecond: 5
-    KiRegenDelay: 0.5
+    BaseHp: 200
+    BaseKi: 100
+    BaseCongLuc: 10
+    BaseGiap: 0
+    BaseChiMang: 0
+    RegenDelay: 3
+    HpRegenPercentPerSecond: 1
+    KiRegenPercentPerSecond: 2
+  _upgradeCosts:
+    HpKiCostOffset: 1000
+    CongLucCostMultiplier: 100
+    GiapCostBase: 500000
+    GiapCostPerPoint: 100000
+    ChiMangCostBase: 50000000
+    ChiMangCostGrowth: 5
+  _capsByTier:
+  - MaxHp: 20000
+    MaxKi: 20000
+    MaxCongLuc: 1000
+    MaxGiap: 100
+    MaxChiMang: 5
+  - MaxHp: 200000
+    MaxKi: 200000
+    MaxCongLuc: 10000
+    MaxGiap: 500
+    MaxChiMang: 8
+  - MaxHp: 1000000
+    MaxKi: 1000000
+    MaxCongLuc: 50000
+    MaxGiap: 1500
+    MaxChiMang: 10
