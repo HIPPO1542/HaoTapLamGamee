@@ -67,7 +67,7 @@ namespace MaPhap.UI
         private void Awake()
         {
             _menuAction = new InputAction("Menu", InputActionType.Button);
-            _menuAction.AddBinding("<Keyboard>/m");
+            _menuAction.AddBinding("<Keyboard>/k"); // phím K theo tổng quan v3
             _menuAction.AddBinding("<Keyboard>/escape");
             _menuAction.AddBinding("<Gamepad>/start");
         }
