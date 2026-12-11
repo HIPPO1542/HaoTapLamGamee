@@ -4,6 +4,7 @@ using System.Linq;
 using MaPhap.Input;
 using MaPhap.Placeholder;
 using MaPhap.Player;
+using MaPhap.Stats;
 using MaPhap.World;
 using UnityEditor;
 using UnityEditor.SceneManagement;
@@ -24,6 +25,7 @@ namespace MaPhap.Editor
         private const string ArtDir = "Assets/_Project/Art/Placeholder/BiaRung";
         private const string DataDir = "Assets/_Project/Data";
         private const string MovementConfigPath = DataDir + "/M1_Movement.asset";
+        private const string StatsConfigPath = DataDir + "/M1_Stats.asset";
         private const string PhysicsMaterialPath = DataDir + "/NoFriction.physicsMaterial2D";
 
         // Biên map (unit thế giới). 1 unit = 32px.
@@ -60,6 +62,7 @@ namespace MaPhap.Editor
             Sprite m1 = EnsurePlaceholder("M1_Idle", PlaceholderArt.CharacterM1(), false);
 
             var movement = LoadOrCreate<PlayerMovementConfig>(MovementConfigPath);
+            var stats = LoadOrCreate<CharacterStatsConfig>(StatsConfigPath);
             PhysicsMaterial2D noFriction = AssetDatabase.LoadAssetAtPath<PhysicsMaterial2D>(PhysicsMaterialPath);
             if (noFriction == null)
             {
@@ -133,6 +136,10 @@ namespace MaPhap.Editor
             so.FindProperty("_inputReader").objectReferenceValue = inputReader;
             so.FindProperty("_visual").objectReferenceValue = visual;
             so.ApplyModifiedPropertiesWithoutUndo();
+            var statsComp = player.AddComponent<CharacterStatsComponent>();
+            var statsSo = new SerializedObject(statsComp);
+            statsSo.FindProperty("_config").objectReferenceValue = stats;
+            statsSo.ApplyModifiedPropertiesWithoutUndo();
 
             var follow = camGo.AddComponent<CameraFollow2D>();
             follow.Setup(player.transform, new Vector2(MapMinX, MapMaxX), new Vector2(CameraMinY, CameraMaxY));

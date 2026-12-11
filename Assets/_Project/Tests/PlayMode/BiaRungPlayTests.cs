@@ -1,6 +1,7 @@
 using System.Collections;
 using MaPhap.Input;
 using MaPhap.Player;
+using MaPhap.Stats;
 using MaPhap.World;
 using NUnit.Framework;
 using UnityEngine;
@@ -16,10 +17,8 @@ namespace MaPhap.Tests
         {
             public Vector2 MoveValue;
             public bool Jump;
-            public bool Fly;
             public Vector2 Move => MoveValue;
             public bool ConsumeJump() { bool v = Jump; Jump = false; return v; }
-            public bool ConsumeFlyToggle() { bool v = Fly; Fly = false; return v; }
         }
 
         private PlayerMotor2D _motor;
@@ -78,10 +77,9 @@ namespace MaPhap.Tests
         }
 
         [UnityTest]
-        public IEnumerator M1_FliesUpHoversAndFallsWhenStopFlying()
+        public IEnumerator M1_PressUpFlies_Hovers_PressDownLands()
         {
-            _input.Fly = true;
-            _input.MoveValue = Vector2.up;
+            _input.MoveValue = Vector2.up; // W: bật bay và bay lên luôn
             yield return new WaitForSeconds(1f);
             Assert.IsTrue(_motor.IsFlying);
             float yHigh = _motor.transform.position.y;
@@ -93,10 +91,14 @@ namespace MaPhap.Tests
             yield return new WaitForSeconds(0.5f);
             Assert.AreEqual(yHover, _motor.transform.position.y, 0.05f, "Khi bay không bấm gì thì đứng yên trên không");
 
-            _input.Fly = true; // tắt bay
+            _input.MoveValue = Vector2.down; // S: hạ xuống, chạm đất thì đáp
             yield return new WaitForSeconds(2f);
-            Assert.IsFalse(_motor.IsFlying);
-            Assert.IsTrue(_motor.IsGrounded, "Tắt bay thì rơi xuống đất");
+            Assert.IsFalse(_motor.IsFlying, "Chạm đất khi bấm xuống thì hết bay");
+            Assert.IsTrue(_motor.IsGrounded);
+
+            _input.MoveValue = Vector2.zero;
+            yield return new WaitForSeconds(0.5f);
+            Assert.IsFalse(_motor.IsFlying, "Thả phím trên đất thì vẫn đứng đất");
         }
 
         [UnityTest]
@@ -120,6 +122,23 @@ namespace MaPhap.Tests
             Assert.AreEqual(groundPos, ground.position, "Mặt đất phải giữ tọa độ thế giới");
             float hillsMoved = hills.position.x - hills0.x;
             Assert.AreEqual(camMoved * 0.6f, hillsMoved, 0.05f, "Đồi L3 di chuyển theo hệ số 0.6");
+        }
+
+        [UnityTest]
+        public IEnumerator M1_HasStats_AndKiRegenerates()
+        {
+            var comp = _motor.GetComponent<CharacterStatsComponent>();
+            Assert.IsNotNull(comp, "M1 phải có CharacterStatsComponent");
+            CharacterStats s = comp.Stats;
+            Assert.Greater(s.MaxHp, 0);
+            Assert.Greater(s.MaxKi, 0);
+            Assert.AreEqual(s.MaxHp, s.Hp);
+            Assert.AreEqual(s.MaxKi, s.Ki);
+
+            Assert.IsTrue(s.TrySpendKi(20));
+            long afterSpend = s.Ki;
+            yield return new WaitForSeconds(s.KiRegenDelay + 1.5f);
+            Assert.Greater(s.Ki, afterSpend, "KI phải tự hồi");
         }
 
         [UnityTest]

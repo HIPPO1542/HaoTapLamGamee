@@ -50,7 +50,6 @@ namespace MaPhap.Player
         {
             if (_input == null) return;
             if (_input.ConsumeJump()) _jumpQueued = true;
-            if (_input.ConsumeFlyToggle()) SetFlying(!IsFlying);
 
             float x = _input.Move.x;
             if (x > 0.01f) FacingRight = true;
@@ -63,6 +62,8 @@ namespace MaPhap.Player
             IsGrounded = _body.Cast(Vector2.down, _groundFilter, _hits, _groundCheckDistance) > 0;
 
             Vector2 move = _input != null ? _input.Move : Vector2.zero;
+            bool nextFlying = PlayerMovementLogic.NextFlying(IsFlying, IsGrounded, move);
+            if (nextFlying != IsFlying) SetFlying(nextFlying);
             _body.linearVelocity = PlayerMovementLogic.Step(_body.linearVelocity, move, IsGrounded, IsFlying,
                 _jumpQueued, Settings, Time.fixedDeltaTime);
             _jumpQueued = false;

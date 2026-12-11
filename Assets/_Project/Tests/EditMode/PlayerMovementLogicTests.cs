@@ -62,6 +62,23 @@ namespace MaPhap.Tests
         }
 
         [Test]
+        public void PressUp_StartsFlying_FromGroundOrAir()
+        {
+            Assert.IsTrue(PlayerMovementLogic.NextFlying(false, true, Vector2.up));
+            Assert.IsTrue(PlayerMovementLogic.NextFlying(false, false, Vector2.up));
+            Assert.IsFalse(PlayerMovementLogic.NextFlying(false, true, Vector2.right));
+            Assert.IsFalse(PlayerMovementLogic.NextFlying(false, true, Vector2.down));
+        }
+
+        [Test]
+        public void PressDown_OnGroundWhileFlying_Lands()
+        {
+            Assert.IsFalse(PlayerMovementLogic.NextFlying(true, true, Vector2.down));
+            Assert.IsTrue(PlayerMovementLogic.NextFlying(true, false, Vector2.down), "Đang trên không thì vẫn bay");
+            Assert.IsTrue(PlayerMovementLogic.NextFlying(true, true, Vector2.zero), "Chạm đất mà không bấm xuống thì vẫn bay");
+        }
+
+        [Test]
         public void Fly_JumpDoesNothing()
         {
             Vector2 v = PlayerMovementLogic.Step(Vector2.zero, Vector2.zero, true, true, true, S, Dt);
