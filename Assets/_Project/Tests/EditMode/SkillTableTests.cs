@@ -61,6 +61,33 @@ namespace MaPhap.Tests
             Assert.IsNotNull(Element(t).Skill5Icon);
         }
 
+        private static VariantDefinition Variant(VariantType t) =>
+            AssetDatabase.LoadAssetAtPath<VariantDefinition>($"Assets/_Project/Data/Variants/Variant_{t}.asset");
+
+        [TestCase("Skill6_DiBien", 6, 16, 22, 14f)]
+        [TestCase("Skill7_KhongChe", 7, 20, 28, 19f)]
+        public void Slots6And7_CostPercentOfMaxKi(string file, int slot, int kiLevel1, int kiLevel7, float cooldown)
+        {
+            SkillDefinition def = Skill(file);
+            Assert.AreEqual(slot, def.Slot);
+            Assert.AreEqual(kiLevel1 * 100, def.GetKiCost(1, 10_000));
+            Assert.AreEqual(kiLevel7 * 100, def.GetKiCost(7, 10_000), 50);
+            Assert.AreEqual(cooldown, def.GetCooldown(1));
+        }
+
+        [TestCase(VariantType.Loi, "Thiên Lôi Giáng Thế", "Lôi Ngục Tê Liệt", 120)]
+        [TestCase(VariantType.Phong, "Cuồng Phong Trảm", "Bão Tố Đẩy Lùi", 100)]
+        [TestCase(VariantType.AmAnh, "Ám Hồn Thực Tâm", "Xiềng Xích Bóng Tối", 100)]
+        [TestCase(VariantType.TrieuHoan, "Triệu Hồi Linh Thú", "Lồng Giam Hư Không", 100)]
+        public void Variants_HaveNamesAndArt(VariantType t, string attack, string control, int kiPercent)
+        {
+            VariantDefinition v = Variant(t);
+            Assert.AreEqual(attack, v.Attack.Name);
+            Assert.AreEqual(control, v.Control.Name);
+            Assert.AreEqual(kiPercent, v.KiCostPercent);
+            Assert.IsTrue(v.AttackIcon != null && v.ControlIcon != null && v.AttackFx != null && v.ControlFx != null);
+        }
+
         [TestCase(ElementType.Kim, "Ảnh Kim Độn", 160f, 120f)]
         [TestCase(ElementType.Moc, "Lướt Dây Leo", 192f, 0f)]
         [TestCase(ElementType.Thuy, "Thủy Lưu Bộ", 144f, 0f)]

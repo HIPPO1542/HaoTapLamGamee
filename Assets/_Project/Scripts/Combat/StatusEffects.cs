@@ -23,6 +23,7 @@ namespace MaPhap.Combat
         /// <summary>Siêu Quái: không bị đóng băng hay choáng.</summary>
         public bool ImmuneHardControl { get; set; }
         public bool CanAct => _state.CanAct(Time.time);
+        public bool CanMove => _state.CanMove(Time.time);
         public bool CanFly => _state.CanFly(Time.time);
         public float MoveSpeedMultiplier => _state.MoveSpeedMultiplier(Time.time);
         public float AttackSpeedMultiplier => _state.AttackSpeedMultiplier(Time.time);
@@ -55,6 +56,11 @@ namespace MaPhap.Combat
         }
         public bool ApplyStun(float duration, float noFlyDuration) =>
             !ImmuneHardControl && _state.ApplyStun(duration, noFlyDuration, Time.time);
+
+        public bool ApplyParalyze(float duration, int attackSlowPercent, float attackSlowDuration) =>
+            !ImmuneHardControl && _state.ApplyParalyze(duration, attackSlowPercent, attackSlowDuration, Time.time);
+        public bool ApplyRoot(float duration) => !ImmuneHardControl && _state.ApplyRoot(duration, Time.time);
+        public void ApplyWither(int healReducePercent, float duration) => _state.ApplyWither(healReducePercent, duration, Time.time);
 
         private void Update()
         {

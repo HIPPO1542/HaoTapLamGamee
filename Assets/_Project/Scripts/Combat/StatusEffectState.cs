@@ -28,7 +28,9 @@ namespace MaPhap.Combat
         /// <summary>Chống khóa chết: sau khi bị đóng băng/choáng, cùng hiệu ứng đó không dính lại trong 6 giây (tính từ lúc dính).</summary>
         public const float HardControlImmunity = 6f;
 
-        private float _freezeImmuneUntil, _stunImmuneUntil;
+        private float _freezeImmuneUntil, _stunImmuneUntil, _paralyzeImmuneUntil, _rootImmuneUntil;
+        // Vừa bị khống chế kiểu khác trong 6 giây thì lần này chỉ còn nửa thời gian.
+        private float _chainUntil;
 
         // Chảy máu
         private float _bleedUntil, _bleedNextTick;
@@ -47,6 +49,9 @@ namespace MaPhap.Combat
         private long _burnBossCap;
         // Choáng → mất bay
         private float _stunnedUntil, _noFlyUntil;
+        // Dị Biến: tê liệt → chậm tốc đánh, trói chân, ăn mòn (giảm hồi phục)
+        private float _paralyzedUntil, _attackSlowUntil, _rootedUntil, _witherUntil;
+        private int _attackSlowPercent, _witherHealPercent;
 
         public void ApplyBleed(float duration, int critTakenPercent, long tickDamage, float now)
         {
@@ -79,9 +84,12 @@ namespace MaPhap.Combat
         {
             if (IsStunned(now)) _stunnedUntil = _noFlyUntil = now;
             else if (IsFrozen(now)) _frozenUntil = _slowUntil = now;
+            else if (IsParalyzed(now)) _paralyzedUntil = _attackSlowUntil = now;
+            else if (IsRooted(now)) _rootedUntil = now;
             else if (IsBurning(now)) ClearBurn();
             else if (IsBleeding(now)) _bleedUntil = _bleedNextTick = 0f;
             else if (IsPoisoned(now)) _poisonUntil = 0f;
+            else if (IsWithered(now)) _witherUntil = now;
             else if (IsSlowed(now)) ClearSlow();
             else return false;
             return true;
@@ -97,8 +105,7 @@ namespace MaPhap.Combat
         /// <summary>Tê cứng <paramref name="duration"/> giây, sau đó chậm <paramref name="slowPercent"/>% trong <paramref name="slowDuration"/> giây.</summary>
         public bool ApplyFreeze(float duration, int slowPercent, float slowDuration, float now)
         {
-            if (duration <= 0f || now < _freezeImmuneUntil) return false;
-            _freezeImmuneUntil = now + HardControlImmunity;
+            if (!TryControl(ref _freezeImmuneUntil, ref duration, now)) return false;
             _frozenUntil = now + duration;
             _slowUntil = _frozenUntil + Math.Max(0f, slowDuration);
             _slowPercent = Clamp(slowPercent);
@@ -118,13 +125,48 @@ namespace MaPhap.Combat
         /// <summary>Choáng <paramref name="duration"/> giây, sau đó không bay được trong <paramref name="noFlyDuration"/> giây.</summary>
         public bool ApplyStun(float duration, float noFlyDuration, float now)
         {
-            if (duration <= 0f || now < _stunImmuneUntil) return false;
-            _stunImmuneUntil = now + HardControlImmunity;
+            if (!TryControl(ref _stunImmuneUntil, ref duration, now)) return false;
             _stunnedUntil = now + duration;
             _noFlyUntil = _stunnedUntil + Math.Max(0f, noFlyDuration);
             return true;
         }
 
+        /// <summary>Tê liệt: không làm gì được, sau đó chậm tốc đánh một lúc.</summary>
+        public bool ApplyParalyze(float duration, int attackSlowPercent, float attackSlowDuration, float now)
+        {
+            if (!TryControl(ref _paralyzeImmuneUntil, ref duration, now)) return false;
+            _paralyzedUntil = now + duration;
+            _attackSlowPercent = Clamp(attackSlowPercent);
+            _attackSlowUntil = _paralyzedUntil + Math.Max(0f, attackSlowDuration);
+            return true;
+        }
+
+        /// <summary>Trói chân: không đi lại, vẫn đánh và dùng chiêu được.</summary>
+        public bool ApplyRoot(float duration, float now)
+        {
+            if (!TryControl(ref _rootImmuneUntil, ref duration, now)) return false;
+            _rootedUntil = now + duration;
+            return true;
+        }
+
+        /// <summary>Ăn mòn: giảm hồi phục. Sát thương theo giây do chiêu gây.</summary>
+        public void ApplyWither(int healReducePercent, float duration, float now)
+        {
+            _witherHealPercent = Clamp(healReducePercent);
+            _witherUntil = now + duration;
+        }
+
+        private bool TryControl(ref float immuneUntil, ref float duration, float now)
+        {
+            if (duration <= 0f || now < immuneUntil) return false;
+            if (now < _chainUntil) duration *= 0.5f;
+            immuneUntil = _chainUntil = now + HardControlImmunity;
+            return true;
+        }
+
+        public bool IsParalyzed(float now) => now < _paralyzedUntil;
+        public bool IsRooted(float now) => now < _rootedUntil;
+        public bool IsWithered(float now) => now < _witherUntil;
         public bool IsBleeding(float now) => now < _bleedUntil;
         public bool IsPoisoned(float now) => now < _poisonUntil;
         public bool IsFrozen(float now) => now < _frozenUntil;
@@ -132,15 +174,19 @@ namespace MaPhap.Combat
         public bool IsBurning(float now) => now < _burnUntil;
         public bool IsStunned(float now) => now < _stunnedUntil;
 
-        /// <summary>Đi lại, đánh, dùng kỹ năng được không (không bị đóng băng hay choáng).</summary>
-        public bool CanAct(float now) => !IsFrozen(now) && !IsStunned(now);
+        /// <summary>Đi lại, đánh, dùng kỹ năng được không (không bị đóng băng, choáng hay tê liệt).</summary>
+        public bool CanAct(float now) => !IsFrozen(now) && !IsStunned(now) && !IsParalyzed(now);
+        /// <summary>Đi lại, nhảy, lướt được không (còn bị trói chân thì không).</summary>
+        public bool CanMove(float now) => CanAct(now) && !IsRooted(now);
         public bool CanFly(float now) => CanAct(now) && now >= _noFlyUntil;
 
-        public float MoveSpeedMultiplier(float now) => !CanAct(now) ? 0f : IsSlowed(now) ? 1f - _slowPercent / 100f : 1f;
-        public float AttackSpeedMultiplier(float now) => IsSlowed(now) ? 1f - _slowPercent / 100f : 1f;
+        public float MoveSpeedMultiplier(float now) => !CanMove(now) ? 0f : IsSlowed(now) ? 1f - _slowPercent / 100f : 1f;
+        public float AttackSpeedMultiplier(float now) =>
+            Math.Min(IsSlowed(now) ? 1f - _slowPercent / 100f : 1f, now < _attackSlowUntil ? 1f - _attackSlowPercent / 100f : 1f);
         public float CritTakenMultiplier(float now) => IsBleeding(now) ? 1f + _bleedCritTakenPercent / 100f : 1f;
         public int GiapReducePercent(float now) => IsPoisoned(now) ? _poisonGiapPercent : 0;
-        public int HealReducePercent(float now) => IsPoisoned(now) ? _poisonHealPercent : 0;
+        public int HealReducePercent(float now) =>
+            Math.Max(IsPoisoned(now) ? _poisonHealPercent : 0, IsWithered(now) ? _witherHealPercent : 0);
 
         /// <summary>Gọi mỗi khung hình: trả về sát thương chảy máu / thiêu đốt tới nhịp.</summary>
         public DotDamage Tick(float now, long targetMaxHp, bool targetIsBoss)
@@ -174,10 +220,13 @@ namespace MaPhap.Combat
             void Add(bool on, string name) { if (on) s += s.Length > 0 ? ", " + name : name; }
             Add(IsStunned(now), "Choáng");
             Add(IsFrozen(now), "Đóng băng");
+            Add(IsParalyzed(now), "Tê liệt");
+            Add(IsRooted(now), "Bị trói");
             Add(IsSlowed(now), "Bị chậm");
             Add(IsBleeding(now), "Chảy máu");
             Add(IsPoisoned(now), "Trúng độc");
             Add(IsBurning(now), "Thiêu đốt");
+            Add(IsWithered(now), "Ăn mòn");
             return s;
         }
 
@@ -185,6 +234,8 @@ namespace MaPhap.Combat
         {
             _bleedUntil = _poisonUntil = _frozenUntil = _slowUntil = _burnUntil = _stunnedUntil = _noFlyUntil = 0f;
             _freezeImmuneUntil = _stunImmuneUntil = _slowBlockedUntil = 0f;
+            _paralyzeImmuneUntil = _rootImmuneUntil = _chainUntil = 0f;
+            _paralyzedUntil = _attackSlowUntil = _rootedUntil = _witherUntil = 0f;
             _bleedNextTick = _burnNextTick = 0f;
         }
 

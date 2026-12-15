@@ -66,3 +66,12 @@ Số theo bảng duyệt. Claude chọn phần bảng chưa ghi:
 - Dội sát thương bỏ qua Giáp và không dội qua lại.
 - Kết Giới Mộc Linh nằm tại chỗ. Xóa hiệu ứng xấu theo thứ tự: khống chế, thiêu đốt, chảy máu, trúng độc, chậm.
 - Hỏa trả máu không tự giết mình.
+
+## Ô 6–7 Dị Biến (đã làm, `VariantAttackSkill`, `VariantControlSkill`, asset Data/Variants)
+Bản thử mở sẵn, phím R đổi Lôi → Phong → Ám Ảnh → Triệu Hoán. Số theo bảng duyệt. Claude chọn phần bảng chưa ghi:
+- Chiêu Dị Biến không thuộc ngũ hành: không có khắc hệ, không gieo hiệu ứng hệ.
+- Chiêu cần mục tiêu (Lôi ô 6–7, Ám Ảnh ô 6–7) mà phía trước không có ai thì không ra chiêu và không mất KI. Lồng Giam cần linh thú đang còn.
+- Lốc của Phong hút và gây sát thương trong bán kính 64px.
+- Linh thú tự đánh con chủ đang chọn, không có thì con gần chủ nhất (trong 224px); quái chưa đánh thẳng linh thú, nó chỉ mất máu phần chịu thay chủ.
+- Tê liệt, trói: cùng loại không dính lại trong 6 giây; bị khống chế kiểu khác nối tiếp trong 6 giây thì chỉ còn nửa thời gian. Siêu Quái miễn tê liệt, trói, giam (vẫn bị ngắt đòn và bị đẩy); Boss không bị đẩy.
+- Chờ PvP: Lôi yếu đi lên người có khiên Thổ, Ám Ảnh che tầm nhìn.

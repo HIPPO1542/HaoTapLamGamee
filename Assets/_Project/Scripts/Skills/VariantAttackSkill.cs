@@ -1,0 +1,144 @@
+using System.Collections;
+using System.Collections.Generic;
+using MaPhap.Combat;
+using MaPhap.Elements;
+using MaPhap.Stats;
+using UnityEngine;
+
+namespace MaPhap.Skills
+{
+    /// <summary>
+    /// Ô 6: chiêu tấn công Dị Biến (số liệu ở <see cref="VariantAttack"/>).
+    /// Không thuộc ngũ hành nên không có khắc hệ và không gieo hiệu ứng hệ.
+    /// </summary>
+    public class VariantAttackSkill : ActiveSkill
+    {
+        private const float BounceDelay = 0.1f;
+
+        [SerializeField] private Sprite _castSprite;
+        [SerializeField] private PlayerVariant _variant;
+
+        private VariantDefinition Current => _variant != null ? _variant.Current : null;
+
+        /// <summary>Linh thú đang có (null nếu không).</summary>
+        public SpiritPet Pet { get; private set; }
+
+        public override Sprite Icon => Current != null ? Current.AttackIcon : null;
+        public override string Title => Current != null ? $"[{Current.DisplayName}] {Current.Attack.Name}" : "";
+        public override string Describe() => Current != null ? Current.DescribeAttack() : "";
+
+        protected override int KiCostPercent => Current != null ? Current.KiCostPercent : 100;
+
+        public override bool TryCast()
+        {
+            VariantDefinition v = Current;
+            if (v == null) return false;
+            VariantAttack a = v.Attack;
+            float dir = _motor.FacingRight ? 1f : -1f, range = a.RangePixels / 32f * RangeMultiplier;
+            Vector2 me = transform.position;
+            Damageable target = null;
+            if (v.Type == VariantType.Loi || v.Type == VariantType.AmAnh)
+            {
+                if (!IsReady) return false;
+                target = FindAim(me, dir, range);
+                if (target == null)
+                {
+                    Notice("Không có mục tiêu"); // chiêu tốn nhiều KI nên không cho đánh hụt vào chỗ trống
+                    return false;
+                }
+            }
+            if (!TryBegin(out float cooldown)) return false;
+            ShowPose(_castSprite);
+            switch (v.Type)
+            {
+                case VariantType.Loi:
+                    StartCoroutine(Lightning(v, _level, target));
+                    break;
+                case VariantType.Phong:
+                    Tornado(v, _level, me, dir, range);
+                    break;
+                case VariantType.AmAnh:
+                    SpawnLine(v.AttackFx, me, target.transform.position, 0.35f);
+                    StartCoroutine(Corrode(v, _level, target));
+                    break;
+                case VariantType.TrieuHoan:
+                    Summon(v, _level, cooldown);
+                    break;
+            }
+            return true;
+        }
+
+        private IEnumerator Lightning(VariantDefinition v, int level, Damageable target)
+        {
+            VariantAttack a = v.Attack;
+            var struck = new HashSet<Damageable>();
+            Vector2 from = (Vector2)target.transform.position + new Vector2(0f, 6f); // tia đầu giáng từ trên trời
+            float percent = a.HitPercent;
+            for (int i = 0; i <= a.Bounces && target != null; i++)
+            {
+                Vector2 at = target.transform.position;
+                SpawnLine(v.AttackFx, from, at, 0.25f);
+                struck.Add(target);
+                HitTarget(null, level, target, percent, false, i == 0);
+                percent *= 1f - a.BounceFalloffPercent / 100f;
+                from = at;
+                yield return new WaitForSeconds(BounceDelay);
+                target = SkillTargets.Nearest(at, a.BouncePixels / 32f, struck);
+            }
+        }
+
+        private void Tornado(VariantDefinition v, int level, Vector2 me, float dir, float range)
+        {
+            VariantAttack a = v.Attack;
+            SkillZone.Circle(this, "Skill6_Tornado", me + new Vector2(dir * 0.6f, 0f), a.PullPixels / 32f, a.Duration, a.Interval, z =>
+            {
+                foreach (Damageable d in z.Find(false))
+                {
+                    HitTarget(null, level, d, a.TickPercent, false, false);
+                    // Hút về tâm bão, tâm đang chạy nên kéo tới chỗ tâm ở nhịp sau.
+                    float dx = z.Center.x + z.Velocity.x * a.Interval - d.transform.position.x;
+                    d.GetComponent<ICrowdControl>()?.Push(dx, a.Interval);
+                }
+            }).WithVisual(v.AttackFx, Color.white, 12).Velocity = new Vector2(dir * range / a.Duration, 0f);
+        }
+
+        private IEnumerator Corrode(VariantDefinition v, int level, Damageable target)
+        {
+            VariantAttack a = v.Attack;
+            HitTarget(null, level, target, a.HitPercent, false, true);
+            var status = target.GetComponent<StatusEffects>();
+            if (status != null) status.ApplyWither(a.HealReducePercent, a.Duration);
+            int ticks = Mathf.RoundToInt(a.Duration / a.Interval);
+            for (int i = 0; i < ticks; i++)
+            {
+                yield return new WaitForSeconds(a.Interval);
+                if (target == null || target.Stats.IsDead) yield break;
+                if (status != null && !status.State.IsWithered(Time.time - 0.3f)) yield break; // đã được xóa hiệu ứng
+                HitTarget(null, level, target, a.TickPercent, false, false);
+            }
+        }
+
+        private void Summon(VariantDefinition v, int level, float cooldown)
+        {
+            VariantAttack a = v.Attack;
+            CharacterStats me = _stats.Stats;
+            long hp = System.Math.Max(1, me.MaxHp * a.PetHpPercent / 100);
+            // Hồi chiêu chỉ đếm sau khi linh thú biến mất.
+            _cooldown.Trigger(Time.time, a.Duration + cooldown);
+            Pet = SpiritPet.Spawn(GetComponent<Damageable>(), _focus, v.AttackFx, hp, a.Duration, a.Interval,
+                target => HitTarget(null, level, target, a.TickPercent, false, false),
+                () =>
+                {
+                    Pet = null;
+                    _cooldown.Trigger(Time.time, cooldown);
+                    if (_buffs != null) _buffs.Remove(a.Name);
+                });
+            if (_buffs != null)
+                _buffs.Apply(new CombatBuff
+                {
+                    Name = a.Name, Duration = a.Duration,
+                    DamageTakenPercent = -a.PetSharePercent, SharePercent = a.PetSharePercent, ShareWith = Pet.Body,
+                });
+        }
+    }
+}

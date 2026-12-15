@@ -19,6 +19,8 @@ namespace MaPhap.Skills
         public Vector2 Center => transform.position;
         public float Radius => _size.x * 0.5f;
         public float Interval => _interval;
+        /// <summary>Vùng biết chạy (lốc xoáy), unit mỗi giây.</summary>
+        public Vector2 Velocity { get; set; }
         /// <summary>Đồ riêng của từng lần dùng chiêu: ai đã được gieo hiệu ứng hệ.</summary>
         public HashSet<Damageable> Rolled { get; } = new HashSet<Damageable>();
 
@@ -84,6 +86,7 @@ namespace MaPhap.Skills
                 return;
             }
             _elapsed += Time.deltaTime;
+            transform.position += (Vector3)(Velocity * Time.deltaTime);
             while (_done < _ticks && _elapsed >= (_done + 1) * _interval - 1e-3f)
             {
                 _done++;

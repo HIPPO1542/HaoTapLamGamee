@@ -128,6 +128,81 @@ namespace MaPhap.Placeholder
             return c;
         }
 
+        /// <summary>Lôi: tia sét nằm ngang, kéo dài giữa hai điểm.</summary>
+        public static PixelCanvas BoltLine()
+        {
+            var c = new PixelCanvas(64, 16);
+            int[] peaks = { 8, 13, 4, 11, 3, 12, 5, 10, 8 };
+            for (int x = 0; x < 64; x++)
+            {
+                int i = x / 8;
+                int y = Mathf.RoundToInt(Mathf.Lerp(peaks[i], peaks[i + 1], (x % 8) / 8f));
+                c.FillRect(x, y - 2, 1, 5, C("#7A5CFF", 190));
+                c.FillRect(x, y - 1, 1, 3, C("#CFC2FF"));
+                c.Set(x, y, C("#FFFFFF"));
+            }
+            return c;
+        }
+
+        /// <summary>Phong: lốc xoáy.</summary>
+        public static PixelCanvas TornadoCone()
+        {
+            var c = new PixelCanvas(64, 64);
+            for (int y = 2; y < 62; y++)
+            {
+                float half = 5f + y * 0.4f, cx = 32f + Mathf.Sin(y * 0.22f) * 4f;
+                bool band = y % 7 < 2;
+                for (int x = Mathf.RoundToInt(cx - half); x <= cx + half; x++)
+                    c.Set(x, y, band ? C("#F2FFFA", 230) : C("#9FE3CF", 130));
+            }
+            return c;
+        }
+
+        /// <summary>Ám Ảnh ô 6: luồng hắc khí nằm ngang.</summary>
+        public static PixelCanvas DarkRay()
+        {
+            var c = new PixelCanvas(64, 16);
+            for (int x = 0; x < 64; x++)
+            {
+                float mid = 8f + Mathf.Sin(x * 0.3f) * 2f;
+                c.FillRect(x, Mathf.RoundToInt(mid) - 4, 1, 8, C("#2A1238", 170));
+                c.FillRect(x, Mathf.RoundToInt(mid) - 2, 1, 4, C("#6B2E8F", 230));
+                if (x % 6 == 0) c.FillRect(x, Mathf.RoundToInt(mid), 2, 1, C("#D28CFF"));
+            }
+            return c;
+        }
+
+        /// <summary>Ám Ảnh ô 7: dây xích bóng tối nằm ngang.</summary>
+        public static PixelCanvas ChainLine()
+        {
+            var c = new PixelCanvas(64, 10);
+            for (int x = 0; x < 64; x += 8)
+            {
+                c.FillEllipse(x + 4, 5, 4.5f, 3.5f, C("#4B2A66"));
+                c.FillEllipse(x + 4, 5, 2.2f, 1.4f, new Color32(0, 0, 0, 0));
+                c.FillRect(x, 4, 2, 2, C("#A57CC9"));
+            }
+            return c;
+        }
+
+        /// <summary>Linh thú tạm: cục bông có tai và mắt (thiết kế riêng, chờ hình thật).</summary>
+        public static PixelCanvas SpiritBeast(Color32 color)
+        {
+            var c = new PixelCanvas(32, 32);
+            Color32 light = Color32.Lerp(color, new Color32(255, 255, 255, 255), 0.55f);
+            c.FillEllipse(9, 24, 3.5f, 5, color);
+            c.FillEllipse(22, 24, 3.5f, 5, color);
+            c.FillEllipse(15.5f, 14, 11, 10, color);
+            c.FillEllipse(16.5f, 11, 6.5f, 5.5f, light);
+            c.FillRect(17, 16, 2, 4, C("#1A1420"));
+            c.FillRect(23, 16, 2, 4, C("#1A1420"));
+            c.Set(18, 19, C("#FFFFFF"));
+            c.Set(24, 19, C("#FFFFFF"));
+            c.FillEllipse(4, 8, 4, 3, light);
+            c.Outline(C("#1A1420"));
+            return c;
+        }
+
         /// <summary>Kim ô 4: đám kim bay, 64 × 48.</summary>
         public static PixelCanvas NeedleStorm()
         {

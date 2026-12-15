@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0eb24eebf3177e946b9382bdc54e0d4f, type: 3}
+  m_Name: Variant_Phong
+  m_EditorClassIdentifier: MaPhap.Runtime::MaPhap.Elements.VariantDefinition
+  _type: 1
+  _displayName: Phong
+  _color: {r: 0.49803922, g: 0.8784314, b: 0.7529412, a: 1}
+  _kiCostPercent: 100
+  _attack:
+    Name: "Cu\u1ED3ng Phong Tr\u1EA3m"
+    HitPercent: 0
+    TickPercent: 50
+    RangePixels: 192
+    Duration: 3
+    Interval: 0.375
+    Bounces: 0
+    BounceFalloffPercent: 0
+    BouncePixels: 0
+    PullPixels: 64
+    HealReducePercent: 0
+    PetHpPercent: 0
+    PetSharePercent: 0
+  _control:
+    Name: "B\xE3o T\u1ED1 \u0110\u1EA9y L\xF9i"
+    HitPercent: 80
+    RangePixels: 0
+    RadiusPixels: 128
+    ControlDuration: 0
+    PushPixels: 160
+    AfterPercent: 25
+    AfterDuration: 3
+  _attackIcon: {fileID: 21300000, guid: 28cbfadb2e8ef1f4eb929d39009b7c93, type: 3}
+  _controlIcon: {fileID: 21300000, guid: c58ba238cac08c346acbc3b3977fa15e, type: 3}
+  _attackFx: {fileID: 21300000, guid: 10ac7f4e7d655d043a01c9210970e370, type: 3}
+  _controlFx: {fileID: 21300000, guid: 470c11aff9ee6d14a97fb38bbbf98ce2, type: 3}

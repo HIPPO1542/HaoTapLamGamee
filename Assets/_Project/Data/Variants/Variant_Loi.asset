@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0eb24eebf3177e946b9382bdc54e0d4f, type: 3}
+  m_Name: Variant_Loi
+  m_EditorClassIdentifier: MaPhap.Runtime::MaPhap.Elements.VariantDefinition
+  _type: 0
+  _displayName: "L\xF4i"
+  _color: {r: 0.6117647, g: 0.48235294, b: 1, a: 1}
+  _kiCostPercent: 120
+  _attack:
+    Name: "Thi\xEAn L\xF4i Gi\xE1ng Th\u1EBF"
+    HitPercent: 400
+    TickPercent: 0
+    RangePixels: 288
+    Duration: 0
+    Interval: 0
+    Bounces: 3
+    BounceFalloffPercent: 20
+    BouncePixels: 128
+    PullPixels: 0
+    HealReducePercent: 0
+    PetHpPercent: 0
+    PetSharePercent: 0
+  _control:
+    Name: "L\xF4i Ng\u1EE5c T\xEA Li\u1EC7t"
+    HitPercent: 120
+    RangePixels: 192
+    RadiusPixels: 96
+    ControlDuration: 1.2
+    PushPixels: 0
+    AfterPercent: 30
+    AfterDuration: 3
+  _attackIcon: {fileID: 21300000, guid: 771de9ecbbdabb74fb373d4198ec94d3, type: 3}
+  _controlIcon: {fileID: 21300000, guid: e6ef6b46be607d045b0ee31bfc138bcf, type: 3}
+  _attackFx: {fileID: 21300000, guid: 2a7ab9f7112dc304a8afa23a542cba43, type: 3}
+  _controlFx: {fileID: 21300000, guid: 470c11aff9ee6d14a97fb38bbbf98ce2, type: 3}

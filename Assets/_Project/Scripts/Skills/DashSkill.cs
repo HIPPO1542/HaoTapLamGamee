@@ -25,7 +25,7 @@ namespace MaPhap.Skills
         public override bool TryCast()
         {
             ElementDefinition element = CurrentElement;
-            if (element == null || _motor == null || _motor.IsDashing) return false;
+            if (element == null || _motor == null || _motor.IsDashing || (_myStatus != null && !_myStatus.CanMove)) return false;
             Skill3Trait t = element.Skill3;
             if (t.DistancePixels <= 0f || !TryBegin(out _)) return false;
 

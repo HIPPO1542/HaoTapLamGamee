@@ -31,7 +31,8 @@ Hình tạm vẽ bằng code, dễ thay bằng sprite thật.
 - [x] 2.3 Ô 4 diện rộng đủ 5 hệ (phím 4), hệ buff theo thời gian và khiên
 - [x] 2.4 Ô 5 buff/khiên đủ 5 hệ (phím 5), dòng buff dưới khung nhân vật
 - [x] Khóa/mở kỹ năng (phím 1 có từ đầu; NPC Đạo Sư mở ô 2–5 ở giai đoạn 4)
-- [ ] Phím 6–7 (Dị Biến: Lôi, Phong, Ám Ảnh, Triệu Hoán) và 8 (Lĩnh Vực) dựng khung, chưa mở
+- [x] 2.5 Ô 6–7 Dị Biến: Lôi, Phong, Ám Ảnh, Triệu Hoán (phím 6, 7; bản thử phím R đổi hệ)
+- [ ] 2.6 Ô 8 Lĩnh Vực
 
 ## Giai đoạn 3 — Map và parallax
 - [ ] Hệ parallax đủ lớp L1, L2, L2.5, L3, L4, L5, L6, FX

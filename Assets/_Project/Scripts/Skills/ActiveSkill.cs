@@ -180,7 +180,20 @@ namespace MaPhap.Skills
             sr.transform.localScale = new Vector3(d.magnitude / sprite.bounds.size.x, 1f, 1f);
         }
 
-        /// <summary>Không bị choáng hay đóng băng.</summary>
+        private float _nextNotice;
+
+        /// <summary>Chữ nhỏ trên đầu nhân vật nói vì sao chiêu không ra, không hiện dồn dập khi giữ phím.</summary>
+        protected void Notice(string text)
+        {
+            if (Time.time < _nextNotice) return;
+            _nextNotice = Time.time + 0.8f;
+            CombatText.Show(transform.position + new Vector3(0f, 0.9f, 0f), text, CombatText.Notice);
+        }
+
+        /// <summary>Ô đã mở, hết hồi chiêu và không bị khống chế (chưa kiểm KI).</summary>
+        protected bool IsReady => Unlocked && CanAct && _cooldown.IsReady(Time.time);
+
+        /// <summary>Không bị choáng, đóng băng hay tê liệt.</summary>
         protected bool CanAct => _myStatus == null || _myStatus.CanAct;
 
         /// <summary>Kiểm mọi điều kiện, trừ KI và bắt đầu hồi chiêu. <paramref name="cooldown"/> = hồi chiêu thực tế.</summary>
@@ -188,7 +201,12 @@ namespace MaPhap.Skills
         {
             cooldown = 0f;
             if (_skill == null || _stats == null || !Unlocked || !CanAct) return false;
-            if (!_cooldown.IsReady(Time.time) || !_stats.Stats.TrySpendKi(CurrentKiCost)) return false;
+            if (!_cooldown.IsReady(Time.time)) return false;
+            if (!_stats.Stats.TrySpendKi(CurrentKiCost))
+            {
+                if (!_stats.Stats.IsDead) Notice("Không đủ KI");
+                return false;
+            }
             // Bị chậm tốc đánh thì hồi chiêu lâu hơn.
             float attackSpeed = _myStatus != null ? Mathf.Max(0.1f, _myStatus.AttackSpeedMultiplier) : 1f;
             if (_buffs != null && _skill.Slot <= 2) attackSpeed *= _buffs.AttackSpeedMultiplier; // buff tốc đánh chỉ cho đòn đánh thường và ô 2

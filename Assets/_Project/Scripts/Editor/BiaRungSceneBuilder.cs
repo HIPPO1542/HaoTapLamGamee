@@ -39,6 +39,9 @@ namespace MaPhap.Editor
         private const string Skill3Path = DataDir + "/Skill3_CoDong.asset";
         private const string Skill4Path = DataDir + "/Skill4_ChuyenBiet.asset";
         private const string Skill5Path = DataDir + "/Skill5_HoTro.asset";
+        private const string Skill6Path = DataDir + "/Skill6_DiBien.asset";
+        private const string Skill7Path = DataDir + "/Skill7_KhongChe.asset";
+        private const string VariantDataDir = DataDir + "/Variants";
         private const string PhysicsMaterialPath = DataDir + "/NoFriction.physicsMaterial2D";
         private const string EnemyDataDir = DataDir + "/Enemies";
         private const string EnemyArtDir = "Assets/_Project/Art/Placeholder/Enemies";
@@ -128,6 +131,10 @@ namespace MaPhap.Editor
             SkillDefinition skill3 = EnsureSkill(Skill3Path, "Cơ động", 3, 6f, 6, 60, 530, 2_800, 7_300, 12_000, 34_000);
             SkillDefinition skill4 = EnsureSkill(Skill4Path, "Chuyên biệt", 4, 11f, 12, 130, 1_100, 5_500, 15_000, 25_000, 67_000);
             SkillDefinition skill5 = EnsureSkill(Skill5Path, "Hỗ trợ", 5, 16f, 15, 160, 1_300, 6_900, 18_000, 31_000, 84_000);
+            // Ô 6–8 tốn % KI tối đa.
+            SkillDefinition skill6 = EnsureSkill(Skill6Path, "Dị Biến tấn công", 6, 14f, KiCostMode.PercentOfMaxKi, new long[0], 16f);
+            SkillDefinition skill7 = EnsureSkill(Skill7Path, "Dị Biến khống chế", 7, 19f, KiCostMode.PercentOfMaxKi, new long[0], 20f);
+            List<VariantDefinition> variants = EnsureVariants();
             dummyStats = AssetDatabase.LoadAssetAtPath<CharacterStatsConfig>(DummyStatsPath);
             noFriction = AssetDatabase.LoadAssetAtPath<PhysicsMaterial2D>(PhysicsMaterialPath);
 
@@ -228,7 +235,9 @@ namespace MaPhap.Editor
 
             // TẠM cho bản thử: mở sẵn các ô đã làm. Game thật chỉ có ô 1, ô 2–5 do NPC Đạo Sư mở.
             var unlocks = player.AddComponent<SkillUnlocks>();
-            unlocks.Setup(5);
+            unlocks.Setup(7);
+            var playerVariant = player.AddComponent<PlayerVariant>();
+            playerVariant.Setup(variants, "<Keyboard>/r"); // game thật: chọn khi Đột phá lần 1
             void Wire(ActiveSkill skill, SkillDefinition def)
             {
                 var sso = new SerializedObject(skill);
@@ -240,12 +249,18 @@ namespace MaPhap.Editor
                 sso.FindProperty("_body").objectReferenceValue = visual;
                 SerializedProperty cast = sso.FindProperty("_castSprite");
                 if (cast != null) cast.objectReferenceValue = m1Punch;
+                SerializedProperty variant = sso.FindProperty("_variant");
+                if (variant != null) variant.objectReferenceValue = playerVariant;
+                SerializedProperty summoner = sso.FindProperty("_summoner");
+                if (summoner != null) summoner.objectReferenceValue = player.GetComponent<VariantAttackSkill>();
                 sso.ApplyModifiedPropertiesWithoutUndo();
             }
             Wire(player.AddComponent<RangedStrikeSkill>(), skill2);
             Wire(player.AddComponent<DashSkill>(), skill3);
             Wire(player.AddComponent<AreaSkill>(), skill4);
             Wire(player.AddComponent<SupportSkill>(), skill5);
+            Wire(player.AddComponent<VariantAttackSkill>(), skill6);
+            Wire(player.AddComponent<VariantControlSkill>(), skill7);
 
             // Chọn mục tiêu: tam giác nhỏ trên đầu quái (hình tạm)
             var marker = CreateSprite("FocusMarker", EnsurePlaceholder("FocusMarker", PlaceholderEnemyArt.FocusMarker(), false, EnemyArtDir), null, 22);
@@ -304,13 +319,16 @@ namespace MaPhap.Editor
         }
 
         /// <summary>Asset kỹ năng ô 2–5: KI cố định theo cấp. Asset đã có thì giữ nguyên.</summary>
-        private static SkillDefinition EnsureSkill(string path, string displayName, int slot, float cooldown, params long[] kiByLevel)
+        private static SkillDefinition EnsureSkill(string path, string displayName, int slot, float cooldown, params long[] kiByLevel) =>
+            EnsureSkill(path, displayName, slot, cooldown, KiCostMode.Fixed, kiByLevel, 0f);
+
+        private static SkillDefinition EnsureSkill(string path, string displayName, int slot, float cooldown, KiCostMode mode, long[] kiByLevel, float kiPercent)
         {
             var def = AssetDatabase.LoadAssetAtPath<SkillDefinition>(path);
             if (def != null) return def;
             def = ScriptableObject.CreateInstance<SkillDefinition>();
             def.SetupIdentity(displayName, slot);
-            def.SetupLevels(KiCostMode.Fixed, kiByLevel, 0f, cooldown, 100f);
+            def.SetupLevels(mode, kiByLevel, kiPercent, cooldown, 100f);
             def.SetupCombo(new float[0], new float[0], 0f, 0f);
             AssetDatabase.CreateAsset(def, path);
             return def;
@@ -501,6 +519,45 @@ namespace MaPhap.Editor
             return list;
         }
 
+        /// <summary>4 hệ Dị Biến. Asset đã có thì giữ nguyên.</summary>
+        private static List<VariantDefinition> EnsureVariants()
+        {
+            EnsureFolder(VariantDataDir);
+            var list = new List<VariantDefinition>();
+            foreach (VariantType t in Enum.GetValues(typeof(VariantType)))
+            {
+                string path = $"{VariantDataDir}/Variant_{t}.asset";
+                var def = AssetDatabase.LoadAssetAtPath<VariantDefinition>(path);
+                if (def == null)
+                {
+                    Color32 color = PlaceholderSkillIcons.C(t switch
+                    {
+                        VariantType.Loi => "#9C7BFF", VariantType.Phong => "#7FE0C0", VariantType.AmAnh => "#8A4BB0", _ => "#5AC8E8",
+                    });
+                    def = ScriptableObject.CreateInstance<VariantDefinition>();
+                    def.Setup(t, VariantPresets.DisplayName(t), color, VariantPresets.KiCostPercent(t), VariantPresets.Attack(t), VariantPresets.Control(t));
+                    PixelCanvas fx = t switch
+                    {
+                        VariantType.Loi => PlaceholderSkillIcons.BoltLine(),
+                        VariantType.Phong => PlaceholderSkillIcons.TornadoCone(),
+                        VariantType.AmAnh => PlaceholderSkillIcons.DarkRay(),
+                        _ => PlaceholderSkillIcons.SpiritBeast(color),
+                    };
+                    def.SetupArt(
+                        EnsurePlaceholder($"Icon_Skill6_{t}", PlaceholderSkillIcons.VariantIcon(6, (int)t, color), false, ElementArtDir),
+                        EnsurePlaceholder($"Icon_Skill7_{t}", PlaceholderSkillIcons.VariantIcon(7, (int)t, color), false, ElementArtDir),
+                        EnsurePlaceholder($"FX_Skill6_{t}", fx, false, ElementArtDir),
+                        t == VariantType.AmAnh
+                            ? EnsurePlaceholder("FX_Skill7_AmAnh", PlaceholderSkillIcons.ChainLine(), false, ElementArtDir)
+                            : EnsurePlaceholder("FX_ZoneCircle", PlaceholderSkillIcons.ZoneCircle(), false, ElementArtDir));
+                    AssetDatabase.CreateAsset(def, path);
+                }
+                list.Add(def);
+            }
+            AssetDatabase.SaveAssets();
+            return list;
+        }
+
         private static Sprite ElementIcon(int slot, ElementType t) =>
             EnsurePlaceholder($"Icon_Skill{slot}_{t}", PlaceholderSkillIcons.ElementIcon(slot, t), false, ElementArtDir);
 
@@ -613,6 +670,23 @@ namespace MaPhap.Editor
                     shots.Add(zone.gameObject);
                 }
                 RenderShot(cam, Path.ChangeExtension(outPath, null) + "_o4.png");
+                foreach (GameObject go in shots) UnityEngine.Object.DestroyImmediate(go);
+                shots.Clear();
+                // Hình và icon ô 6–7 của 4 Dị Biến
+                IReadOnlyList<VariantDefinition> variants = shotElement.GetComponent<PlayerVariant>().Choices;
+                for (int i = 0; i < variants.Count; i++)
+                {
+                    Sprite[] row = { variants[i].AttackFx, variants[i].ControlFx, variants[i].AttackIcon, variants[i].ControlIcon };
+                    for (int j = 0; j < row.Length; j++)
+                    {
+                        SpriteRenderer sr = CreateSprite("Preview", row[j], null, 30);
+                        sr.transform.position = cam.transform.position + new Vector3(-6f + i * 4f, 3.5f - j * 2f, 10f);
+                        if (row[j].name == "FX_ZoneCircle") sr.color = variants[i].Color;
+                        if (row[j].rect.height > 64f) sr.transform.localScale = Vector3.one * 0.6f;
+                        shots.Add(sr.gameObject);
+                    }
+                }
+                RenderShot(cam, Path.ChangeExtension(outPath, null) + "_o67.png");
                 foreach (GameObject go in shots) UnityEngine.Object.DestroyImmediate(go);
             }
 

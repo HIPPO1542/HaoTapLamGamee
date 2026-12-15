@@ -26,6 +26,10 @@ namespace MaPhap.Combat
         /// <summary>% KI tối đa hồi lại mỗi lần khiên đỡ đòn.</summary>
         public int KiPercentPerBlock;
 
+        /// <summary>% sát thương chia sang linh thú (đi cùng DamageTakenPercent âm bằng số này).</summary>
+        public int SharePercent;
+        public Damageable ShareWith;
+
         public float Until { get; internal set; }
     }
 
@@ -126,6 +130,9 @@ namespace MaPhap.Combat
         {
             if (absorbed + hpLost <= 0) return;
             CharacterStats me = _damageable.Stats;
+            foreach (CombatBuff b in _active)
+                if (b.ShareWith != null && b.SharePercent > 0)
+                    b.ShareWith.ReceiveHit(System.Math.Max(1, (absorbed + hpLost) * b.SharePercent / (100 - b.SharePercent)), false, 100);
             int ki = Sum(b => b.KiPercentPerBlock);
             if (absorbed > 0 && ki > 0) me.RestoreKi(System.Math.Max(1, me.MaxKi * ki / 100));
             int reflect = Sum(b => b.ReflectPercent);

@@ -16,6 +16,7 @@ namespace MaPhap.Player
 
         private Rigidbody2D _body;
         private StatusEffects _status;
+        private CombatBuffs _buffs;
         private CharacterStatsComponent _stats;
         private IPlayerInput _input;
         private readonly RaycastHit2D[] _hits = new RaycastHit2D[4];
@@ -65,6 +66,7 @@ namespace MaPhap.Player
             _body = GetComponent<Rigidbody2D>();
             _body.freezeRotation = true;
             _status = GetComponent<StatusEffects>();
+            _buffs = GetComponent<CombatBuffs>();
             _stats = GetComponent<CharacterStatsComponent>();
             if (_input == null) _input = _inputReader;
 
@@ -90,7 +92,7 @@ namespace MaPhap.Player
         {
             if (_dashSteps > 0)
             {
-                if (!IsDead && (_status == null || _status.CanAct))
+                if (!IsDead && (_status == null || _status.CanMove))
                 {
                     _dashSteps--;
                     _dashEnding = true;
@@ -100,7 +102,7 @@ namespace MaPhap.Player
                     _body.linearVelocity = _dashVelocity;
                     return;
                 }
-                _dashSteps = 0; // bị choáng, đóng băng hay gục thì đứt lướt
+                _dashSteps = 0; // bị khống chế hay gục thì đứt lướt
             }
             if (_dashEnding)
             {
@@ -115,7 +117,7 @@ namespace MaPhap.Player
             if (_status != null)
             {
                 // Đóng băng/choáng: đứng yên, không nhảy. Bị chậm: đi chậm. Choáng xong: mất bay một lúc.
-                if (!_status.CanAct) _jumpQueued = false;
+                if (!_status.CanMove) _jumpQueued = false;
                 move *= _status.MoveSpeedMultiplier;
                 canFly = _status.CanFly;
             }
@@ -129,8 +131,14 @@ namespace MaPhap.Player
             bool nextFlying = canFly && PlayerMovementLogic.NextFlying(IsFlying, IsGrounded, move, _jumpQueued, _hoverIdle, Settings);
             if (nextFlying) nextFlying = PayFlight(); // hết KI thì rơi, không cất cánh được
             if (nextFlying != IsFlying) SetFlying(nextFlying);
+            MovementSettings settings = Settings;
+            if (_buffs != null)
+            {
+                settings.WalkSpeed *= _buffs.MoveSpeedMultiplier;
+                settings.FlySpeed *= _buffs.MoveSpeedMultiplier;
+            }
             _body.linearVelocity = PlayerMovementLogic.Step(_body.linearVelocity, move, IsGrounded, IsFlying,
-                _jumpQueued, Settings, Time.fixedDeltaTime);
+                _jumpQueued, settings, Time.fixedDeltaTime);
             _jumpQueued = false;
         }
 

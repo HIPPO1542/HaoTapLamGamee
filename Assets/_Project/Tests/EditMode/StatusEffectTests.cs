@@ -8,6 +8,20 @@ namespace MaPhap.Tests
     public class StatusEffectTests
     {
         [Test]
+        public void ChainedControl_LastsHalf()
+        {
+            var s = new StatusEffectState();
+            Assert.IsTrue(s.ApplyStun(1.2f, 0f, 0f));
+            Assert.IsTrue(s.ApplyParalyze(1.2f, 30, 3f, 2f), "Khống chế kiểu khác vẫn dính");
+            Assert.IsTrue(s.IsParalyzed(2.5f));
+            Assert.IsFalse(s.IsParalyzed(2.7f), "Nối trong 6 giây thì còn một nửa");
+            Assert.IsTrue(s.ApplyRoot(1.8f, 10f));
+            Assert.IsTrue(s.IsRooted(11.7f), "Đã qua 6 giây thì đủ thời gian");
+            Assert.IsTrue(s.CanAct(11f));
+            Assert.IsFalse(s.CanMove(11f));
+        }
+
+        [Test]
         public void Presets_MatchHaoTable()
         {
             Assert.AreEqual(6, ElementPresets.Bonus(ElementType.Kim).DamagePercent);

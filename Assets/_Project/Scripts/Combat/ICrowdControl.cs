@@ -9,5 +9,7 @@ namespace MaPhap.Combat
         void Taunt(Damageable by, float duration);
         /// <summary>Hủy đòn đang vung.</summary>
         void Interrupt();
+        /// <summary>Nhốt trong khoảng <paramref name="centerX"/> ± <paramref name="radius"/>: đi lại bên trong được, không ra ngoài được.</summary>
+        void Confine(float centerX, float radius, float duration);
     }
 }

@@ -30,6 +30,7 @@ namespace MaPhap.Enemies
         private float _respawnAt;
         private int _pushSteps;
         private float _pushVelocity;
+        private float _confineX, _confineRadius, _confineUntil;
         private bool _facingRight = true;
 
         public EnemyDefinition Definition => _definition;
@@ -90,6 +91,7 @@ namespace MaPhap.Enemies
             _hitAt = -1f;
             _velocityX = 0f;
             _pushSteps = 0;
+            _confineUntil = 0f;
             Stats.ResetBase(EnemyRules.RollStats(_definition, isSuper, _rng));
             _status.ImmuneHardControl = isSuper;
             _body.position = _home;
@@ -162,7 +164,7 @@ namespace MaPhap.Enemies
 
         public void Push(float deltaX, float duration)
         {
-            if (State == EnemyState.Dead || Mathf.Approximately(deltaX, 0f)) return;
+            if (State == EnemyState.Dead || _status.IsBoss || Mathf.Approximately(deltaX, 0f)) return;
             // Dừng trước tường; bục một chiều thì đi qua được.
             float sign = Mathf.Sign(deltaX), room = Mathf.Abs(deltaX);
             foreach (RaycastHit2D hit in Physics2D.RaycastAll(_body.position, new Vector2(sign, 0f), room + 0.5f))
@@ -184,15 +186,30 @@ namespace MaPhap.Enemies
 
         private void FixedUpdate()
         {
-            if (_pushSteps > 0 && State != EnemyState.Dead)
+            float vx = 0f;
+            if (State != EnemyState.Dead)
             {
-                _pushSteps--;
-                _body.linearVelocity = new Vector2(_pushVelocity, 0f);
-                return;
+                if (_pushSteps > 0)
+                {
+                    _pushSteps--;
+                    vx = _pushVelocity;
+                }
+                else vx = _velocityX * _status.MoveSpeedMultiplier;
+                if (Time.time < _confineUntil)
+                {
+                    float next = Mathf.Clamp(_body.position.x + vx * Time.fixedDeltaTime, _confineX - _confineRadius, _confineX + _confineRadius);
+                    vx = (next - _body.position.x) / Time.fixedDeltaTime;
+                }
             }
-            _body.linearVelocity = State == EnemyState.Dead
-                ? Vector2.zero
-                : new Vector2(_velocityX * _status.MoveSpeedMultiplier, 0f);
+            _body.linearVelocity = new Vector2(vx, 0f);
+        }
+
+        public void Confine(float centerX, float radius, float duration)
+        {
+            if (State == EnemyState.Dead || _status.ImmuneHardControl) return;
+            _confineX = centerX;
+            _confineRadius = radius;
+            _confineUntil = Time.time + duration;
         }
 
         private void Patrol(float now)
