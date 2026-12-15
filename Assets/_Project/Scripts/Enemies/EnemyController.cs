@@ -10,7 +10,7 @@ namespace MaPhap.Enemies
     /// Thân Kinematic và collider trigger nên người chơi đi xuyên qua được.
     /// </summary>
     [RequireComponent(typeof(Rigidbody2D), typeof(Damageable), typeof(StatusEffects))]
-    public class EnemyController : MonoBehaviour
+    public class EnemyController : MonoBehaviour, ICrowdControl
     {
         [SerializeField] private EnemyDefinition _definition;
         [SerializeField] private SpriteRenderer _visual;
@@ -28,6 +28,8 @@ namespace MaPhap.Enemies
         private float _patrolX, _patrolPauseUntil;
         private float _nextAttack, _hitAt = -1f, _lungeUntil;
         private float _respawnAt;
+        private int _pushSteps;
+        private float _pushVelocity;
         private bool _facingRight = true;
 
         public EnemyDefinition Definition => _definition;
@@ -87,6 +89,7 @@ namespace MaPhap.Enemies
             _target = null;
             _hitAt = -1f;
             _velocityX = 0f;
+            _pushSteps = 0;
             Stats.ResetBase(EnemyRules.RollStats(_definition, isSuper, _rng));
             _status.ImmuneHardControl = isSuper;
             _body.position = _home;
@@ -157,8 +160,36 @@ namespace MaPhap.Enemies
             }
         }
 
+        public void Push(float deltaX, float duration)
+        {
+            if (State == EnemyState.Dead || Mathf.Approximately(deltaX, 0f)) return;
+            // Dừng trước tường; bục một chiều thì đi qua được.
+            float sign = Mathf.Sign(deltaX), room = Mathf.Abs(deltaX);
+            foreach (RaycastHit2D hit in Physics2D.RaycastAll(_body.position, new Vector2(sign, 0f), room + 0.5f))
+                if (!hit.collider.isTrigger && !hit.collider.usedByEffector && hit.collider.GetComponentInParent<Damageable>() == null)
+                    room = Mathf.Min(room, Mathf.Max(0f, hit.distance - 0.5f));
+            _pushSteps = Mathf.Max(1, Mathf.RoundToInt(duration / Time.fixedDeltaTime));
+            _pushVelocity = sign * room / (_pushSteps * Time.fixedDeltaTime);
+        }
+
+        // Quái giữ mục tiêu tới khi người đó chết hoặc chạy xa, nên khỏi đếm giờ khiêu khích.
+        public void Taunt(Damageable by, float duration)
+        {
+            if (by == null || by.Stats.IsDead || Stats.IsDead || State == EnemyState.Dead) return;
+            _target = by;
+            State = EnemyState.Chase;
+        }
+
+        public void Interrupt() => _hitAt = -1f;
+
         private void FixedUpdate()
         {
+            if (_pushSteps > 0 && State != EnemyState.Dead)
+            {
+                _pushSteps--;
+                _body.linearVelocity = new Vector2(_pushVelocity, 0f);
+                return;
+            }
             _body.linearVelocity = State == EnemyState.Dead
                 ? Vector2.zero
                 : new Vector2(_velocityX * _status.MoveSpeedMultiplier, 0f);

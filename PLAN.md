@@ -27,7 +27,7 @@ Hình tạm vẽ bằng code, dễ thay bằng sprite thật.
 ## Giai đoạn 2 — Hệ kỹ năng
 - [x] 2.1 Khung kỹ năng chung (`ActiveSkill`, `SkillHit`, `SkillUnlocks`): cấp 1–7, tốn KI, hồi chiêu, khóa/mở ô, khắc hệ, hiệu ứng hệ; ô 2 tầm xa một mục tiêu đủ 5 hệ (phím 2), đạn bay thật, số theo bảng Hào duyệt 15/12. TẠM: bản thử mở sẵn ô 2; tốc độ đạn Mộc/Hỏa/Thổ; quái bỏ đuổi khi đi xa 13 ô. Chưa làm đột biến cấp 4/7 (làm cùng nâng cấp kỹ năng)
 - [x] 2.1b Chọn mục tiêu (Hào yêu cầu 15/12): tam giác nhỏ trên đầu quái, khung tên/máu/chỉ số/trạng thái ở trên phải; tự chọn con gần nhất trong 9 ô, Tab đổi con, bấm chuột/chạm để chọn, đánh trúng con khác thì chuyển. Ô 2 ngắm vào con đang chọn ở phía trước. Số sát thương nổi
-- [ ] 2.2 Ô 3 lướt/né đủ 5 hệ
+- [x] 2.2 Ô 3 lướt/né đủ 5 hệ (phím 3): Ảnh Kim Độn, Lướt Dây Leo, Thủy Lưu Bộ, Hỏa Diệm Xung, Địa Long Độn; cách điều khiển trong docs/KY_NANG.md
 - [ ] 2.3 Ô 4 diện rộng đủ 5 hệ
 - [ ] 2.4 Ô 5 buff/khiên đủ 5 hệ
 - [x] Khóa/mở kỹ năng (phím 1 có từ đầu; NPC Đạo Sư mở ô 2–5 ở giai đoạn 4)

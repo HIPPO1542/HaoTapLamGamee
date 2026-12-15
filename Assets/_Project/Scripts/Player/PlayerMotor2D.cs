@@ -24,6 +24,9 @@ namespace MaPhap.Player
         private Collider2D _collider;
         private float _hoverIdle;
         private float _flyPaidFor;
+        private int _dashSteps;
+        private bool _dashEnding;
+        private Vector2 _dashVelocity;
 
         public bool IsGrounded { get; private set; }
         public bool IsFlying { get; private set; }
@@ -47,6 +50,15 @@ namespace MaPhap.Player
         /// <summary>Ra chiêu khi đang bay thì tiếp tục lơ lửng, không bị rơi giữa lúc đánh.</summary>
         public void KeepHovering() => _hoverIdle = 0f;
 
+        public bool IsDashing => _dashSteps > 0;
+
+        /// <summary>Lướt thẳng một quãng (ô 3), bỏ qua trọng lực và phím di chuyển. Đụng tường thì bị chặn lại.</summary>
+        public void StartDash(Vector2 delta, float duration)
+        {
+            _dashSteps = Mathf.Max(1, Mathf.RoundToInt(duration / Time.fixedDeltaTime));
+            _dashVelocity = delta / (_dashSteps * Time.fixedDeltaTime);
+        }
+
         private void Awake()
         {
             _collider = GetComponent<Collider2D>();
@@ -66,7 +78,7 @@ namespace MaPhap.Player
         {
             if (_input == null) return;
             if (_input.ConsumeJump()) _jumpQueued = true;
-            if (IsDead) return;
+            if (IsDead || IsDashing) return;
 
             float x = _input.Move.x;
             if (x > 0.01f) FacingRight = true;
@@ -76,6 +88,26 @@ namespace MaPhap.Player
 
         private void FixedUpdate()
         {
+            if (_dashSteps > 0)
+            {
+                if (!IsDead && (_status == null || _status.CanAct))
+                {
+                    _dashSteps--;
+                    _dashEnding = true;
+                    _jumpQueued = false;
+                    KeepHovering();
+                    _body.gravityScale = 0f;
+                    _body.linearVelocity = _dashVelocity;
+                    return;
+                }
+                _dashSteps = 0; // bị choáng, đóng băng hay gục thì đứt lướt
+            }
+            if (_dashEnding)
+            {
+                _dashEnding = false;
+                _body.linearVelocity = Vector2.zero;
+                _body.gravityScale = IsFlying ? 0f : Settings.GravityScale;
+            }
             IsGrounded = CheckGrounded();
 
             Vector2 move = _input != null ? _input.Move : Vector2.zero;

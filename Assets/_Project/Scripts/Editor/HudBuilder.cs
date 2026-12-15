@@ -133,9 +133,12 @@ namespace MaPhap.Editor
             root.AddComponent<DamageNumbers>();
 
             // ---------- Thanh kỹ năng (dưới giữa) ----------
-            var skill2 = player.GetComponent<RangedStrikeSkill>();
+            // Ô 2 trở đi, xếp theo số ô.
+            var skills = new List<ActiveSkill>();
+            foreach (ActiveSkill other in player.GetComponents<ActiveSkill>()) if (other != skill1) skills.Add(other);
+            skills.Sort((a, b) => a.Definition.Slot.CompareTo(b.Definition.Slot));
             var unlocks = player.GetComponent<SkillUnlocks>();
-            hud.BindSkills(skill2, unlocks);
+            hud.BindSkills(skills, unlocks);
             const int slotCount = 8, slotSize = 60, gap = 6, pad = 8;
             float barW = slotCount * slotSize + (slotCount - 1) * gap + pad * 2;
             RectTransform skillBar = Img("SkillBar", r, sp.Panel, Color.white, true).rectTransform;
@@ -147,7 +150,7 @@ namespace MaPhap.Editor
                 Place(slot, new Vector2(0, 0), new Vector2(pad + i * (slotSize + gap), pad), new Vector2(slotSize, slotSize), Vector2.zero);
 
                 bool open = unlocks != null ? unlocks.IsUnlocked(i + 1) : i == 0;
-                Image icon = Img("Icon", slot, i == 0 ? sp.Skill1Icon : i == 1 && el != null ? el.Skill2Sprite : null, Color.white, false);
+                Image icon = Img("Icon", slot, i == 0 ? sp.Skill1Icon : skills.Find(k => k.Definition.Slot == i + 1)?.Icon, Color.white, false);
                 Stretch(icon.rectTransform, 7);
                 icon.preserveAspect = true;
                 icon.enabled = open && icon.sprite != null;
@@ -259,14 +262,31 @@ namespace MaPhap.Editor
 
             Text bagText = Txt("Text", pageBag, "Hành trang sẽ có ở phần túi đồ và vật phẩm.", 17, Ink, TextAnchor.UpperLeft, FontStyle.Normal, false);
             Stretch(bagText.rectTransform, 8);
-            Text skillText = Txt("Text", pageSkill,
+            // Trang kỹ năng dài nên cuộn được bằng chuột.
+            Image viewport = Img("Viewport", pageSkill, null, Color.clear, false);
+            Stretch(viewport.rectTransform, 8);
+            viewport.raycastTarget = true;
+            viewport.gameObject.AddComponent<RectMask2D>();
+            Text skillText = Txt("Text", viewport.transform,
                 "1. Đấm/Đá (tay không, bọc nguyên tố): tốn 1 KI, hồi 0,7 giây, 100% Công Lực\n" +
                 "2 – 5. Học qua nhiệm vụ và NPC Đạo Sư\n" +
                 "6 – 7. Mở khi Đột phá lần 1\n" +
                 "8. Lĩnh Vực: mở khi Đột phá lần 2",
                 15, Ink, TextAnchor.UpperLeft, FontStyle.Normal, false);
-            Stretch(skillText.rectTransform, 8);
-            skillText.lineSpacing = 1.25f;
+            RectTransform skillRect = skillText.rectTransform;
+            skillRect.anchorMin = new Vector2(0f, 1f);
+            skillRect.anchorMax = new Vector2(1f, 1f);
+            skillRect.pivot = new Vector2(0.5f, 1f);
+            skillRect.anchoredPosition = Vector2.zero;
+            skillRect.sizeDelta = Vector2.zero;
+            skillText.gameObject.AddComponent<ContentSizeFitter>().verticalFit = ContentSizeFitter.FitMode.PreferredSize;
+            skillText.lineSpacing = 1.15f;
+            var scroll = viewport.gameObject.AddComponent<ScrollRect>();
+            scroll.viewport = viewport.rectTransform;
+            scroll.content = skillRect;
+            scroll.horizontal = false;
+            scroll.movementType = ScrollRect.MovementType.Clamped;
+            scroll.scrollSensitivity = 30f;
 
             // ---------- Bảng nhỏ cộng điểm (+1 / +10 / +100) ----------
             Image dim = Img("UpgradePopup", r, sp.White, new Color(0, 0, 0, 0.45f), false);
@@ -318,7 +338,7 @@ namespace MaPhap.Editor
             hud.Bind(player, skill1, hpFill, hpText, kiFill, kiText, tinhLuc, slots, menu.gameObject, menuButton, close,
                 tabButtons, pages, tinhHeader, rows, popup);
             hud.BindElement(element, elementIcon, elementText, skillText);
-            skillText.text = HudController.SkillInfo(skill1, element, skill2);
+            skillText.text = HudController.SkillInfo(skill1, element, skills);
             pageBag.gameObject.SetActive(false);
             pageSkill.gameObject.SetActive(false);
             tabButtons[0].interactable = false;

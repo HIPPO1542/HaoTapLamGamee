@@ -5,7 +5,7 @@ namespace MaPhap.Input
 {
     /// <summary>
     /// Đọc bàn phím/tay cầm bằng Input System.
-    /// Phím: A/D hoặc ←/→ đi; W/↑ hoặc Space nhảy, bấm lần nữa khi đang trên không thì bay; khi bay W/S lên xuống, chạm đất thì đáp; J (hoặc phím 1) Chiêu 1 đấm/đá; phím 2 ô kỹ năng 2.
+    /// Phím: A/D hoặc ←/→ đi; W/↑ hoặc Space nhảy, bấm lần nữa khi đang trên không thì bay; khi bay W/S lên xuống, chạm đất thì đáp; J (hoặc phím 1) Chiêu 1 đấm/đá; phím 2–8 ô kỹ năng 2–8.
     /// </summary>
     public class PlayerInputReader : MonoBehaviour, IPlayerInput
     {
@@ -16,8 +16,8 @@ namespace MaPhap.Input
         private InputAction _attack;
         private bool _jumpQueued;
         private bool _attackQueued;
-        // Ô 2 trở đi: phím số cùng tên. Thêm ô mới = tăng LastSkillSlot.
-        private const int FirstSkillSlot = 2, LastSkillSlot = 2;
+        // Ô 2–8: phím số cùng tên.
+        private const int FirstSkillSlot = 2, LastSkillSlot = 8;
         private readonly InputAction[] _skills = new InputAction[LastSkillSlot - FirstSkillSlot + 1];
         private readonly bool[] _skillQueued = new bool[LastSkillSlot - FirstSkillSlot + 1];
 

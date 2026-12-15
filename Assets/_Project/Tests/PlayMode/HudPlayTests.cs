@@ -46,8 +46,11 @@ namespace MaPhap.Tests
         {
             Assert.AreEqual(8, _hud.Slots.Count);
             Assert.IsFalse(_hud.Slots[0].Locked);
-            Assert.IsFalse(_hud.Slots[1].Locked, "Bản thử mở sẵn ô 2");
-            for (int i = 2; i < 8; i++) Assert.IsTrue(_hud.Slots[i].Locked, $"Ô {i + 1} phải khóa");
+            var unlocks = _skill.GetComponent<SkillUnlocks>();
+            for (int i = 1; i < 8; i++) Assert.AreEqual(!unlocks.IsUnlocked(i + 1), _hud.Slots[i].Locked, $"Ô {i + 1}");
+            unlocks.Set(2, false);
+            Assert.IsTrue(_hud.Slots[1].Locked, "Khóa ô nào thì thanh kỹ năng hiện khóa ô đó");
+            unlocks.Set(2, true);
             Assert.IsTrue(_skill.TryStrike());
             yield return null;
             var cd = GameObject.Find("HUD/SkillBar/Slot_1/Cooldown").GetComponent<UnityEngine.UI.Image>();

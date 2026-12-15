@@ -19,9 +19,13 @@ namespace MaPhap.Combat
 
         private static readonly List<Damageable> ActiveList = new List<Damageable>();
 
+        [Tooltip("Phe người chơi: chiêu của người chơi không đánh trúng, chiêu hồi máu có tác dụng")]
+        [SerializeField] private bool _friendly;
+
         private Coroutine _flash;
 
         public CharacterStats Stats => _stats.Stats;
+        public bool Friendly { get => _friendly; set => _friendly = value; }
         public bool GivesTinh { get => _givesTinh; set => _givesTinh = value; }
 
         /// <summary>(sát thương thực nhận, có chí mạng không)</summary>

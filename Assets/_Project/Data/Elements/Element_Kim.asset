@@ -56,4 +56,18 @@ MonoBehaviour:
     BonusVsPoisoned: 0
     BonusVsSlowed: 0
   _skill2Sprite: {fileID: 21300000, guid: 8a521552991c82a40a4016fc283811d7, type: 3}
-  _dataVersion: 5
+  _skill3:
+    Name: "\u1EA2nh Kim \u0110\u1ED9n"
+    Kind: 0
+    DistancePixels: 160
+    BackPixels: 0
+    Duration: 0.16
+    DamagePercent: 120
+    Delay: 0.3
+    TrailDuration: 0
+    TrailInterval: 0
+    KnockbackPixels: 0
+    SlowImmuneAfter: 0
+  _skill3Icon: {fileID: 21300000, guid: c1e1f9cbc20091848806ea7a43445fee, type: 3}
+  _skill3Fx: {fileID: 21300000, guid: c862e7a59617f71499ff8a6dfc93b40e, type: 3}
+  _dataVersion: 6

@@ -1,8 +1,6 @@
 using System;
-using System.Collections.Generic;
 using MaPhap.Combat;
 using MaPhap.Elements;
-using MaPhap.Player;
 using MaPhap.Stats;
 using UnityEngine;
 
@@ -16,30 +14,13 @@ namespace MaPhap.Skills
     {
         [SerializeField] private Sprite _castSprite;
 
-        /// <summary>Quái đứng chồng lên mình, hơi lệch ra sau vẫn tính là phía trước (unit).</summary>
-        private const float BehindTolerance = 0.5f;
-
-        private readonly List<Collider2D> _overlaps = new List<Collider2D>();
-        private PlayerFocus _focus;
-
-        protected override void Awake()
-        {
-            base.Awake();
-            _focus = GetComponent<PlayerFocus>();
-        }
+        public override Sprite Icon => CurrentElement != null ? CurrentElement.Skill2Sprite : null;
+        public override string Title => CurrentElement != null ? CurrentElement.Skill2.Name : "";
+        public override string Describe() => CurrentElement != null ? CurrentElement.Skill2.Describe() : "";
 
         protected override int KiCostPercent => CurrentElement != null ? CurrentElement.Skill2.KiCostPercent : 100;
 
-        /// <summary>(mục tiêu, kết quả) mỗi lần một viên trúng.</summary>
-        public event Action<Damageable, SkillHitResult> Hit;
-
-        private void Update()
-        {
-            if (_motor == null || _motor.Input == null || _skill == null) return;
-            if (_motor.Input.ConsumeSkill(_skill.Slot)) TryCast();
-        }
-
-        public bool TryCast()
+        public override bool TryCast()
         {
             ElementDefinition element = CurrentElement;
             if (element == null || element.Skill2.Count <= 0 || !TryBegin(out _)) return false;
@@ -100,29 +81,7 @@ namespace MaPhap.Skills
             cast.ProcRolled = true;
             SkillHitResult result = SkillHit.Deal(me, cast.Element, target, spec, _rng);
             RaiseDirectHit(target);
-            Hit?.Invoke(target, result);
-        }
-
-        /// <summary>Mục tiêu ở phía trước và trong tầm: ưu tiên con đang chọn, không thì con gần nhất.</summary>
-        private Damageable FindAim(Vector2 from, float dir, float range)
-        {
-            _overlaps.Clear();
-            Physics2D.OverlapCircle(from, range, ContactFilter2D.noFilter, _overlaps);
-            Damageable focused = _focus != null && _focus.Current != null ? _focus.Current.Damageable : null;
-            Damageable best = null;
-            float bestDistance = float.MaxValue;
-            foreach (Collider2D col in _overlaps)
-            {
-                Damageable d = col.GetComponentInParent<Damageable>();
-                if (d == null || d.transform == transform || d.Stats.IsDead) continue;
-                Vector2 to = (Vector2)d.transform.position - from;
-                if (to.x * dir < -BehindTolerance || to.magnitude > range) continue;
-                if (d == focused) return d;
-                if (to.magnitude >= bestDistance) continue;
-                best = d;
-                bestDistance = to.magnitude;
-            }
-            return best;
+            RaiseHit(target, result);
         }
 
         /// <summary>Một lần bấm chiêu: giữ hệ và cấp lúc bắn, dù người chơi đổi hệ khi đạn đang bay.</summary>

@@ -11,7 +11,6 @@ namespace MaPhap.Skills
         private const float HitRadius = 0.18f;
 
         private static readonly List<RaycastHit2D> Hits = new List<RaycastHit2D>();
-        private static readonly List<Collider2D> Overlaps = new List<Collider2D>();
 
         private RangedStrikeSkill _owner;
         private RangedStrikeSkill.Cast _cast;
@@ -73,7 +72,7 @@ namespace MaPhap.Skills
                     Damageable d = hit.collider.GetComponentInParent<Damageable>();
                     if (d != null)
                     {
-                        if (d.transform == _owner.transform || d.Stats.IsDead) continue;
+                        if (!SkillTargets.IsFoe(d)) continue;
                         End(from + step.normalized * hit.distance, d);
                         return;
                     }
@@ -98,28 +97,10 @@ namespace MaPhap.Skills
 
         private void End(Vector2 point, Damageable target)
         {
-            if (target == null && _trait.ExplodePixels > 0f) target = NearestInBlast(point);
+            if (target == null && _trait.ExplodePixels > 0f) target = SkillTargets.Nearest(point, _trait.ExplodePixels / 32f);
             if (target != null) _owner.OnProjectileHit(_cast, target);
             SpawnImpact(point);
             Destroy(gameObject);
-        }
-
-        private Damageable NearestInBlast(Vector2 point)
-        {
-            Overlaps.Clear();
-            Physics2D.OverlapCircle(point, _trait.ExplodePixels / 32f, ContactFilter2D.noFilter, Overlaps);
-            Damageable best = null;
-            float bestDistance = float.MaxValue;
-            foreach (Collider2D col in Overlaps)
-            {
-                Damageable d = col.GetComponentInParent<Damageable>();
-                if (d == null || d.transform == _owner.transform || d.Stats.IsDead) continue;
-                float distance = Vector2.Distance(point, d.transform.position);
-                if (distance >= bestDistance) continue;
-                best = d;
-                bestDistance = distance;
-            }
-            return best;
         }
 
         private void SpawnImpact(Vector2 point)

@@ -29,6 +29,11 @@ namespace MaPhap.Elements
         [SerializeField] private Skill2Trait _skill2;
         [Tooltip("Hình đạn ô 2, quay sang phải; cũng là icon ô 2 (hình tạm, thay được)")]
         [SerializeField] private Sprite _skill2Sprite;
+        [Tooltip("Chiêu ô 3 (cơ động) của hệ")]
+        [SerializeField] private Skill3Trait _skill3;
+        [SerializeField] private Sprite _skill3Icon;
+        [Tooltip("Hình riêng của ô 3: tàn ảnh kiếm (Kim), dây leo (Mộc), vệt lửa (Hỏa)")]
+        [SerializeField] private Sprite _skill3Fx;
         [SerializeField, HideInInspector] private int _dataVersion;
 
         public ElementType Type => _type;
@@ -41,6 +46,9 @@ namespace MaPhap.Elements
         public Skill1Trait Skill1 => _skill1;
         public Skill2Trait Skill2 => _skill2;
         public Sprite Skill2Sprite => _skill2Sprite;
+        public Skill3Trait Skill3 => _skill3;
+        public Sprite Skill3Icon => _skill3Icon;
+        public Sprite Skill3Fx => _skill3Fx;
         public int DataVersion => _dataVersion;
 
         /// <summary>Tool Editor gán dữ liệu khi tạo asset.</summary>
@@ -69,6 +77,14 @@ namespace MaPhap.Elements
         {
             _skill2 = trait;
             if (_skill2Sprite == null) _skill2Sprite = sprite;
+        }
+
+        /// <summary>Tool Editor gán chiêu ô 3. Hình đã gán sẵn thì giữ nguyên.</summary>
+        public void SetupSkill3(in Skill3Trait trait, Sprite icon, Sprite fx)
+        {
+            _skill3 = trait;
+            if (_skill3Icon == null) _skill3Icon = icon;
+            if (_skill3Fx == null) _skill3Fx = fx;
         }
     }
 }

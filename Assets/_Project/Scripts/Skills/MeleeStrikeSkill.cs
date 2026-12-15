@@ -63,7 +63,7 @@ namespace MaPhap.Skills
 
         public event Action<StrikeResult> Struck;
 
-        private void Update()
+        protected override void Update()
         {
             if (_motor == null || _motor.Input == null) return;
             if (_myStatus != null && !_myStatus.CanAct) _combo.Reset(); // bị choáng/đóng băng thì về đòn 1
@@ -101,8 +101,7 @@ namespace MaPhap.Skills
             foreach (Collider2D col in _overlaps)
             {
                 Damageable target = col.GetComponentInParent<Damageable>();
-                if (target == null || target.transform == transform || !_hitThisStrike.Add(target)) continue;
-                if (target.Stats.IsDead) continue;
+                if (!SkillTargets.IsFoe(target) || !_hitThisStrike.Add(target)) continue;
                 total += HitTarget(me, element, procBonus, trait, target, percent, true, ref procs);
                 hits++;
                 _directHits.Add(target);
@@ -122,7 +121,7 @@ namespace MaPhap.Skills
                     foreach (Collider2D col in _splash)
                     {
                         Damageable t = col.GetComponentInParent<Damageable>();
-                        if (t == null || t.transform == transform || t.Stats.IsDead || !_hitThisStrike.Add(t)) continue;
+                        if (!SkillTargets.IsFoe(t) || !_hitThisStrike.Add(t)) continue;
                         total += HitTarget(me, element, procBonus, trait, t, percent * trait.SplashPercent / 100f, false, ref procs);
                         hits++;
                     }

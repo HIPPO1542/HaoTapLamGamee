@@ -36,6 +36,7 @@ namespace MaPhap.Editor
         private const string DummyStatsPath = DataDir + "/CocTap_Stats.asset";
         private const string Skill1Path = DataDir + "/Skill1_DamDa.asset";
         private const string Skill2Path = DataDir + "/Skill2_TamXa.asset";
+        private const string Skill3Path = DataDir + "/Skill3_CoDong.asset";
         private const string PhysicsMaterialPath = DataDir + "/NoFriction.physicsMaterial2D";
         private const string EnemyDataDir = DataDir + "/Enemies";
         private const string EnemyArtDir = "Assets/_Project/Art/Placeholder/Enemies";
@@ -120,7 +121,9 @@ namespace MaPhap.Editor
                 EditorUtility.SetDirty(skill1);
                 AssetDatabase.SaveAssets();
             }
-            SkillDefinition skill2 = EnsureSkill2();
+            // KI cố định theo cấp và hồi chiêu theo bảng Hào duyệt 15/12. Sát thương, tầm, thời lượng theo hệ nằm ở asset Element_*.
+            SkillDefinition skill2 = EnsureSkill(Skill2Path, "Tầm xa một mục tiêu", 2, 3.5f, 5, 50, 440, 2_300, 6_100, 10_000, 28_000);
+            SkillDefinition skill3 = EnsureSkill(Skill3Path, "Cơ động", 3, 6f, 6, 60, 530, 2_800, 7_300, 12_000, 34_000);
             dummyStats = AssetDatabase.LoadAssetAtPath<CharacterStatsConfig>(DummyStatsPath);
             noFriction = AssetDatabase.LoadAssetAtPath<PhysicsMaterial2D>(PhysicsMaterialPath);
 
@@ -192,7 +195,9 @@ namespace MaPhap.Editor
             var statsSo = new SerializedObject(statsComp);
             statsSo.FindProperty("_config").objectReferenceValue = stats;
             statsSo.ApplyModifiedPropertiesWithoutUndo();
-            player.AddComponent<Damageable>().Setup(statsComp, visual);
+            var playerDamageable = player.AddComponent<Damageable>();
+            playerDamageable.Setup(statsComp, visual);
+            playerDamageable.Friendly = true;
             player.AddComponent<StatusEffects>();
             player.AddComponent<PlayerWallet>();
             player.AddComponent<PlayerLootPicker>();
@@ -216,19 +221,24 @@ namespace MaPhap.Editor
             strikeSo.FindProperty("_element").objectReferenceValue = playerElement;
             strikeSo.ApplyModifiedPropertiesWithoutUndo();
 
-            // Ô 2 tầm xa. TẠM cho bản thử: mở sẵn ô 1–2, game thật chỉ có ô 1, ô 2 do NPC Đạo Sư mở.
+            // TẠM cho bản thử: mở sẵn các ô đã làm. Game thật chỉ có ô 1, ô 2–5 do NPC Đạo Sư mở.
             var unlocks = player.AddComponent<SkillUnlocks>();
-            unlocks.Setup(2);
-            var ranged = player.AddComponent<RangedStrikeSkill>();
-            var rangedSo = new SerializedObject(ranged);
-            rangedSo.FindProperty("_skill").objectReferenceValue = skill2;
-            rangedSo.FindProperty("_motor").objectReferenceValue = motor;
-            rangedSo.FindProperty("_stats").objectReferenceValue = statsComp;
-            rangedSo.FindProperty("_element").objectReferenceValue = playerElement;
-            rangedSo.FindProperty("_unlocks").objectReferenceValue = unlocks;
-            rangedSo.FindProperty("_body").objectReferenceValue = visual;
-            rangedSo.FindProperty("_castSprite").objectReferenceValue = m1Punch;
-            rangedSo.ApplyModifiedPropertiesWithoutUndo();
+            unlocks.Setup(3);
+            void Wire(ActiveSkill skill, SkillDefinition def)
+            {
+                var sso = new SerializedObject(skill);
+                sso.FindProperty("_skill").objectReferenceValue = def;
+                sso.FindProperty("_motor").objectReferenceValue = motor;
+                sso.FindProperty("_stats").objectReferenceValue = statsComp;
+                sso.FindProperty("_element").objectReferenceValue = playerElement;
+                sso.FindProperty("_unlocks").objectReferenceValue = unlocks;
+                sso.FindProperty("_body").objectReferenceValue = visual;
+                SerializedProperty cast = sso.FindProperty("_castSprite");
+                if (cast != null) cast.objectReferenceValue = m1Punch;
+                sso.ApplyModifiedPropertiesWithoutUndo();
+            }
+            Wire(player.AddComponent<RangedStrikeSkill>(), skill2);
+            Wire(player.AddComponent<DashSkill>(), skill3);
 
             // Chọn mục tiêu: tam giác nhỏ trên đầu quái (hình tạm)
             var marker = CreateSprite("FocusMarker", EnsurePlaceholder("FocusMarker", PlaceholderEnemyArt.FocusMarker(), false, EnemyArtDir), null, 22);
@@ -286,16 +296,16 @@ namespace MaPhap.Editor
             Debug.Log($"[MaPhap] Đã dựng scene {ScenePath}");
         }
 
-        /// <summary>Ô 2: KI cố định theo cấp và hồi 3,5s (bảng Hào duyệt 15/12). Sát thương, tầm bay theo hệ nằm ở asset Element_*.</summary>
-        private static SkillDefinition EnsureSkill2()
+        /// <summary>Asset kỹ năng ô 2–5: KI cố định theo cấp. Asset đã có thì giữ nguyên.</summary>
+        private static SkillDefinition EnsureSkill(string path, string displayName, int slot, float cooldown, params long[] kiByLevel)
         {
-            var def = AssetDatabase.LoadAssetAtPath<SkillDefinition>(Skill2Path);
+            var def = AssetDatabase.LoadAssetAtPath<SkillDefinition>(path);
             if (def != null) return def;
             def = ScriptableObject.CreateInstance<SkillDefinition>();
-            def.SetupIdentity("Tầm xa một mục tiêu", 2);
-            def.SetupLevels(KiCostMode.Fixed, new long[] { 5, 50, 440, 2_300, 6_100, 10_000, 28_000 }, 0f, 3.5f, 100f);
+            def.SetupIdentity(displayName, slot);
+            def.SetupLevels(KiCostMode.Fixed, kiByLevel, 0f, cooldown, 100f);
             def.SetupCombo(new float[0], new float[0], 0f, 0f);
-            AssetDatabase.CreateAsset(def, Skill2Path);
+            AssetDatabase.CreateAsset(def, path);
             return def;
         }
 
@@ -465,6 +475,13 @@ namespace MaPhap.Editor
                     def.SetupCombat(ElementPresets.Combat(t), ElementPresets.Bonus(t), ElementPresets.DataVersion);
                     def.SetupSkill1(ElementPresets.Skill1(t));
                     def.SetupSkill2(ElementPresets.Skill2(t), EnsurePlaceholder($"FX_Skill2_{t}", PlaceholderSkillArt.Projectile(t), false, ElementArtDir));
+                    def.SetupSkill3(ElementPresets.Skill3(t), ElementIcon(3, t), t switch
+                    {
+                        ElementType.Kim => EnsurePlaceholder("FX_Skill3_Kim", PlaceholderSkillIcons.SwordGhost(), false, ElementArtDir),
+                        ElementType.Moc => EnsurePlaceholder("FX_Skill3_Moc", PlaceholderSkillIcons.VineRope(), false, ElementArtDir),
+                        ElementType.Hoa => EnsurePlaceholder("FX_Skill3_Hoa", PlaceholderSkillIcons.FlameStrip(), true, ElementArtDir),
+                        _ => null,
+                    });
                     EditorUtility.SetDirty(def);
                 }
                 list.Add(def);
@@ -472,6 +489,9 @@ namespace MaPhap.Editor
             AssetDatabase.SaveAssets();
             return list;
         }
+
+        private static Sprite ElementIcon(int slot, ElementType t) =>
+            EnsurePlaceholder($"Icon_Skill{slot}_{t}", PlaceholderSkillIcons.ElementIcon(slot, t), false, ElementArtDir);
 
         private static T LoadOrCreate<T>(string path) where T : ScriptableObject
         {

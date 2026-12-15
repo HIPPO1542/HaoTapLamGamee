@@ -1,0 +1,95 @@
+using System;
+using System.Collections.Generic;
+using MaPhap.Combat;
+using UnityEngine;
+
+namespace MaPhap.Skills
+{
+    /// <summary>Vùng kỹ năng nằm lại trên sân: cứ mỗi nhịp gọi lại một lần, hết giờ thì tự hủy. Hình tròn hoặc hình chữ nhật.</summary>
+    public class SkillZone : MonoBehaviour
+    {
+        private readonly List<Damageable> _found = new List<Damageable>();
+        private UnityEngine.Object _owner;
+        private Vector2 _size;
+        private bool _circle;
+        private float _duration, _interval, _elapsed;
+        private int _ticks, _done;
+        private Action<SkillZone> _onTick;
+
+        public Vector2 Center => transform.position;
+        public float Radius => _size.x * 0.5f;
+        public float Interval => _interval;
+        /// <summary>Đồ riêng của từng lần dùng chiêu: ai đã được gieo hiệu ứng hệ.</summary>
+        public HashSet<Damageable> Rolled { get; } = new HashSet<Damageable>();
+
+        public static SkillZone Circle(UnityEngine.Object owner, string name, Vector2 center, float radius, float duration, float interval, Action<SkillZone> onTick) =>
+            Spawn(owner, name, center, Vector2.one * radius * 2f, true, duration, interval, onTick);
+
+        public static SkillZone Box(UnityEngine.Object owner, string name, Vector2 center, Vector2 size, float duration, float interval, Action<SkillZone> onTick) =>
+            Spawn(owner, name, center, size, false, duration, interval, onTick);
+
+        private static SkillZone Spawn(UnityEngine.Object owner, string name, Vector2 center, Vector2 size, bool circle, float duration, float interval, Action<SkillZone> onTick)
+        {
+            var go = new GameObject(name);
+            go.transform.position = center;
+            var z = go.AddComponent<SkillZone>();
+            z._owner = owner;
+            z._size = size;
+            z._circle = circle;
+            z._duration = duration;
+            z._interval = Mathf.Max(0.02f, interval);
+            z._ticks = Mathf.RoundToInt(duration / z._interval);
+            z._onTick = onTick;
+            return z;
+        }
+
+        /// <summary>Hình của vùng: hình tròn thì phóng cho vừa, hình chữ nhật thì lát gạch theo chiều ngang.</summary>
+        public SkillZone WithVisual(Sprite sprite, Color color, int order = 4)
+        {
+            if (sprite == null) return this;
+            var go = new GameObject("Visual");
+            go.transform.SetParent(transform, false);
+            var sr = go.AddComponent<SpriteRenderer>();
+            sr.sprite = sprite;
+            sr.color = color;
+            sr.sortingOrder = order;
+            Vector2 s = sprite.bounds.size;
+            if (_circle) go.transform.localScale = new Vector3(_size.x / s.x, _size.y / s.y, 1f);
+            else
+            {
+                sr.drawMode = SpriteDrawMode.Tiled;
+                sr.size = new Vector2(_size.x, s.y);
+                go.transform.localPosition = new Vector3(0f, (s.y - _size.y) * 0.5f, 0f); // chạm đáy vùng
+            }
+            return this;
+        }
+
+        /// <summary>Danh sách dùng lại giữa các lần gọi, đừng giữ lâu.</summary>
+        public List<Damageable> Find(bool allies)
+        {
+            if (_circle) SkillTargets.InCircle(Center, Radius, allies, _found);
+            else SkillTargets.InBox(Center, _size, allies, _found);
+            return _found;
+        }
+
+        public bool Contains(Vector2 point) => _circle
+            ? Vector2.Distance(point, Center) <= Radius
+            : Mathf.Abs(point.x - Center.x) <= _size.x * 0.5f && Mathf.Abs(point.y - Center.y) <= _size.y * 0.5f;
+
+        private void Update()
+        {
+            if (_owner == null)
+            {
+                Destroy(gameObject);
+                return;
+            }
+            _elapsed += Time.deltaTime;
+            while (_done < _ticks && _elapsed >= (_done + 1) * _interval - 1e-3f)
+            {
+                _done++;
+                _onTick?.Invoke(this);
+            }
+            if (_elapsed >= _duration) Destroy(gameObject);
+        }
+    }
+}

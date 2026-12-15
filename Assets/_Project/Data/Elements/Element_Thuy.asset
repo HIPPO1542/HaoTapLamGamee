@@ -56,4 +56,18 @@ MonoBehaviour:
     BonusVsPoisoned: 0
     BonusVsSlowed: 40
   _skill2Sprite: {fileID: 21300000, guid: d66a691736a49204b8c23ae0c2493b96, type: 3}
-  _dataVersion: 5
+  _skill3:
+    Name: "Th\u1EE7y L\u01B0u B\u1ED9"
+    Kind: 2
+    DistancePixels: 144
+    BackPixels: 0
+    Duration: 0.22
+    DamagePercent: 0
+    Delay: 0
+    TrailDuration: 0
+    TrailInterval: 0
+    KnockbackPixels: 0
+    SlowImmuneAfter: 0.5
+  _skill3Icon: {fileID: 21300000, guid: 96a0421ea64439241a76173dfba29237, type: 3}
+  _skill3Fx: {fileID: 0}
+  _dataVersion: 6

@@ -40,6 +40,7 @@ namespace MaPhap.Combat
         // Đóng băng → chậm
         private float _frozenUntil, _slowUntil;
         private int _slowPercent;
+        private float _slowBlockedUntil;
         // Thiêu đốt
         private float _burnUntil, _burnNextTick;
         private float _burnMaxHpPercent;
@@ -72,6 +73,9 @@ namespace MaPhap.Combat
             _slowPercent = Clamp(percent);
             _slowUntil = now + duration;
         }
+
+        /// <summary>Miễn làm chậm một lúc (Thủy Lưu Bộ): đang chậm cũng không có tác dụng.</summary>
+        public void BlockSlow(float duration, float now) => _slowBlockedUntil = Math.Max(_slowBlockedUntil, now + duration);
 
         /// <summary>Tê cứng <paramref name="duration"/> giây, sau đó chậm <paramref name="slowPercent"/>% trong <paramref name="slowDuration"/> giây.</summary>
         public bool ApplyFreeze(float duration, int slowPercent, float slowDuration, float now)
@@ -107,7 +111,7 @@ namespace MaPhap.Combat
         public bool IsBleeding(float now) => now < _bleedUntil;
         public bool IsPoisoned(float now) => now < _poisonUntil;
         public bool IsFrozen(float now) => now < _frozenUntil;
-        public bool IsSlowed(float now) => !IsFrozen(now) && now < _slowUntil;
+        public bool IsSlowed(float now) => !IsFrozen(now) && now < _slowUntil && now >= _slowBlockedUntil;
         public bool IsBurning(float now) => now < _burnUntil;
         public bool IsStunned(float now) => now < _stunnedUntil;
 
@@ -163,7 +167,7 @@ namespace MaPhap.Combat
         public void Clear()
         {
             _bleedUntil = _poisonUntil = _frozenUntil = _slowUntil = _burnUntil = _stunnedUntil = _noFlyUntil = 0f;
-            _freezeImmuneUntil = _stunImmuneUntil = 0f;
+            _freezeImmuneUntil = _stunImmuneUntil = _slowBlockedUntil = 0f;
             _bleedNextTick = _burnNextTick = 0f;
         }
 

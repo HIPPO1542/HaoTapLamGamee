@@ -9,7 +9,7 @@ namespace MaPhap.Elements
     public static class ElementPresets
     {
         /// <summary>Tăng khi bảng số đổi, để tool cập nhật lại asset cũ.</summary>
-        public const int DataVersion = 5;
+        public const int DataVersion = 6;
 
         public static ElementCombat Combat(ElementType t) => t switch
         {
@@ -77,6 +77,16 @@ namespace MaPhap.Elements
                 Name = "Phi Thạch Kích", DamagePercent = 200f, GiapMultiplier = 30, Count = 1, RangePixels = 192f, SpeedPixels = 480f,
                 Arc = true, KiCostPercent = 100,
             },
+        };
+
+        /// <summary>Chiêu ô 3 theo bảng Hào duyệt 15/12. Thời gian lướt là số tạm (bảng chưa ghi).</summary>
+        public static Skill3Trait Skill3(ElementType t) => t switch
+        {
+            ElementType.Kim => new Skill3Trait { Name = "Ảnh Kim Độn", Kind = DashKind.AfterImage, DistancePixels = 160f, Duration = 0.16f, DamagePercent = 120f, Delay = 0.3f },
+            ElementType.Moc => new Skill3Trait { Name = "Lướt Dây Leo", Kind = DashKind.Vine, DistancePixels = 192f, BackPixels = 96f, Duration = 0.28f },
+            ElementType.Thuy => new Skill3Trait { Name = "Thủy Lưu Bộ", Kind = DashKind.Water, DistancePixels = 144f, Duration = 0.22f, SlowImmuneAfter = 0.5f },
+            ElementType.Hoa => new Skill3Trait { Name = "Hỏa Diệm Xung", Kind = DashKind.FireTrail, DistancePixels = 128f, Duration = 0.2f, DamagePercent = 15f, TrailDuration = 2f, TrailInterval = 0.5f },
+            _ => new Skill3Trait { Name = "Địa Long Độn", Kind = DashKind.Burrow, DistancePixels = 160f, Duration = 0.3f, DamagePercent = 120f, KnockbackPixels = 24f },
         };
     }
 }

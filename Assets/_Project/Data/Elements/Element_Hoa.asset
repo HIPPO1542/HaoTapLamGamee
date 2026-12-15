@@ -56,4 +56,18 @@ MonoBehaviour:
     BonusVsPoisoned: 0
     BonusVsSlowed: 0
   _skill2Sprite: {fileID: 21300000, guid: 31bf26c9b449f444f9f7728a3e7c0042, type: 3}
-  _dataVersion: 5
+  _skill3:
+    Name: "H\u1ECFa Di\u1EC7m Xung"
+    Kind: 3
+    DistancePixels: 128
+    BackPixels: 0
+    Duration: 0.2
+    DamagePercent: 15
+    Delay: 0
+    TrailDuration: 2
+    TrailInterval: 0.5
+    KnockbackPixels: 0
+    SlowImmuneAfter: 0
+  _skill3Icon: {fileID: 21300000, guid: 0180ea8490a726d4e9f25062dd698a92, type: 3}
+  _skill3Fx: {fileID: 21300000, guid: 79fbb8c0383eb904ebe4bbd88b9b0ae1, type: 3}
+  _dataVersion: 6

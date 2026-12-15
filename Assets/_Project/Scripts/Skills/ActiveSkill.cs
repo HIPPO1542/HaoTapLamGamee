@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using MaPhap.Combat;
 using MaPhap.Elements;
 using MaPhap.Player;
@@ -31,12 +32,24 @@ namespace MaPhap.Skills
         protected readonly SkillCooldown _cooldown = new SkillCooldown();
         protected System.Random _rng = new System.Random();
         protected StatusEffects _myStatus;
+        protected PlayerFocus _focus;
         private Sprite _idleSprite;
         private Coroutine _poseRoutine;
 
         /// <summary>Chiêu trúng trực tiếp một mục tiêu (không gồm phần lan và sát thương theo giây).</summary>
         public event Action<Damageable> DirectHit;
         protected void RaiseDirectHit(Damageable target) => DirectHit?.Invoke(target);
+        /// <summary>(mục tiêu, kết quả) mỗi lần chiêu gây sát thương, gồm cả từng nhịp của vùng.</summary>
+        public event Action<Damageable, SkillHitResult> Hit;
+        protected void RaiseHit(Damageable target, SkillHitResult result) => Hit?.Invoke(target, result);
+
+        /// <summary>Icon trên thanh kỹ năng (ô 2 trở đi đổi theo hệ).</summary>
+        public virtual Sprite Icon => null;
+        public virtual string Title => _skill != null ? _skill.DisplayName : "";
+        /// <summary>Mô tả ngắn cho tab Kỹ năng.</summary>
+        public virtual string Describe() => "";
+        /// <summary>Dùng chiêu nếu đủ điều kiện (ô 2 trở đi).</summary>
+        public virtual bool TryCast() => false;
 
         public SkillDefinition Definition => _skill;
         public int Level => _level;
@@ -79,6 +92,79 @@ namespace MaPhap.Skills
         {
             if (_body != null) _idleSprite = _body.sprite;
             _myStatus = GetComponent<StatusEffects>();
+            _focus = GetComponent<PlayerFocus>();
+        }
+
+        protected virtual void Update()
+        {
+            if (_skill == null || _motor == null || _motor.Input == null) return;
+            if (_motor.Input.ConsumeSkill(_skill.Slot)) TryCast();
+        }
+
+        protected float RangeMultiplier => SkillLevelRules.RangeMultiplier(_level);
+
+        /// <summary>Gây <paramref name="percent"/>% Công Lực (số cấp 1) lên một mục tiêu, đã nhân cấp và buff sát thương.</summary>
+        /// <param name="canProc">Cho gieo hiệu ứng hệ. Chiêu nhiều nhịp chỉ gieo một lần cho mỗi mục tiêu.</param>
+        /// <param name="direct">Đòn trúng trực tiếp thì chuyển mục tiêu đang chọn sang con này.</param>
+        protected SkillHitResult HitTarget(ElementDefinition element, int level, Damageable target, float percent, bool canProc, bool direct)
+        {
+            CharacterStats me = _stats.Stats;
+            var spec = new SkillHitSpec
+            {
+                Percent = percent * SkillLevelRules.DamageMultiplier(level) * (100 + me.Bonus.DamagePercent) / 100f,
+                ProcBonus = SkillLevelRules.ProcChanceBonus(level),
+                CanProc = canProc,
+            };
+            SkillHitResult result = SkillHit.Deal(me, element, target, spec, _rng);
+            if (direct) RaiseDirectHit(target);
+            RaiseHit(target, result);
+            return result;
+        }
+
+        /// <summary>Quái đứng chồng lên mình, hơi lệch ra sau vẫn tính là phía trước (unit).</summary>
+        private const float BehindTolerance = 0.5f;
+        private static readonly List<Damageable> AimBuffer = new List<Damageable>();
+
+        /// <summary>Mục tiêu ở phía trước và trong tầm: ưu tiên con đang chọn, không thì con gần nhất.</summary>
+        protected Damageable FindAim(Vector2 from, float dir, float range)
+        {
+            Damageable focused = _focus != null && _focus.Current != null ? _focus.Current.Damageable : null;
+            Damageable best = null;
+            float bestDistance = float.MaxValue;
+            SkillTargets.InCircle(from, range, false, AimBuffer);
+            foreach (Damageable d in AimBuffer)
+            {
+                Vector2 to = (Vector2)d.transform.position - from;
+                if (to.x * dir < -BehindTolerance || to.magnitude > range) continue;
+                if (d == focused) return d;
+                if (to.magnitude >= bestDistance) continue;
+                best = d;
+                bestDistance = to.magnitude;
+            }
+            return best;
+        }
+
+        /// <summary>Hình chớp tại chỗ trúng, dùng hình đòn đánh của hệ (hình tạm).</summary>
+        protected static void SpawnImpact(ElementDefinition element, Vector2 at, float scale)
+        {
+            if (element == null || element.StrikeSprite == null) return;
+            var go = new GameObject("Skill_Impact");
+            go.transform.position = at;
+            go.transform.localScale = Vector3.one * scale;
+            var sr = go.AddComponent<SpriteRenderer>();
+            sr.sprite = element.StrikeSprite;
+            sr.sortingOrder = 21;
+            go.AddComponent<FadeAndGrow>();
+        }
+
+        /// <summary>Kéo dài một hình từ điểm này tới điểm kia rồi mờ dần (tàn ảnh, dây leo, tia sét).</summary>
+        protected static void SpawnLine(Sprite sprite, Vector2 from, Vector2 to, float duration)
+        {
+            Vector2 d = to - from;
+            if (sprite == null || d.sqrMagnitude < 0.01f) return;
+            SpriteRenderer sr = FadeOut.Spawn("Skill_Line", sprite, (from + to) * 0.5f, Color.white, duration, 20);
+            sr.transform.rotation = Quaternion.Euler(0f, 0f, Mathf.Atan2(d.y, d.x) * Mathf.Rad2Deg);
+            sr.transform.localScale = new Vector3(d.magnitude / sprite.bounds.size.x, 1f, 1f);
         }
 
         /// <summary>Không bị choáng hay đóng băng.</summary>
