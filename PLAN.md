@@ -20,7 +20,7 @@ Hình tạm vẽ bằng code, dễ thay bằng sprite thật.
 - [x] 1.4 Chiêu 1 đấm/đá bọc nguyên tố: chuỗi 3 đòn đấm, đá, đòn kết (100/100/150%, tầm 48/48/56px), nối trong 1s sau hồi chiêu; hồi 0,6s; KI cấp 1 = 2 (bảng 7 cấp trong docs/KY_NANG.md); đặc trưng 5 hệ; không vũ khí, không vệt chém (phím J hoặc 1; có cọc tập tạm để thử)
 - [x] 1.5 Đổi 5 nguyên tố Kim/Mộc/Thủy/Hỏa/Thổ bằng phím (chỉ bản thử để test; game thật chọn 1 hệ khi tạo nhân vật, Hào chốt 2026-12-11), mỗi nguyên tố hiệu ứng riêng
 - [ ] 1.6 2–3 loại quái: tuần tra, nhận đòn, chết, hồi sinh
-- [ ] 1.7 Đánh quái nhận Tinh Lực
+- [x] 1.7 Gây 1 HP sát thương lên quái nhận 1 Tinh Lực + 1 Tinh Năng, tính theo HP thực mất, gồm cả chảy máu và thiêu đốt (`Damageable.GivesTinh`). Khắc hệ nhân sau khi trừ Giáp. Cọc tập đang TẠM cho TL/TN để thử, tắt khi xong 1.6. Lệnh thử trong Editor: menu MaPhap > Chơi thử
 - [x] 1.8 HUD (UI engine) bố cục kiểu NRO (Hào yêu cầu): khung nhân vật trên trái (chân dung, HP, KI, Tinh Lực), tên map + nút Menu trên phải, 8 ô kỹ năng dưới, Menu (Nhân vật: cộng điểm Tinh Năng; Hành trang; Kỹ năng) — đã xong; còn thiếu: nguyên tố đang dùng (làm cùng 1.5)
 - [ ] 1.9 Kiểm thử tổng, Hào chơi thử và duyệt
 

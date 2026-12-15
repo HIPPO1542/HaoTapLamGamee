@@ -43,7 +43,7 @@ namespace MaPhap.UI
             bool capped = v + StatUpgradeRules.Step(_stat) > s.CurrentCaps.Get(_stat);
             _info.text = capped
                 ? "Đã đạt giới hạn, cần Đột phá"
-                : $"{FormatGain(_stat, 1)} cần {NumberFormat.Full(s.GetUpgradeCost(_stat))} Tinh Năng";
+                : $"{FormatGain(_stat, 1)} cần {NumberFormat.Full(s.GetUpgradeCost(_stat))} Tinh Năng (trần {FormatValue(_stat, s.CurrentCaps.Get(_stat))})";
         }
 
         public static string FormatValue(StatType stat, long v) =>

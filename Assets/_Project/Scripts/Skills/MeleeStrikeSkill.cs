@@ -199,16 +199,17 @@ namespace MaPhap.Skills
             Damageable target, float percent, bool canProc, ref int procs)
         {
             StatusEffects ts = target.GetComponent<StatusEffects>();
-            // Tương khắc ngũ hành theo hệ mục tiêu (không áp lên Boss).
+            // Tương khắc ngũ hành theo hệ mục tiêu (không áp lên Boss), nhân sau khi trừ Giáp.
+            int counter = 0;
             if (element != null && ElementAffinity.TryGet(target, out ElementType targetType))
             {
                 bool boss = ts != null && ts.IsBoss;
-                percent = percent * (100 + ElementCounter.DamagePercent(element.Type, targetType, boss)) / 100f;
+                counter = ElementCounter.DamagePercent(element.Type, targetType, boss);
                 if (combat.Effect != ElementEffectKind.None)
                     combat.ProcChance += ElementCounter.ProcBonus(element.Type, targetType, boss);
             }
             DamageRoll roll = DamageCalculator.Roll(me.CongLuc, percent, me.ChiMang, _rng);
-            long dealt = target.ReceiveHit(roll.Amount, roll.Critical);
+            long dealt = target.ReceiveHit(roll.Amount, roll.Critical, 0, me, counter);
             if (canProc && ElementOnHit.TryApply(combat, me, target, dealt, _rng)) procs++;
             // Mộc: hút máu (ngoại lệ luật hồi bằng vật phẩm, Hào duyệt).
             if (trait.LifeStealPercent > 0f && dealt > 0)

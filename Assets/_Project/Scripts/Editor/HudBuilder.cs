@@ -161,9 +161,9 @@ namespace MaPhap.Editor
 
             Text mName = Txt("Name", menu, "M1", 20, Gold, TextAnchor.MiddleLeft, FontStyle.Bold);
             Place(mName.rectTransform, new Vector2(0, 1), new Vector2(114, -16), new Vector2(300, 26));
-            Text tinhHeader = Txt("Tinh", menu, "Tinh Lực: 0\nTinh Năng: 0", 16, Color.white, TextAnchor.UpperLeft, FontStyle.Bold);
-            Place(tinhHeader.rectTransform, new Vector2(0, 1), new Vector2(114, -46), new Vector2(340, 50));
-            tinhHeader.lineSpacing = 1.15f;
+            Text tinhHeader = Txt("Tinh", menu, "Tinh Lực: 0\nTinh Năng: 0", 15, Color.white, TextAnchor.UpperLeft, FontStyle.Bold);
+            Place(tinhHeader.rectTransform, new Vector2(0, 1), new Vector2(114, -44), new Vector2(340, 58));
+            tinhHeader.lineSpacing = 1.05f;
 
             Button close = Btn("Close", menu, "X", sp.Button);
             Place((RectTransform)close.transform, new Vector2(1, 1), new Vector2(-14, -14), new Vector2(44, 40), new Vector2(1, 1));

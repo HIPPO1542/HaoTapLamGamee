@@ -13,10 +13,13 @@ namespace MaPhap.Combat
         [SerializeField] private SpriteRenderer _flashRenderer;
         [SerializeField] private Color _flashColor = new Color(1f, 0.45f, 0.45f);
         [SerializeField] private float _flashDuration = 0.1f;
+        [Tooltip("Bật cho quái: mỗi 1 HP bị đánh mất cho người đánh 1 Tinh Lực + 1 Tinh Năng. Nhân vật để tắt.")]
+        [SerializeField] private bool _givesTinh;
 
         private Coroutine _flash;
 
         public CharacterStats Stats => _stats.Stats;
+        public bool GivesTinh { get => _givesTinh; set => _givesTinh = value; }
 
         /// <summary>(sát thương thực nhận, có chí mạng không)</summary>
         public event Action<long, bool> Damaged;
@@ -34,7 +37,9 @@ namespace MaPhap.Combat
 
         /// <summary>Nhận một đòn đã tính chí mạng. Trả về sát thương thực nhận sau Giáp.</summary>
         /// <param name="giapIgnorePercent">% Giáp bị bỏ qua (Kim xuyên giáp, đốt bỏ qua hết = 100).</param>
-        public long ReceiveHit(long rawDamage, bool critical, int giapIgnorePercent = 0)
+        /// <param name="attacker">Người gây sát thương, nhận TL/TN theo HP thực mất (kể cả sát thương theo giây).</param>
+        /// <param name="counterPercent">% khắc hệ, nhân sau khi trừ Giáp.</param>
+        public long ReceiveHit(long rawDamage, bool critical, int giapIgnorePercent = 0, CharacterStats attacker = null, int counterPercent = 0)
         {
             var status = GetComponent<StatusEffects>();
             if (status != null)
@@ -44,8 +49,9 @@ namespace MaPhap.Combat
                 int poison = status.GiapReducePercent;
                 if (poison > 0) giapIgnorePercent = 100 - (100 - giapIgnorePercent) * (100 - poison) / 100;
             }
-            long dealt = Stats.TakeDamage(rawDamage, giapIgnorePercent);
+            long dealt = Stats.TakeDamage(rawDamage, giapIgnorePercent, counterPercent);
             if (dealt <= 0) return 0;
+            if (_givesTinh && attacker != null) attacker.GainTinh(dealt);
             if (_flashRenderer != null && isActiveAndEnabled)
             {
                 if (_flash != null) StopCoroutine(_flash);

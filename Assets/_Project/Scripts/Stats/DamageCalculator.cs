@@ -49,5 +49,12 @@ namespace MaPhap.Stats
             if (rawDamage <= 0) return 0;
             return Math.Max(1, rawDamage - Math.Max(0, giap));
         }
+
+        /// <summary>Nhân hệ số khắc hệ sau khi đã trừ Giáp: max(1, (sát thương - Giáp) × hệ số).</summary>
+        public static long ApplyCounter(long damageAfterGiap, int counterPercent)
+        {
+            if (damageAfterGiap <= 0 || counterPercent == 0) return damageAfterGiap;
+            return Math.Max(1, (long)Math.Round(damageAfterGiap * (100 + counterPercent) / 100.0));
+        }
     }
 }

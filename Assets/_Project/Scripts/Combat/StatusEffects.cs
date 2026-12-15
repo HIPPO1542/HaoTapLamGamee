@@ -1,3 +1,4 @@
+using MaPhap.Stats;
 using UnityEngine;
 
 namespace MaPhap.Combat
@@ -14,6 +15,8 @@ namespace MaPhap.Combat
 
         private readonly StatusEffectState _state = new StatusEffectState();
         private Damageable _damageable;
+        // Người gây gần nhất, để sát thương theo giây vẫn tính TL/TN cho đúng người.
+        private CharacterStats _bleedSource, _burnSource;
 
         public StatusEffectState State => _state;
         public bool IsBoss { get => _isBoss; set => _isBoss = value; }
@@ -26,8 +29,11 @@ namespace MaPhap.Combat
 
         private void Awake() => _damageable = GetComponent<Damageable>();
 
-        public void ApplyBleed(float duration, int critTakenPercent, long tickDamage) =>
+        public void ApplyBleed(float duration, int critTakenPercent, long tickDamage, CharacterStats source = null)
+        {
+            _bleedSource = source;
             _state.ApplyBleed(duration, critTakenPercent, tickDamage, Time.time);
+        }
         public void ApplyPoison(float duration, int giapPercent, int healPercent)
         {
             _state.ApplyPoison(duration, giapPercent, healPercent, Time.time);
@@ -36,8 +42,11 @@ namespace MaPhap.Combat
         public bool ApplyFreeze(float duration, int slowPercent, float slowDuration) =>
             _state.ApplyFreeze(duration, slowPercent, slowDuration, Time.time);
         public void ApplySlow(int percent, float duration) => _state.ApplySlow(percent, duration, Time.time);
-        public void ApplyBurn(float duration, float maxHpPercent, long bossCap) =>
+        public void ApplyBurn(float duration, float maxHpPercent, long bossCap, CharacterStats source = null)
+        {
+            _burnSource = source;
             _state.ApplyBurn(duration, maxHpPercent, bossCap, Time.time);
+        }
         public bool ApplyStun(float duration, float noFlyDuration) =>
             _state.ApplyStun(duration, noFlyDuration, Time.time);
 
@@ -51,8 +60,8 @@ namespace MaPhap.Combat
                 return;
             }
             DotDamage dot = _state.Tick(Time.time, _damageable.Stats.MaxHp, _isBoss);
-            if (dot.Physical > 0) _damageable.ReceiveHit(dot.Physical, false);
-            if (dot.True > 0) _damageable.ReceiveHit(dot.True, false, 100);
+            if (dot.Physical > 0) _damageable.ReceiveHit(dot.Physical, false, 0, _bleedSource);
+            if (dot.True > 0) _damageable.ReceiveHit(dot.True, false, 100, _burnSource);
             SyncHealReduction();
         }
 

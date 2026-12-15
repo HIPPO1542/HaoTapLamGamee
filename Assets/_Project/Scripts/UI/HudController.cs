@@ -264,6 +264,6 @@ namespace MaPhap.UI
         }
 
         public static string MenuTinhText(CharacterStats s) =>
-            $"Tinh Lực: {NumberFormat.Full(s.TinhLuc)}\nTinh Năng: {NumberFormat.Full(s.TinhNang)}";
+            $"Tinh Lực: {NumberFormat.Full(s.TinhLuc)}\nTinh Năng: {NumberFormat.Full(s.TinhNang)}\nCảnh giới: {s.StageName}";
     }
 }

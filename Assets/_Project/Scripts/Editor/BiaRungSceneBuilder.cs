@@ -213,7 +213,9 @@ namespace MaPhap.Editor
             var dsComp = new SerializedObject(dummyStatsComp);
             dsComp.FindProperty("_config").objectReferenceValue = dummyStats;
             dsComp.ApplyModifiedPropertiesWithoutUndo();
-            dummy.AddComponent<Damageable>().Setup(dummyStatsComp, dummyVisual);
+            var dummyDamageable = dummy.AddComponent<Damageable>();
+            dummyDamageable.Setup(dummyStatsComp, dummyVisual);
+            dummyDamageable.GivesTinh = true; // TẠM: để thử cộng điểm khi chưa có quái, tắt khi làm xong PLAN 1.6
             dummy.AddComponent<StatusEffects>();
             dummy.AddComponent<TrainingDummy>();
 

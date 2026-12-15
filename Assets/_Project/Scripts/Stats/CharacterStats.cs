@@ -119,7 +119,14 @@ namespace MaPhap.Stats
         }
 
         /// <summary>Mở giới hạn chỉ số lên mốc mới (gọi khi đột phá).</summary>
-        public void SetCapTier(int tier) => CapTier = Math.Max(0, Math.Min(tier, _capsByTier.Length - 1));
+        public void SetCapTier(int tier)
+        {
+            CapTier = Math.Max(0, Math.Min(tier, _capsByTier.Length - 1));
+            TinhChanged?.Invoke(TinhLuc, TinhNang); // giao diện vẽ lại trần mới
+        }
+
+        /// <summary>Tên cảnh giới theo mốc đột phá (tài liệu thế giới 15/12).</summary>
+        public string StageName => CapTier <= 0 ? "Tinh Trần (Khởi đầu)" : CapTier == 1 ? "Tinh Vân (Đột phá lần 1)" : "Tinh Hà (Đột phá lần 2)";
 
         // ---------- Cộng chỉ số ----------
 
@@ -181,11 +188,12 @@ namespace MaPhap.Stats
 
         /// <summary>Nhận sát thương thô (đã tính chí mạng). Giáp trừ thẳng, tối thiểu 1. Trả về sát thương thực nhận.</summary>
         /// <param name="giapIgnorePercent">% Giáp bị bỏ qua (hệ Kim xuyên giáp). 100 = bỏ qua hết Giáp.</param>
-        public long TakeDamage(long rawDamage, int giapIgnorePercent = 0)
+        /// <param name="counterPercent">% khắc hệ (+12 / -10), nhân SAU khi trừ Giáp.</param>
+        public long TakeDamage(long rawDamage, int giapIgnorePercent = 0, int counterPercent = 0)
         {
             if (IsDead || rawDamage <= 0) return 0;
             long giap = DamageCalculator.PiercedGiap(Giap, giapIgnorePercent);
-            long dmg = Math.Min(Hp, DamageCalculator.ApplyGiap(rawDamage, giap));
+            long dmg = Math.Min(Hp, DamageCalculator.ApplyCounter(DamageCalculator.ApplyGiap(rawDamage, giap), counterPercent));
             Hp -= dmg;
             HpChanged?.Invoke(Hp, MaxHp);
             if (Hp == 0) Died?.Invoke();

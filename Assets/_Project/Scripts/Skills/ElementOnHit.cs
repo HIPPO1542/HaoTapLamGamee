@@ -35,7 +35,7 @@ namespace MaPhap.Skills
             switch (c.Effect)
             {
                 case ElementEffectKind.Bleed:
-                    status.ApplyBleed(c.Duration, (int)c.Value1, PercentOf(congLuc, c.Value2));
+                    status.ApplyBleed(c.Duration, (int)c.Value1, PercentOf(congLuc, c.Value2), attacker);
                     return true;
                 case ElementEffectKind.Poison:
                     status.ApplyPoison(c.Duration, (int)c.Value1, (int)c.Value2);
@@ -43,7 +43,7 @@ namespace MaPhap.Skills
                 case ElementEffectKind.Freeze:
                     return status.ApplyFreeze(c.Duration, (int)c.Value1, c.AfterDuration);
                 case ElementEffectKind.Burn:
-                    status.ApplyBurn(c.Duration, c.Value1, PercentOf(congLuc, c.Value2));
+                    status.ApplyBurn(c.Duration, c.Value1, PercentOf(congLuc, c.Value2), attacker);
                     return true;
                 case ElementEffectKind.Stun:
                     return status.ApplyStun(c.Duration, c.AfterDuration);
