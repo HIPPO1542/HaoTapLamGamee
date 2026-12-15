@@ -29,6 +29,9 @@ namespace MaPhap.Stats
             ChiMangFlat = chiMangFlat;
         }
 
+        public static StatBonus operator +(in StatBonus a, in StatBonus b) => new StatBonus(a.HpPercent + b.HpPercent, a.KiPercent + b.KiPercent,
+            a.CongLucPercent + b.CongLucPercent, a.GiapPercent + b.GiapPercent, a.ChiMangFlat + b.ChiMangFlat, a.DamagePercent + b.DamagePercent);
+
         /// <summary>base × (100 + %) / 100, làm tròn.</summary>
         public static long ApplyPercent(long baseValue, int percent)
         {

@@ -70,4 +70,24 @@ MonoBehaviour:
     SlowImmuneAfter: 0.5
   _skill3Icon: {fileID: 21300000, guid: 96a0421ea64439241a76173dfba29237, type: 3}
   _skill3Fx: {fileID: 0}
-  _dataVersion: 6
+  _skill4:
+    Name: "H\xE0n B\u0103ng Tr\u1EADn"
+    Kind: 2
+    RadiusPixels: 112
+    StripPixels: {x: 0, y: 0}
+    Duration: 4
+    Interval: 0.5
+    BurstPercent: 0
+    TickPercent: 25
+    HealPercent: 0
+    SlowPercent: 25
+    FreezeAfter: 2
+    FreezeDuration: 1.5
+    CastRangePixels: 0
+    PullPixels: 0
+    TauntDuration: 0
+    SelfReducePercent: 0
+    KiCostPercent: 100
+  _skill4Icon: {fileID: 21300000, guid: 311d3a48221a2404fa5913f43cdcd22f, type: 3}
+  _skill4Fx: {fileID: 21300000, guid: 470c11aff9ee6d14a97fb38bbbf98ce2, type: 3}
+  _dataVersion: 7

@@ -128,6 +128,20 @@ namespace MaPhap.Placeholder
             return c;
         }
 
+        /// <summary>Kim ô 4: đám kim bay, 64 × 48.</summary>
+        public static PixelCanvas NeedleStorm()
+        {
+            var c = new PixelCanvas(64, 48);
+            for (int i = 0; i < 14; i++)
+            {
+                int x = (i * 23 + 5) % 50, y = 3 + i * 3 + i % 2;
+                c.FillRect(x, y, 12, 1, C("#F2D36B", 235));
+                c.FillRect(x + 8, y, 5, 1, C("#FFFBEA"));
+                c.FillRect(x - 4 < 0 ? 0 : x - 4, y, 4, 1, C("#F2D36B", 110));
+            }
+            return c;
+        }
+
         /// <summary>Kim ô 3: tàn ảnh lưỡi kiếm vàng nhạt, nằm ngang.</summary>
         public static PixelCanvas SwordGhost()
         {

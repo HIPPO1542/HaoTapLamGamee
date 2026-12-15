@@ -22,7 +22,9 @@ namespace MaPhap.Stats
         public long BaseGiap { get; private set; }
         public long BaseChiMang { get; private set; }
 
-        /// <summary>Chỉ số cộng thêm đang áp dụng (buff hệ nguyên tố).</summary>
+        private StatBonus _elementBonus, _buffBonus;
+
+        /// <summary>Tổng chỉ số cộng thêm đang áp dụng (hệ nguyên tố + buff theo thời gian).</summary>
         public StatBonus Bonus { get; private set; }
 
         // Chỉ số thực = gốc + cộng thêm. Dùng trong chiến đấu và hiển thị.
@@ -44,6 +46,18 @@ namespace MaPhap.Stats
 
         /// <summary>% giảm hồi phục máu và KI (Trúng độc). Áp vào Heal và RestoreKi.</summary>
         public int HealReductionPercent { get; set; }
+
+        /// <summary>% sát thương nhận vào từ buff (-20 = giảm 20%), tính sau Giáp và khắc hệ.</summary>
+        public int DamageTakenPercent { get; set; }
+
+        /// <summary>Khiên: hấp thụ sát thương còn lại sau Giáp trước khi trừ HP.</summary>
+        public long Shield { get; private set; }
+
+        public void SetShield(long amount)
+        {
+            Shield = Math.Max(0, amount);
+            HpChanged?.Invoke(Hp, MaxHp);
+        }
 
         /// <summary>(hiện tại, tối đa)</summary>
         public event Action<long, long> HpChanged;
@@ -98,8 +112,21 @@ namespace MaPhap.Stats
         /// </summary>
         public void SetBonus(in StatBonus bonus)
         {
+            _elementBonus = bonus;
+            ApplyBonus();
+        }
+
+        /// <summary>Đổi phần cộng thêm của các buff theo thời gian, cộng chồng lên buff hệ.</summary>
+        public void SetBuff(in StatBonus buff)
+        {
+            _buffBonus = buff;
+            ApplyBonus();
+        }
+
+        private void ApplyBonus()
+        {
             long oldMaxHp = MaxHp, oldMaxKi = MaxKi;
-            Bonus = bonus;
+            Bonus = _elementBonus + _buffBonus;
             if (!IsDead)
             {
                 Hp = Math.Max(1, Math.Min(MaxHp, Hp + Math.Max(0, MaxHp - oldMaxHp)));
@@ -190,14 +217,18 @@ namespace MaPhap.Stats
             return true;
         }
 
-        /// <summary>Nhận sát thương thô (đã tính chí mạng). Giáp trừ thẳng, tối thiểu 1. Trả về sát thương thực nhận.</summary>
+        /// <summary>Nhận sát thương thô (đã tính chí mạng). Giáp trừ thẳng, tối thiểu 1. Trả về HP thực mất (0 nếu khiên đỡ hết).</summary>
         /// <param name="giapIgnorePercent">% Giáp bị bỏ qua (hệ Kim xuyên giáp). 100 = bỏ qua hết Giáp.</param>
         /// <param name="counterPercent">% khắc hệ (+12 / -10), nhân SAU khi trừ Giáp.</param>
         public long TakeDamage(long rawDamage, int giapIgnorePercent = 0, int counterPercent = 0)
         {
             if (IsDead || rawDamage <= 0) return 0;
             long giap = DamageCalculator.PiercedGiap(Giap, giapIgnorePercent);
-            long dmg = Math.Min(Hp, DamageCalculator.ApplyCounter(DamageCalculator.ApplyGiap(rawDamage, giap), counterPercent));
+            long left = DamageCalculator.ApplyCounter(DamageCalculator.ApplyGiap(rawDamage, giap), counterPercent);
+            left = DamageCalculator.ApplyCounter(left, DamageTakenPercent);
+            long absorbed = Math.Min(Shield, left);
+            Shield -= absorbed;
+            long dmg = Math.Min(Hp, left - absorbed);
             Hp -= dmg;
             HpChanged?.Invoke(Hp, MaxHp);
             if (Hp == 0) Died?.Invoke();

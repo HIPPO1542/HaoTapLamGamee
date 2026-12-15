@@ -72,7 +72,12 @@ namespace MaPhap.Combat
                 int poison = status.GiapReducePercent;
                 if (poison > 0) giapIgnorePercent = 100 - (100 - giapIgnorePercent) * (100 - poison) / 100;
             }
+            long shield = Stats.Shield;
             long dealt = Stats.TakeDamage(rawDamage, giapIgnorePercent, counterPercent);
+            long absorbed = shield - Stats.Shield;
+            if (absorbed > 0) CombatText.Show(transform.position + new Vector3(0f, 0.7f, 0f), "Đỡ " + absorbed, CombatText.Notice);
+            var buffs = GetComponent<CombatBuffs>();
+            if (buffs != null) buffs.OnHit(absorbed, dealt, attacker);
             if (dealt <= 0) return 0;
             if (_givesTinh && attacker != null) attacker.GainTinh(dealt);
             if (attacker != null) HitBy?.Invoke(attacker, dealt);

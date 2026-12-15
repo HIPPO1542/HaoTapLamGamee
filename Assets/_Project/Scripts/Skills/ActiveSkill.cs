@@ -33,6 +33,7 @@ namespace MaPhap.Skills
         protected System.Random _rng = new System.Random();
         protected StatusEffects _myStatus;
         protected PlayerFocus _focus;
+        protected CombatBuffs _buffs;
         private Sprite _idleSprite;
         private Coroutine _poseRoutine;
 
@@ -93,6 +94,7 @@ namespace MaPhap.Skills
             if (_body != null) _idleSprite = _body.sprite;
             _myStatus = GetComponent<StatusEffects>();
             _focus = GetComponent<PlayerFocus>();
+            _buffs = GetComponent<CombatBuffs>();
         }
 
         protected virtual void Update()
@@ -119,6 +121,17 @@ namespace MaPhap.Skills
             if (direct) RaiseDirectHit(target);
             RaiseHit(target, result);
             return result;
+        }
+
+        /// <summary>Hồi <paramref name="percent"/>% HP tối đa cho phe mình. Đang Chảy máu thì chỉ hồi một nửa (Kim khắc Mộc).</summary>
+        protected static void HealAlly(Damageable ally, float percent)
+        {
+            var status = ally.GetComponent<StatusEffects>();
+            if (status != null && status.State.IsBleeding(Time.time)) percent *= 0.5f;
+            long before = ally.Stats.Hp;
+            ally.Stats.Heal(Math.Max(1, (long)Math.Round(ally.Stats.MaxHp * percent / 100.0)));
+            long healed = ally.Stats.Hp - before;
+            if (healed > 0) CombatText.Show(ally.transform.position + new Vector3(0f, 0.6f, 0f), "+" + healed, CombatText.Heal);
         }
 
         /// <summary>Quái đứng chồng lên mình, hơi lệch ra sau vẫn tính là phía trước (unit).</summary>

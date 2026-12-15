@@ -37,6 +37,7 @@ namespace MaPhap.Editor
         private const string Skill1Path = DataDir + "/Skill1_DamDa.asset";
         private const string Skill2Path = DataDir + "/Skill2_TamXa.asset";
         private const string Skill3Path = DataDir + "/Skill3_CoDong.asset";
+        private const string Skill4Path = DataDir + "/Skill4_ChuyenBiet.asset";
         private const string PhysicsMaterialPath = DataDir + "/NoFriction.physicsMaterial2D";
         private const string EnemyDataDir = DataDir + "/Enemies";
         private const string EnemyArtDir = "Assets/_Project/Art/Placeholder/Enemies";
@@ -124,6 +125,7 @@ namespace MaPhap.Editor
             // KI cố định theo cấp và hồi chiêu theo bảng Hào duyệt 15/12. Sát thương, tầm, thời lượng theo hệ nằm ở asset Element_*.
             SkillDefinition skill2 = EnsureSkill(Skill2Path, "Tầm xa một mục tiêu", 2, 3.5f, 5, 50, 440, 2_300, 6_100, 10_000, 28_000);
             SkillDefinition skill3 = EnsureSkill(Skill3Path, "Cơ động", 3, 6f, 6, 60, 530, 2_800, 7_300, 12_000, 34_000);
+            SkillDefinition skill4 = EnsureSkill(Skill4Path, "Chuyên biệt", 4, 11f, 12, 130, 1_100, 5_500, 15_000, 25_000, 67_000);
             dummyStats = AssetDatabase.LoadAssetAtPath<CharacterStatsConfig>(DummyStatsPath);
             noFriction = AssetDatabase.LoadAssetAtPath<PhysicsMaterial2D>(PhysicsMaterialPath);
 
@@ -199,6 +201,7 @@ namespace MaPhap.Editor
             playerDamageable.Setup(statsComp, visual);
             playerDamageable.Friendly = true;
             player.AddComponent<StatusEffects>();
+            player.AddComponent<CombatBuffs>();
             player.AddComponent<PlayerWallet>();
             player.AddComponent<PlayerLootPicker>();
             Sprite tombSprite = EnsurePlaceholder("BiaMo", PlaceholderEnemyArt.Tombstone(), false);
@@ -223,7 +226,7 @@ namespace MaPhap.Editor
 
             // TẠM cho bản thử: mở sẵn các ô đã làm. Game thật chỉ có ô 1, ô 2–5 do NPC Đạo Sư mở.
             var unlocks = player.AddComponent<SkillUnlocks>();
-            unlocks.Setup(3);
+            unlocks.Setup(4);
             void Wire(ActiveSkill skill, SkillDefinition def)
             {
                 var sso = new SerializedObject(skill);
@@ -239,6 +242,7 @@ namespace MaPhap.Editor
             }
             Wire(player.AddComponent<RangedStrikeSkill>(), skill2);
             Wire(player.AddComponent<DashSkill>(), skill3);
+            Wire(player.AddComponent<AreaSkill>(), skill4);
 
             // Chọn mục tiêu: tam giác nhỏ trên đầu quái (hình tạm)
             var marker = CreateSprite("FocusMarker", EnsurePlaceholder("FocusMarker", PlaceholderEnemyArt.FocusMarker(), false, EnemyArtDir), null, 22);
@@ -482,6 +486,9 @@ namespace MaPhap.Editor
                         ElementType.Hoa => EnsurePlaceholder("FX_Skill3_Hoa", PlaceholderSkillIcons.FlameStrip(), true, ElementArtDir),
                         _ => null,
                     });
+                    def.SetupSkill4(ElementPresets.Skill4(t), ElementIcon(4, t), t == ElementType.Kim
+                        ? EnsurePlaceholder("FX_Skill4_Kim", PlaceholderSkillIcons.NeedleStorm(), true, ElementArtDir)
+                        : EnsurePlaceholder("FX_ZoneCircle", PlaceholderSkillIcons.ZoneCircle(), false, ElementArtDir));
                     EditorUtility.SetDirty(def);
                 }
                 list.Add(def);
@@ -587,6 +594,21 @@ namespace MaPhap.Editor
                     shots.Add(go);
                 }
                 RenderShot(cam, Path.ChangeExtension(outPath, null) + "_o2.png");
+                foreach (GameObject go in shots) UnityEngine.Object.DestroyImmediate(go);
+                shots.Clear();
+                // Vùng ô 4 của 5 hệ, đúng cỡ thật
+                for (int i = 0; i < shotElement.Elements.Count; i++)
+                {
+                    ElementDefinition e = shotElement.Elements[i];
+                    Vector2 at = (Vector2)cam.transform.position + new Vector2(-8f + i * 4f, i % 2 == 0 ? -1.5f : 2f);
+                    Color tint = e.EnergyColor;
+                    tint.a = 0.55f;
+                    SkillZone zone = e.Skill4.RadiusPixels > 0f
+                        ? SkillZone.Circle(shotElement, "Preview", at, e.Skill4.RadiusPixels / 32f, 1f, 1f, null).WithVisual(e.Skill4Fx, tint)
+                        : SkillZone.Box(shotElement, "Preview", at, e.Skill4.StripPixels / 32f, 1f, 1f, null).WithVisual(e.Skill4Fx, Color.white);
+                    shots.Add(zone.gameObject);
+                }
+                RenderShot(cam, Path.ChangeExtension(outPath, null) + "_o4.png");
                 foreach (GameObject go in shots) UnityEngine.Object.DestroyImmediate(go);
             }
 

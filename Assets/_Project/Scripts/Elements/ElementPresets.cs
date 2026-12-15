@@ -1,4 +1,5 @@
 using MaPhap.Stats;
+using UnityEngine;
 
 namespace MaPhap.Elements
 {
@@ -9,7 +10,7 @@ namespace MaPhap.Elements
     public static class ElementPresets
     {
         /// <summary>Tăng khi bảng số đổi, để tool cập nhật lại asset cũ.</summary>
-        public const int DataVersion = 6;
+        public const int DataVersion = 7;
 
         public static ElementCombat Combat(ElementType t) => t switch
         {
@@ -87,6 +88,16 @@ namespace MaPhap.Elements
             ElementType.Thuy => new Skill3Trait { Name = "Thủy Lưu Bộ", Kind = DashKind.Water, DistancePixels = 144f, Duration = 0.22f, SlowImmuneAfter = 0.5f },
             ElementType.Hoa => new Skill3Trait { Name = "Hỏa Diệm Xung", Kind = DashKind.FireTrail, DistancePixels = 128f, Duration = 0.2f, DamagePercent = 15f, TrailDuration = 2f, TrailInterval = 0.5f },
             _ => new Skill3Trait { Name = "Địa Long Độn", Kind = DashKind.Burrow, DistancePixels = 160f, Duration = 0.3f, DamagePercent = 120f, KnockbackPixels = 24f },
+        };
+
+        /// <summary>Chiêu ô 4 theo bảng Hào duyệt 15/12. Tầm ngắm 192px của Hỏa là số tạm (bảng chưa ghi).</summary>
+        public static Skill4Trait Skill4(ElementType t) => t switch
+        {
+            ElementType.Kim => new Skill4Trait { Name = "Loạn Vũ Kim Châm", Kind = AreaKind.NeedleStrip, StripPixels = new Vector2(64f, 48f), Duration = 2f, Interval = 0.25f, TickPercent = 60f, KiCostPercent = 100 },
+            ElementType.Moc => new Skill4Trait { Name = "Vùng Bào Tử Sinh Mệnh", Kind = AreaKind.SporeField, RadiusPixels = 96f, Duration = 5f, Interval = 0.5f, TickPercent = 20f, HealPercent = 1f, KiCostPercent = 120 },
+            ElementType.Thuy => new Skill4Trait { Name = "Hàn Băng Trận", Kind = AreaKind.FrostField, RadiusPixels = 112f, Duration = 4f, Interval = 0.5f, TickPercent = 25f, SlowPercent = 25, FreezeAfter = 2f, FreezeDuration = 1.5f, KiCostPercent = 100 },
+            ElementType.Hoa => new Skill4Trait { Name = "Liệt Hỏa Bạo Oanh", Kind = AreaKind.Explosion, RadiusPixels = 128f, Duration = 1.5f, Interval = 0.5f, BurstPercent = 350f, TickPercent = 30f, CastRangePixels = 192f, KiCostPercent = 100 },
+            _ => new Skill4Trait { Name = "Địa Chấn Khiêu Khích", Kind = AreaKind.Quake, RadiusPixels = 112f, Duration = 3f, BurstPercent = 180f, PullPixels = 48f, TauntDuration = 3f, SelfReducePercent = 20, KiCostPercent = 100 },
         };
     }
 }

@@ -74,6 +74,10 @@ namespace MaPhap.Combat
             _slowUntil = now + duration;
         }
 
+        public void ClearSlow() => _slowUntil = 0f;
+
+        public void ClearBurn() => _burnUntil = _burnNextTick = 0f;
+
         /// <summary>Miễn làm chậm một lúc (Thủy Lưu Bộ): đang chậm cũng không có tác dụng.</summary>
         public void BlockSlow(float duration, float now) => _slowBlockedUntil = Math.Max(_slowBlockedUntil, now + duration);
 

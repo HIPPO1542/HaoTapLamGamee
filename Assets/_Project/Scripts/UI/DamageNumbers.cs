@@ -14,8 +14,19 @@ namespace MaPhap.UI
 
         private int _count;
 
-        private void OnEnable() => Damageable.AnyDamaged += Show;
-        private void OnDisable() => Damageable.AnyDamaged -= Show;
+        private void OnEnable()
+        {
+            Damageable.AnyDamaged += Show;
+            CombatText.Shown += ShowText;
+        }
+
+        private void OnDisable()
+        {
+            Damageable.AnyDamaged -= Show;
+            CombatText.Shown -= ShowText;
+        }
+
+        private static void ShowText(Vector3 position, string text, Color color) => Spawn(position, text, color, 0.085f);
 
         private void Show(Damageable target, long dealt, bool critical)
         {
@@ -26,14 +37,18 @@ namespace MaPhap.UI
 
         public static FloatingNumber Spawn(Vector3 position, long dealt, bool critical, bool onPlayer)
         {
+            Color color = onPlayer ? Hurt : critical ? Critical : Normal;
+            return Spawn(position, "-" + NumberFormat.Full(dealt) + (critical ? "!" : ""), color, critical ? 0.12f : 0.085f);
+        }
+
+        private static FloatingNumber Spawn(Vector3 position, string text, Color color, float size)
+        {
             var go = new GameObject("DamageNumber");
             go.transform.position = position;
-            Color color = onPlayer ? Hurt : critical ? Critical : Normal;
-            string text = "-" + NumberFormat.Full(dealt) + (critical ? "!" : "");
             // Bóng đen phía sau cho dễ đọc trên nền sáng.
             TextMesh shadow = WorldLabel.Create(go.transform, text, new Vector3(0.04f, -0.04f, 0f), Color.black, 40);
             TextMesh label = WorldLabel.Create(go.transform, text, Vector3.zero, color, 41);
-            shadow.characterSize = label.characterSize = critical ? 0.12f : 0.085f;
+            shadow.characterSize = label.characterSize = size;
             var number = go.AddComponent<FloatingNumber>();
             number.Setup(label, shadow);
             return number;

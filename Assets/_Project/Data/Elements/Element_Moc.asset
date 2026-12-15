@@ -70,4 +70,24 @@ MonoBehaviour:
     SlowImmuneAfter: 0
   _skill3Icon: {fileID: 21300000, guid: 2fa87ccbf8ea07e4993d080cd1159baa, type: 3}
   _skill3Fx: {fileID: 21300000, guid: f1558e855e7424841b4981e7a4326489, type: 3}
-  _dataVersion: 6
+  _skill4:
+    Name: "V\xF9ng B\xE0o T\u1EED Sinh M\u1EC7nh"
+    Kind: 1
+    RadiusPixels: 96
+    StripPixels: {x: 0, y: 0}
+    Duration: 5
+    Interval: 0.5
+    BurstPercent: 0
+    TickPercent: 20
+    HealPercent: 1
+    SlowPercent: 0
+    FreezeAfter: 0
+    FreezeDuration: 0
+    CastRangePixels: 0
+    PullPixels: 0
+    TauntDuration: 0
+    SelfReducePercent: 0
+    KiCostPercent: 120
+  _skill4Icon: {fileID: 21300000, guid: 6302fcde9a8b0f449b3f99e3edc85da0, type: 3}
+  _skill4Fx: {fileID: 21300000, guid: 470c11aff9ee6d14a97fb38bbbf98ce2, type: 3}
+  _dataVersion: 7

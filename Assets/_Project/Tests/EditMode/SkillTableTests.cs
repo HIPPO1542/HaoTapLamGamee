@@ -26,6 +26,26 @@ namespace MaPhap.Tests
         [Test]
         public void Slot3_KiAndCooldown() => AssertFixedKi(Skill("Skill3_CoDong"), 3, 6f, 6, 60, 530, 2_800, 7_300, 12_000, 34_000);
 
+        [Test]
+        public void Slot4_KiAndCooldown() => AssertFixedKi(Skill("Skill4_ChuyenBiet"), 4, 11f, 12, 130, 1_100, 5_500, 15_000, 25_000, 67_000);
+
+        [TestCase(ElementType.Kim, "Loạn Vũ Kim Châm", 0f, 2f, 480f)]
+        [TestCase(ElementType.Moc, "Vùng Bào Tử Sinh Mệnh", 96f, 5f, 200f)]
+        [TestCase(ElementType.Thuy, "Hàn Băng Trận", 112f, 4f, 200f)]
+        [TestCase(ElementType.Hoa, "Liệt Hỏa Bạo Oanh", 128f, 1.5f, 440f)]
+        [TestCase(ElementType.Tho, "Địa Chấn Khiêu Khích", 112f, 3f, 180f)]
+        public void Slot4_MatchesTable(ElementType t, string name, float radius, float duration, float totalDamage)
+        {
+            Skill4Trait s = Element(t).Skill4;
+            Assert.AreEqual(name, s.Name);
+            Assert.AreEqual(radius, s.RadiusPixels);
+            Assert.AreEqual(duration, s.Duration);
+            float ticks = s.Interval > 0f ? s.Duration / s.Interval : 0f;
+            Assert.AreEqual(totalDamage, s.BurstPercent + s.TickPercent * ticks, 1e-3f);
+            Assert.IsNotNull(Element(t).Skill4Icon);
+            Assert.IsNotNull(Element(t).Skill4Fx);
+        }
+
         [TestCase(ElementType.Kim, "Ảnh Kim Độn", 160f, 120f)]
         [TestCase(ElementType.Moc, "Lướt Dây Leo", 192f, 0f)]
         [TestCase(ElementType.Thuy, "Thủy Lưu Bộ", 144f, 0f)]

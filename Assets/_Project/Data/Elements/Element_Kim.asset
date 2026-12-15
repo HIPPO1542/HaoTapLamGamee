@@ -70,4 +70,24 @@ MonoBehaviour:
     SlowImmuneAfter: 0
   _skill3Icon: {fileID: 21300000, guid: c1e1f9cbc20091848806ea7a43445fee, type: 3}
   _skill3Fx: {fileID: 21300000, guid: c862e7a59617f71499ff8a6dfc93b40e, type: 3}
-  _dataVersion: 6
+  _skill4:
+    Name: "Lo\u1EA1n V\u0169 Kim Ch\xE2m"
+    Kind: 0
+    RadiusPixels: 0
+    StripPixels: {x: 64, y: 48}
+    Duration: 2
+    Interval: 0.25
+    BurstPercent: 0
+    TickPercent: 60
+    HealPercent: 0
+    SlowPercent: 0
+    FreezeAfter: 0
+    FreezeDuration: 0
+    CastRangePixels: 0
+    PullPixels: 0
+    TauntDuration: 0
+    SelfReducePercent: 0
+    KiCostPercent: 100
+  _skill4Icon: {fileID: 21300000, guid: 963bd04fb03f2f04fb29d83a71ff0e9d, type: 3}
+  _skill4Fx: {fileID: 21300000, guid: 34d5b66ab4da3404b9b095fec3c6aef2, type: 3}
+  _dataVersion: 7

@@ -50,3 +50,10 @@ Số theo bảng duyệt. Cách điều khiển do Claude chọn:
 - Thổ: trong 160px phía trước có quái (ưu tiên con đang chọn) thì lao tới sát mặt nó; không có thì lao hết quãng.
 - Thời gian lướt: Kim 0,16s, Mộc 0,28s, Thủy 0,22s, Hỏa 0,2s, Thổ 0,3s.
 - Chiêu nhiều nhịp: mỗi lần dùng chiêu, mỗi mục tiêu chỉ gieo hiệu ứng hệ một lần.
+
+## Ô 4 (đã làm, `AreaSkill`, `Skill4Trait`)
+Số theo bảng duyệt. Claude chọn phần bảng chưa ghi:
+- Vùng của Mộc, Thủy, Thổ đặt tại chỗ đứng lúc ra chiêu và nằm lại đó. Hỏa nổ ở quái phía trước trong 192px (ưu tiên con đang chọn), không có thì nổ quanh mình.
+- Thủy đóng băng 1,5s, bước ra khỏi trận thì đếm lại từ đầu.
+- Tương khắc đã có: Thổ dùng ô 4–5 thì hết chậm; Thủy dùng ô 4–5 thì tắt thiêu đốt; người đang Chảy máu chỉ nhận nửa máu hồi từ Mộc.
+- Chờ PvP: Thủy làm vùng nổ của Hỏa nhỏ đi 30%, Mộc xuyên khiên Thổ, thiêu đốt làm yếu ô 5 hệ Kim.
