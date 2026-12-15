@@ -2,6 +2,8 @@
 
 Dự án: **Ma Pháp Huyễn Giới 2D**, Unity 6 LTS, template Universal 2D, C#. Repo root = project Unity = `H:\Game`.
 
+Khi bắt đầu phiên, đọc [ngữ cảnh từ Claude](docs/NGU_CANH.md) và [kế hoạch](PLAN.md). Tra tài liệu nguồn theo công việc đang được giao.
+
 ## 1. Quy tắc bắt buộc
 - Chỉ làm đúng đặc tả Claude giao. Không tự đổi lối chơi đã chốt (xem file bàn giao và `PLAN.md`). Ý tưởng thêm: ghi **[ĐỀ XUẤT]** trong báo cáo, không tự làm.
 - **Chiêu 1 luôn là đấm/đá bọc nguyên tố.** Không kiếm, đao, vũ khí, không vệt chém.
