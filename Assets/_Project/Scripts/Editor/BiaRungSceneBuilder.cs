@@ -280,6 +280,8 @@ namespace MaPhap.Editor
             var marker = CreateSprite("FocusMarker", EnsurePlaceholder("FocusMarker", PlaceholderEnemyArt.FocusMarker(), false, EnemyArtDir), null, 22);
             marker.enabled = false;
             player.AddComponent<PlayerFocus>().Setup(marker);
+            player.AddComponent<PlayerAutoAttack>();
+            player.AddComponent<SkillFeedback>().Setup(EnsureFeedback(), visual, EnsurePlaceholder("UI_White", PlaceholderArt.UiWhite(), false, UiArtDir));
 
             // Cọc tập (vật thử tạm thời để đánh thử Chiêu 1)
             var dummy = new GameObject("CocTap");
@@ -574,6 +576,31 @@ namespace MaPhap.Editor
             }
             AssetDatabase.SaveAssets();
             return list;
+        }
+
+        /// <summary>Cấu hình cảm giác đòn đánh và âm thanh tạm. Clip đã gán, file WAV đã có thì giữ nguyên.</summary>
+        private static SkillFeedbackConfig EnsureFeedback()
+        {
+            const string path = "Assets/_Project/Data/SkillFeedback.asset", sfxDir = "Assets/_Project/Audio/Placeholder";
+            EnsureFolder(sfxDir);
+            var config = LoadOrCreate<SkillFeedbackConfig>(path);
+            var sounds = (Sfx[])Enum.GetValues(typeof(Sfx));
+            var clips = new AudioClip[sounds.Length];
+            foreach (Sfx s in sounds)
+            {
+                AudioClip old = config.Clip(s);
+                string wav = $"{sfxDir}/SFX_{s}.wav";
+                if (old == null && !File.Exists(wav))
+                {
+                    File.WriteAllBytes(wav, PlaceholderSfx.Wav(s));
+                    AssetDatabase.ImportAsset(wav, ImportAssetOptions.ForceSynchronousImport);
+                }
+                clips[(int)s] = old != null ? old : AssetDatabase.LoadAssetAtPath<AudioClip>(wav);
+            }
+            config.SetupClips(clips);
+            EditorUtility.SetDirty(config);
+            AssetDatabase.SaveAssets();
+            return config;
         }
 
         /// <summary>3 Lĩnh Vực. Asset đã có thì giữ nguyên.</summary>

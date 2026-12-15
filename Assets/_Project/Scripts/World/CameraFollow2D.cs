@@ -16,6 +16,19 @@ namespace MaPhap.World
 
         private Camera _camera;
         private Vector3 _velocity;
+        private Vector3 _smoothed;
+        private float _shake, _shakeDuration, _shakeUntil;
+
+        private float CurrentShake => Time.time >= _shakeUntil ? 0f : _shake * (_shakeUntil - Time.time) / _shakeDuration;
+
+        /// <summary>Rung nhẹ khi trúng đòn. Đang rung mạnh hơn thì bỏ qua.</summary>
+        public void Shake(float amplitude, float duration)
+        {
+            if (duration <= 0f || amplitude < CurrentShake) return;
+            _shake = amplitude;
+            _shakeDuration = duration;
+            _shakeUntil = Time.time + duration;
+        }
 
         public void Setup(Transform target, Vector2 boundsX, Vector2 limitsY)
         {
@@ -31,13 +44,15 @@ namespace MaPhap.World
 
         private void Start()
         {
-            if (_target != null) transform.position = Desired();
+            if (_target != null) transform.position = _smoothed = Desired();
         }
 
         private void LateUpdate()
         {
             if (_target == null) return;
-            transform.position = Vector3.SmoothDamp(transform.position, Desired(), ref _velocity, _smoothTime);
+            _smoothed = Vector3.SmoothDamp(_smoothed, Desired(), ref _velocity, _smoothTime);
+            // Chỉ rung dọc: rung ngang ở mép map sẽ lộ phần ngoài map.
+            transform.position = _smoothed + new Vector3(0f, Mathf.Sin(Time.time * 75f) * CurrentShake, 0f);
         }
 
         private Vector3 Desired()

@@ -33,6 +33,17 @@ namespace MaPhap.Player
         public bool IsFlying { get; private set; }
         public bool FacingRight { get; private set; } = true;
         public IPlayerInput Input => _input;
+        /// <summary>Hướng tự đi (tự đánh). Người chơi bấm phím di chuyển thì phím được ưu tiên.</summary>
+        public Vector2 AutoMove { get; set; }
+
+        private Vector2 MoveInput => _input != null && _input.Move.sqrMagnitude > 0.0001f ? _input.Move : AutoMove;
+
+        /// <summary>Quay mặt.</summary>
+        public void Face(bool right)
+        {
+            FacingRight = right;
+            if (_visual != null) _visual.flipX = !right;
+        }
 
         private bool IsDead => _stats != null && _stats.Stats.IsDead;
         private MovementSettings Settings => _config != null ? _config.Settings : MovementSettings.Default;
@@ -82,7 +93,7 @@ namespace MaPhap.Player
             if (_input.ConsumeJump()) _jumpQueued = true;
             if (IsDead || IsDashing) return;
 
-            float x = _input.Move.x;
+            float x = MoveInput.x;
             if (x > 0.01f) FacingRight = true;
             else if (x < -0.01f) FacingRight = false;
             if (_visual != null) _visual.flipX = !FacingRight;
@@ -112,7 +123,7 @@ namespace MaPhap.Player
             }
             IsGrounded = CheckGrounded();
 
-            Vector2 move = _input != null ? _input.Move : Vector2.zero;
+            Vector2 move = MoveInput;
             bool canFly = true;
             if (_status != null)
             {

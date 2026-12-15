@@ -309,7 +309,7 @@ namespace MaPhap.UI
             if (_deathPanel != null) _deathPanel.SetActive(_stats.IsDead);
             if (_hpFill != null) _hpFill.fillAmount = _stats.MaxHp > 0 ? (float)_stats.Hp / _stats.MaxHp : 0f;
             if (_kiFill != null) _kiFill.fillAmount = _stats.MaxKi > 0 ? (float)_stats.Ki / _stats.MaxKi : 0f;
-            if (_hpText != null) _hpText.text = $"{NumberFormat.Full(_stats.Hp)}/{NumberFormat.Full(_stats.MaxHp)}";
+            if (_hpText != null) _hpText.text = $"{NumberFormat.Full(_stats.Hp)}/{NumberFormat.Full(_stats.MaxHp)}" + (_stats.Shield > 0 ? $"  +{NumberFormat.Full(_stats.Shield)} khiên" : "");
             if (_kiText != null) _kiText.text = $"{NumberFormat.Full(_stats.Ki)}/{NumberFormat.Full(_stats.MaxKi)}";
             if (_tinhLucText != null) _tinhLucText.text = $"Tinh Lực: {NumberFormat.Short(_stats.TinhLuc)}"; // số đầy đủ ở menu K
         }
@@ -338,7 +338,7 @@ namespace MaPhap.UI
             if (skills != null)
                 foreach (ActiveSkill s in skills)
                     sb.Append($"{s.Definition.Slot}. {s.Title} (cấp {s.Level}/7): {s.Describe()}. Tốn {s.CurrentKiCost} KI, hồi {s.CurrentCooldown:0.0#} giây\n");
-            sb.Append("Cách mở: ô 2 – 5 học ở NPC Đạo Sư, ô 6 – 7 Đột phá lần 1, ô 8 Đột phá lần 2\nBản thử mở sẵn, phím R đổi Dị Biến, phím T đổi Lĩnh Vực\n\n");
+            sb.Append("Cách mở: ô 2 – 5 học ở NPC Đạo Sư, ô 6 – 7 Đột phá lần 1, ô 8 Đột phá lần 2\nBản thử mở sẵn, phím R đổi Dị Biến, phím T đổi Lĩnh Vực\nBấm chuột vào quái để chọn, bấm lần nữa để tự đánh bằng ô 1\n\n");
             if (element != null)
             {
                 sb.Append("Các hệ (bản thử: Q đổi hệ)\n");

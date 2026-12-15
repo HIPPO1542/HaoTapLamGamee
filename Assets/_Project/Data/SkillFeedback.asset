@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cf47123e6767c044e8264cc6c5faea1c, type: 3}
+  m_Name: SkillFeedback
+  m_EditorClassIdentifier: MaPhap.Runtime::MaPhap.Skills.SkillFeedbackConfig
+  _lightShake: 0.04
+  _heavyShake: 0.14
+  _shakeDuration: 0.18
+  _lightFlinch: 0.12
+  _heavyFlinch: 0.28
+  _lightSparks: 6
+  _heavySparks: 14
+  _strikeLunge: 0.22
+  _finisherLunge: 0.38
+  _castRecoil: 0.14
+  _volume: 0.55
+  _clips:
+  - {fileID: 8300000, guid: dbd5f9337c01a9a40824d8968448f5a7, type: 3}
+  - {fileID: 8300000, guid: 1c940dd469aedb44195fd9f1add6c6d4, type: 3}
+  - {fileID: 8300000, guid: 30594bba6c058fb42bd1416f8bf3a742, type: 3}
+  - {fileID: 8300000, guid: eaf2a576f2fdb2d4a805a3a100d65d92, type: 3}
+  - {fileID: 8300000, guid: 221c18f7e0ae0274ea16427465f0a7e6, type: 3}
+  - {fileID: 8300000, guid: f0842ebe2ab94124a9a28784028348bd, type: 3}
+  - {fileID: 8300000, guid: dabf884abd3bb3849ab1362294ef1de7, type: 3}
+  - {fileID: 8300000, guid: f3a4c62b69b8cf541862363c1f262de9, type: 3}
+  - {fileID: 8300000, guid: a1433e186758ef54a976aaf67c95e067, type: 3}
+  - {fileID: 8300000, guid: ccf3fb58e7ef1a945ba679aa58829546, type: 3}
+  - {fileID: 8300000, guid: 2bf89cd49378865438d660db35057e3c, type: 3}
+  - {fileID: 8300000, guid: fd7bccf3849d6bd4f907cde96b534124, type: 3}
+  - {fileID: 8300000, guid: a12830470ea0b984aaf5f97fbf4c2fac, type: 3}
+  - {fileID: 8300000, guid: d93347f4d66e5e1429feaaa24d68211b, type: 3}
+  - {fileID: 8300000, guid: f840c48e5828f094b8b02417bda48157, type: 3}
+  - {fileID: 8300000, guid: b2ad9f96d9dd8b446b8e9ecf2945a1b1, type: 3}
+  - {fileID: 8300000, guid: ab832c0eae1cd6d448ae479999aa09af, type: 3}
+  - {fileID: 8300000, guid: 12e026a22979f63408cea770b1b4b41e, type: 3}
+  - {fileID: 8300000, guid: 987a4d35a1644c04b9eba1f6b38a9959, type: 3}
+  - {fileID: 8300000, guid: 6f1340bb67ba4bf42b6eb983a0126e19, type: 3}

@@ -9,6 +9,7 @@ namespace MaPhap.Player
 {
     /// <summary>
     /// Chọn mục tiêu: tự chọn con gần nhất, Tab đổi con kế, bấm chuột (hoặc chạm) vào con nào thì chọn con đó,
+    /// bấm vào nó lần nữa thì tự chạy tới đánh bằng Chiêu 1 (<see cref="PlayerAutoAttack"/>),
     /// đánh trúng con khác thì chuyển sang con đó. Con đang chọn chết hoặc đi xa thì bỏ chọn.
     /// Ô 2 bắn về phía con đang chọn khi nó ở phía trước; Chiêu 1 không đổi.
     /// </summary>
@@ -30,6 +31,8 @@ namespace MaPhap.Player
 
         // Người chơi tự chọn (Tab, bấm, đánh trúng) thì giữ; máy tự chọn thì đổi theo con gần nhất.
         private bool _manual;
+        private PlayerAutoAttack _auto;
+        private FocusTarget _clicked;
 
         public FocusTarget Current { get; private set; }
         public SpriteRenderer Marker => _marker;
@@ -40,6 +43,7 @@ namespace MaPhap.Player
         private void Awake()
         {
             _skills = GetComponents<ActiveSkill>();
+            _auto = GetComponent<PlayerAutoAttack>();
             _next = new InputAction("NextTarget", InputActionType.Button);
             _next.AddBinding("<Keyboard>/tab");
         }
@@ -66,14 +70,31 @@ namespace MaPhap.Player
             Pointer pointer = Pointer.current;
             if (pointer == null || !pointer.press.wasPressedThisFrame || Camera.main == null) return;
             if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject()) return; // đang bấm nút giao diện
-            FocusAt(Camera.main.ScreenToWorldPoint(pointer.position.ReadValue()));
+            ClickAt(Camera.main.ScreenToWorldPoint(pointer.position.ReadValue()));
+        }
+
+        /// <summary>Bấm lần 1 vào quái: chọn. Bấm lần 2 vào đúng con đó: tự đánh. Bấm chỗ trống: thôi tự đánh, vẫn giữ mục tiêu.</summary>
+        public void ClickAt(Vector2 point)
+        {
+            FocusTarget hit = PickAt(point);
+            if (hit != null && hit == _clicked && hit == Current)
+            {
+                if (_auto != null) _auto.Begin(hit);
+                return;
+            }
+            if (_auto != null) _auto.Stop();
+            if (Focus(hit)) _clicked = hit;
         }
 
         private void LateUpdate()
         {
             SwitchToStruckTarget();
             if (Current != null && (!Current.Alive || DistanceTo(Current) > _loseRange)) Current = null;
-            if (Current == null) _manual = false;
+            if (Current == null)
+            {
+                _manual = false;
+                _clicked = null;
+            }
             if (!_manual)
             {
                 FocusTarget near = Nearest();
@@ -83,6 +104,8 @@ namespace MaPhap.Player
 
             if (_marker == null) return;
             _marker.enabled = Current != null;
+            bool auto = _auto != null && _auto.Active;
+            _marker.color = auto ? new Color(1f, 0.4f, 0.35f) : Color.white; // đỏ = đang tự đánh
             if (Current != null)
                 _marker.transform.position = Current.MarkerPosition + new Vector3(0f, Mathf.Sin(Time.time * 6f) * 0.05f, 0f);
         }
@@ -91,7 +114,8 @@ namespace MaPhap.Player
         private void SwitchToStruckTarget()
         {
             if (_hitThisFrame.Count == 0) return;
-            if (Current == null || !_hitThisFrame.Contains(Current.Damageable))
+            bool auto = _auto != null && _auto.Active; // đang tự đánh thì không đổi sang con trúng lây
+            if (!auto && (Current == null || !_hitThisFrame.Contains(Current.Damageable)))
             {
                 foreach (Damageable d in _hitThisFrame)
                 {
@@ -114,7 +138,9 @@ namespace MaPhap.Player
         }
 
         /// <summary>Chọn con ở điểm bấm (tọa độ thế giới). Bấm chỗ trống thì giữ mục tiêu cũ.</summary>
-        public bool FocusAt(Vector2 point)
+        public bool FocusAt(Vector2 point) => Focus(PickAt(point));
+
+        private FocusTarget PickAt(Vector2 point)
         {
             FocusTarget best = null;
             float bestDistance = float.MaxValue;
@@ -126,7 +152,7 @@ namespace MaPhap.Player
                 best = t;
                 bestDistance = d;
             }
-            return Focus(best);
+            return best;
         }
 
         /// <summary>Đổi sang con kế bên phải, hết thì quay lại con ngoài cùng bên trái.</summary>

@@ -41,6 +41,8 @@ namespace MaPhap.Skills
 
         /// <summary>Chiêu trúng trực tiếp một mục tiêu (không gồm phần lan và sát thương theo giây).</summary>
         public event Action<Damageable> DirectHit;
+        /// <summary>Chiêu vừa được dùng (đã trừ KI, bắt đầu hồi).</summary>
+        public event Action<ActiveSkill> Used;
         protected void RaiseDirectHit(Damageable target) => DirectHit?.Invoke(target);
         /// <summary>(mục tiêu, kết quả) mỗi lần chiêu gây sát thương, gồm cả từng nhịp của vùng.</summary>
         public event Action<Damageable, SkillHitResult> Hit;
@@ -223,6 +225,7 @@ namespace MaPhap.Skills
             cooldown = _skill.GetCooldown(_level) / attackSpeed;
             _cooldown.Trigger(Time.time, cooldown);
             if (_motor != null) _motor.KeepHovering();
+            Used?.Invoke(this);
             return true;
         }
 

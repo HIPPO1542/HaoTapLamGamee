@@ -12,6 +12,8 @@ namespace MaPhap.Skills
     {
         private readonly List<Damageable> _allies = new List<Damageable>();
         private SpriteRenderer _aura;
+        private float _auraScale = 1f;
+        private ShieldOrbit _orbit;
         private string _auraBuff;
 
         public override Sprite Icon => CurrentElement != null ? CurrentElement.Skill5Icon : null;
@@ -21,7 +23,9 @@ namespace MaPhap.Skills
         protected override void Update()
         {
             base.Update();
-            if (_aura != null) _aura.enabled = _buffs != null && _buffs.Has(_auraBuff);
+            if (_aura == null) return;
+            _aura.enabled = _buffs != null && _buffs.Has(_auraBuff);
+            _aura.transform.localScale = Vector3.one * (_auraScale * (1f + 0.05f * Mathf.Sin(Time.time * 7f)));
         }
 
         public override bool TryCast()
@@ -63,6 +67,15 @@ namespace MaPhap.Skills
             }
             _buffs.Apply(buff);
             ShowAura(element, t.Name);
+            if (buff.Shield > 0 && element.Skill2Sprite != null)
+            {
+                if (_orbit == null)
+                {
+                    _orbit = new GameObject("Skill5_Shield").AddComponent<ShieldOrbit>();
+                    _orbit.transform.SetParent(transform, false);
+                }
+                _orbit.Show(me, element.Skill2Sprite); // Thổ: đá, Thủy: giọt nước
+            }
             return true;
         }
 
@@ -96,10 +109,11 @@ namespace MaPhap.Skills
                 _aura.sortingOrder = 9;
             }
             _aura.sprite = element.Skill5Fx;
-            _aura.transform.localScale = Vector3.one * 2.2f / element.Skill5Fx.bounds.size.x;
+            _auraScale = 2.4f / element.Skill5Fx.bounds.size.x;
             Color c = element.EnergyColor;
-            c.a = 0.6f;
+            c.a = 0.85f;
             _aura.color = c;
+            SpawnImpact(element, transform.position, 2.4f);
             _auraBuff = buffName;
         }
     }

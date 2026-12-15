@@ -21,6 +21,8 @@ namespace MaPhap.Skills
         private Vector2 _start, _delta;
         private float _arcHeight, _duration, _time;
         private int _weakenPercent;
+        private SpriteRenderer _renderer;
+        private float _nextTrail;
 
         /// <param name="delta">Từ điểm bắn tới điểm cuối.</param>
         public static SkillProjectile Launch(RangedStrikeSkill owner, RangedStrikeSkill.Cast cast, in Skill2Trait trait,
@@ -32,6 +34,7 @@ namespace MaPhap.Skills
             sr.sprite = element.Skill2Sprite;
             sr.sortingOrder = 20;
             var p = go.AddComponent<SkillProjectile>();
+            p._renderer = sr;
             p._owner = owner;
             p._cast = cast;
             p._trait = trait;
@@ -96,6 +99,11 @@ namespace MaPhap.Skills
                 Face(step);
             }
             transform.position = to;
+            if (Time.time >= _nextTrail)
+            {
+                _nextTrail = Time.time + 0.03f;
+                FadeOut.Spawn("Skill2_Trail", _renderer.sprite, to, new Color(1f, 1f, 1f, 0.35f), 0.18f, 19).transform.rotation = transform.rotation;
+            }
             if (t >= 1f) End(to, null);
         }
 
@@ -112,7 +120,7 @@ namespace MaPhap.Skills
             if (_impactSprite == null) return;
             var go = new GameObject("Skill2_Impact");
             go.transform.position = point;
-            if (_trait.ExplodePixels > 0f) go.transform.localScale = Vector3.one * 1.5f;
+            go.transform.localScale = Vector3.one * (_trait.ExplodePixels > 0f ? 2.2f : 1.5f);
             var sr = go.AddComponent<SpriteRenderer>();
             sr.sprite = _impactSprite;
             sr.sortingOrder = 21;

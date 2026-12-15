@@ -21,6 +21,8 @@ namespace MaPhap.Combat
 
         public static IReadOnlyList<FocusTarget> Active => ActiveList;
         public Damageable Damageable => _damageable != null ? _damageable : _damageable = GetComponent<Damageable>();
+        /// <summary>Khung va chạm, để biết đã vào tầm đánh chưa.</summary>
+        public Bounds Bounds => _collider != null ? _collider.bounds : new Bounds(transform.position, Vector3.one);
         public bool Alive => isActiveAndEnabled && !Damageable.Stats.IsDead;
         public string DisplayName { get => _displayName; set => _displayName = value; }
         public Sprite Portrait => _visual != null ? _visual.sprite : null;

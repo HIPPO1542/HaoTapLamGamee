@@ -91,8 +91,13 @@ namespace MaPhap.Tests
         {
             yield return PlaceAt(3f, false);
             long hp = _dummy.Hp;
+            Assert.IsTrue(_skill.TryStrike());
+            Assert.AreEqual(hp, _dummy.Hp, "Vùng đánh chỉ ở phía trước mặt");
+
+            yield return new WaitForSeconds(0.75f);
             yield return PressAttack();
-            Assert.AreEqual(hp, _dummy.Hp, "Quay lưng thì không trúng");
+            Assert.Less(_dummy.Hp, hp, "Bấm phím đánh khi con đang chọn ở sau lưng thì tự quay lại");
+            hp = _dummy.Hp;
 
             yield return new WaitForSeconds(0.75f);
             yield return PlaceAt(1.5f, true); // cọc ở x=4, tầm 1,5 unit (48px) chỉ tới 3

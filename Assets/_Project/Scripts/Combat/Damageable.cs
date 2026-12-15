@@ -27,11 +27,14 @@ namespace MaPhap.Combat
         private Coroutine _flash;
 
         public CharacterStats Stats => _stats.Stats;
+        public SpriteRenderer Visual => _flashRenderer;
         public bool Friendly { get => _friendly; set => _friendly = value; }
         public bool GivesTinh { get => _givesTinh; set => _givesTinh = value; }
 
         /// <summary>(sát thương thực nhận, có chí mạng không)</summary>
         public event Action<long, bool> Damaged;
+        /// <summary>Khiên vừa đỡ bao nhiêu sát thương (khiên vỡ thì Stats.Shield = 0).</summary>
+        public event Action<long> Blocked;
         /// <summary>(mục tiêu, HP thực mất, chí mạng) của mọi vật, cho số sát thương nổi.</summary>
         public static event Action<Damageable, long, bool> AnyDamaged;
         /// <summary>(người đánh, HP thực mất). Chỉ gọi khi biết người đánh, kể cả sát thương theo giây.</summary>
@@ -78,6 +81,7 @@ namespace MaPhap.Combat
             long dealt = Stats.TakeDamage(rawDamage, giapIgnorePercent, counterPercent);
             long absorbed = shield - Stats.Shield;
             if (absorbed > 0) CombatText.Show(transform.position + new Vector3(0f, 0.7f, 0f), "Đỡ " + absorbed, CombatText.Notice);
+            if (absorbed > 0) Blocked?.Invoke(absorbed);
             var buffs = GetComponent<CombatBuffs>();
             if (buffs != null) buffs.OnHit(absorbed, dealt, attacker);
             if (dealt <= 0) return 0;

@@ -29,6 +29,8 @@ namespace MaPhap.UI
                 Destroy(gameObject);
                 return;
             }
+            // Bung to rồi co về cỡ thường cho có lực.
+            transform.localScale = Vector3.one * (1f + 0.7f * Mathf.Clamp01(1f - _time / 0.14f));
             transform.position = _start + new Vector3(0f, Rise * t * (2f - t), 0f);
             float alpha = t < 0.5f ? 1f : (1f - t) * 2f;
             SetAlpha(_label, alpha);

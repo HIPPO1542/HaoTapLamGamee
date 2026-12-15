@@ -11,6 +11,7 @@ namespace MaPhap.Skills
     {
         private readonly List<Damageable> _found = new List<Damageable>();
         private Rigidbody2D _rigidbody;
+        private SkillFeedback _feedback;
 
         public override Sprite Icon => CurrentElement != null ? CurrentElement.Skill3Icon : null;
         public override string Title => CurrentElement != null ? CurrentElement.Skill3.Name : "";
@@ -20,6 +21,7 @@ namespace MaPhap.Skills
         {
             base.Awake();
             _rigidbody = GetComponent<Rigidbody2D>();
+            _feedback = GetComponent<SkillFeedback>();
         }
 
         public override bool TryCast()
@@ -60,6 +62,32 @@ namespace MaPhap.Skills
             return true;
         }
 
+        /// <summary>Kim: các bóng vàng đứng lại dọc đường lướt, báo chỗ sắp bị chém.</summary>
+        private void LeaveImages(ElementDefinition element, Vector2 from, Vector2 end, float duration)
+        {
+            if (_body == null) return;
+            Color c = element.EnergyColor;
+            c.a = 0.8f;
+            for (int i = 0; i < 4; i++)
+                FadeOut.Spawn("Skill3_Image", _body.sprite, Vector2.Lerp(from, end, i / 4f), c, duration, 9).flipX = _body.flipX;
+        }
+
+        /// <summary>Kim: từng bóng kiếm chém chéo lần lượt dọc đường lướt (chỉ là hình, sát thương tính một lần).</summary>
+        private IEnumerator SlashPath(ElementDefinition element, Vector2 from, Vector2 end)
+        {
+            SpawnLine(element.Skill2Sprite, from, end, 0.3f);
+            if (_feedback != null) _feedback.Play(Sfx.Slash, 1f);
+            float flip = end.x >= from.x ? 0f : 180f;
+            const int cuts = 4;
+            for (int i = 0; i < cuts && element.Skill3Fx != null; i++)
+            {
+                SpriteRenderer sword = FadeOut.Spawn("Skill3_Slash", element.Skill3Fx, Vector2.Lerp(from, end, (i + 0.5f) / cuts), Color.white, 0.28f, 22);
+                sword.transform.rotation = Quaternion.Euler(0f, 0f, flip + (i % 2 == 0 ? 38f : -38f));
+                sword.transform.localScale = Vector3.one * 0.75f;
+                yield return new WaitForSeconds(0.035f);
+            }
+        }
+
         private IEnumerator Dash(ElementDefinition element, Skill3Trait t, int level, Vector2 from, Vector2 delta, float dir, Damageable target)
         {
             // Lướt ngắn hơn thì xong sớm hơn, tốc độ không đổi.
@@ -90,10 +118,18 @@ namespace MaPhap.Skills
                     SpawnLine(element.Skill3Fx, from, end, 0.35f);
                     break;
                 case DashKind.AfterImage:
+                    LeaveImages(element, from, end, t.Delay + 0.1f);
                     yield return new WaitForSeconds(t.Delay);
-                    SpawnLine(element.Skill3Fx, from, end, 0.3f);
+                    StartCoroutine(SlashPath(element, from, end));
                     SkillTargets.InBox(middle, path, false, _found);
-                    foreach (Damageable d in _found.ToArray()) HitTarget(element, level, d, t.DamagePercent, true, true);
+                    foreach (Damageable d in _found.ToArray())
+                    {
+                        SpawnImpact(element, d.transform.position, 1.8f);
+                        HitTarget(element, level, d, t.DamagePercent, true, true);
+                        // Đã lướt ra sau lưng địch: quay lại nhìn nó để đánh tiếp được ngay.
+                        if (_motor.Input == null || _motor.Input.Move.sqrMagnitude < 0.01f)
+                            _motor.Face(d.transform.position.x > transform.position.x);
+                    }
                     break;
                 case DashKind.FireTrail:
                     SkillZone.Box(this, "Skill3_FireTrail", middle, path, t.TrailDuration, t.TrailInterval, z =>

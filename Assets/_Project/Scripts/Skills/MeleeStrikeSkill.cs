@@ -51,6 +51,8 @@ namespace MaPhap.Skills
         protected override int KiCostPercent => CurrentElement != null ? CurrentElement.Skill1.KiCostPercent : 100;
         /// <summary>Đòn sẽ ra ở lần bấm tới: 1 đấm, 2 đá, 3 đòn kết.</summary>
         public int NextComboStep => _combo.Peek(Time.time) + 1;
+        /// <summary>Đòn vừa ra: 1 đấm, 2 đá, 3 đòn kết.</summary>
+        public int LastStep { get; private set; } = 1;
         public float CurrentDamagePercent => _skill != null ? _skill.GetDamagePercent(_level) : 0f;
 
         public Color EnergyColor { get => _energyColor; set => _energyColor = value; }
@@ -67,7 +69,26 @@ namespace MaPhap.Skills
         {
             if (_motor == null || _motor.Input == null) return;
             if (_myStatus != null && !_myStatus.CanAct) _combo.Reset(); // bị choáng/đóng băng thì về đòn 1
-            if (_motor.Input.ConsumeAttack()) TryStrike();
+            if (!_motor.Input.ConsumeAttack()) return;
+            FaceFocus();
+            TryStrike();
+        }
+
+        /// <summary>Quay về hướng đó thì đòn đấm (tầm ngắn nhất của chuỗi) có chạm tới khung này không.</summary>
+        public bool Reaches(Bounds target, bool facingRight, float margin = 0f)
+        {
+            MeleeHitbox.Compute(transform.position, facingRight, _skill.ComboRangePixels(0) / 32f - margin, _skill.HitHeight,
+                out Vector2 center, out Vector2 size);
+            return Mathf.Abs(target.center.x - center.x) < target.extents.x + size.x * 0.5f
+                && Mathf.Abs(target.center.y - center.y) < target.extents.y + size.y * 0.5f;
+        }
+
+        /// <summary>Con đang chọn ở sau lưng và với tới được thì quay lại đánh, khỏi đấm vào chỗ trống.</summary>
+        private void FaceFocus()
+        {
+            if (_focus == null || _focus.Current == null || !CanAct || Mathf.Abs(_motor.Input.Move.x) > 0.01f) return;
+            float dx = _focus.Current.transform.position.x - transform.position.x;
+            if (Mathf.Abs(dx) > 0.15f && Reaches(_focus.Current.Bounds, dx > 0f)) _motor.Face(dx > 0f);
         }
 
         /// <summary>Thực hiện chiêu nếu hết hồi chiêu và đủ KI. Bấm liên tiếp: đấm, đá, đòn kết.</summary>
@@ -78,6 +99,7 @@ namespace MaPhap.Skills
             CharacterStats me = _stats.Stats;
             int step = _combo.Strike(Time.time, Time.time + cd, _skill.ComboWindow);
             bool finisher = _skill.ComboLength > 1 && step == _skill.ComboLength - 1;
+            LastStep = step + 1;
             bool kick = step == 1;
             bool facingRight = _motor == null || _motor.FacingRight;
             float dir = facingRight ? 1f : -1f;
@@ -140,6 +162,7 @@ namespace MaPhap.Skills
             var spec = new SkillHitSpec { Percent = percent, ProcBonus = procBonus, CanProc = canProc };
             SkillHitResult r = SkillHit.Deal(me, element, target, spec, _rng);
             if (r.Proc) procs++;
+            RaiseHit(target, r);
             long dealt = r.Dealt;
             // Mộc: hút máu (ngoại lệ luật hồi bằng vật phẩm, Hào duyệt).
             if (trait.LifeStealPercent > 0f && dealt > 0)
@@ -177,7 +200,7 @@ namespace MaPhap.Skills
             Vector3 pos = transform.position + new Vector3(dir * _skill.RangeUnits * 0.75f, kick ? -0.3f : 0.05f, 0f);
             var go = new GameObject("Strike_Energy");
             go.transform.position = pos;
-            if (finisher) go.transform.localScale = Vector3.one * 1.4f; // đòn kết to hơn
+            go.transform.localScale = Vector3.one * (finisher ? 1.9f : 1.2f); // đòn kết to hơn
             var sr = go.AddComponent<SpriteRenderer>();
             sr.sprite = sprite;
             // Hình riêng của hệ đã có màu sẵn; hình chung (trắng) thì tô màu hệ.

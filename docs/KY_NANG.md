@@ -91,3 +91,9 @@ Bản thử mở sẵn, phím T đổi Không Gian → Tâm Linh → Quang. Số
 - Bay lên quá mép trên màn hình: thêm trần map. Bục thấp cấn đầu người đứng dưới: chỉ lớp mặt bục là đứng được.
 - Tự chọn mục tiêu đổi theo con gần nhất; Tab, bấm chọn hoặc đánh trúng thì giữ con đó.
 - `PlayGuard` (Editor): đang Play thì không nạp code mới, scene trên đĩa đổi thì tự mở lại. Phím F8 khi chơi thử trong Editor: hồi đầy HP và KI (không thuộc game).
+
+## Điều khiển và cảm giác đòn đánh (15/12)
+- Bấm vào quái lần 1: chọn. Bấm lần 2 vào đúng con đó: tự chạy tới đánh bằng ô 1 tới khi nó gục (dấu tam giác đỏ). Bấm phím di chuyển, bấm chỗ trống, đổi mục tiêu hoặc hết KI thì dừng.
+- Bấm phím đánh khi con đang chọn ở sau lưng và trong tầm: tự quay lại.
+- Cảm giác đòn (rung, quái giật, tia lửa, chồm người, âm thanh) chỉnh ở `Data/SkillFeedback.asset`, không ảnh hưởng sát thương. Âm thanh trong `Audio/Placeholder/` là tạm, ghi đè WAV cùng tên để thay.
+- Khiên Thổ, Thủy: 6 mảnh bay quanh người, rụng dần theo lượng khiên còn lại. Ô 3 Kim: bóng vàng đứng lại dọc đường lướt rồi chém, xong quay lại nhìn con vừa chém.
