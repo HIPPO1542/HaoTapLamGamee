@@ -78,6 +78,26 @@ namespace MaPhap.Placeholder
             return c;
         }
 
+        /// <summary>Bia mộ khi nhân vật chết. 32x36.</summary>
+        public static PixelCanvas Tombstone()
+        {
+            var c = new PixelCanvas(32, 36);
+            Color32 stone = C("#9AA3B2"), shade = C("#6E7788"), shine = C("#C6CDD8"), grass = C("#4FAE4A");
+            c.FillEllipse(16, 23, 10, 10, stone);
+            c.FillRect(6, 3, 20, 20, stone);
+            c.FillRect(22, 3, 4, 21, shade);
+            c.FillRect(7, 6, 1, 17, shine);
+            // Ngôi sao bốn cánh thay cho chữ
+            c.FillRect(14, 15, 2, 12, shade);
+            c.FillRect(9, 20, 12, 2, shade);
+            c.FillRect(13, 19, 4, 4, shade);
+            c.FillRect(2, 1, 28, 4, shade);
+            c.FillRect(3, 3, 3, 4, grass);
+            c.FillRect(26, 3, 3, 3, grass);
+            c.Outline(C("#20242C"));
+            return c;
+        }
+
         /// <summary>Đống Vàng nhỏ. 20x14.</summary>
         public static PixelCanvas GoldPile()
         {

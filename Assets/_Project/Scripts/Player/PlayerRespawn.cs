@@ -1,49 +1,61 @@
-using System.Collections;
 using MaPhap.Stats;
 using UnityEngine;
 
 namespace MaPhap.Player
 {
     /// <summary>
-    /// TẠM cho bản chơi thử: gục thì nằm tại chỗ vài giây rồi về điểm xuất phát với HP/KI đầy, không mất gì.
-    /// Luật hồi sinh thật chờ Hào chốt.
+    /// Luật chết (tổng quan v3, mục 05): chết hiện bia mộ và lựa chọn hồi sinh. "Về nhà" miễn phí,
+    /// về điểm an toàn với HP/KI đầy, giữ Tinh Lực/Tinh Năng. Hồi sinh tại chỗ tốn Vàng để sau này.
+    /// "Nhà" tạm là điểm xuất phát cho tới khi có map Nhà/Làng.
     /// </summary>
     [RequireComponent(typeof(CharacterStatsComponent), typeof(Rigidbody2D))]
     public class PlayerRespawn : MonoBehaviour
     {
-        [SerializeField] private float _delay = 3f;
-        [SerializeField] private Transform _visual;
+        [SerializeField] private SpriteRenderer _visual;
+        [SerializeField] private SpriteRenderer _tombstone;
 
         private CharacterStats _stats;
         private Rigidbody2D _body;
 
-        public float Delay => _delay;
-        public Vector3 StartPosition { get; private set; }
+        public Vector3 HomePosition { get; private set; }
+        public bool TombstoneVisible => _tombstone != null && _tombstone.enabled;
 
-        /// <summary>Tool Editor gán hình nhân vật.</summary>
-        public void Setup(Transform visual) => _visual = visual;
+        /// <summary>Tool Editor gán hình nhân vật và bia mộ.</summary>
+        public void Setup(SpriteRenderer visual, SpriteRenderer tombstone)
+        {
+            _visual = visual;
+            _tombstone = tombstone;
+        }
 
         private void Awake()
         {
             _stats = GetComponent<CharacterStatsComponent>().Stats;
             _body = GetComponent<Rigidbody2D>();
-            StartPosition = transform.position;
+            HomePosition = transform.position;
+            ShowTombstone(false);
         }
 
         private void OnEnable() => _stats.Died += OnDied;
         private void OnDisable() => _stats.Died -= OnDied;
 
-        private void OnDied() => StartCoroutine(Revive());
+        private void OnDied() => ShowTombstone(true);
 
-        private IEnumerator Revive()
+        /// <summary>Nút "Về nhà": miễn phí, chỉ dùng được khi đã chết.</summary>
+        public bool GoHome()
         {
-            if (_visual != null) _visual.localRotation = Quaternion.Euler(0f, 0f, 90f);
-            yield return new WaitForSeconds(_delay);
-            if (_visual != null) _visual.localRotation = Quaternion.identity;
+            if (!_stats.IsDead) return false;
             _body.linearVelocity = Vector2.zero;
-            _body.position = StartPosition;
-            transform.position = StartPosition;
+            _body.position = HomePosition;
+            transform.position = HomePosition;
+            ShowTombstone(false);
             _stats.RestoreAll();
+            return true;
+        }
+
+        private void ShowTombstone(bool show)
+        {
+            if (_visual != null) _visual.enabled = !show;
+            if (_tombstone != null) _tombstone.enabled = show;
         }
     }
 }

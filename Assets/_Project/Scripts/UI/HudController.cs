@@ -36,8 +36,11 @@ namespace MaPhap.UI
 
         [SerializeField] private PlayerWallet _wallet;
         [SerializeField] private Text _goldText;
-        [Tooltip("Hiện khi nhân vật gục")]
-        [SerializeField] private GameObject _deathNotice;
+
+        [Header("Bảng hồi sinh (hiện khi chết)")]
+        [SerializeField] private PlayerRespawn _respawn;
+        [SerializeField] private GameObject _deathPanel;
+        [SerializeField] private Button _goHomeButton;
 
         [Header("Thanh kỹ năng")]
         [SerializeField] private List<SkillSlotView> _slots = new List<SkillSlotView>();
@@ -93,16 +96,24 @@ namespace MaPhap.UI
             _skillInfoText = skillInfo;
         }
 
-        /// <summary>Tool Editor gán phần Vàng và thông báo khi gục.</summary>
-        public void BindWallet(PlayerWallet wallet, Text goldText, GameObject deathNotice)
+        /// <summary>Tool Editor gán phần Vàng.</summary>
+        public void BindWallet(PlayerWallet wallet, Text goldText)
         {
             _wallet = wallet;
             _goldText = goldText;
-            _deathNotice = deathNotice;
+        }
+
+        /// <summary>Tool Editor gán bảng hồi sinh.</summary>
+        public void BindDeath(PlayerRespawn respawn, GameObject panel, Button goHome)
+        {
+            _respawn = respawn;
+            _deathPanel = panel;
+            _goHomeButton = goHome;
         }
 
         public string GoldText => _goldText != null ? _goldText.text : "";
-        public bool DeathNoticeVisible => _deathNotice != null && _deathNotice.activeSelf;
+        public bool DeathPanelOpen => _deathPanel != null && _deathPanel.activeSelf;
+        public Button GoHomeButton => _goHomeButton;
         public string SkillInfoText => _skillInfoText != null ? _skillInfoText.text : "";
 
         private void Awake()
@@ -134,6 +145,7 @@ namespace MaPhap.UI
             if (_element != null) _element.Changed += _ => RefreshElement();
             RefreshElement();
 
+            if (_goHomeButton != null && _respawn != null) _goHomeButton.onClick.AddListener(() => _respawn.GoHome());
             if (_menuButton != null) _menuButton.onClick.AddListener(ToggleMenu);
             if (_closeButton != null) _closeButton.onClick.AddListener(() => SetMenuOpen(false));
             for (int i = 0; i < _tabButtons.Count; i++)
@@ -245,7 +257,7 @@ namespace MaPhap.UI
         private void RefreshBars()
         {
             if (_stats == null) return;
-            if (_deathNotice != null) _deathNotice.SetActive(_stats.IsDead);
+            if (_deathPanel != null) _deathPanel.SetActive(_stats.IsDead);
             if (_hpFill != null) _hpFill.fillAmount = _stats.MaxHp > 0 ? (float)_stats.Hp / _stats.MaxHp : 0f;
             if (_kiFill != null) _kiFill.fillAmount = _stats.MaxKi > 0 ? (float)_stats.Ki / _stats.MaxKi : 0f;
             if (_hpText != null) _hpText.text = $"{NumberFormat.Full(_stats.Hp)}/{NumberFormat.Full(_stats.MaxHp)}";

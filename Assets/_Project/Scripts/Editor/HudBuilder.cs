@@ -107,10 +107,7 @@ namespace MaPhap.Editor
 
             Text goldText = Txt("Gold", r, "Vàng: 0", 16, Gold, TextAnchor.MiddleRight, FontStyle.Bold);
             Place(goldText.rectTransform, new Vector2(1, 1), new Vector2(-14, -52), new Vector2(300, 24), new Vector2(1, 1));
-            Text deathText = Txt("DeathNotice", r, "Bạn đã kiệt sức, sẽ sống lại sau giây lát", 26, new Color(1f, 0.5f, 0.45f), TextAnchor.MiddleCenter, FontStyle.Bold);
-            Place(deathText.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0, 90), new Vector2(800, 50), new Vector2(0.5f, 0.5f));
-            deathText.gameObject.SetActive(false);
-            hud.BindWallet(player.GetComponent<PlayerWallet>(), goldText, deathText.gameObject);
+            hud.BindWallet(player.GetComponent<PlayerWallet>(), goldText);
 
             // ---------- Thanh kỹ năng (dưới giữa) ----------
             const int slotCount = 8, slotSize = 60, gap = 6, pad = 8;
@@ -265,6 +262,22 @@ namespace MaPhap.Editor
             Button pClose = Btn("Close", box, "X", sp.Button);
             Place((RectTransform)pClose.transform, new Vector2(1, 1), new Vector2(-12, -12), new Vector2(40, 38), new Vector2(1, 1));
             var popup = new UpgradePopupView(dim.gameObject, pTitle, pInfo, pButtons, pTexts, pClose);
+
+            // ---------- Bảng hồi sinh (tổng quan v3, mục 05) ----------
+            RectTransform death = Img("DeathPanel", r, sp.Wood, Color.white, true).rectTransform;
+            death.GetComponent<Image>().raycastTarget = true;
+            Place(death, new Vector2(0.5f, 0.5f), new Vector2(0, 70), new Vector2(440, 230), new Vector2(0.5f, 0.5f));
+            Text dTitle = Txt("Title", death, "Bạn đã kiệt sức", 24, Gold, TextAnchor.MiddleCenter, FontStyle.Bold);
+            Place(dTitle.rectTransform, new Vector2(0.5f, 1), new Vector2(0, -18), new Vector2(400, 32), new Vector2(0.5f, 1));
+            Text dInfo = Txt("Info", death, "Tinh Lực và Tinh Năng được giữ nguyên", 15, Color.white, TextAnchor.MiddleCenter, FontStyle.Normal);
+            Place(dInfo.rectTransform, new Vector2(0.5f, 1), new Vector2(0, -52), new Vector2(400, 24), new Vector2(0.5f, 1));
+            Button goHome = Btn("GoHome", death, "Về nhà (miễn phí, HP và KI đầy)", sp.Button, 17);
+            Place((RectTransform)goHome.transform, new Vector2(0.5f, 1), new Vector2(0, -88), new Vector2(380, 54), new Vector2(0.5f, 1));
+            Button reviveHere = Btn("ReviveHere", death, "Hồi sinh tại chỗ (tốn Vàng, chưa mở)", sp.Button, 17);
+            Place((RectTransform)reviveHere.transform, new Vector2(0.5f, 1), new Vector2(0, -152), new Vector2(380, 54), new Vector2(0.5f, 1));
+            reviveHere.interactable = false;
+            hud.BindDeath(player.GetComponent<PlayerRespawn>(), death.gameObject, goHome);
+            death.gameObject.SetActive(false);
 
             // Giá trị ban đầu (để thấy ngay trong Editor; khi chơi HudController tự cập nhật)
             CharacterStats s = player.Stats;

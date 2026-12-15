@@ -193,7 +193,12 @@ namespace MaPhap.Editor
             player.AddComponent<StatusEffects>();
             player.AddComponent<PlayerWallet>();
             player.AddComponent<PlayerLootPicker>();
-            player.AddComponent<PlayerRespawn>().Setup(visual.transform);
+            Sprite tombSprite = EnsurePlaceholder("BiaMo", PlaceholderEnemyArt.Tombstone(), false);
+            var tombstone = CreateSprite("Tombstone", tombSprite, player.transform, 10);
+            // Chân bia chạm đất: đáy collider của M1 ở -0,75.
+            tombstone.transform.localPosition = new Vector3(0f, -0.75f + tombSprite.bounds.extents.y, 0f);
+            tombstone.enabled = false;
+            player.AddComponent<PlayerRespawn>().Setup(visual, tombstone);
             var strike = player.AddComponent<MeleeStrikeSkill>();
             var strikeSo = new SerializedObject(strike);
             strikeSo.FindProperty("_skill").objectReferenceValue = skill1;
@@ -517,6 +522,25 @@ namespace MaPhap.Editor
                 {
                     menu.gameObject.SetActive(true);
                     RenderShot(cam, Path.ChangeExtension(outPath, null) + "_menu.png");
+                }
+                Transform death = hudCanvas.transform.Find("DeathPanel");
+                GameObject m1 = GameObject.Find("M1");
+                if (death != null && m1 != null)
+                {
+                    if (menu != null) menu.gameObject.SetActive(false);
+                    death.gameObject.SetActive(true);
+                    var body = m1.transform.Find("Visual").GetComponent<SpriteRenderer>();
+                    var tomb = m1.transform.Find("Tombstone").GetComponent<SpriteRenderer>();
+                    Vector3 m1Pos = m1.transform.position;
+                    m1.transform.position = new Vector3(m1Pos.x, 0.75f, 0f);
+                    body.enabled = false;
+                    tomb.enabled = true;
+                    RenderShot(cam, Path.ChangeExtension(outPath, null) + "_chet.png");
+                    m1.transform.position = m1Pos;
+                    body.enabled = true;
+                    tomb.enabled = false;
+                    death.gameObject.SetActive(false);
+                    if (menu != null) menu.gameObject.SetActive(true);
                 }
                 Transform popup = hudCanvas.transform.Find("UpgradePopup");
                 if (popup != null)

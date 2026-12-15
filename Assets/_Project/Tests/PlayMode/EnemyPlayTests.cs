@@ -152,32 +152,43 @@ namespace MaPhap.Tests
         }
 
         [UnityTest]
-        public IEnumerator Player_DiesToWolf_CannotAct_ThenRevivesAtStart()
+        public IEnumerator Player_Dies_ShowsTombstone_WaitsForChoice_GoHomeKeepsTinhAndGold()
         {
             yield return StandNextToWolf();
             _skill.GetComponent<Damageable>().ReceiveHit(_me.Hp - 1, false);
             _wolf.GetComponent<Damageable>().ReceiveHit(1, false, 0, _me);
+            _skill.GetComponent<PlayerWallet>().Add(55);
+            var respawn = _skill.GetComponent<PlayerRespawn>();
+            var hud = Object.FindAnyObjectByType<HudController>();
+            Assert.IsFalse(respawn.GoHome(), "Còn sống thì không dùng được Về nhà");
+            Assert.IsFalse(hud.DeathPanelOpen);
             float limit = Time.time + 4f;
             while (!_me.IsDead && Time.time < limit) yield return null;
             Assert.IsTrue(_me.IsDead, "Sói phải hạ được nhân vật còn 1 HP");
 
-            var hud = Object.FindAnyObjectByType<HudController>();
-            Assert.IsTrue(hud.DeathNoticeVisible);
+            Assert.IsTrue(hud.DeathPanelOpen);
+            Assert.IsTrue(respawn.TombstoneVisible);
             Assert.IsFalse(_skill.TryStrike());
             _input.MoveValue = Vector2.left;
             float x = _body.position.x;
-            yield return new WaitForSeconds(0.5f);
-            Assert.AreEqual(x, _body.position.x, 0.3f, "Đang gục thì không đi được");
+            yield return new WaitForSeconds(3.5f);
+            Assert.IsTrue(_me.IsDead, "Không tự sống lại, phải chờ người chơi chọn");
+            Assert.AreEqual(x, _body.position.x, 0.3f, "Chết thì không đi được");
             Assert.AreNotEqual(EnemyState.Chase, _wolf.State);
             _input.MoveValue = Vector2.zero;
 
-            var respawn = _skill.GetComponent<PlayerRespawn>();
-            yield return new WaitForSeconds(respawn.Delay);
-            Assert.IsFalse(_me.IsDead);
+            long tl = _me.TinhLuc, tn = _me.TinhNang;
+            Assert.Greater(tl, 0);
+            hud.GoHomeButton.onClick.Invoke();
+            yield return new WaitForSeconds(0.3f);
             Assert.AreEqual(_me.MaxHp, _me.Hp);
             Assert.AreEqual(_me.MaxKi, _me.Ki);
-            Assert.AreEqual(respawn.StartPosition.x, _body.position.x, 0.5f);
-            Assert.IsFalse(hud.DeathNoticeVisible);
+            Assert.AreEqual(tl, _me.TinhLuc);
+            Assert.AreEqual(tn, _me.TinhNang);
+            Assert.AreEqual(55, _skill.GetComponent<PlayerWallet>().Gold);
+            Assert.AreEqual(respawn.HomePosition.x, _body.position.x, 0.5f);
+            Assert.IsFalse(respawn.TombstoneVisible);
+            Assert.IsFalse(hud.DeathPanelOpen);
         }
     }
 }
