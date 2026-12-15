@@ -17,8 +17,12 @@ namespace MaPhap.Skills
         /// <summary>Số mục tiêu bị dính hiệu ứng hệ.</summary>
         public readonly int Procs;
 
-        public StrikeResult(bool kick, int hits, long totalDamage, int procs = 0)
+        /// <summary>Đòn thứ mấy trong chuỗi: 1 đấm, 2 đá, 3 đòn kết.</summary>
+        public readonly int Step;
+
+        public StrikeResult(bool kick, int hits, long totalDamage, int procs = 0, int step = 1)
         {
+            Step = step;
             Procs = procs;
             Kick = kick;
             Hits = hits;
@@ -28,7 +32,7 @@ namespace MaPhap.Skills
 
     /// <summary>
     /// Chiêu 1: đấm/đá tay không bọc năng lượng nguyên tố (KHÔNG vũ khí, KHÔNG vệt chém).
-    /// Bấm lần lượt: đấm, đá, đấm... Tốn KI, có hồi chiêu, đánh mọi mục tiêu trong vùng phía trước.
+    /// Chuỗi 3 đòn đấm, đá, đòn kết (100/100/150%), nối trong 1 giây sau hồi chiêu. Tốn KI mỗi đòn.
     /// </summary>
     public class MeleeStrikeSkill : MonoBehaviour
     {
@@ -54,13 +58,28 @@ namespace MaPhap.Skills
         private readonly HashSet<Damageable> _hitThisStrike = new HashSet<Damageable>();
         private System.Random _rng = new System.Random();
         private Sprite _idleSprite;
-        private bool _nextIsKick;
+        private readonly ComboCounter _combo = new ComboCounter(3);
+        private readonly List<Damageable> _directHits = new List<Damageable>();
+        private readonly List<Collider2D> _splash = new List<Collider2D>();
         private Coroutine _poseRoutine;
+        private StatusEffects _myStatus;
 
         public SkillDefinition Definition => _skill;
         public int Level => _level;
         /// <summary>KI tốn ở cấp hiện tại.</summary>
-        public long CurrentKiCost => _skill != null && _stats != null ? _skill.GetKiCost(_level, _stats.Stats.MaxKi) : 0;
+        public long CurrentKiCost
+        {
+            get
+            {
+                if (_skill == null || _stats == null) return 0;
+                long cost = _skill.GetKiCost(_level, _stats.Stats.MaxKi);
+                int pct = _element != null && _element.Current != null ? _element.Current.Skill1.KiCostPercent : 100;
+                if (pct <= 0 || pct == 100 || cost <= 0) return cost;
+                return Math.Max(1, (long)Math.Round(cost * pct / 100.0));
+            }
+        }
+        /// <summary>Đòn sẽ ra ở lần bấm tới: 1 đấm, 2 đá, 3 đòn kết.</summary>
+        public int NextComboStep => _combo.Peek(Time.time) + 1;
         /// <summary>Hồi chiêu ở cấp hiện tại (chưa tính bị làm chậm).</summary>
         public float CurrentCooldown => _skill != null ? _skill.GetCooldown(_level) : 0f;
         public float CurrentDamagePercent => _skill != null ? _skill.GetDamagePercent(_level) : 0f;
@@ -91,43 +110,52 @@ namespace MaPhap.Skills
         private void Awake()
         {
             if (_body != null) _idleSprite = _body.sprite;
+            _myStatus = GetComponent<StatusEffects>();
         }
 
         private void Update()
         {
             if (_motor == null || _motor.Input == null) return;
+            if (_myStatus != null && !_myStatus.CanAct) _combo.Reset(); // bị choáng/đóng băng thì về đòn 1
             if (_motor.Input.ConsumeAttack()) TryStrike();
         }
 
-        /// <summary>Thực hiện chiêu nếu hết hồi chiêu và đủ KI.</summary>
+        /// <summary>Thực hiện chiêu nếu hết hồi chiêu và đủ KI. Bấm liên tiếp: đấm, đá, đòn kết.</summary>
         public bool TryStrike()
         {
             if (_skill == null || _stats == null) return false;
-            var myStatus = GetComponent<StatusEffects>();
-            if (myStatus != null && !myStatus.CanAct) return false; // đóng băng / choáng
+            StatusEffects myStatus = _myStatus;
+            if (myStatus != null && !myStatus.CanAct) { _combo.Reset(); return false; } // đóng băng / choáng
             CharacterStats me = _stats.Stats;
-            if (!_cooldown.IsReady(Time.time) || !me.TrySpendKi(_skill.GetKiCost(_level, me.MaxKi))) return false;
+            if (!_cooldown.IsReady(Time.time) || !me.TrySpendKi(CurrentKiCost)) return false;
             // Bị chậm tốc đánh thì hồi chiêu lâu hơn.
             float attackSpeed = myStatus != null ? Mathf.Max(0.1f, myStatus.AttackSpeedMultiplier) : 1f;
-            _cooldown.Trigger(Time.time, _skill.GetCooldown(_level) / attackSpeed);
-
-            bool kick = _nextIsKick;
-            _nextIsKick = !_nextIsKick;
+            float cd = _skill.GetCooldown(_level) / attackSpeed;
+            _cooldown.Trigger(Time.time, cd);
+            int step = _combo.Strike(Time.time, Time.time + cd, _skill.ComboWindow);
+            bool finisher = _skill.ComboLength > 1 && step == _skill.ComboLength - 1;
+            bool kick = step == 1;
             bool facingRight = _motor == null || _motor.FacingRight;
+            float dir = facingRight ? 1f : -1f;
 
-            MeleeHitbox.Compute(transform.position, facingRight, _skill.RangeUnits, _skill.HitHeight,
+            MeleeHitbox.Compute(transform.position, facingRight, _skill.ComboRangePixels(step) / 32f, _skill.HitHeight,
                 out Vector2 center, out Vector2 size);
 
             _overlaps.Clear();
             _hitThisStrike.Clear();
-            ContactFilter2D filter = ContactFilter2D.noFilter;
-            Physics2D.OverlapBox(center, size, 0f, filter, _overlaps);
+            _directHits.Clear();
+            Physics2D.OverlapBox(center, size, 0f, ContactFilter2D.noFilter, _overlaps);
 
             ElementDefinition element = _element != null ? _element.Current : null;
             ElementCombat combat = element != null ? element.Combat : default;
-            // Buff "% sát thương" của hệ nhân vào % Công Lực của chiêu.
-            float percent = _skill.GetDamagePercent(_level) * (100 + me.Bonus.DamagePercent) / 100f;
-            if (combat.Effect != ElementEffectKind.None) combat.ProcChance += SkillLevelRules.ProcChanceBonus(_level);
+            Skill1Trait trait = element != null ? element.Skill1 : Skill1Trait.Neutral;
+            // Buff "% sát thương" của hệ nhân vào % Công Lực của chiêu; đòn kết 150%.
+            float percent = _skill.GetDamagePercent(_level) * _skill.ComboPercent(step) / 100f * (100 + me.Bonus.DamagePercent) / 100f;
+            if (combat.Effect != ElementEffectKind.None)
+            {
+                combat.ProcChance += SkillLevelRules.ProcChanceBonus(_level);
+                if (finisher) combat.ProcChance += trait.FinisherProcBonus;
+            }
 
             int hits = 0, procs = 0;
             long total = 0;
@@ -136,30 +164,73 @@ namespace MaPhap.Skills
                 Damageable target = col.GetComponentInParent<Damageable>();
                 if (target == null || target.transform == transform || !_hitThisStrike.Add(target)) continue;
                 if (target.Stats.IsDead) continue;
-                // Tương khắc ngũ hành theo hệ mục tiêu (không áp lên Boss).
-                float hitPercent = percent;
-                ElementCombat hitCombat = combat;
-                if (element != null && ElementAffinity.TryGet(target, out ElementType targetType))
-                {
-                    StatusEffects ts = target.GetComponent<StatusEffects>();
-                    bool boss = ts != null && ts.IsBoss;
-                    hitPercent = percent * (100 + ElementCounter.DamagePercent(element.Type, targetType, boss)) / 100f;
-                    if (hitCombat.Effect != ElementEffectKind.None)
-                        hitCombat.ProcChance += ElementCounter.ProcBonus(element.Type, targetType, boss);
-                }
-                DamageRoll roll = DamageCalculator.Roll(me.CongLuc, hitPercent, me.ChiMang, _rng);
-                long dealt = target.ReceiveHit(roll.Amount, roll.Critical);
-                if (ElementOnHit.TryApply(hitCombat, me, target, dealt, _rng)) procs++;
-                total += dealt;
+                total += HitTarget(me, element, combat, trait, target, percent, true, ref procs);
                 hits++;
+                _directHits.Add(target);
+                if (finisher) Knockback(target, dir, _skill.FinisherKnockbackPixels * Mathf.Max(1f, trait.FinisherKnockbackMultiplier));
+            }
+
+            // Hỏa: lan thêm phía sau mỗi mục tiêu trúng trực tiếp.
+            if (trait.SplashPixels > 0f && trait.SplashPercent > 0f)
+            {
+                float w = trait.SplashPixels / 32f;
+                foreach (Damageable main in _directHits)
+                {
+                    Vector2 c = (Vector2)main.transform.position + new Vector2(dir * w * 0.5f, 0f);
+                    _splash.Clear();
+                    Physics2D.OverlapBox(c, new Vector2(w, _skill.HitHeight), 0f, ContactFilter2D.noFilter, _splash);
+                    foreach (Collider2D col in _splash)
+                    {
+                        Damageable t = col.GetComponentInParent<Damageable>();
+                        if (t == null || t.transform == transform || t.Stats.IsDead || !_hitThisStrike.Add(t)) continue;
+                        total += HitTarget(me, element, combat, trait, t, percent * trait.SplashPercent / 100f, false, ref procs);
+                        hits++;
+                    }
+                }
             }
 
             ShowPose(kick);
-            SpawnEnergy(facingRight, kick);
-            Struck?.Invoke(new StrikeResult(kick, hits, total, procs));
+            SpawnEnergy(facingRight, kick, finisher);
+            Struck?.Invoke(new StrikeResult(kick, hits, total, procs, step + 1));
             return true;
         }
 
+        private long HitTarget(CharacterStats me, ElementDefinition element, ElementCombat combat, in Skill1Trait trait,
+            Damageable target, float percent, bool canProc, ref int procs)
+        {
+            StatusEffects ts = target.GetComponent<StatusEffects>();
+            // Tương khắc ngũ hành theo hệ mục tiêu (không áp lên Boss).
+            if (element != null && ElementAffinity.TryGet(target, out ElementType targetType))
+            {
+                bool boss = ts != null && ts.IsBoss;
+                percent = percent * (100 + ElementCounter.DamagePercent(element.Type, targetType, boss)) / 100f;
+                if (combat.Effect != ElementEffectKind.None)
+                    combat.ProcChance += ElementCounter.ProcBonus(element.Type, targetType, boss);
+            }
+            DamageRoll roll = DamageCalculator.Roll(me.CongLuc, percent, me.ChiMang, _rng);
+            long dealt = target.ReceiveHit(roll.Amount, roll.Critical);
+            if (canProc && ElementOnHit.TryApply(combat, me, target, dealt, _rng)) procs++;
+            // Mộc: hút máu (ngoại lệ luật hồi bằng vật phẩm, Hào duyệt).
+            if (trait.LifeStealPercent > 0f && dealt > 0)
+            {
+                long heal = (long)Math.Round(dealt * trait.LifeStealPercent / 100.0);
+                if (heal > 0) me.Heal(heal);
+            }
+            // Thủy: làm chậm nhẹ, không cộng dồn.
+            if (trait.HitSlowPercent > 0 && ts != null) ts.ApplySlow(trait.HitSlowPercent, trait.HitSlowDuration);
+            return dealt;
+        }
+
+        /// <summary>Đẩy lùi mục tiêu có Rigidbody2D (cọc tập không có nên đứng yên). Không đẩy Boss.</summary>
+        private static void Knockback(Damageable target, float dir, float pixels)
+        {
+            if (pixels <= 0f) return;
+            StatusEffects ts = target.GetComponent<StatusEffects>();
+            if (ts != null && ts.IsBoss) return;
+            Rigidbody2D rb = target.GetComponent<Rigidbody2D>();
+            if (rb == null || rb.bodyType == RigidbodyType2D.Static) return;
+            rb.position += new Vector2(dir * pixels / 32f, 0f);
+        }
         private void ShowPose(bool kick)
         {
             if (_body == null) return;
@@ -177,7 +248,7 @@ namespace MaPhap.Skills
             _poseRoutine = null;
         }
 
-        private void SpawnEnergy(bool facingRight, bool kick)
+        private void SpawnEnergy(bool facingRight, bool kick, bool finisher)
         {
             Sprite sprite = CurrentStrikeSprite;
             if (sprite == null) return;
@@ -186,6 +257,7 @@ namespace MaPhap.Skills
             Vector3 pos = transform.position + new Vector3(dir * _skill.RangeUnits * 0.75f, kick ? -0.3f : 0.05f, 0f);
             var go = new GameObject("Strike_Energy");
             go.transform.position = pos;
+            if (finisher) go.transform.localScale = Vector3.one * 1.4f; // đòn kết to hơn
             var sr = go.AddComponent<SpriteRenderer>();
             sr.sprite = sprite;
             // Hình riêng của hệ đã có màu sẵn; hình chung (trắng) thì tô màu hệ.

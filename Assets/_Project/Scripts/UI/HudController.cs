@@ -244,8 +244,10 @@ namespace MaPhap.UI
             ElementDefinition cur = element != null ? element.Current : null;
             if (def != null)
             {
-                int pct = Mathf.RoundToInt(skill1.CurrentDamagePercent * (100 + (cur != null ? cur.Bonus.DamagePercent : 0)) / 100f);
-                sb.Append($"1. Đấm/Đá tay không bọc nguyên tố (cấp {skill1.Level}/7): {pct}% Công Lực, tốn {skill1.CurrentKiCost} KI, hồi {skill1.CurrentCooldown:0.0#} giây\n");
+                float basePct = skill1.CurrentDamagePercent * (100 + (cur != null ? cur.Bonus.DamagePercent : 0)) / 100f;
+                var parts = new System.Collections.Generic.List<string>();
+                for (int i = 0; i < def.ComboLength; i++) parts.Add(Mathf.RoundToInt(basePct * def.ComboPercent(i) / 100f).ToString());
+                sb.Append($"1. Đấm, đá, đòn kết tay không bọc nguyên tố (cấp {skill1.Level}/7): {string.Join("/", parts)}% Công Lực, mỗi đòn tốn {skill1.CurrentKiCost} KI, hồi {skill1.CurrentCooldown:0.0#} giây\n");
             }
             sb.Append("2 – 5. Học qua nhiệm vụ và NPC Đạo Sư   6 – 7. Đột phá lần 1   8. Lĩnh Vực (Đột phá lần 2)\n\n");
             if (element != null)
@@ -255,7 +257,7 @@ namespace MaPhap.UI
                 {
                     if (e == null) continue;
                     string mark = e == cur ? "► " : "   ";
-                    sb.Append($"{mark}{e.DisplayName}: {e.Combat.ProcChance}% gây {e.Combat.DescribeEffect()}. Buff {e.Bonus.Describe()}\n");
+                    sb.Append($"{mark}{e.DisplayName}: {e.Combat.ProcChance}% gây {e.Combat.DescribeEffect()}. Buff {e.Bonus.Describe()}. Chiêu 1: {e.Skill1.Describe()}\n");
                 }
             }
             return sb.ToString().TrimEnd();

@@ -9,7 +9,7 @@ namespace MaPhap.Elements
     public static class ElementPresets
     {
         /// <summary>Tăng khi bảng số đổi, để tool cập nhật lại asset cũ.</summary>
-        public const int DataVersion = 3;
+        public const int DataVersion = 4;
 
         public static ElementCombat Combat(ElementType t) => t switch
         {
@@ -33,5 +33,19 @@ namespace MaPhap.Elements
             ElementType.Hoa => new StatBonus(0, 5, 0, 0, 0, damagePercent: 4),
             _ => new StatBonus(5, 0, 0, 8, 0),
         };
-    }
+
+        /// <summary>Đặc trưng Chiêu 1 theo bảng số liệu kỹ năng Hào duyệt 15/12.</summary>
+        public static Skill1Trait Skill1(ElementType t)
+        {
+            Skill1Trait s = Skill1Trait.Neutral;
+            switch (t)
+            {
+                case ElementType.Kim: s.KiCostPercent = 85; s.FinisherProcBonus = 10; break;
+                case ElementType.Moc: s.LifeStealPercent = 3f; break;
+                case ElementType.Thuy: s.HitSlowPercent = 10; s.HitSlowDuration = 1f; break;
+                case ElementType.Hoa: s.SplashPixels = 24f; s.SplashPercent = 50f; break;
+                default: s.FinisherKnockbackMultiplier = 2f; break;
+            }
+            return s;
+        }    }
 }

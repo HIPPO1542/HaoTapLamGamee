@@ -22,7 +22,7 @@ namespace MaPhap.Skills
         [Header("Tiêu hao KI")]
         [SerializeField] private KiCostMode _kiCostMode = KiCostMode.Fixed;
         [Tooltip("Ô 1–5: KI tốn ở cấp 1 → 7")]
-        [SerializeField] private long[] _kiCostByLevel = { 1, 2, 5, 12, 30, 75, 180 };
+        [SerializeField] private long[] _kiCostByLevel = { 2, 15, 130, 700, 1_800, 3_100, 8_400 };
         [Tooltip("Ô 6–8: % KI tối đa ở cấp 1 (cấp cao nhân hệ số 100% → 140%)")]
         [SerializeField] private float _kiPercentOfMax;
 
@@ -37,9 +37,33 @@ namespace MaPhap.Skills
         [SerializeField] private float _rangePixels = 48f;
         [Tooltip("Chiều cao vùng đánh (unit)")]
         [SerializeField] private float _hitHeight = 1.2f;
+        [Header("Chuỗi đòn (để trống = 1 đòn)")]
+        [Tooltip("% sát thương từng đòn so với chiêu: đấm, đá, đòn kết")]
+        [SerializeField] private float[] _comboPercents = { 100f, 100f, 150f };
+        [Tooltip("Tầm từng đòn (pixel)")]
+        [SerializeField] private float[] _comboRangePixels = { 48f, 48f, 56f };
+        [Tooltip("Đòn cuối đẩy lùi (pixel)")]
+        [SerializeField] private float _finisherKnockbackPixels = 8f;
+        [Tooltip("Bấm trong khoảng này (giây) sau khi hết hồi chiêu thì nối sang đòn kế")]
+        [SerializeField] private float _comboWindow = 1f;
         [SerializeField, HideInInspector] private int _dataVersion;
 
-        public const int CurrentDataVersion = 2;
+        public const int CurrentDataVersion = 3;
+
+        public int ComboLength => _comboPercents != null && _comboPercents.Length > 0 ? _comboPercents.Length : 1;
+        public float ComboWindow => _comboWindow;
+        public float FinisherKnockbackPixels => _finisherKnockbackPixels;
+        /// <summary>% sát thương đòn <paramref name="step"/> (0-based) so với chiêu.</summary>
+        public float ComboPercent(int step) => _comboPercents != null && step >= 0 && step < _comboPercents.Length ? _comboPercents[step] : 100f;
+        public float ComboRangePixels(int step) => _comboRangePixels != null && step >= 0 && step < _comboRangePixels.Length ? _comboRangePixels[step] : _rangePixels;
+
+        public void SetupCombo(float[] percents, float[] rangePixels, float finisherKnockbackPixels, float window)
+        {
+            _comboPercents = percents;
+            _comboRangePixels = rangePixels;
+            _finisherKnockbackPixels = finisherKnockbackPixels;
+            _comboWindow = window;
+        }
 
         public string DisplayName => _displayName;
         public int Slot => _slot;

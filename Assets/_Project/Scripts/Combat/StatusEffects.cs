@@ -35,6 +35,7 @@ namespace MaPhap.Combat
         }
         public bool ApplyFreeze(float duration, int slowPercent, float slowDuration) =>
             _state.ApplyFreeze(duration, slowPercent, slowDuration, Time.time);
+        public void ApplySlow(int percent, float duration) => _state.ApplySlow(percent, duration, Time.time);
         public void ApplyBurn(float duration, float maxHpPercent, long bossCap) =>
             _state.ApplyBurn(duration, maxHpPercent, bossCap, Time.time);
         public bool ApplyStun(float duration, float noFlyDuration) =>

@@ -34,9 +34,9 @@ namespace MaPhap.Tests
         public void KiCost_FixedForSlot1_PercentForSlot6To8()
         {
             var s = ScriptableObject.CreateInstance<SkillDefinition>();
-            Assert.AreEqual(1, s.GetKiCost(1, 999_999), "Ô 1 tốn KI cố định, không phụ thuộc KI tối đa");
-            Assert.AreEqual(12, s.GetKiCost(4, 999_999));
-            Assert.AreEqual(180, s.GetKiCost(7, 999_999));
+            Assert.AreEqual(2, s.GetKiCost(1, 999_999), "Ô 1 tốn KI cố định, không phụ thuộc KI tối đa");
+            Assert.AreEqual(700, s.GetKiCost(4, 999_999));
+            Assert.AreEqual(8_400, s.GetKiCost(7, 999_999));
             Assert.AreEqual(0.48f, s.GetCooldown(7), 1e-4f);
             Assert.AreEqual(225f, s.GetDamagePercent(7), 1e-3f);
 

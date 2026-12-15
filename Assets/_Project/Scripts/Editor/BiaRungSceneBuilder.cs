@@ -109,8 +109,9 @@ namespace MaPhap.Editor
             List<ElementDefinition> elements = EnsureElements();
             if (skill1.DataVersion < SkillDefinition.CurrentDataVersion)
             {
-                // Ô 1: KI cố định theo cấp, hồi chiêu 0,6s theo tài liệu kỹ năng.
-                skill1.SetupLevels(KiCostMode.Fixed, new long[] { 1, 2, 5, 12, 30, 75, 180 }, 0f, 0.6f, 100f);
+                // Ô 1: KI cố định theo cấp, hồi chiêu 0,6s, combo 3 đòn (bảng số liệu Hào duyệt 15/12).
+                skill1.SetupLevels(KiCostMode.Fixed, new long[] { 2, 15, 130, 700, 1_800, 3_100, 8_400 }, 0f, 0.6f, 100f);
+                skill1.SetupCombo(new[] { 100f, 100f, 150f }, new[] { 48f, 48f, 56f }, 8f, 1f);
                 EditorUtility.SetDirty(skill1);
                 AssetDatabase.SaveAssets();
             }
@@ -345,6 +346,7 @@ namespace MaPhap.Editor
                 {
                     // Asset cũ theo bảng số trước: cập nhật theo bảng Hào chốt mới nhất.
                     def.SetupCombat(ElementPresets.Combat(t), ElementPresets.Bonus(t), ElementPresets.DataVersion);
+                    def.SetupSkill1(ElementPresets.Skill1(t));
                     EditorUtility.SetDirty(def);
                 }
                 list.Add(def);

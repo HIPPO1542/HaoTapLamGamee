@@ -103,7 +103,8 @@ namespace MaPhap.Tests
             foreach (ElementType t in System.Enum.GetValues(typeof(ElementType)))
             {
                 Assert.IsTrue(_element.Set(t));
-                yield return new WaitForSeconds(_skill.Definition.Cooldown + 0.05f);
+                // Chờ hết cửa sổ nối để đòn nào cũng là đòn 1 (100%).
+                yield return new WaitForSeconds(_skill.Definition.Cooldown + _skill.Definition.ComboWindow + 0.1f);
                 _dummy.RestoreAll();
                 _skill.SetRandom(new System.Random(42));
                 long ki = _me.Ki;
@@ -111,7 +112,7 @@ namespace MaPhap.Tests
                 long dmg = _dummy.MaxHp - _dummy.Hp;
                 double expected = _me.CongLuc * _skill.Definition.DamagePercent / 100.0 * (100 + _me.Bonus.DamagePercent) / 100.0;
                 Assert.That(dmg, Is.InRange((long)(expected * 0.89), (long)(expected * 1.11) + 1), $"Hệ {t}");
-                Assert.AreEqual(ki - _skill.Definition.KiCost, _me.Ki);
+                Assert.AreEqual(ki - _skill.CurrentKiCost, _me.Ki);
                 Assert.AreEqual(_skill.Definition.Cooldown, _skill.CooldownRemaining, 0.02f);
             }
         }

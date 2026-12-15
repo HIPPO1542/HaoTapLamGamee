@@ -23,6 +23,8 @@ namespace MaPhap.Elements
         [SerializeField] private ElementCombat _combat;
         [Tooltip("Chỉ số cộng thêm cho nhân vật khi dùng hệ này")]
         [SerializeField] private StatBonus _bonus;
+        [Tooltip("Đặc trưng Chiêu 1 của hệ")]
+        [SerializeField] private Skill1Trait _skill1 = Skill1Trait.Neutral;
         [SerializeField, HideInInspector] private int _dataVersion;
 
         public ElementType Type => _type;
@@ -32,6 +34,7 @@ namespace MaPhap.Elements
         public Sprite Icon => _icon;
         public ElementCombat Combat => _combat;
         public StatBonus Bonus => _bonus;
+        public Skill1Trait Skill1 => _skill1;
         public int DataVersion => _dataVersion;
 
         /// <summary>Tool Editor gán dữ liệu khi tạo asset.</summary>
@@ -51,5 +54,8 @@ namespace MaPhap.Elements
             _bonus = bonus;
             _dataVersion = dataVersion;
         }
+
+        /// <summary>Tool Editor gán đặc trưng Chiêu 1.</summary>
+        public void SetupSkill1(in Skill1Trait trait) => _skill1 = trait;
     }
 }

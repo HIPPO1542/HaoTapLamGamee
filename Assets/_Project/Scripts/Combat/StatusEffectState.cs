@@ -64,6 +64,15 @@ namespace MaPhap.Combat
             _poisonHealPercent = Clamp(healReducePercent);
         }
 
+        /// <summary>Làm chậm nhẹ (Chiêu 1 hệ Thủy). Không cộng dồn: đang chậm mạnh hơn thì bỏ qua.</summary>
+        public void ApplySlow(int percent, float duration, float now)
+        {
+            if (percent <= 0 || duration <= 0f) return;
+            if (now < _slowUntil && _slowPercent >= percent) return;
+            _slowPercent = Clamp(percent);
+            _slowUntil = now + duration;
+        }
+
         /// <summary>Tê cứng <paramref name="duration"/> giây, sau đó chậm <paramref name="slowPercent"/>% trong <paramref name="slowDuration"/> giây.</summary>
         public bool ApplyFreeze(float duration, int slowPercent, float slowDuration, float now)
         {

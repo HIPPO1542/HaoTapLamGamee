@@ -31,4 +31,13 @@ MonoBehaviour:
     GiapPercent: 0
     ChiMangFlat: 0
     DamagePercent: 6
-  _dataVersion: 3
+  _skill1:
+    KiCostPercent: 85
+    FinisherProcBonus: 10
+    LifeStealPercent: 0
+    HitSlowPercent: 0
+    HitSlowDuration: 0
+    SplashPixels: 0
+    SplashPercent: 0
+    FinisherKnockbackMultiplier: 1
+  _dataVersion: 4

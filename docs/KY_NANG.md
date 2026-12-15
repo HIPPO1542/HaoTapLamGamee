@@ -28,7 +28,7 @@ Khống chế cứng (đóng băng, choáng): cùng mục tiêu không dính l�
 ## KI cố định cho ô 1–5 (Claude đề xuất, Hào cho chỉnh)
 | Ô | C1 | C2 | C3 | C4 | C5 | C6 | C7 | Hồi chiêu C1 → C7 |
 |---|---|---|---|---|---|---|---|---|
-| 1 Cận chiến | 1 | 2 | 5 | 12 | 30 | 75 | 180 | 0,6s → 0,48s |
+| 1 Cận chiến | 2 | 15 | 130 | 700 | 1.800 | 3.100 | 8.400 | 0,6s → 0,48s |
 | 2 Đơn mục tiêu | 5 | 12 | 30 | 75 | 180 | 450 | 1.100 | 3,5s → 2,8s |
 | 3 Cơ động | 6 | 15 | 36 | 90 | 220 | 550 | 1.300 | 6s → 4,8s |
 | 4 Chuyên biệt | 12 | 30 | 72 | 180 | 450 | 1.100 | 2.700 | 11s → 8,8s |
@@ -36,3 +36,6 @@ Khống chế cứng (đóng băng, choáng): cùng mục tiêu không dính l�
 
 Mỗi cấp tăng khoảng ×2,4 vì cấp cao chỉ mở ở giai đoạn sau, khi KI tối đa đã lớn hơn nhiều. Ô 1 đã dùng bảng này.
 Ô 6–8 theo % KI tối đa (cấp 1): ô 6 16%, ô 7 20%, ô 8 35%; Lôi tốn thêm 20%. Hệ Kim giảm 15% KI ô 1–2 (làm khi có ô 2).
+
+## Cập nhật 15/12/2026
+Hào duyệt bảng số liệu kỹ năng (thư viện: de-xuat/De_Xuat_So_Lieu_Ky_Nang.md). Bảng KI ô 1–5 trong file đó thay bảng KI ở trên (ô 1 đã làm). Chiêu 1: chuỗi 3 đòn 100/100/150%, nối 1s; Kim đòn 3 +10% cơ hội hiệu ứng, KI ô 1 ×0,85; Mộc hút máu 3%; Thủy chậm 10% 1s; Hỏa lan 24px 50%; Thổ đòn 3 đẩy 16px (các hệ khác 8px).
