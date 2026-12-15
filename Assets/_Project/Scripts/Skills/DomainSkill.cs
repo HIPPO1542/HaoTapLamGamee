@@ -34,23 +34,24 @@ namespace MaPhap.Skills
             DomainTrait t = d.Trait;
             _casting = true;
             ShowPose(_castSprite);
-            // Vòng nhỏ dưới người báo đang vận chiêu.
-            SpriteRenderer charge = FadeOut.Spawn("Skill8_Charge", d.Fx, transform.position, d.RingTint(1f), t.CastTime + 0.1f, 12);
-            charge.transform.SetParent(transform, true);
-            charge.transform.localScale = Vector3.one * 2f / d.Fx.bounds.size.x;
+            // Trời sập tối và năng lượng trồi dưới chân: báo đang vận chiêu.
+            DomainStage stage = DomainStage.Begin(d.White, d.Color, t.CastTime);
+            StagedFx charge = StagedFx.Spawn("Skill8_Charge", d.EdgeFrames, SkillGround.Below(transform.position), 0.9f, 12, 9f,
+                0, d.EdgeFrames.Length - 1, t.CastTime, 0f, false, transform);
             float end = Time.time + t.CastTime;
             while (Time.time < end && CanAct && !_stats.Stats.IsDead) yield return null;
             _casting = false;
             if (!CanAct || _stats.Stats.IsDead)
             {
                 if (charge != null) Destroy(charge.gameObject);
+                stage.Close();
                 Notice("Bị ngắt chiêu");
                 yield break;
             }
-            OpenField(d, level);
+            OpenField(d, level, stage);
         }
 
-        private void OpenField(DomainDefinition d, int level)
+        private void OpenField(DomainDefinition d, int level, DomainStage stage)
         {
             DomainTrait t = d.Trait;
             float power = SkillLevelRules.DamageMultiplier(level);
@@ -63,8 +64,7 @@ namespace MaPhap.Skills
                     Weaken(z, t, ticks * StatusInterval);
                     if (ticks % perSecond == 0) EverySecond(z, t, level, power, ++seconds);
                 });
-            Color tint = d.RingTint(0.75f);
-            zone.WithVisual(d.Fx, tint, 3);
+            stage.Open(zone.Center, zone.Radius, t.Duration, d.CoreFrames, d.EdgeFrames, d.Type == DomainType.Quang);
             DomainField.Open(zone, t, true, _buffs);
             Weaken(zone, t, 0f);
             if (t.CooldownSpeedPercent > 0 && _buffs != null)

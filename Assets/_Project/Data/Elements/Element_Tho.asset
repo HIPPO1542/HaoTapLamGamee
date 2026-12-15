@@ -121,5 +121,14 @@ MonoBehaviour:
   - {fileID: 21300000, guid: bf14064d82c97a6448360b0ceaaa87da, type: 3}
   - {fileID: 21300000, guid: 680d583e3274a93468b416b76c5cefc4, type: 3}
   - {fileID: 21300000, guid: c9b150eebefe00e45a122341ad34a0fe, type: 3}
-  _ring: {fileID: 21300000, guid: 15c6f070b19272d41a1dcd2051ab920b, type: 3}
+  _areaFrames:
+  - {fileID: 21300000, guid: ce3c76176da40f14d880ca4125bb0ed3, type: 3}
+  - {fileID: 21300000, guid: 21a772201a48cd948986ce670978ecfa, type: 3}
+  - {fileID: 21300000, guid: 637ae19315a6d1e4e86787acb9dbe2ab, type: 3}
+  - {fileID: 21300000, guid: 03730bc89fd41a948abf4b7922eee4d0, type: 3}
+  - {fileID: 21300000, guid: 4edd29e72dda41946a0ca41900f49c6b, type: 3}
+  - {fileID: 21300000, guid: 3e76d6ab505bff94092d9c82a3c382db, type: 3}
+  _areaLoop: []
+  _supportFrames: []
+  _drop: {fileID: 0}
   _dataVersion: 8

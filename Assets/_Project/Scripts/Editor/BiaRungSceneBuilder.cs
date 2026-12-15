@@ -539,7 +539,8 @@ namespace MaPhap.Editor
                     def.SetupSkill5(ElementPresets.Skill5(t), ElementIcon(5, t), EnsurePlaceholder("FX_ZoneCircle", PlaceholderSkillIcons.ZoneCircle(), false, ElementArtDir));
                     EditorUtility.SetDirty(def);
                 }
-                def.SetupFrames(LoadFrames($"Hit_{t}"), LoadFrames($"Shot_{t}"), LoadFrames($"Ring_{t}").FirstOrDefault());
+                def.SetupFrames(LoadFrames($"Hit_{t}"), LoadFrames($"Shot_{t}"), LoadFrames($"Area_{t}", t != ElementType.Kim),
+                    LoadFrames($"AreaLoop_{t}", t == ElementType.Hoa), LoadFrames($"Support_{t}", true), LoadFrames($"Drop_{t}").FirstOrDefault());
                 EditorUtility.SetDirty(def);
                 list.Add(def);
             }
@@ -548,13 +549,13 @@ namespace MaPhap.Editor
         }
 
         /// <summary>Dải khung hình hiệu ứng: Art/Placeholder/Fx/FX_{tên}_{số}.png. Thay hình = ghi đè PNG cùng tên.</summary>
-        private static Sprite[] LoadFrames(string name)
+        private static Sprite[] LoadFrames(string name, bool fromGround = false)
         {
             const string dir = "Assets/_Project/Art/Placeholder/Fx";
             EnsureFolder(dir);
             var frames = new List<Sprite>();
             for (int i = 0; File.Exists($"{dir}/FX_{name}_{i}.png"); i++)
-                frames.Add(ImportPixelSprite($"{dir}/FX_{name}_{i}.png", new Vector2(0.5f, 0.5f)));
+                frames.Add(ImportPixelSprite($"{dir}/FX_{name}_{i}.png", new Vector2(0.5f, fromGround ? 0f : 0.5f)));
             return frames.ToArray();
         }
 
@@ -591,7 +592,7 @@ namespace MaPhap.Editor
                             : EnsurePlaceholder("FX_ZoneCircle", PlaceholderSkillIcons.ZoneCircle(), false, ElementArtDir));
                     AssetDatabase.CreateAsset(def, path);
                 }
-                def.SetupFrames(LoadFrames($"Hit_{t}"), LoadFrames($"Loop_{t}"), LoadFrames($"Ring_{t}").FirstOrDefault());
+                def.SetupFrames(LoadFrames($"Hit_{t}"), LoadFrames($"Loop_{t}", t == VariantType.Phong), LoadFrames($"Strike_{t}", t == VariantType.AmAnh), LoadFrames($"Control_{t}", true));
                 EditorUtility.SetDirty(def);
                 list.Add(def);
             }
@@ -700,7 +701,7 @@ namespace MaPhap.Editor
                         EnsurePlaceholder("FX_ZoneCircle", PlaceholderSkillIcons.ZoneCircle(), false, ElementArtDir));
                     AssetDatabase.CreateAsset(def, path);
                 }
-                def.SetupRing(LoadFrames($"Ring_{t}").FirstOrDefault());
+                def.SetupStage(LoadFrames($"Domain_{t}", true), LoadFrames($"DomainEdge_{t}", true), EnsurePlaceholder("UI_White", PlaceholderArt.UiWhite(), false, UiArtDir));
                 EditorUtility.SetDirty(def);
                 list.Add(def);
             }

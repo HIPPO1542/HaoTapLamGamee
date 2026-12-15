@@ -54,4 +54,10 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 7609dc065865bcd4f84946cbcb609827, type: 3}
   - {fileID: 21300000, guid: 3985dc67a74285749a064b1b59340194, type: 3}
   - {fileID: 21300000, guid: 627cbbe8eee03754681a4f4cd6115592, type: 3}
-  _ring: {fileID: 21300000, guid: dcff64e905ae37942bf93afb4f4af5bb, type: 3}
+  _strikeFrames: []
+  _controlFrames:
+  - {fileID: 21300000, guid: 0ed7260f446289f4db32899ef4eee70e, type: 3}
+  - {fileID: 21300000, guid: 73551d4090b305d4fa51c121a2c51fd4, type: 3}
+  - {fileID: 21300000, guid: f7801235e9c216f45a55c2687e5f2587, type: 3}
+  - {fileID: 21300000, guid: c4490aa4c3aaaa24da695716bc720502, type: 3}
+  - {fileID: 21300000, guid: d54505b2594e754418256cc9ffb3fb1e, type: 3}

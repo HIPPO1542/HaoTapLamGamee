@@ -55,9 +55,7 @@ namespace MaPhap.Skills
 
             if (radius > 0f)
             {
-                Color tint = v.RingTint(0.75f);
-                float show = v.Type == VariantType.TrieuHoan ? c.ControlDuration : 0.5f;
-                SkillZone.Circle(this, "Skill7_Zone", center, radius, show, show, null).WithVisual(v.ControlFx, tint, 12);
+                ShowZone(v, center, radius, c.ControlDuration);
                 SkillTargets.InCircle(center, radius, false, _found);
             }
             else
@@ -95,6 +93,35 @@ namespace MaPhap.Skills
             if (v.Type == VariantType.Phong && _buffs != null)
                 _buffs.Apply(new CombatBuff { Name = c.Name, Duration = c.AfterDuration, MoveSpeedPercent = c.AfterPercent });
             return true;
+        }
+
+        /// <summary>Sét giáng khắp vùng, đao gió chém ra hai phía, hoặc nanh linh hồn cắm thành chuồng.</summary>
+        private static void ShowZone(VariantDefinition v, Vector2 center, float radius, float duration)
+        {
+            Sprite[] frames = v.ControlFrames;
+            switch (v.Type)
+            {
+                case VariantType.Loi:
+                    for (int i = 0; i < 5; i++)
+                    {
+                        float x = center.x + (i == 0 ? 0f : (i % 2 == 0 ? 1f : -1f) * radius * (i < 3 ? 0.45f : 0.9f));
+                        StagedFx.Spawn("Skill7_Bolt", frames, SkillGround.Below(new Vector2(x, center.y)), i == 0 ? 1.15f : 0.85f, 20, 18f, 0, -1, 0f, i * 0.05f, i % 2 == 0);
+                    }
+                    break;
+                case VariantType.Phong:
+                    for (int side = -1; side <= 1; side += 2)
+                        StagedFx.Spawn("Skill7_Wind", frames, SkillGround.Below(center) + new Vector2(side * 0.8f, 0f), 1.15f, 20, 13f, 0, -1, 0f, 0f, side < 0)
+                            ?.Moving(new Vector2(side * radius / 0.38f, 0f));
+                    break;
+                case VariantType.TrieuHoan:
+                    for (int i = 0; i < 4; i++)
+                    {
+                        float at = i < 2 ? 1f : 0.45f, side = i % 2 == 0 ? 1f : -1f;
+                        StagedFx.Spawn("Skill7_Fang", frames, SkillGround.Below(center + new Vector2(side * radius * at, 0f)), i < 2 ? 1.1f : 0.8f, i < 2 ? 19 : 4,
+                            18f, 2, 4, duration, i < 2 ? 0f : 0.07f, side > 0f);
+                    }
+                    break;
+            }
         }
     }
 }

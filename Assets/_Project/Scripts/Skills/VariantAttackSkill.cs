@@ -58,8 +58,7 @@ namespace MaPhap.Skills
                     Tornado(v, _level, me, dir, range);
                     break;
                 case VariantType.AmAnh:
-                    SpawnLine(v.AttackFx, me, target.transform.position, 0.35f);
-                    SpawnImpact(v, target.transform.position, 1.3f);
+                    StagedFx.Spawn("Skill6_Claw", v.StrikeFrames, SkillGround.Below(target.transform.position), 1f, 21, 18f, 0, -1, 0f, 0f, dir < 0f);
                     StartCoroutine(Corrode(v, _level, target));
                     break;
                 case VariantType.TrieuHoan:
@@ -78,7 +77,8 @@ namespace MaPhap.Skills
             for (int i = 0; i <= a.Bounces && target != null; i++)
             {
                 Vector2 at = target.transform.position;
-                SpawnLine(v.AttackFx, from, at, 0.25f);
+                if (i == 0) StagedFx.Spawn("Skill6_Bolt", v.ControlFrames, SkillGround.Below(at), 1f, 20, 20f);
+                else SpawnLine(v.StrikeFrames.Length > 0 ? v.StrikeFrames[i % v.StrikeFrames.Length] : v.AttackFx, from, at, 0.18f);
                 SpawnImpact(v, at, 1.3f);
                 struck.Add(target);
                 HitTarget(null, level, target, percent, false, i == 0);
@@ -92,7 +92,7 @@ namespace MaPhap.Skills
         private void Tornado(VariantDefinition v, int level, Vector2 me, float dir, float range)
         {
             VariantAttack a = v.Attack;
-            SkillZone.Circle(this, "Skill6_Tornado", me + new Vector2(dir * 0.6f, 0f), a.PullPixels / 32f, a.Duration, a.Interval, z =>
+            SkillZone zone = SkillZone.Circle(this, "Skill6_Tornado", me + new Vector2(dir * 0.6f, 0f), a.PullPixels / 32f, a.Duration, a.Interval, z =>
             {
                 foreach (Damageable d in z.Find(false))
                 {
@@ -102,7 +102,11 @@ namespace MaPhap.Skills
                     float dx = z.Center.x + z.Velocity.x * a.Interval - d.transform.position.x;
                     d.GetComponent<ICrowdControl>()?.Push(dx, a.Interval);
                 }
-            }).WithVisual(v.AttackFx, Color.white, 12, v.AttackFrames).Velocity = new Vector2(dir * range / a.Duration, 0f);
+            });
+            zone.Velocity = new Vector2(dir * range / a.Duration, 0f);
+            if (v.AttackFrames.Length > 0)
+                StagedFx.Spawn("Skill6_Wind", v.AttackFrames, SkillGround.Below(zone.Center), zone.Radius * 2f / v.AttackFrames[0].bounds.size.x, 12, 14f,
+                    0, v.AttackFrames.Length - 1, a.Duration - 0.1f, 0f, false, zone.transform);
         }
 
         private IEnumerator Corrode(VariantDefinition v, int level, Damageable target)

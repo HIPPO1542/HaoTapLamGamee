@@ -46,24 +46,30 @@ namespace MaPhap.Elements
         [SerializeField] private Sprite _icon;
         [Tooltip("Hình vùng, được tô màu Lĩnh Vực")]
         [SerializeField] private Sprite _fx;
-        [Tooltip("Vòng Lĩnh Vực đã có màu. Trống thì dùng vòng trắng tô màu")]
-        [SerializeField] private Sprite _ring;
+        [Tooltip("Vật chủ khổng lồ sau lưng, hai khung cuối lặp")]
+        [SerializeField] private Sprite[] _coreFrames = new Sprite[0];
+        [Tooltip("Năng lượng trồi dọc mặt đất, báo phạm vi")]
+        [SerializeField] private Sprite[] _edgeFrames = new Sprite[0];
+        [Tooltip("Ô trắng để phủ tối và lóe sáng")]
+        [SerializeField] private Sprite _white;
 
         public DomainType Type => _type;
         public string DisplayName => _displayName;
         public Color Color => _color;
         public DomainTrait Trait => _trait;
         public Sprite Icon => _icon;
-        public Sprite Fx => _ring != null ? _ring : _fx;
+        public Sprite Fx => _fx;
+        public Sprite[] CoreFrames => _coreFrames;
+        public Sprite[] EdgeFrames => _edgeFrames;
+        public Sprite White => _white;
 
-        public Color RingTint(float alpha)
+        /// <summary>Tool Editor gán hình.</summary>
+        public void SetupStage(Sprite[] core, Sprite[] edge, Sprite white)
         {
-            Color c = _ring != null ? Color.white : Color;
-            c.a = alpha;
-            return c;
+            _coreFrames = core;
+            _edgeFrames = edge;
+            _white = white;
         }
-        /// <summary>Tool Editor gán hình vòng.</summary>
-        public void SetupRing(Sprite ring) => _ring = ring;
 
         /// <summary>Tool Editor gán dữ liệu khi tạo asset.</summary>
         public void Setup(DomainType type, string displayName, Color color, in DomainTrait trait, Sprite icon, Sprite fx)

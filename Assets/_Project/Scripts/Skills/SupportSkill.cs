@@ -11,8 +11,7 @@ namespace MaPhap.Skills
     public class SupportSkill : ActiveSkill
     {
         private readonly List<Damageable> _allies = new List<Damageable>();
-        private SpriteRenderer _aura;
-        private float _auraScale = 1f;
+        private RisingMotes _aura;
         private ShieldOrbit _orbit;
         private string _auraBuff;
 
@@ -25,7 +24,6 @@ namespace MaPhap.Skills
             base.Update();
             if (_aura == null) return;
             _aura.enabled = _buffs != null && _buffs.Has(_auraBuff);
-            _aura.transform.localScale = Vector3.one * (_auraScale * (1f + 0.05f * Mathf.Sin(Time.time * 7f)));
         }
 
         public override bool TryCast()
@@ -89,27 +87,26 @@ namespace MaPhap.Skills
                 d.GetComponent<StatusEffects>()?.CleanseOne();
                 HealAlly(d, t.HealPercent * power);
             }
-            Color tint = element.RingTint(0.6f);
+            // Cây hồi máu mọc dọc phạm vi kết giới.
+            for (int i = -1; i <= 1; i++)
+                StagedFx.Spawn("Skill5_Tree", element.SupportFrames, SkillGround.Below(me + new Vector2(i * radius * 0.7f, 0f)),
+                    i == 0 ? 1.2f : 0.9f, 4, i == 0 ? 10f : 9f, 2, 4, t.Duration, Mathf.Abs(i) * 0.08f);
             SkillZone.Circle(this, "Skill5_Barrier", me, radius, t.Duration, 1f, z =>
             {
                 foreach (Damageable d in z.Find(true)) HealAlly(d, t.HealPerSecondPercent * power);
-            }).WithVisual(element.Skill5Fx, tint);
+            });
         }
 
-        /// <summary>Vầng sáng quanh người khi còn buff (hình tạm).</summary>
+        /// <summary>Mảnh năng lượng vọt lên khi còn buff.</summary>
         private void ShowAura(ElementDefinition element, string buffName)
         {
-            if (element.Skill5Fx == null) return;
             if (_aura == null)
             {
                 var go = new GameObject("Skill5_Aura");
                 go.transform.SetParent(transform, false);
-                _aura = go.AddComponent<SpriteRenderer>();
-                _aura.sortingOrder = 9;
+                _aura = go.AddComponent<RisingMotes>();
             }
-            _aura.sprite = element.Skill5Fx;
-            _auraScale = 2.4f / element.Skill5Fx.bounds.size.x;
-            _aura.color = element.RingTint(0.85f);
+            _aura.Show(element.Skill2Sprite);
             SpawnImpact(element, transform.position, 2.4f);
             _auraBuff = buffName;
         }

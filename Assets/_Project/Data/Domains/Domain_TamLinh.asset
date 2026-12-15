@@ -32,4 +32,11 @@ MonoBehaviour:
     TrueDamagePercent: 0
   _icon: {fileID: 21300000, guid: 2bc8ae9ffb204e842a20711d8f71eac4, type: 3}
   _fx: {fileID: 21300000, guid: 470c11aff9ee6d14a97fb38bbbf98ce2, type: 3}
-  _ring: {fileID: 21300000, guid: fb26ee6b129422e4587acdc83e7cc52e, type: 3}
+  _coreFrames:
+  - {fileID: 21300000, guid: 169e636e9267e624c972e3782407ae63, type: 3}
+  - {fileID: 21300000, guid: a59c14c86340bee4da42bc585dd33619, type: 3}
+  - {fileID: 21300000, guid: 1e63cffb4c936984d956c46ee67f705b, type: 3}
+  - {fileID: 21300000, guid: e1e942a28aee21c4f93a78b536c9782a, type: 3}
+  _edgeFrames:
+  - {fileID: 21300000, guid: e6d0c4e03fe201442a67fcf731574745, type: 3}
+  _white: {fileID: 21300000, guid: bc663196f87526c40b4a040120c5cfd8, type: 3}

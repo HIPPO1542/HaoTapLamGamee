@@ -121,5 +121,17 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 828d151c255c664498291f207fb20546, type: 3}
   - {fileID: 21300000, guid: a989c385fc0fc89448ff66f2e2c8b840, type: 3}
   - {fileID: 21300000, guid: b8cccd687a854b2409ba963aab6753a8, type: 3}
-  _ring: {fileID: 21300000, guid: a8c77f3e218c54045a1f9135d7a5b3db, type: 3}
+  _areaFrames:
+  - {fileID: 21300000, guid: e32f02a17284c464c9ffa0b520f17140, type: 3}
+  - {fileID: 21300000, guid: d52b0f34cf0a2414db2ce8861da167d7, type: 3}
+  - {fileID: 21300000, guid: cb6691d0d85752d409e1f696bb27c3f4, type: 3}
+  - {fileID: 21300000, guid: c4639e5de1fa5bd44a7e9c820d13b757, type: 3}
+  - {fileID: 21300000, guid: 3d509d3ff4e32434e84c1ce5fc3057b3, type: 3}
+  _areaLoop:
+  - {fileID: 21300000, guid: 0d27a127335c99e479e51ca2f272ff8c, type: 3}
+  - {fileID: 21300000, guid: a1465b8926d0cc1488e096c5a1afb98e, type: 3}
+  - {fileID: 21300000, guid: 46775943da41b3b459ce65141209dd11, type: 3}
+  - {fileID: 21300000, guid: 1b12a66eec1412440b8a6ebdb9fb6595, type: 3}
+  _supportFrames: []
+  _drop: {fileID: 21300000, guid: b4e990197c9e4b843a21e1e39911b789, type: 3}
   _dataVersion: 8

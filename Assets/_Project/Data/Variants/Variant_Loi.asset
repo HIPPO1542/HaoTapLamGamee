@@ -50,4 +50,14 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 7062239afe7fbb84ab3714bc7adc0b51, type: 3}
   - {fileID: 21300000, guid: 57500d1a994aba445bed39144d4aad31, type: 3}
   _attackFrames: []
-  _ring: {fileID: 21300000, guid: d4fbe6f163407f143a0a2743a83ab92e, type: 3}
+  _strikeFrames:
+  - {fileID: 21300000, guid: 401ffa303f8cc804c8fb005d53d255f7, type: 3}
+  - {fileID: 21300000, guid: 0fe745ed848f5a64cb061aa2e53e71b8, type: 3}
+  - {fileID: 21300000, guid: 0e0dbfc906b8fbc4883ff8a0a2abd005, type: 3}
+  - {fileID: 21300000, guid: bc46b19a8451888498ba3115fceb8b8a, type: 3}
+  _controlFrames:
+  - {fileID: 21300000, guid: 6450b07c594ffd249b0817f38c89df25, type: 3}
+  - {fileID: 21300000, guid: 7a74748d6ad158b41a919e40e9245b21, type: 3}
+  - {fileID: 21300000, guid: b4622082882b67d4a85c5d9f294bdc0f, type: 3}
+  - {fileID: 21300000, guid: 536d0c095fa9c8f4183eb559fe351b8a, type: 3}
+  - {fileID: 21300000, guid: bf39a5a4ec5aab547a5bb20d06c6d3ec, type: 3}

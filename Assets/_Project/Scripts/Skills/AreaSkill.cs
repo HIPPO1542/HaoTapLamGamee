@@ -33,14 +33,20 @@ namespace MaPhap.Skills
                 case AreaKind.NeedleStrip:
                     Vector2 strip = new Vector2(t.StripPixels.x * RangeMultiplier, t.StripPixels.y) / 32f;
                     SkillZone.Box(this, "Skill4_Needles", me + new Vector2(dir * (0.3f + strip.x * 0.5f), 0f), strip, t.Duration, t.Interval,
-                        z => Damage(z, element, level, t.TickPercent)).WithVisual(element.Skill4Fx, Color.white, 12);
+                        z => Damage(z, element, level, t.TickPercent));
+                    SwordVolley.Spawn(me, dir, me + new Vector2(dir * (0.3f + strip.x * 0.5f), 0f), strip, t.Duration, element.AreaFrames, element.HitFrames);
                     break;
                 case AreaKind.SporeField:
+                    var wraps = new Dictionary<Damageable, StagedFx>();
+                    float wither = Time.time + t.Duration;
+                    Spread(element.AreaFrames, me, radius, 1.7f, 0.95f, 4, 18f, 3, 4, t.Duration);
+                    SkillTargets.InCircle(me, radius, false, _found);
+                    Wrap(wraps, _found, element.AreaFrames, wither);
                     SkillZone.Circle(this, "Skill4_Spores", me, radius, t.Duration, t.Interval, z =>
                     {
-                        Damage(z, element, level, t.TickPercent);
+                        Wrap(wraps, Damage(z, element, level, t.TickPercent), element.AreaFrames, wither);
                         foreach (Damageable d in z.Find(true)) HealAlly(d, t.HealPercent * SkillLevelRules.DamageMultiplier(level));
-                    }).WithVisual(element.Skill4Fx, element.RingTint(0.55f));
+                    });
                     break;
                 case AreaKind.FrostField:
                     // Hệ Thủy dập lửa trên người mình và đồng đội (tương khắc ô 4–5).
@@ -62,21 +68,24 @@ namespace MaPhap.Skills
                             stay[d] = ++ticks;
                             if (ticks % freezeTicks == 0) status.ApplyFreeze(t.FreezeDuration, t.SlowPercent, 1f);
                         }
-                    }).WithVisual(element.Skill4Fx, element.RingTint(0.55f));
+                    });
+                    RainFx.Spawn(me, radius, t.Duration, element.AreaLoop, element.Drop, element.AreaFrames);
                     break;
                 case AreaKind.Explosion:
                     Damageable aim = FindAim(me, dir, t.CastRangePixels / 32f * RangeMultiplier);
                     Vector2 center = aim != null ? (Vector2)aim.transform.position : me;
-                    SpawnImpact(element, center, 3.5f);
+                    // Cột lửa giữa vùng phụt trước, hai bên phụt theo, rồi cả mặt đất cháy tới hết giờ.
+                    Spread(element.AreaFrames, center, radius, 1.5f, 1f, 18, 20f);
+                    Spread(element.AreaLoop, center, radius, 1.15f, 1f, 13, 10f, 0, element.AreaLoop.Length - 1, t.Duration);
                     SkillZone fire = SkillZone.Circle(this, "Skill4_Fire", center, radius, t.Duration, t.Interval,
-                        z => Damage(z, element, level, t.TickPercent)).WithVisual(element.Skill4Fx, element.RingTint(0.6f));
+                        z => Damage(z, element, level, t.TickPercent));
                     Damage(fire, element, level, t.BurstPercent);
                     break;
                 case AreaKind.Quake:
                     _myStatus?.ClearSlow(); // hệ Thổ dùng ô 4–5 thì hết chậm (tương khắc)
-                    SkillZone quake = SkillZone.Circle(this, "Skill4_Quake", me, radius, 0.5f, 0.5f, null)
-                        .WithVisual(element.Skill4Fx, element.RingTint(0.6f));
-                    SpawnImpact(element, me + new Vector2(0f, -0.5f), 2.5f);
+                    SkillZone quake = SkillZone.Circle(this, "Skill4_Quake", me, radius, 0.5f, 0.5f, null);
+                    // Chông đá đâm lên từ chân ra hai bên.
+                    Spread(element.AreaFrames, me, radius, 1.05f, 1f, 18, 20f, 2, 3, 0.5f);
                     foreach (Damageable d in Damage(quake, element, level, t.BurstPercent))
                     {
                         if (!(d.GetComponent<ICrowdControl>() is ICrowdControl cc)) continue;
@@ -97,6 +106,36 @@ namespace MaPhap.Skills
             var hit = new List<Damageable>(zone.Find(false));
             foreach (Damageable d in hit) HitTarget(element, level, d, percent, zone.Rolled.Add(d), false);
             return hit;
+        }
+
+        /// <summary>Dựng một hàng hiệu ứng mọc từ mặt đất, lan từ giữa ra hai mép vùng.</summary>
+        private static void Spread(Sprite[] frames, Vector2 center, float radius, float step, float scale, int order, float fps,
+            int loopFrom = 0, int loopTo = -1, float hold = 0f)
+        {
+            int half = Mathf.Max(1, Mathf.FloorToInt(radius / step));
+            for (int i = -half; i <= half; i++)
+            {
+                int far = Mathf.Abs(i);
+                Vector2 at = SkillGround.Below(new Vector2(center.x + i * step, center.y));
+                float size = scale * (far == 0 ? 1.15f : far % 2 == 0 ? 1f : 0.8f), delay = far * 0.04f;
+                StagedFx.Spawn("Skill4_Fx", frames, at, size, order + far % 2, fps, loopFrom, loopTo, Mathf.Max(0f, hold - delay), delay, i < 0);
+            }
+        }
+
+        /// <summary>Mộc: địch còn trong vùng thì bị dây quấn chặt (chỉ là hình), ra khỏi vùng hoặc gục thì dây héo.</summary>
+        private static void Wrap(Dictionary<Damageable, StagedFx> wraps, List<Damageable> inside, Sprite[] frames, float until)
+        {
+            foreach (Damageable d in new List<Damageable>(wraps.Keys))
+            {
+                if (d != null && !d.Stats.IsDead && inside.Contains(d)) continue;
+                if (wraps[d] != null) wraps[d].End();
+                wraps.Remove(d);
+            }
+            float left = until - Time.time;
+            if (left <= 0.1f) return;
+            foreach (Damageable d in inside)
+                if (!d.Stats.IsDead && !wraps.ContainsKey(d))
+                    wraps[d] = StagedFx.Spawn("Skill4_Wrap", frames, SkillGround.Below(d.transform.position), 1.5f, 19, 20f, 3, 4, left, 0f, false, d.transform);
         }
 
     }

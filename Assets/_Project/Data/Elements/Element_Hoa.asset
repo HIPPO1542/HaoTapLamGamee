@@ -121,5 +121,18 @@ MonoBehaviour:
   - {fileID: 21300000, guid: e702d2889293f3340b09124a7c9787a9, type: 3}
   - {fileID: 21300000, guid: 2d2d923b8c2e8bc47ac0c530046ef293, type: 3}
   - {fileID: 21300000, guid: a0ac614f35e0c1944b07968ae096168d, type: 3}
-  _ring: {fileID: 21300000, guid: a87a297bb83a72f4b8abfaa353d71eb1, type: 3}
+  _areaFrames:
+  - {fileID: 21300000, guid: d3b249977e5f9dc4299b99ff55a05cc0, type: 3}
+  - {fileID: 21300000, guid: ea67733bead64914f8397a0a0c22e0fd, type: 3}
+  - {fileID: 21300000, guid: a2b059a2bfe305143b9dc57d4c1db1c1, type: 3}
+  - {fileID: 21300000, guid: 8301dce1e789a224e9356c892903c944, type: 3}
+  - {fileID: 21300000, guid: 6f66276fa45b6b340a332507166a7f65, type: 3}
+  - {fileID: 21300000, guid: d5bdc64e6a1a92f4e8a88dbd01a91d55, type: 3}
+  _areaLoop:
+  - {fileID: 21300000, guid: 8c9978f119d48cd48b05a9c4e0913fbd, type: 3}
+  - {fileID: 21300000, guid: 482582d590baa6841a092888256e8075, type: 3}
+  - {fileID: 21300000, guid: 93af9d3b83ac33246a8edf136781978e, type: 3}
+  - {fileID: 21300000, guid: e68e628d5966a3345b6adb8ea88ad45d, type: 3}
+  _supportFrames: []
+  _drop: {fileID: 0}
   _dataVersion: 8

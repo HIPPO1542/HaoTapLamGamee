@@ -68,24 +68,22 @@ namespace MaPhap.Elements
         [SerializeField] private Sprite[] _hitFrames = new Sprite[0];
         [Tooltip("Dải lặp của lốc (Phong), linh thú (Triệu Hoán)")]
         [SerializeField] private Sprite[] _attackFrames = new Sprite[0];
-        [Tooltip("Vòng ô 7 đã có màu. Trống thì dùng vòng trắng tô màu hệ")]
-        [SerializeField] private Sprite _ring;
+        [Tooltip("Ô 6: tia sét ngang (Lôi), vuốt bóng tối (Ám Ảnh)")]
+        [SerializeField] private Sprite[] _strikeFrames = new Sprite[0];
+        [Tooltip("Ô 7: sét giáng (Lôi), đao gió (Phong), nanh linh hồn (Triệu Hoán)")]
+        [SerializeField] private Sprite[] _controlFrames = new Sprite[0];
 
         public Sprite[] HitFrames => _hitFrames;
         public Sprite[] AttackFrames => _attackFrames;
-        public Color RingTint(float alpha)
-        {
-            Color c = _ring != null ? Color.white : _color;
-            c.a = alpha;
-            return c;
-        }
-
+        public Sprite[] StrikeFrames => _strikeFrames;
+        public Sprite[] ControlFrames => _controlFrames;
         /// <summary>Tool Editor gán dải khung hình.</summary>
-        public void SetupFrames(Sprite[] hit, Sprite[] attack, Sprite ring)
+        public void SetupFrames(Sprite[] hit, Sprite[] attack, Sprite[] strike, Sprite[] control)
         {
             _hitFrames = hit;
             _attackFrames = attack;
-            _ring = ring;
+            _strikeFrames = strike;
+            _controlFrames = control;
         }
 
         public VariantType Type => _type;
@@ -97,7 +95,7 @@ namespace MaPhap.Elements
         public Sprite AttackIcon => _attackIcon;
         public Sprite ControlIcon => _controlIcon;
         public Sprite AttackFx => _attackFx;
-        public Sprite ControlFx => _ring != null ? _ring : _controlFx;
+        public Sprite ControlFx => _controlFx;
 
         /// <summary>Tool Editor gán dữ liệu khi tạo asset.</summary>
         public void Setup(VariantType type, string displayName, Color color, int kiCostPercent, in VariantAttack attack, in VariantControl control)

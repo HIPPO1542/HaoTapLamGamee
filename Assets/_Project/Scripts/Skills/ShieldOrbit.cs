@@ -3,11 +3,11 @@ using UnityEngine;
 
 namespace MaPhap.Skills
 {
-    /// <summary>Các mảnh khiên bay quanh người, khiên mòn tới đâu thì rụng bớt tới đó (hình tạm).</summary>
+    /// <summary>Các mảnh khiên dựng thành hai vách trước và sau người, khiên mòn tới đâu thì rụng bớt tới đó (hình tạm).</summary>
     public class ShieldOrbit : MonoBehaviour
     {
         private const int Pieces = 6;
-        private const float RadiusX = 0.85f, RadiusY = 0.28f, Speed = 2.6f, PieceSize = 0.42f;
+        private const float SideX = 0.72f, StepY = 0.46f, PieceSize = 0.46f;
 
         private readonly SpriteRenderer[] _pieces = new SpriteRenderer[Pieces];
         private CharacterStats _stats;
@@ -43,9 +43,11 @@ namespace MaPhap.Skills
                 SpriteRenderer p = _pieces[i];
                 p.enabled = i < Visible;
                 if (!p.enabled) continue;
-                float a = Time.time * Speed + i * Mathf.PI * 2f / Pieces;
-                p.transform.localPosition = new Vector3(Mathf.Cos(a) * RadiusX, Mathf.Sin(a) * RadiusY, 0f);
-                p.sortingOrder = Mathf.Sin(a) < 0f ? 13 : 8; // nửa vòng trước che người, nửa sau bị người che
+                // Mảnh chẵn ở trước mặt, mảnh lẻ ở sau lưng, mỗi vách ba mảnh chồng lên nhau.
+                int row = i / 2;
+                float lean = row == 1 ? 0.14f : 0f, bob = Mathf.Sin(Time.time * 9f + row) * 0.03f;
+                p.transform.localPosition = new Vector3((i % 2 == 0 ? 1f : -1f) * (SideX + lean), (row - 1) * StepY + bob, 0f);
+                p.sortingOrder = 13;
             }
         }
     }

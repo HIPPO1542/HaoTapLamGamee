@@ -135,7 +135,11 @@ namespace MaPhap.Skills
                     SkillZone.Box(this, "Skill3_FireTrail", middle, path, t.TrailDuration, t.TrailInterval, z =>
                     {
                         foreach (Damageable d in z.Find(false)) HitTarget(element, level, d, t.DamagePercent, z.Rolled.Add(d), false);
-                    }).WithVisual(element.Skill3Fx, Color.white, 8);
+                    });
+                    int patches = Mathf.Max(1, Mathf.RoundToInt(path.x / 1.2f));
+                    for (int i = 0; i < patches; i++)
+                        StagedFx.Spawn("Skill3_Fire", element.AreaLoop, SkillGround.Below(Vector2.Lerp(from, end, (i + 0.5f) / patches)), 0.8f, 8 + i % 2 * 5, 11f,
+                            0, element.AreaLoop.Length - 1, t.TrailDuration, i * 0.03f, i % 2 == 0);
                     break;
                 case DashKind.Burrow:
                     SpawnImpact(element, end + new Vector2(dir * 0.5f, 0f), 1.4f);
