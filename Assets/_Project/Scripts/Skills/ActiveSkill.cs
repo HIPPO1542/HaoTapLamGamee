@@ -94,6 +94,7 @@ namespace MaPhap.Skills
             float attackSpeed = _myStatus != null ? Mathf.Max(0.1f, _myStatus.AttackSpeedMultiplier) : 1f;
             cooldown = _skill.GetCooldown(_level) / attackSpeed;
             _cooldown.Trigger(Time.time, cooldown);
+            if (_motor != null) _motor.KeepHovering();
             return true;
         }
 

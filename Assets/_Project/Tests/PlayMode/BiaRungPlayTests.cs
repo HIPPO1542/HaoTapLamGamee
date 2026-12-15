@@ -5,6 +5,8 @@ using MaPhap.Stats;
 using MaPhap.World;
 using NUnit.Framework;
 using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.LowLevel;
 using UnityEngine.SceneManagement;
 using UnityEngine.TestTools;
 
@@ -78,29 +80,118 @@ namespace MaPhap.Tests
             Assert.AreEqual(y0, _motor.transform.position.y, 0.1f);
         }
 
-        [UnityTest]
-        public IEnumerator M1_PressUpFlies_Hovers_PressDownLands()
+        private IEnumerator DoubleJump()
         {
-            _input.MoveValue = Vector2.up; // W: bật bay và bay lên luôn
-            yield return new WaitForSeconds(1f);
-            Assert.IsTrue(_motor.IsFlying);
-            float yHigh = _motor.transform.position.y;
-            Assert.Greater(yHigh, 4f, "Bay lên 1 giây phải cao hơn 4 unit");
+            _input.Jump = true;
+            yield return new WaitForSeconds(0.2f);
+            Assert.IsFalse(_motor.IsFlying, "Nhảy 1 lần chưa bay");
+            _input.Jump = true;
+            yield return new WaitForSeconds(0.1f);
+            Assert.IsTrue(_motor.IsFlying, "Nhảy lần 2 trên không thì bay");
+        }
 
+        [UnityTest]
+        public IEnumerator M1_HoldingUpOnGround_DoesNotFly()
+        {
+            _input.MoveValue = Vector2.up;
+            yield return new WaitForSeconds(0.5f);
+            Assert.IsFalse(_motor.IsFlying);
+            Assert.IsTrue(_motor.IsGrounded);
+        }
+
+        [UnityTest]
+        public IEnumerator M1_DoubleJumpFlies_MovesFreely_LandsOnGround()
+        {
+            yield return DoubleJump();
+            _input.MoveValue = Vector2.up;
+            yield return new WaitForSeconds(1f);
+            Assert.Greater(_motor.transform.position.y, 5f);
+
+            float x0 = _motor.transform.position.x;
+            _input.MoveValue = Vector2.left;
+            yield return new WaitForSeconds(0.4f); // hết đà bay lên
+            float yHigh = _motor.transform.position.y;
+            yield return new WaitForSeconds(1.1f); // tổng cộng lâu hơn thời gian lơ lửng
+            Assert.IsTrue(_motor.IsFlying, "Đang di chuyển thì không rơi");
+            Assert.Less(_motor.transform.position.x, x0 - 5f);
+            Assert.AreEqual(yHigh, _motor.transform.position.y, 0.05f, "Bay ngang giữ độ cao");
+
+            _input.MoveValue = Vector2.down;
+            yield return new WaitForSeconds(2f);
+            Assert.IsFalse(_motor.IsFlying);
+            Assert.IsTrue(_motor.IsGrounded);
+        }
+
+        /// <summary>Đi qua PlayerInputReader thật bằng bàn phím giả: giữ W từ lần nhảy đầu rồi bấm Space vẫn bay.</summary>
+        [UnityTest]
+        public IEnumerator Keyboard_WThenSpace_Flies()
+        {
+            var reader = _motor.GetComponent<PlayerInputReader>();
+            _motor.SetInput(reader);
+            // Cửa sổ game không có focus khi chạy batchmode: cho nhận phím bất kể focus.
+            InputSettings settings = InputSystem.settings;
+            var oldBackground = settings.backgroundBehavior;
+            settings.backgroundBehavior = InputSettings.BackgroundBehavior.IgnoreFocus;
+#if UNITY_EDITOR
+            var oldEditor = settings.editorInputBehaviorInPlayMode;
+            settings.editorInputBehaviorInPlayMode = InputSettings.EditorInputBehaviorInPlayMode.AllDeviceInputAlwaysGoesToGameView;
+#endif
+            var kb = InputSystem.AddDevice<Keyboard>();
+            try
+            {
+                InputSystem.QueueStateEvent(kb, new KeyboardState(Key.W));
+                yield return new WaitForSeconds(0.2f);
+                Assert.IsFalse(_motor.IsGrounded, "W là nhảy");
+                Assert.IsFalse(_motor.IsFlying, "Giữ W chưa bay");
+                InputSystem.QueueStateEvent(kb, new KeyboardState(Key.W, Key.Space));
+                yield return new WaitForSeconds(0.1f);
+                Assert.IsTrue(_motor.IsFlying, "Bấm lần nữa khi đang trên không thì bay");
+            }
+            finally
+            {
+                InputSystem.RemoveDevice(kb);
+                settings.backgroundBehavior = oldBackground;
+#if UNITY_EDITOR
+                settings.editorInputBehaviorInPlayMode = oldEditor;
+#endif
+            }
+        }
+
+        [UnityTest]
+        public IEnumerator M1_HoversThenFalls_CanFlyAgainWhileFalling()
+        {
+            yield return DoubleJump();
+            _input.MoveValue = Vector2.up;
+            yield return new WaitForSeconds(1f);
             _input.MoveValue = Vector2.zero;
             yield return new WaitForSeconds(0.5f);
             float yHover = _motor.transform.position.y;
-            yield return new WaitForSeconds(0.5f);
-            Assert.AreEqual(yHover, _motor.transform.position.y, 0.05f, "Khi bay không bấm gì thì đứng yên trên không");
-
-            _input.MoveValue = Vector2.down; // S: hạ xuống, chạm đất thì đáp
-            yield return new WaitForSeconds(2f);
-            Assert.IsFalse(_motor.IsFlying, "Chạm đất khi bấm xuống thì hết bay");
+            yield return new WaitForSeconds(0.3f);
+            Assert.AreEqual(yHover, _motor.transform.position.y, 0.05f, "Vừa thả phím thì lơ lửng");
+            yield return new WaitForSeconds(0.45f);
+            Assert.IsFalse(_motor.IsFlying, "Hết 1 giây thì rơi");
+            Assert.Less(_motor.transform.position.y, yHover);
+            _input.Jump = true;
+            yield return new WaitForSeconds(0.1f);
+            Assert.IsTrue(_motor.IsFlying, "Đang rơi bấm nhảy thì bay lại");
+            yield return new WaitForSeconds(3f);
             Assert.IsTrue(_motor.IsGrounded);
+            Assert.IsFalse(_motor.IsFlying);
+        }
 
+        [UnityTest]
+        public IEnumerator M1_AttackingInAir_KeepsHovering()
+        {
+            yield return DoubleJump();
+            _input.MoveValue = Vector2.up;
+            yield return new WaitForSeconds(0.6f);
             _input.MoveValue = Vector2.zero;
-            yield return new WaitForSeconds(0.5f);
-            Assert.IsFalse(_motor.IsFlying, "Thả phím trên đất thì vẫn đứng đất");
+            for (int i = 0; i < 4; i++)
+            {
+                _input.Attack = true;
+                yield return new WaitForSeconds(0.7f);
+                Assert.IsTrue(_motor.IsFlying, "Đang đánh thì không rơi");
+            }
         }
 
         [UnityTest]

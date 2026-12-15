@@ -8,12 +8,15 @@ namespace MaPhap.Player
         public const float FlyInputThreshold = 0.5f;
 
         /// <summary>
-        /// Bấm lên (W/↑) khi chưa bay thì cất cánh. Đang bay mà chạm đất và bấm xuống (S/↓) thì đáp, tắt bay.
+        /// Nhảy 2 lần là bay: đang trên không mà bấm nhảy thì cất cánh.
+        /// Đang bay mà chạm đất (không bấm lên) thì đáp; lơ lửng quá lâu thì rơi.
         /// </summary>
-        public static bool NextFlying(bool flying, bool grounded, Vector2 move)
+        /// <param name="idleTime">Số giây đã lơ lửng (không di chuyển, không ra chiêu).</param>
+        public static bool NextFlying(bool flying, bool grounded, Vector2 move, bool jumpPressed, float idleTime, in MovementSettings s)
         {
-            if (!flying) return move.y > FlyInputThreshold;
-            return !(grounded && move.y < -FlyInputThreshold);
+            if (!flying) return jumpPressed && !grounded;
+            if (grounded && move.y <= FlyInputThreshold) return false;
+            return idleTime < s.HoverTime;
         }
 
         /// <param name="velocity">Vận tốc hiện tại (trọng lực đã do Rigidbody2D cộng vào).</param>

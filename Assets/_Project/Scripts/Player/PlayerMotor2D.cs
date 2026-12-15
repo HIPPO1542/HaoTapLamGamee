@@ -21,6 +21,8 @@ namespace MaPhap.Player
         private readonly RaycastHit2D[] _hits = new RaycastHit2D[4];
         private ContactFilter2D _groundFilter;
         private bool _jumpQueued;
+        private Collider2D _collider;
+        private float _hoverIdle;
 
         public bool IsGrounded { get; private set; }
         public bool IsFlying { get; private set; }
@@ -36,12 +38,17 @@ namespace MaPhap.Player
         public void SetFlying(bool flying)
         {
             IsFlying = flying;
+            _hoverIdle = 0f;
             if (_body != null)
                 _body.gravityScale = flying ? 0f : Settings.GravityScale;
         }
 
+        /// <summary>Ra chiêu khi đang bay thì tiếp tục lơ lửng, không bị rơi giữa lúc đánh.</summary>
+        public void KeepHovering() => _hoverIdle = 0f;
+
         private void Awake()
         {
+            _collider = GetComponent<Collider2D>();
             _body = GetComponent<Rigidbody2D>();
             _body.freezeRotation = true;
             _status = GetComponent<StatusEffects>();
@@ -68,7 +75,7 @@ namespace MaPhap.Player
 
         private void FixedUpdate()
         {
-            IsGrounded = _body.Cast(Vector2.down, _groundFilter, _hits, _groundCheckDistance) > 0;
+            IsGrounded = CheckGrounded();
 
             Vector2 move = _input != null ? _input.Move : Vector2.zero;
             bool canFly = true;
@@ -85,11 +92,26 @@ namespace MaPhap.Player
                 _jumpQueued = false;
                 canFly = false;
             }
-            bool nextFlying = canFly && PlayerMovementLogic.NextFlying(IsFlying, IsGrounded, move);
+            _hoverIdle = move.sqrMagnitude > 0.01f ? 0f : _hoverIdle + Time.fixedDeltaTime;
+            bool nextFlying = canFly && PlayerMovementLogic.NextFlying(IsFlying, IsGrounded, move, _jumpQueued, _hoverIdle, Settings);
             if (nextFlying != IsFlying) SetFlying(nextFlying);
             _body.linearVelocity = PlayerMovementLogic.Step(_body.linearVelocity, move, IsGrounded, IsFlying,
                 _jumpQueued, Settings, Time.fixedDeltaTime);
             _jumpQueued = false;
+        }
+
+        private bool CheckGrounded()
+        {
+            if (_body.linearVelocity.y > 0.1f) return false; // đang đi lên: chưa đứng trên gì cả
+            int count = _body.Cast(Vector2.down, _groundFilter, _hits, _groundCheckDistance);
+            for (int i = 0; i < count; i++)
+            {
+                Collider2D ground = _hits[i].collider;
+                // Bục một chiều: chỉ tính khi chân đã ở trên mặt bục, không tính lúc đang bay xuyên qua.
+                if (ground.usedByEffector && _collider != null && _collider.bounds.min.y < ground.bounds.max.y - 0.1f) continue;
+                return true;
+            }
+            return false;
         }
     }
 }

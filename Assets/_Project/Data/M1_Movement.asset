@@ -21,3 +21,4 @@ MonoBehaviour:
     MaxFallSpeed: 20
     FlySpeed: 6
     FlyAcceleration: 30
+    HoverTime: 1

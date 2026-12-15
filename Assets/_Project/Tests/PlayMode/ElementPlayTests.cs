@@ -199,21 +199,33 @@ namespace MaPhap.Tests
         public IEnumerator Tho_Stun_ThenNoFly()
         {
             var mine = _motor.GetComponent<StatusEffects>();
-            _motor.SetInput(new FakeMove { MoveValue = Vector2.up });
+            var input = new FakeMove();
+            _motor.SetInput(input);
             mine.ApplyStun(1.2f, 2.5f);
             Assert.IsFalse(_skill.TryStrike(), "Choáng không dùng kỹ năng");
             yield return new WaitForSeconds(1.4f);
             Assert.IsTrue(mine.CanAct);
+            yield return DoubleJump(input);
             Assert.IsFalse(_motor.IsFlying, "Hết choáng vẫn chưa bay được");
             yield return new WaitForSeconds(2.5f);
-            Assert.IsTrue(_motor.IsFlying, "Hết 2,5 giây thì bấm lên bay được");
+            yield return DoubleJump(input);
+            Assert.IsTrue(_motor.IsFlying, "Hết 2,5 giây thì nhảy 2 lần bay được");
+        }
+
+        private static IEnumerator DoubleJump(FakeMove input)
+        {
+            input.Jump = true;
+            yield return new WaitForSeconds(0.2f);
+            input.Jump = true;
+            yield return new WaitForSeconds(0.1f);
         }
 
         private class FakeMove : MaPhap.Input.IPlayerInput
         {
             public Vector2 MoveValue;
+            public bool Jump;
             public Vector2 Move => MoveValue;
-            public bool ConsumeJump() => false;
+            public bool ConsumeJump() { bool v = Jump; Jump = false; return v; }
             public bool ConsumeAttack() => false;
         }
     }

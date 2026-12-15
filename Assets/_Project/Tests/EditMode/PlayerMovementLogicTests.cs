@@ -61,21 +61,26 @@ namespace MaPhap.Tests
             Assert.LessOrEqual(v.magnitude, S.FlySpeed + 1e-4f);
         }
 
+        private static bool Next(bool flying, bool grounded, Vector2 move, bool jump = false, float idle = 0f) =>
+            PlayerMovementLogic.NextFlying(flying, grounded, move, jump, idle, S);
+
         [Test]
-        public void PressUp_StartsFlying_FromGroundOrAir()
+        public void JumpInAir_StartsFlying_HoldingUpDoesNot()
         {
-            Assert.IsTrue(PlayerMovementLogic.NextFlying(false, true, Vector2.up));
-            Assert.IsTrue(PlayerMovementLogic.NextFlying(false, false, Vector2.up));
-            Assert.IsFalse(PlayerMovementLogic.NextFlying(false, true, Vector2.right));
-            Assert.IsFalse(PlayerMovementLogic.NextFlying(false, true, Vector2.down));
+            Assert.IsTrue(Next(false, false, Vector2.zero, jump: true));
+            Assert.IsFalse(Next(false, true, Vector2.zero, jump: true), "Lần bấm trên đất chỉ là nhảy");
+            Assert.IsFalse(Next(false, true, Vector2.up));
+            Assert.IsFalse(Next(false, false, Vector2.up));
         }
 
         [Test]
-        public void PressDown_OnGroundWhileFlying_Lands()
+        public void Flying_LandsOnGround_AndFallsAfterHoverTime()
         {
-            Assert.IsFalse(PlayerMovementLogic.NextFlying(true, true, Vector2.down));
-            Assert.IsTrue(PlayerMovementLogic.NextFlying(true, false, Vector2.down), "Đang trên không thì vẫn bay");
-            Assert.IsTrue(PlayerMovementLogic.NextFlying(true, true, Vector2.zero), "Chạm đất mà không bấm xuống thì vẫn bay");
+            Assert.IsFalse(Next(true, true, Vector2.zero), "Chạm đất thì đáp");
+            Assert.IsFalse(Next(true, true, Vector2.down));
+            Assert.IsTrue(Next(true, true, Vector2.up), "Đang bấm lên thì bay tiếp");
+            Assert.IsTrue(Next(true, false, Vector2.zero, idle: S.HoverTime * 0.9f));
+            Assert.IsFalse(Next(true, false, Vector2.zero, idle: S.HoverTime), "Lơ lửng quá lâu thì rơi");
         }
 
         [Test]
