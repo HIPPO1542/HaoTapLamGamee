@@ -70,19 +70,22 @@ namespace MaPhap.Combat
             Recalculate();
         }
 
-        public float CritMultiplier
-        {
-            get
-            {
-                float best = 0f;
-                foreach (CombatBuff b in _active) best = Mathf.Max(best, b.CritMultiplier);
-                return best;
-            }
-        }
-
         public float AttackSpeedMultiplier => 1f + Sum(b => b.AttackSpeedPercent) / 100f;
         public float MoveSpeedMultiplier => 1f + Sum(b => b.MoveSpeedPercent) / 100f;
         public float CooldownSpeedMultiplier => 1f + Sum(b => b.CooldownSpeedPercent) / 100f;
+
+        /// <summary>Tên, số giây còn lại và khiên, cho giao diện.</summary>
+        public string Describe()
+        {
+            string s = "";
+            foreach (CombatBuff b in _active)
+            {
+                if (s.Length > 0) s += "   ";
+                s += $"{b.Name} {Mathf.CeilToInt(Mathf.Max(0f, b.Until - Time.time))}s";
+                if (b == _shieldFrom && _damageable.Stats.Shield > 0) s += $" (khiên {_damageable.Stats.Shield})";
+            }
+            return s;
+        }
 
         private int Sum(System.Func<CombatBuff, int> pick)
         {
@@ -101,8 +104,14 @@ namespace MaPhap.Combat
         private void Recalculate()
         {
             var bonus = new StatBonus();
-            foreach (CombatBuff b in _active) bonus += b.Bonus;
+            float crit = 0f;
+            foreach (CombatBuff b in _active)
+            {
+                bonus += b.Bonus;
+                crit = Mathf.Max(crit, b.CritMultiplier);
+            }
             CharacterStats stats = _damageable.Stats;
+            stats.CritMultiplierFloor = crit;
             stats.SetBuff(bonus);
             stats.DamageTakenPercent = Sum(b => b.DamageTakenPercent);
             if (_shieldFrom != null && !_active.Contains(_shieldFrom))

@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using MaPhap.Combat;
 using MaPhap.Elements;
 using MaPhap.Player;
 using MaPhap.Skills;
@@ -34,6 +35,9 @@ namespace MaPhap.UI
         [SerializeField] private Image _elementIcon;
         [SerializeField] private Text _elementText;
         [SerializeField] private Text _skillInfoText;
+
+        [SerializeField] private CombatBuffs _buffs;
+        [SerializeField] private Text _buffText;
 
         [SerializeField] private PlayerWallet _wallet;
         [SerializeField] private Text _goldText;
@@ -104,6 +108,13 @@ namespace MaPhap.UI
             _unlocks = unlocks;
         }
 
+        /// <summary>Tool Editor gán dòng buff.</summary>
+        public void BindBuffs(CombatBuffs buffs, Text text)
+        {
+            _buffs = buffs;
+            _buffText = text;
+        }
+
         /// <summary>Tool Editor gán phần Vàng.</summary>
         public void BindWallet(PlayerWallet wallet, Text goldText)
         {
@@ -119,6 +130,7 @@ namespace MaPhap.UI
             _goHomeButton = goHome;
         }
 
+        public string BuffText => _buffText != null ? _buffText.text : "";
         public string GoldText => _goldText != null ? _goldText.text : "";
         public bool DeathPanelOpen => _deathPanel != null && _deathPanel.activeSelf;
         public Button GoHomeButton => _goHomeButton;
@@ -191,6 +203,7 @@ namespace MaPhap.UI
                 else ToggleMenu();
             }
 
+            if (_buffs != null && _buffText != null && (_buffs.Active.Count > 0 || _buffText.text.Length > 0)) _buffText.text = _buffs.Describe();
             ShowCooldown(_skill1);
             foreach (ActiveSkill s in _skills) ShowCooldown(s);
         }

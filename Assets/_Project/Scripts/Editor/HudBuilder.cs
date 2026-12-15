@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using MaPhap.Combat;
 using MaPhap.Elements;
 using MaPhap.Player;
 using MaPhap.Skills;
@@ -96,6 +97,11 @@ namespace MaPhap.Editor
             Text elementText = Txt("ElementName", frame, el != null ? "Hệ " + el.DisplayName : "", 14,
                 el != null ? el.EnergyColor : Color.white, TextAnchor.MiddleLeft, FontStyle.Bold);
             Place(elementText.rectTransform, new Vector2(0, 1), new Vector2(274, -82), new Vector2(80, 20));
+
+            // Buff đang có, ngay dưới khung nhân vật
+            Text buffText = Txt("Buffs", r, "", 14, Gold, TextAnchor.UpperLeft, FontStyle.Bold);
+            Place(buffText.rectTransform, new Vector2(0, 1), new Vector2(16, -122), new Vector2(440, 40));
+            hud.BindBuffs(player.GetComponent<CombatBuffs>(), buffText);
 
             // ---------- Tên map + nút Menu (trên phải) ----------
             RectTransform mapPanel = Img("MapName", r, sp.Panel, Color.white, true).rectTransform;

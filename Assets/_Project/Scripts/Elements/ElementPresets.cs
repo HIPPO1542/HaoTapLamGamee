@@ -10,7 +10,7 @@ namespace MaPhap.Elements
     public static class ElementPresets
     {
         /// <summary>Tăng khi bảng số đổi, để tool cập nhật lại asset cũ.</summary>
-        public const int DataVersion = 7;
+        public const int DataVersion = 8;
 
         public static ElementCombat Combat(ElementType t) => t switch
         {
@@ -98,6 +98,16 @@ namespace MaPhap.Elements
             ElementType.Thuy => new Skill4Trait { Name = "Hàn Băng Trận", Kind = AreaKind.FrostField, RadiusPixels = 112f, Duration = 4f, Interval = 0.5f, TickPercent = 25f, SlowPercent = 25, FreezeAfter = 2f, FreezeDuration = 1.5f, KiCostPercent = 100 },
             ElementType.Hoa => new Skill4Trait { Name = "Liệt Hỏa Bạo Oanh", Kind = AreaKind.Explosion, RadiusPixels = 128f, Duration = 1.5f, Interval = 0.5f, BurstPercent = 350f, TickPercent = 30f, CastRangePixels = 192f, KiCostPercent = 100 },
             _ => new Skill4Trait { Name = "Địa Chấn Khiêu Khích", Kind = AreaKind.Quake, RadiusPixels = 112f, Duration = 3f, BurstPercent = 180f, PullPixels = 48f, TauntDuration = 3f, SelfReducePercent = 20, KiCostPercent = 100 },
+        };
+
+        /// <summary>Chiêu ô 5 theo bảng Hào duyệt 15/12; hồi 1% KI mỗi lần khiên Thổ đỡ đòn theo tài liệu kỹ năng gốc.</summary>
+        public static Skill5Trait Skill5(ElementType t) => t switch
+        {
+            ElementType.Kim => new Skill5Trait { Name = "Sát Ý Bộc Phát", Kind = SupportKind.KillingIntent, Duration = 5f, CritMultiplier = 2.5f, CritBonus = 8, AttackSpeedPercent = 20, GiapPercent = -15 },
+            ElementType.Moc => new Skill5Trait { Name = "Kết Giới Mộc Linh", Kind = SupportKind.HealBarrier, Duration = 4f, RadiusPixels = 96f, HealPercent = 15f, HealPerSecondPercent = 2f },
+            ElementType.Thuy => new Skill5Trait { Name = "Thủy Giáp Hộ Thể", Kind = SupportKind.WaterArmor, Duration = 5f, ShieldPercent = 15f, ReducePercent = 20 },
+            ElementType.Hoa => new Skill5Trait { Name = "Cuồng Viêm Nội Tức", Kind = SupportKind.InnerFire, Duration = 6f, HpCostPercent = 10f, KiRestorePercent = 35f, DamagePercent = 20 },
+            _ => new Skill5Trait { Name = "Bất Hoại Kim Thân", Kind = SupportKind.GoldenBody, Duration = 6f, ShieldPercent = 20f, GiapPercent = 50, ReflectPercent = 15, KiPercentPerBlock = 1 },
         };
     }
 }

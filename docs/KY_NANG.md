@@ -57,3 +57,12 @@ Số theo bảng duyệt. Claude chọn phần bảng chưa ghi:
 - Thủy đóng băng 1,5s, bước ra khỏi trận thì đếm lại từ đầu.
 - Tương khắc đã có: Thổ dùng ô 4–5 thì hết chậm; Thủy dùng ô 4–5 thì tắt thiêu đốt; người đang Chảy máu chỉ nhận nửa máu hồi từ Mộc.
 - Chờ PvP: Thủy làm vùng nổ của Hỏa nhỏ đi 30%, Mộc xuyên khiên Thổ, thiêu đốt làm yếu ô 5 hệ Kim.
+
+## Ô 5 (đã làm, `SupportSkill`, `Skill5Trait`, buff ở `CombatBuffs`)
+Số theo bảng duyệt. Claude chọn phần bảng chưa ghi:
+- Khiên và hồi máu nhân hệ số cấp; % chí mạng, tốc đánh, Giáp, sát thương của buff giữ nguyên ở mọi cấp.
+- +20% tốc đánh của Kim chỉ áp cho ô 1–2. Nếu áp cho mọi ô thì mở Lĩnh Vực trong lúc có buff sẽ bớt được 8 giây hồi chiêu.
+- Khiên đỡ phần sát thương còn lại sau Giáp, khắc hệ và giảm sát thương; hết giờ thì mất.
+- Dội sát thương bỏ qua Giáp và không dội qua lại.
+- Kết Giới Mộc Linh nằm tại chỗ. Xóa hiệu ứng xấu theo thứ tự: khống chế, thiêu đốt, chảy máu, trúng độc, chậm.
+- Hỏa trả máu không tự giết mình.

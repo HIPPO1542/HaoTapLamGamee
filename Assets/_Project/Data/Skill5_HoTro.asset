@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ef372a27b93dfbb4287c9e97a2f757db, type: 3}
+  m_Name: Skill5_HoTro
+  m_EditorClassIdentifier: MaPhap.Runtime::MaPhap.Skills.SkillDefinition
+  _displayName: "H\u1ED7 tr\u1EE3"
+  _slot: 5
+  _kiCostMode: 0
+  _kiCostByLevel: 0f00000000000000a0000000000000001405000000000000f41a000000000000504600000000000018790000000000002048010000000000l
+  _kiPercentOfMax: 0
+  _cooldown: 16
+  _damagePercent: 100
+  _rangePixels: 48
+  _hitHeight: 1.2
+  _comboPercents: []
+  _comboRangePixels: []
+  _finisherKnockbackPixels: 0
+  _comboWindow: 0
+  _dataVersion: 3

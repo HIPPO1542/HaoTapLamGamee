@@ -191,6 +191,7 @@ namespace MaPhap.Skills
             if (!_cooldown.IsReady(Time.time) || !_stats.Stats.TrySpendKi(CurrentKiCost)) return false;
             // Bị chậm tốc đánh thì hồi chiêu lâu hơn.
             float attackSpeed = _myStatus != null ? Mathf.Max(0.1f, _myStatus.AttackSpeedMultiplier) : 1f;
+            if (_buffs != null && _skill.Slot <= 2) attackSpeed *= _buffs.AttackSpeedMultiplier; // buff tốc đánh chỉ cho đòn đánh thường và ô 2
             cooldown = _skill.GetCooldown(_level) / attackSpeed;
             _cooldown.Trigger(Time.time, cooldown);
             if (_motor != null) _motor.KeepHovering();

@@ -29,7 +29,7 @@ Hình tạm vẽ bằng code, dễ thay bằng sprite thật.
 - [x] 2.1b Chọn mục tiêu (Hào yêu cầu 15/12): tam giác nhỏ trên đầu quái, khung tên/máu/chỉ số/trạng thái ở trên phải; tự chọn con gần nhất trong 9 ô, Tab đổi con, bấm chuột/chạm để chọn, đánh trúng con khác thì chuyển. Ô 2 ngắm vào con đang chọn ở phía trước. Số sát thương nổi
 - [x] 2.2 Ô 3 lướt/né đủ 5 hệ (phím 3): Ảnh Kim Độn, Lướt Dây Leo, Thủy Lưu Bộ, Hỏa Diệm Xung, Địa Long Độn; cách điều khiển trong docs/KY_NANG.md
 - [x] 2.3 Ô 4 diện rộng đủ 5 hệ (phím 4), hệ buff theo thời gian và khiên
-- [ ] 2.4 Ô 5 buff/khiên đủ 5 hệ
+- [x] 2.4 Ô 5 buff/khiên đủ 5 hệ (phím 5), dòng buff dưới khung nhân vật
 - [x] Khóa/mở kỹ năng (phím 1 có từ đầu; NPC Đạo Sư mở ô 2–5 ở giai đoạn 4)
 - [ ] Phím 6–7 (Dị Biến: Lôi, Phong, Ám Ảnh, Triệu Hoán) và 8 (Lĩnh Vực) dựng khung, chưa mở
 

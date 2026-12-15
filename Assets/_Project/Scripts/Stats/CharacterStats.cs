@@ -50,6 +50,9 @@ namespace MaPhap.Stats
         /// <summary>% sát thương nhận vào từ buff (-20 = giảm 20%), tính sau Giáp và khắc hệ.</summary>
         public int DamageTakenPercent { get; set; }
 
+        /// <summary>Hệ số chí mạng tối thiểu từ buff (0 = không có).</summary>
+        public float CritMultiplierFloor { get; set; }
+
         /// <summary>Khiên: hấp thụ sát thương còn lại sau Giáp trước khi trừ HP.</summary>
         public long Shield { get; private set; }
 
@@ -233,6 +236,14 @@ namespace MaPhap.Stats
             HpChanged?.Invoke(Hp, MaxHp);
             if (Hp == 0) Died?.Invoke();
             return dmg;
+        }
+
+        /// <summary>Tự trả HP cho chiêu: không qua Giáp và khiên, không tự giết mình.</summary>
+        public void PayHp(long amount)
+        {
+            if (IsDead || amount <= 0) return;
+            Hp = Math.Max(1, Hp - amount);
+            HpChanged?.Invoke(Hp, MaxHp);
         }
 
         public void Heal(long amount)

@@ -38,6 +38,7 @@ namespace MaPhap.Editor
         private const string Skill2Path = DataDir + "/Skill2_TamXa.asset";
         private const string Skill3Path = DataDir + "/Skill3_CoDong.asset";
         private const string Skill4Path = DataDir + "/Skill4_ChuyenBiet.asset";
+        private const string Skill5Path = DataDir + "/Skill5_HoTro.asset";
         private const string PhysicsMaterialPath = DataDir + "/NoFriction.physicsMaterial2D";
         private const string EnemyDataDir = DataDir + "/Enemies";
         private const string EnemyArtDir = "Assets/_Project/Art/Placeholder/Enemies";
@@ -126,6 +127,7 @@ namespace MaPhap.Editor
             SkillDefinition skill2 = EnsureSkill(Skill2Path, "Tầm xa một mục tiêu", 2, 3.5f, 5, 50, 440, 2_300, 6_100, 10_000, 28_000);
             SkillDefinition skill3 = EnsureSkill(Skill3Path, "Cơ động", 3, 6f, 6, 60, 530, 2_800, 7_300, 12_000, 34_000);
             SkillDefinition skill4 = EnsureSkill(Skill4Path, "Chuyên biệt", 4, 11f, 12, 130, 1_100, 5_500, 15_000, 25_000, 67_000);
+            SkillDefinition skill5 = EnsureSkill(Skill5Path, "Hỗ trợ", 5, 16f, 15, 160, 1_300, 6_900, 18_000, 31_000, 84_000);
             dummyStats = AssetDatabase.LoadAssetAtPath<CharacterStatsConfig>(DummyStatsPath);
             noFriction = AssetDatabase.LoadAssetAtPath<PhysicsMaterial2D>(PhysicsMaterialPath);
 
@@ -226,7 +228,7 @@ namespace MaPhap.Editor
 
             // TẠM cho bản thử: mở sẵn các ô đã làm. Game thật chỉ có ô 1, ô 2–5 do NPC Đạo Sư mở.
             var unlocks = player.AddComponent<SkillUnlocks>();
-            unlocks.Setup(4);
+            unlocks.Setup(5);
             void Wire(ActiveSkill skill, SkillDefinition def)
             {
                 var sso = new SerializedObject(skill);
@@ -243,6 +245,7 @@ namespace MaPhap.Editor
             Wire(player.AddComponent<RangedStrikeSkill>(), skill2);
             Wire(player.AddComponent<DashSkill>(), skill3);
             Wire(player.AddComponent<AreaSkill>(), skill4);
+            Wire(player.AddComponent<SupportSkill>(), skill5);
 
             // Chọn mục tiêu: tam giác nhỏ trên đầu quái (hình tạm)
             var marker = CreateSprite("FocusMarker", EnsurePlaceholder("FocusMarker", PlaceholderEnemyArt.FocusMarker(), false, EnemyArtDir), null, 22);
@@ -489,6 +492,7 @@ namespace MaPhap.Editor
                     def.SetupSkill4(ElementPresets.Skill4(t), ElementIcon(4, t), t == ElementType.Kim
                         ? EnsurePlaceholder("FX_Skill4_Kim", PlaceholderSkillIcons.NeedleStorm(), true, ElementArtDir)
                         : EnsurePlaceholder("FX_ZoneCircle", PlaceholderSkillIcons.ZoneCircle(), false, ElementArtDir));
+                    def.SetupSkill5(ElementPresets.Skill5(t), ElementIcon(5, t), EnsurePlaceholder("FX_ZoneCircle", PlaceholderSkillIcons.ZoneCircle(), false, ElementArtDir));
                     EditorUtility.SetDirty(def);
                 }
                 list.Add(def);

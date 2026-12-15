@@ -74,6 +74,19 @@ namespace MaPhap.Combat
             _slowUntil = now + duration;
         }
 
+        /// <summary>Xóa một hiệu ứng xấu, nặng nhất trước. False nếu không có gì để xóa.</summary>
+        public bool CleanseOne(float now)
+        {
+            if (IsStunned(now)) _stunnedUntil = _noFlyUntil = now;
+            else if (IsFrozen(now)) _frozenUntil = _slowUntil = now;
+            else if (IsBurning(now)) ClearBurn();
+            else if (IsBleeding(now)) _bleedUntil = _bleedNextTick = 0f;
+            else if (IsPoisoned(now)) _poisonUntil = 0f;
+            else if (IsSlowed(now)) ClearSlow();
+            else return false;
+            return true;
+        }
+
         public void ClearSlow() => _slowUntil = 0f;
 
         public void ClearBurn() => _burnUntil = _burnNextTick = 0f;

@@ -54,6 +54,7 @@ namespace MaPhap.Skills
             if (combat.Effect != ElementEffectKind.None) combat.ProcChance += proc;
 
             float critMultiplier = spec.CritMultiplier > 0f ? spec.CritMultiplier : DamageCalculator.CriticalMultiplier;
+            critMultiplier = Math.Max(critMultiplier, me.CritMultiplierFloor); // Sát Ý Bộc Phát
             DamageRoll roll = DamageCalculator.Roll(me.CongLuc, spec.Percent, me.ChiMang + spec.CritBonus, rng, spec.Flat, critMultiplier);
             long dealt = target.ReceiveHit(roll.Amount, roll.Critical, 0, me, counter);
             bool applied = spec.CanProc && ElementOnHit.TryApply(combat, me, target, dealt, rng);

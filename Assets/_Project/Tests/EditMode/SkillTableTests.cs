@@ -46,6 +46,21 @@ namespace MaPhap.Tests
             Assert.IsNotNull(Element(t).Skill4Fx);
         }
 
+        [Test]
+        public void Slot5_KiAndCooldown() => AssertFixedKi(Skill("Skill5_HoTro"), 5, 16f, 15, 160, 1_300, 6_900, 18_000, 31_000, 84_000);
+
+        [TestCase(ElementType.Kim, "Sát Ý Bộc Phát", 5f)]
+        [TestCase(ElementType.Moc, "Kết Giới Mộc Linh", 4f)]
+        [TestCase(ElementType.Thuy, "Thủy Giáp Hộ Thể", 5f)]
+        [TestCase(ElementType.Hoa, "Cuồng Viêm Nội Tức", 6f)]
+        [TestCase(ElementType.Tho, "Bất Hoại Kim Thân", 6f)]
+        public void Slot5_MatchesTable(ElementType t, string name, float duration)
+        {
+            Assert.AreEqual(name, Element(t).Skill5.Name);
+            Assert.AreEqual(duration, Element(t).Skill5.Duration);
+            Assert.IsNotNull(Element(t).Skill5Icon);
+        }
+
         [TestCase(ElementType.Kim, "Ảnh Kim Độn", 160f, 120f)]
         [TestCase(ElementType.Moc, "Lướt Dây Leo", 192f, 0f)]
         [TestCase(ElementType.Thuy, "Thủy Lưu Bộ", 144f, 0f)]

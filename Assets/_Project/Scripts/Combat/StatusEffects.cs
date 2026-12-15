@@ -44,6 +44,7 @@ namespace MaPhap.Combat
         public bool ApplyFreeze(float duration, int slowPercent, float slowDuration) =>
             !ImmuneHardControl && _state.ApplyFreeze(duration, slowPercent, slowDuration, Time.time);
         public void ApplySlow(int percent, float duration) => _state.ApplySlow(percent, duration, Time.time);
+        public bool CleanseOne() => _state.CleanseOne(Time.time);
         public void ClearSlow() => _state.ClearSlow();
         public void ClearBurn() => _state.ClearBurn();
         public void BlockSlow(float duration) => _state.BlockSlow(duration, Time.time);
