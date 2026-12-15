@@ -49,3 +49,9 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 1403027aef2522a4983014bd88850ed0, type: 3}
   - {fileID: 21300000, guid: fd6edcfb8a522064ca4c877d0181f207, type: 3}
   - {fileID: 21300000, guid: 265ae49c07619964190b8b9808cd4fe2, type: 3}
+  _attackFrames:
+  - {fileID: 21300000, guid: 8a00f0bfae596ca458a9aa8247bb9d09, type: 3}
+  - {fileID: 21300000, guid: 7609dc065865bcd4f84946cbcb609827, type: 3}
+  - {fileID: 21300000, guid: 3985dc67a74285749a064b1b59340194, type: 3}
+  - {fileID: 21300000, guid: 627cbbe8eee03754681a4f4cd6115592, type: 3}
+  _ring: {fileID: 21300000, guid: dcff64e905ae37942bf93afb4f4af5bb, type: 3}

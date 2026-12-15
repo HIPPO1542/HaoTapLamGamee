@@ -47,6 +47,8 @@ namespace MaPhap.Elements
         [Header("Hiệu ứng nhiều khung (trống thì dùng hình một khung ở trên)")]
         [SerializeField] private Sprite[] _hitFrames = new Sprite[0];
         [SerializeField] private Sprite[] _shotFrames = new Sprite[0];
+        [Tooltip("Vòng riêng của hệ cho ô 4, 5 (đã có màu). Trống thì dùng vòng trắng tô màu hệ")]
+        [SerializeField] private Sprite _ring;
         [SerializeField, HideInInspector] private int _dataVersion;
 
         public ElementType Type => _type;
@@ -68,15 +70,23 @@ namespace MaPhap.Elements
         public Sprite Skill3Fx => _skill3Fx;
         public Skill4Trait Skill4 => _skill4;
         public Sprite Skill4Icon => _skill4Icon;
-        public Sprite Skill4Fx => _skill4Fx;
+        public Sprite Skill4Fx => _skill4.Kind != AreaKind.NeedleStrip && _ring != null ? _ring : _skill4Fx;
         public Skill5Trait Skill5 => _skill5;
         public Sprite Skill5Icon => _skill5Icon;
-        public Sprite Skill5Fx => _skill5Fx;
+        public Sprite Skill5Fx => _ring != null ? _ring : _skill5Fx;
+        /// <summary>Màu tô cho vòng ô 4, 5.</summary>
+        public Color RingTint(float alpha)
+        {
+            Color c = _ring != null ? Color.white : _energyColor;
+            c.a = alpha;
+            return c;
+        }
         public int DataVersion => _dataVersion;
 
         /// <summary>Tool Editor gán dải khung hình.</summary>
-        public void SetupFrames(Sprite[] hit, Sprite[] shot)
+        public void SetupFrames(Sprite[] hit, Sprite[] shot, Sprite ring)
         {
+            _ring = ring;
             _hitFrames = hit;
             _shotFrames = shot;
         }

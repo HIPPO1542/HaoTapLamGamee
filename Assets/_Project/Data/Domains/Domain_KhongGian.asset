@@ -32,3 +32,4 @@ MonoBehaviour:
     TrueDamagePercent: 0
   _icon: {fileID: 21300000, guid: 6a3b45e9b6b02f647bb20450b53b20f0, type: 3}
   _fx: {fileID: 21300000, guid: 470c11aff9ee6d14a97fb38bbbf98ce2, type: 3}
+  _ring: {fileID: 21300000, guid: aca8dc355b6739544932511fa9296470, type: 3}

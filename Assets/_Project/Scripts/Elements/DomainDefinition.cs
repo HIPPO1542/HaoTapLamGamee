@@ -46,13 +46,24 @@ namespace MaPhap.Elements
         [SerializeField] private Sprite _icon;
         [Tooltip("Hình vùng, được tô màu Lĩnh Vực")]
         [SerializeField] private Sprite _fx;
+        [Tooltip("Vòng Lĩnh Vực đã có màu. Trống thì dùng vòng trắng tô màu")]
+        [SerializeField] private Sprite _ring;
 
         public DomainType Type => _type;
         public string DisplayName => _displayName;
         public Color Color => _color;
         public DomainTrait Trait => _trait;
         public Sprite Icon => _icon;
-        public Sprite Fx => _fx;
+        public Sprite Fx => _ring != null ? _ring : _fx;
+
+        public Color RingTint(float alpha)
+        {
+            Color c = _ring != null ? Color.white : Color;
+            c.a = alpha;
+            return c;
+        }
+        /// <summary>Tool Editor gán hình vòng.</summary>
+        public void SetupRing(Sprite ring) => _ring = ring;
 
         /// <summary>Tool Editor gán dữ liệu khi tạo asset.</summary>
         public void Setup(DomainType type, string displayName, Color color, in DomainTrait trait, Sprite icon, Sprite fx)

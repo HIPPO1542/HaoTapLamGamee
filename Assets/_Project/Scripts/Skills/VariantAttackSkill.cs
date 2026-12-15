@@ -102,7 +102,7 @@ namespace MaPhap.Skills
                     float dx = z.Center.x + z.Velocity.x * a.Interval - d.transform.position.x;
                     d.GetComponent<ICrowdControl>()?.Push(dx, a.Interval);
                 }
-            }).WithVisual(v.AttackFx, Color.white, 12).Velocity = new Vector2(dir * range / a.Duration, 0f);
+            }).WithVisual(v.AttackFx, Color.white, 12, v.AttackFrames).Velocity = new Vector2(dir * range / a.Duration, 0f);
         }
 
         private IEnumerator Corrode(VariantDefinition v, int level, Damageable target)
@@ -140,6 +140,7 @@ namespace MaPhap.Skills
                     _cooldown.Trigger(Time.time, cooldown);
                     if (_buffs != null) _buffs.Remove(a.Name);
                 });
+            if (v.AttackFrames.Length > 0) FrameFx.Attach(Pet.GetComponent<SpriteRenderer>(), v.AttackFrames, 8f, true);
             if (_buffs != null)
                 _buffs.Apply(new CombatBuff
                 {

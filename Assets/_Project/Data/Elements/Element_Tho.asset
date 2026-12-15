@@ -121,4 +121,5 @@ MonoBehaviour:
   - {fileID: 21300000, guid: bf14064d82c97a6448360b0ceaaa87da, type: 3}
   - {fileID: 21300000, guid: 680d583e3274a93468b416b76c5cefc4, type: 3}
   - {fileID: 21300000, guid: c9b150eebefe00e45a122341ad34a0fe, type: 3}
+  _ring: {fileID: 21300000, guid: 15c6f070b19272d41a1dcd2051ab920b, type: 3}
   _dataVersion: 8

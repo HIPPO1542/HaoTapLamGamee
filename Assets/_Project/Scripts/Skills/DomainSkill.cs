@@ -35,7 +35,7 @@ namespace MaPhap.Skills
             _casting = true;
             ShowPose(_castSprite);
             // Vòng nhỏ dưới người báo đang vận chiêu.
-            SpriteRenderer charge = FadeOut.Spawn("Skill8_Charge", d.Fx, transform.position, d.Color, t.CastTime + 0.1f, 12);
+            SpriteRenderer charge = FadeOut.Spawn("Skill8_Charge", d.Fx, transform.position, d.RingTint(1f), t.CastTime + 0.1f, 12);
             charge.transform.SetParent(transform, true);
             charge.transform.localScale = Vector3.one * 2f / d.Fx.bounds.size.x;
             float end = Time.time + t.CastTime;
@@ -63,8 +63,7 @@ namespace MaPhap.Skills
                     Weaken(z, t, ticks * StatusInterval);
                     if (ticks % perSecond == 0) EverySecond(z, t, level, power, ++seconds);
                 });
-            Color tint = d.Color;
-            tint.a = 0.65f;
+            Color tint = d.RingTint(0.75f);
             zone.WithVisual(d.Fx, tint, 3);
             DomainField.Open(zone, t, true, _buffs);
             Weaken(zone, t, 0f);

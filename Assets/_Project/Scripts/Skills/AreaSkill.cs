@@ -40,7 +40,7 @@ namespace MaPhap.Skills
                     {
                         Damage(z, element, level, t.TickPercent);
                         foreach (Damageable d in z.Find(true)) HealAlly(d, t.HealPercent * SkillLevelRules.DamageMultiplier(level));
-                    }).WithVisual(element.Skill4Fx, Tint(element, 0.55f));
+                    }).WithVisual(element.Skill4Fx, element.RingTint(0.55f));
                     break;
                 case AreaKind.FrostField:
                     // Hệ Thủy dập lửa trên người mình và đồng đội (tương khắc ô 4–5).
@@ -62,20 +62,20 @@ namespace MaPhap.Skills
                             stay[d] = ++ticks;
                             if (ticks % freezeTicks == 0) status.ApplyFreeze(t.FreezeDuration, t.SlowPercent, 1f);
                         }
-                    }).WithVisual(element.Skill4Fx, Tint(element, 0.55f));
+                    }).WithVisual(element.Skill4Fx, element.RingTint(0.55f));
                     break;
                 case AreaKind.Explosion:
                     Damageable aim = FindAim(me, dir, t.CastRangePixels / 32f * RangeMultiplier);
                     Vector2 center = aim != null ? (Vector2)aim.transform.position : me;
                     SpawnImpact(element, center, 3.5f);
                     SkillZone fire = SkillZone.Circle(this, "Skill4_Fire", center, radius, t.Duration, t.Interval,
-                        z => Damage(z, element, level, t.TickPercent)).WithVisual(element.Skill4Fx, Tint(element, 0.6f));
+                        z => Damage(z, element, level, t.TickPercent)).WithVisual(element.Skill4Fx, element.RingTint(0.6f));
                     Damage(fire, element, level, t.BurstPercent);
                     break;
                 case AreaKind.Quake:
                     _myStatus?.ClearSlow(); // hệ Thổ dùng ô 4–5 thì hết chậm (tương khắc)
                     SkillZone quake = SkillZone.Circle(this, "Skill4_Quake", me, radius, 0.5f, 0.5f, null)
-                        .WithVisual(element.Skill4Fx, Tint(element, 0.6f));
+                        .WithVisual(element.Skill4Fx, element.RingTint(0.6f));
                     SpawnImpact(element, me + new Vector2(0f, -0.5f), 2.5f);
                     foreach (Damageable d in Damage(quake, element, level, t.BurstPercent))
                     {
@@ -99,11 +99,5 @@ namespace MaPhap.Skills
             return hit;
         }
 
-        private static Color Tint(ElementDefinition element, float alpha)
-        {
-            Color c = element.EnergyColor;
-            c.a = alpha;
-            return c;
-        }
     }
 }

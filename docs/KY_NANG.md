@@ -99,5 +99,6 @@ Bản thử mở sẵn, phím T đổi Không Gian → Tâm Linh → Quang. Số
 - Khiên Thổ, Thủy: 6 mảnh bay quanh người, rụng dần theo lượng khiên còn lại. Ô 3 Kim: bóng vàng đứng lại dọc đường lướt rồi chém, xong quay lại nhìn con vừa chém.
 - Mục tiêu: con Hào tự bấm, Tab hoặc nút "Đổi mục tiêu" được giữ tới khi nó chết hoặc đi xa, kể cả khi đánh trúng con khác. Chưa tự chọn con nào thì máy chọn con gần nhất.
 - Sát thương có phần lẻ thì làm tròn lên (`DamageCalculator.RoundUp`). Âm thanh đang tắt: bỏ chọn `Muted` trong `Data/SkillFeedback.asset` để bật lại.
-- Animation nhân vật: PNG trong `Art/Placeholder/M1/`, tốc độ trong `Data/M1Animation.asset`. Hình do Codex vẽ, là bản nháp, chưa được duyệt vào `Art/Final/`.
-- Hiệu ứng nhiều khung: `Art/Placeholder/Fx/FX_Hit_*` (chớp nổ 5 hệ, 4 Dị Biến) và `FX_Shot_*` (đạn ô 2), phát bằng `FrameFx`. Hình Codex vẽ, bản nháp. Còn hình tạm cũ: ô 3 Kim, vùng ô 4, vòng ô 5, lốc và linh thú ô 6, vùng ô 7, Lĩnh Vực ô 8, icon kỹ năng.
+- Animation nhân vật: PNG 96x96 (chân ở hàng 8 từ dưới lên) trong `Art/Placeholder/M1/`, tốc độ trong `Data/M1Animation.asset`. Hào chọn mẫu A ngày 15/12. Hình do Codex vẽ, vẫn là bản nháp, chưa được duyệt vào `Art/Final/`.
+- Hiệu ứng: `Art/Placeholder/Fx/` gồm `FX_Hit_*` (chớp nổ), `FX_Shot_*` (đạn ô 2, kiêm icon ô 2), `FX_Ring_*` (vòng ô 4, 5, 7, 8), `FX_Loop_*` (lốc, linh thú). Hình Codex vẽ, bản nháp. Còn hình tạm cũ: ô 3 Mộc và Hỏa, mưa kim ô 4 Kim, tia ô 6 Lôi và Ám Ảnh.
+- Nguồn mẫu: ý tưởng icon theo Game Icons (game-icons.net, CC BY 3.0, tác giả Lorc, Delapouite và cộng sự); dáng chạy tham khảo LPC; chuyển động tham khảo Sunny Land và Gothicvania Cemetery của ansimuz (CC0). Chưa chép hình nào của các gói này vào game.

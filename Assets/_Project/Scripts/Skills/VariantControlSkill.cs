@@ -55,8 +55,7 @@ namespace MaPhap.Skills
 
             if (radius > 0f)
             {
-                Color tint = v.Color;
-                tint.a = 0.6f;
+                Color tint = v.RingTint(0.75f);
                 float show = v.Type == VariantType.TrieuHoan ? c.ControlDuration : 0.5f;
                 SkillZone.Circle(this, "Skill7_Zone", center, radius, show, show, null).WithVisual(v.ControlFx, tint, 12);
                 SkillTargets.InCircle(center, radius, false, _found);

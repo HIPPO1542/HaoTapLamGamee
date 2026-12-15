@@ -539,7 +539,7 @@ namespace MaPhap.Editor
                     def.SetupSkill5(ElementPresets.Skill5(t), ElementIcon(5, t), EnsurePlaceholder("FX_ZoneCircle", PlaceholderSkillIcons.ZoneCircle(), false, ElementArtDir));
                     EditorUtility.SetDirty(def);
                 }
-                def.SetupFrames(LoadFrames($"Hit_{t}"), LoadFrames($"Shot_{t}"));
+                def.SetupFrames(LoadFrames($"Hit_{t}"), LoadFrames($"Shot_{t}"), LoadFrames($"Ring_{t}").FirstOrDefault());
                 EditorUtility.SetDirty(def);
                 list.Add(def);
             }
@@ -591,7 +591,7 @@ namespace MaPhap.Editor
                             : EnsurePlaceholder("FX_ZoneCircle", PlaceholderSkillIcons.ZoneCircle(), false, ElementArtDir));
                     AssetDatabase.CreateAsset(def, path);
                 }
-                def.SetupFrames(LoadFrames($"Hit_{t}"));
+                def.SetupFrames(LoadFrames($"Hit_{t}"), LoadFrames($"Loop_{t}"), LoadFrames($"Ring_{t}").FirstOrDefault());
                 EditorUtility.SetDirty(def);
                 list.Add(def);
             }
@@ -606,7 +606,8 @@ namespace MaPhap.Editor
             var importer = (TextureImporter)AssetImporter.GetAtPath(path);
             var settings = new TextureImporterSettings();
             importer.ReadTextureSettings(settings);
-            if (settings.spriteAlignment != (int)SpriteAlignment.Custom || settings.filterMode != FilterMode.Point)
+            if (settings.spriteAlignment != (int)SpriteAlignment.Custom || settings.filterMode != FilterMode.Point
+                || (settings.spritePivot - pivot).sqrMagnitude > 1e-6f)
             {
                 importer.textureType = TextureImporterType.Sprite;
                 importer.spriteImportMode = SpriteImportMode.Single;
@@ -627,16 +628,16 @@ namespace MaPhap.Editor
         }
 
         /// <summary>
-        /// Animation M1: đọc M1_{động tác}_{số}.png trong Art/Placeholder/M1 (khung 64x64, chân ở hàng thứ 8 từ dưới lên).
+        /// Animation M1: đọc M1_{động tác}_{số}.png trong Art/Placeholder/M1 (khung 96x96, chân ở hàng thứ 8 từ dưới lên).
         /// Thay hình = ghi đè PNG cùng tên. Tốc độ đã chỉnh trong asset thì giữ nguyên.
         /// </summary>
         private static PlayerAnimationSet EnsurePlayerAnimation()
         {
             const string dir = "Assets/_Project/Art/Placeholder/M1";
-            const float frame = 64f, feet = 8f;
+            const float frame = 96f, feet = 8f;
             EnsureFolder(dir);
             var set = LoadOrCreate<PlayerAnimationSet>("Assets/_Project/Data/M1Animation.asset");
-            var fps = new[] { 5f, 12f, 10f, 6f, 18f, 18f, 16f, 12f, 9f };
+            var fps = new[] { 7f, 14f, 10f, 8f, 26f, 26f, 22f, 16f, 9f };
             var clips = new List<PlayerAnimationSet.Clip>();
             foreach (PlayerAnim anim in (PlayerAnim[])Enum.GetValues(typeof(PlayerAnim)))
             {
@@ -699,6 +700,8 @@ namespace MaPhap.Editor
                         EnsurePlaceholder("FX_ZoneCircle", PlaceholderSkillIcons.ZoneCircle(), false, ElementArtDir));
                     AssetDatabase.CreateAsset(def, path);
                 }
+                def.SetupRing(LoadFrames($"Ring_{t}").FirstOrDefault());
+                EditorUtility.SetDirty(def);
                 list.Add(def);
             }
             AssetDatabase.SaveAssets();

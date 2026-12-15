@@ -14,14 +14,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: MaPhap.Runtime::MaPhap.Player.PlayerAnimationSet
   _clips:
   - Anim: 0
-    Fps: 5
+    Fps: 7
     Frames:
     - {fileID: 21300000, guid: 88dc96e5ffa11b647a9963c3a7150689, type: 3}
     - {fileID: 21300000, guid: 53c1ffe9807867748b2b1f2cd92d719a, type: 3}
     - {fileID: 21300000, guid: 53a1076b92b31ac439567031c37bc2be, type: 3}
     - {fileID: 21300000, guid: 29e6aae527fd5e24eb7ac1111c0c6270, type: 3}
+    - {fileID: 21300000, guid: f66783613fe5b5c4a98a66eaeb03e085, type: 3}
+    - {fileID: 21300000, guid: 25b8e6f7862d96e4b98ebbd90a82f819, type: 3}
   - Anim: 1
-    Fps: 12
+    Fps: 14
     Frames:
     - {fileID: 21300000, guid: 1d1c9d6f7dd74234080ab40f25e775bc, type: 3}
     - {fileID: 21300000, guid: 4efa52e1a2eada449aa0877ff6e0a104, type: 3}
@@ -29,6 +31,8 @@ MonoBehaviour:
     - {fileID: 21300000, guid: 6e114f9e30498fb48ae47eb28aee8d3c, type: 3}
     - {fileID: 21300000, guid: 4fad56790d0bbd9408b5dbf4e1c703b2, type: 3}
     - {fileID: 21300000, guid: 5e1a62caa8368c54eafcdf608eb6955a, type: 3}
+    - {fileID: 21300000, guid: 23ee19d94b661024097e4ce80c0d182e, type: 3}
+    - {fileID: 21300000, guid: 54103e70227b3bd4bb07924e1e4ef40e, type: 3}
   - Anim: 2
     Fps: 10
     Frames:
@@ -37,39 +41,47 @@ MonoBehaviour:
     - {fileID: 21300000, guid: 4b359afc29efcfb4eb7065a87800faef, type: 3}
     - {fileID: 21300000, guid: 4861fb16b7fdd104fbe33d4e077da514, type: 3}
   - Anim: 3
-    Fps: 6
+    Fps: 8
     Frames:
     - {fileID: 21300000, guid: c9ea220a4e82f8e44b8b0746d2bb049e, type: 3}
     - {fileID: 21300000, guid: cccb72b99ae65d44190c6a60ca446005, type: 3}
+    - {fileID: 21300000, guid: 665ca7c3e13213e40b4e3b151f086506, type: 3}
+    - {fileID: 21300000, guid: 19f80ad672bcac544a08ce8eb4f011db, type: 3}
   - Anim: 4
-    Fps: 18
+    Fps: 26
     Frames:
     - {fileID: 21300000, guid: 20a2542885a36d44ea44d928e496ef28, type: 3}
     - {fileID: 21300000, guid: cc140691393621348b12eae489214569, type: 3}
     - {fileID: 21300000, guid: 502062726b9132340b6117e5a624859f, type: 3}
     - {fileID: 21300000, guid: ce2c6bfa17899674c80a344e876f61c3, type: 3}
+    - {fileID: 21300000, guid: ee11d43f43fa18f41a15e1aa41c52429, type: 3}
   - Anim: 5
-    Fps: 18
+    Fps: 26
     Frames:
     - {fileID: 21300000, guid: 130037e3f70921f4ca0d3d453dcd8995, type: 3}
     - {fileID: 21300000, guid: b04fb944db681164bbc4f7dd00e09a7a, type: 3}
     - {fileID: 21300000, guid: ca01b9e88b8f4ea43b8855ddf05e498d, type: 3}
     - {fileID: 21300000, guid: bbc2ece870aa9984e8289eee2c6918ee, type: 3}
+    - {fileID: 21300000, guid: fb39cebea8b4d03448817be924fffc3b, type: 3}
   - Anim: 6
-    Fps: 16
+    Fps: 22
     Frames:
     - {fileID: 21300000, guid: d1cef2a3375718e4f805bfd3f63fc8b1, type: 3}
     - {fileID: 21300000, guid: bff79c01cc7b8d640a3f3afe1e73bdd8, type: 3}
     - {fileID: 21300000, guid: f75721cf0a9f692419ad40f79a8698ad, type: 3}
     - {fileID: 21300000, guid: ebadb98b5f089494eaab51b2e50adf08, type: 3}
+    - {fileID: 21300000, guid: 195164a62ac7b904a92c81f83ce159c3, type: 3}
   - Anim: 7
-    Fps: 12
+    Fps: 16
     Frames:
     - {fileID: 21300000, guid: ff3203386b371044a921389c2c04dc8b, type: 3}
     - {fileID: 21300000, guid: d5dda3dd343355f4a8319b6914d848ce, type: 3}
     - {fileID: 21300000, guid: 2b4a93fa23ed72f4bbc163b9dec7909a, type: 3}
+    - {fileID: 21300000, guid: 677a1e64f70e16f42b88c8fa8ff4cdf0, type: 3}
+    - {fileID: 21300000, guid: 5b34aadcc8beeaf4eb6243d180ae177b, type: 3}
   - Anim: 8
     Fps: 9
     Frames:
     - {fileID: 21300000, guid: e2f4bf2a054103e4297f798aa76c10fb, type: 3}
     - {fileID: 21300000, guid: 82efd1ceb81dc9847a1a52baed91a606, type: 3}
+    - {fileID: 21300000, guid: e91c3881c6f5f664b90086df2cf14982, type: 3}

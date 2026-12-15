@@ -202,7 +202,7 @@ namespace MaPhap.Tests
             {
                 _element.Set(t);
                 yield return null;
-                Assert.AreSame(_element.Current.Skill2Sprite, hud.Slots[1].IconSprite);
+                Assert.AreSame(_element.Current.ShotFrames[0], hud.Slots[1].IconSprite);
                 StringAssert.Contains(_element.Current.Skill2.Name, hud.SkillInfoText);
             }
         }

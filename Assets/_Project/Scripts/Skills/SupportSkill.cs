@@ -89,8 +89,7 @@ namespace MaPhap.Skills
                 d.GetComponent<StatusEffects>()?.CleanseOne();
                 HealAlly(d, t.HealPercent * power);
             }
-            Color tint = element.EnergyColor;
-            tint.a = 0.5f;
+            Color tint = element.RingTint(0.6f);
             SkillZone.Circle(this, "Skill5_Barrier", me, radius, t.Duration, 1f, z =>
             {
                 foreach (Damageable d in z.Find(true)) HealAlly(d, t.HealPerSecondPercent * power);
@@ -110,9 +109,7 @@ namespace MaPhap.Skills
             }
             _aura.sprite = element.Skill5Fx;
             _auraScale = 2.4f / element.Skill5Fx.bounds.size.x;
-            Color c = element.EnergyColor;
-            c.a = 0.85f;
-            _aura.color = c;
+            _aura.color = element.RingTint(0.85f);
             SpawnImpact(element, transform.position, 2.4f);
             _auraBuff = buffName;
         }

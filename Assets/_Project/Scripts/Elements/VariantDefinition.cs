@@ -66,10 +66,27 @@ namespace MaPhap.Elements
 
         [Tooltip("Chớp nổ khi ô 6, 7 trúng (trống thì không có)")]
         [SerializeField] private Sprite[] _hitFrames = new Sprite[0];
+        [Tooltip("Dải lặp của lốc (Phong), linh thú (Triệu Hoán)")]
+        [SerializeField] private Sprite[] _attackFrames = new Sprite[0];
+        [Tooltip("Vòng ô 7 đã có màu. Trống thì dùng vòng trắng tô màu hệ")]
+        [SerializeField] private Sprite _ring;
 
         public Sprite[] HitFrames => _hitFrames;
+        public Sprite[] AttackFrames => _attackFrames;
+        public Color RingTint(float alpha)
+        {
+            Color c = _ring != null ? Color.white : _color;
+            c.a = alpha;
+            return c;
+        }
+
         /// <summary>Tool Editor gán dải khung hình.</summary>
-        public void SetupFrames(Sprite[] hit) => _hitFrames = hit;
+        public void SetupFrames(Sprite[] hit, Sprite[] attack, Sprite ring)
+        {
+            _hitFrames = hit;
+            _attackFrames = attack;
+            _ring = ring;
+        }
 
         public VariantType Type => _type;
         public string DisplayName => _displayName;
@@ -80,7 +97,7 @@ namespace MaPhap.Elements
         public Sprite AttackIcon => _attackIcon;
         public Sprite ControlIcon => _controlIcon;
         public Sprite AttackFx => _attackFx;
-        public Sprite ControlFx => _controlFx;
+        public Sprite ControlFx => _ring != null ? _ring : _controlFx;
 
         /// <summary>Tool Editor gán dữ liệu khi tạo asset.</summary>
         public void Setup(VariantType type, string displayName, Color color, int kiCostPercent, in VariantAttack attack, in VariantControl control)

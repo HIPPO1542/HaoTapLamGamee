@@ -14,7 +14,7 @@ namespace MaPhap.Skills
     {
         [SerializeField] private Sprite _castSprite;
 
-        public override Sprite Icon => CurrentElement != null ? CurrentElement.Skill2Sprite : null;
+        public override Sprite Icon => CurrentElement == null ? null : CurrentElement.ShotFrames.Length > 0 ? CurrentElement.ShotFrames[0] : CurrentElement.Skill2Sprite;
         public override string Title => CurrentElement != null ? CurrentElement.Skill2.Name : "";
         public override string Describe() => CurrentElement != null ? CurrentElement.Skill2.Describe() : "";
 

@@ -46,7 +46,7 @@ namespace MaPhap.Skills
         }
 
         /// <summary>Hình của vùng: hình tròn thì phóng cho vừa, hình chữ nhật thì lát gạch theo chiều ngang.</summary>
-        public SkillZone WithVisual(Sprite sprite, Color color, int order = 4)
+        public SkillZone WithVisual(Sprite sprite, Color color, int order = 4, Sprite[] loop = null)
         {
             if (sprite == null) return this;
             var go = new GameObject("Visual");
@@ -55,6 +55,11 @@ namespace MaPhap.Skills
             sr.sprite = sprite;
             sr.color = color;
             sr.sortingOrder = order;
+            if (loop != null && loop.Length > 0)
+            {
+                sprite = loop[0];
+                FrameFx.Attach(sr, loop, 12f, true);
+            }
             Vector2 s = sprite.bounds.size;
             if (_circle) go.transform.localScale = new Vector3(_size.x / s.x, _size.y / s.y, 1f);
             else
