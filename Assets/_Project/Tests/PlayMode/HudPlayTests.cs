@@ -62,41 +62,47 @@ namespace MaPhap.Tests
         }
 
         [UnityTest]
-        public IEnumerator Menu_OpensSixPages_AndReturnsToList()
+        public IEnumerator Menu_SwitchesFiveTabs_AndShowsEquippedStats()
         {
             Assert.IsFalse(_hud.MenuOpen);
             _hud.ToggleMenu();
-            Assert.IsTrue(_hud.MenuOpen);
-            Assert.AreEqual(-1, _hud.CurrentTab);
+            Assert.AreEqual(1, _hud.CurrentTab);
             Transform panel = _hud.transform.Find("MenuPanel");
-            string[] pages = { "BanThan", "TiemNang", "HanhTrang", "KyNang", "NhiemVu", "ChucNang" };
+            string[] pages = { "NhiemVu", "HanhTrang", "KyNang", "BangHoi", "ChucNang" };
             for (int i = 0; i < pages.Length; i++)
             {
-                panel.Find("Main/Open_" + pages[i]).GetComponent<Button>().onClick.Invoke();
+                var button = panel.Find("Tabs/Open_" + pages[i]).GetComponent<Button>();
+                Assert.IsTrue(button.gameObject.activeInHierarchy);
+                button.onClick.Invoke();
+                Assert.IsFalse(button.interactable);
                 Assert.AreEqual(i, _hud.CurrentTab);
                 foreach (string page in pages)
                     Assert.AreEqual(page == pages[i], panel.Find("Win_" + page).gameObject.activeInHierarchy);
-                Assert.IsFalse(panel.Find("Main").gameObject.activeSelf);
-                panel.Find("Back").GetComponent<Button>().onClick.Invoke();
-                Assert.IsTrue(panel.Find("Main").gameObject.activeInHierarchy);
             }
-            Assert.IsNull(panel.Find("Win_BanThan").GetComponentInChildren<Button>(true));
-            Assert.IsNotNull(panel.Find("Win_HanhTrang/BagSlot_29"));
-            Assert.IsNotNull(panel.Find("Win_KyNang/Skill_8"));
-            _hud.ShowTab(0);
-            var hp = panel.Find("Win_BanThan/Stat_HP/Value").GetComponent<Text>();
-            Assert.AreEqual("200 / 200", hp.text);
+            _hud.ShowTab(1);
+            var bag = panel.Find("Win_HanhTrang/Viewport/Content");
+            Assert.IsNotNull(bag.Find("Equipment_5"));
+            Assert.IsNotNull(bag.Find("BagSlot_29"));
+            var summary = panel.Find("Header/Summary").GetComponent<Text>();
+            StringAssert.Contains("200 / 200", summary.text);
             _stats.TakeDamage(50);
-            Assert.AreEqual("150 / 200", hp.text);
-            _hud.ShowTab(2);
+            StringAssert.Contains("150 / 200", summary.text);
             _skill.GetComponent<MaPhap.Player.PlayerWallet>().Add(1234);
-            Assert.AreEqual("Vàng: 1.234", panel.Find("Win_HanhTrang/Gold").GetComponent<Text>().text);
-            _hud.ShowTab(3);
+            Assert.AreEqual("Vàng: 1.234", panel.Find("Wallet/Gold").GetComponent<Text>().text);
+            _hud.ShowTab(2);
+            var training = panel.Find("Win_KyNang/Viewport/Content");
             for (int i = 1; i <= 8; i++)
             {
-                Transform slot = panel.Find("Win_KyNang/Skill_" + i);
-                Assert.IsNotNull(slot.Find("Icon").GetComponent<Image>().sprite);
-                StringAssert.EndsWith("/7", panel.Find("Win_KyNang/Level_" + i).GetComponent<Text>().text);
+                Transform slot = training.Find("Skill_" + i);
+                Assert.IsNotNull(slot.Find("Frame/Icon").GetComponent<Image>().sprite);
+                StringAssert.EndsWith("/7", slot.Find("Level").GetComponent<Text>().text);
+                slot.GetComponent<Button>().onClick.Invoke();
+                var detail = panel.Find("Win_KyNang/Detail");
+                Assert.IsTrue(detail.gameObject.activeInHierarchy);
+                StringAssert.Contains(slot.Find("Name").GetComponent<Text>().text,
+                    detail.Find("InfoView/Description").GetComponent<Text>().text);
+                detail.Find("Return").GetComponent<Button>().onClick.Invoke();
+                Assert.IsFalse(detail.gameObject.activeSelf);
             }
             yield return null;
         }
@@ -106,7 +112,7 @@ namespace MaPhap.Tests
         {
             _hud.transform.Find("PlayerFrame/PortraitFrame").GetComponent<Button>().onClick.Invoke();
             Assert.IsTrue(_hud.MenuOpen);
-            Assert.AreEqual(1, _hud.CurrentTab);
+            Assert.AreEqual(2, _hud.CurrentTab);
 
             StatRowView hpRow = null;
             foreach (StatRowView r in _hud.StatRows) if (r.Stat == StatType.Hp) hpRow = r;
@@ -136,11 +142,11 @@ namespace MaPhap.Tests
             Assert.IsFalse(_hud.PopupOpen);
             Assert.IsTrue(_hud.MenuOpen, "Đóng bảng cộng điểm không đóng menu");
 
-            _hud.ShowTab(3);
-            Assert.AreEqual(3, _hud.CurrentTab);
+            _hud.ShowTab(2);
+            Assert.AreEqual(2, _hud.CurrentTab);
             Transform menu = GameObject.Find("HUD").transform.Find("MenuPanel");
             Assert.IsTrue(menu.Find("Win_KyNang").gameObject.activeSelf);
-            Assert.IsFalse(menu.Find("Win_TiemNang").gameObject.activeSelf, "Tab khác phải ẩn");
+            Assert.IsFalse(menu.Find("Win_HanhTrang").gameObject.activeSelf, "Tab khác phải ẩn");
 
             _hud.SetMenuOpen(false);
             Assert.IsFalse(_hud.MenuOpen);

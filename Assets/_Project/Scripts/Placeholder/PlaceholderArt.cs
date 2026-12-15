@@ -291,6 +291,36 @@ namespace MaPhap.Placeholder
         public const int UiBorder = 8;
 
         /// <summary>Ô trắng 4x4 để tô màu (thanh HP/KI, lớp phủ hồi chiêu).</summary>
+        // Biểu tượng ô trống của M1. Mỗi hàng ứng với một hàng pixel.
+        public static PixelCanvas MenuIcon(int index)
+        {
+            string[] masks =
+            {
+                "0011001100/0111221110/1111221111/1112112111/0012112100/0011111100/0022222200/0011111100",
+                "0111111110/0222222220/0111111110/0111111110/0111001110/0111001110/0111001110/0222002220",
+                "0001010100/0101010101/0101111111/0111111111/0011111111/0001111110/0002222220/0001111110",
+                "0000111110/0000222220/0000111110/0000111110/0001111110/0111111110/1111111110/2222222220",
+                "0001111000/0012211100/0112111110/0111111110/0111111210/0011112100/0001111000/0012222100",
+                "0001111000/0011221100/0112112110/0111001110/0111111110/0011221100/0112112110/1121111211",
+                "0001111000/0012222100/0122111210/0121121110/0111121110/0112111110/0011111100/0001111000",
+                "0001221000/0012222100/0122111110/1221111111/0111111110/0011111100/0001111000/0000110000"
+            };
+            var canvas = new PixelCanvas(16, 16);
+            string[] rows = masks[index].Split('/');
+            Color32 baseColor = C(index == 6 ? "#FFB923" : index == 7 ? "#3FE6CA" : "#AF7952");
+            Color32 edge = C(index < 6 ? "#674635" : "#442839");
+            for (int pass = 0; pass < 2; pass++)
+            for (int y = 0; y < rows.Length; y++)
+            for (int x = 0; x < rows[y].Length; x++)
+            {
+                char pixel = rows[y][x];
+                if (pixel == '0') continue;
+                if (pass == 0) canvas.FillRect(x + 2, 10 - y, 3, 3, edge);
+                else canvas.Set(x + 3, 11 - y, pixel == '2' ? C("#FFF2B6") : baseColor);
+            }
+            return canvas;
+        }
+
         public static PixelCanvas UiWhite()
         {
             var c = new PixelCanvas(4, 4);

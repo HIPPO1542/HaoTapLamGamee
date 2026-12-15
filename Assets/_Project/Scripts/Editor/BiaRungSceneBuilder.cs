@@ -329,6 +329,9 @@ namespace MaPhap.Editor
                 Lock = EnsurePlaceholder("Icon_Lock", PlaceholderArt.IconLock(), false, UiArtDir),
                 Portrait = File.Exists(PortraitPath) ? ImportPixelSprite(PortraitPath, new Vector2(0.5f, 0.5f)) : m1,
             };
+            hudSprites.MenuIcons = new Sprite[8];
+            for (int i = 0; i < hudSprites.MenuIcons.Length; i++)
+                hudSprites.MenuIcons[i] = EnsurePlaceholder($"UI_MenuIcon_{i}", PlaceholderArt.MenuIcon(i), false, UiArtDir);
             HudBuilder.Build(statsComp, strike, playerElement, "Bìa rừng", hudSprites);
 
             var follow = camGo.AddComponent<CameraFollow2D>();
@@ -885,9 +888,8 @@ namespace MaPhap.Editor
                     menu.gameObject.SetActive(true);
                     RenderShot(cam, Path.ChangeExtension(outPath, null) + "_menu.png");
                     var hud = hudCanvas.GetComponent<MaPhap.UI.HudController>();
-                    hud.ShowTab(3);
+                    hud.ShowTab(2);
                     RenderShot(cam, Path.ChangeExtension(outPath, null) + "_kynang.png");
-                    hud.ShowTab(1);
                 }
                 Transform death = hudCanvas.transform.Find("DeathPanel");
                 GameObject m1 = GameObject.Find("M1");

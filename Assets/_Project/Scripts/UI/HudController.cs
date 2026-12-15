@@ -13,7 +13,7 @@ namespace MaPhap.UI
     /// <summary>
     /// HUD bố cục kiểu MMORPG chibi: khung nhân vật góc trên trái (chân dung, HP, KI, Tinh Lực),
     /// tên map + nút Menu góc trên phải, 8 ô kỹ năng ở dưới, bảng Menu bên trái màn hình
-    /// gồm sáu mục và bảng nhỏ cộng điểm.
+    /// gồm năm tab và bảng nhỏ cộng điểm.
     /// Giao diện dựng bằng uGUI (tool Editor tạo), script này chỉ cập nhật số liệu.
     /// </summary>
     public class HudController : MonoBehaviour
@@ -64,28 +64,33 @@ namespace MaPhap.UI
         [SerializeField] private List<StatRowView> _statRows = new List<StatRowView>();
         [SerializeField] private UpgradePopupView _popup;
 
-        [SerializeField] private GameObject _main;
-        [SerializeField] private Button _back;
+        private const int BagTab = 1, SkillTab = 2;
         [SerializeField] private Button _avatar;
-        [SerializeField] private Text _title;
-        [SerializeField] private string[] _titles;
-        [SerializeField] private List<Text> _values;
         [SerializeField] private Text _bagGold;
         [SerializeField] private List<Image> _icons;
         [SerializeField] private List<Text> _levels;
+        [SerializeField] private List<Text> _skillNames;
+        [SerializeField] private List<Text> _costs;
+        [SerializeField] private List<Button> _details;
+        [SerializeField] private Button _dismiss;
+        [SerializeField] private ScrollRect _bagScroll;
+        [SerializeField] private ScrollRect _skillScroll;
+        private int _selectedSkill = -1;
 
-        public void BindMenu(GameObject main, Button back, Button avatar, Text title, string[] titles,
-            List<Text> values, Text bagGold, List<Image> icons, List<Text> levels)
+        public void BindMenu(Button avatar, Text bagGold, List<Image> icons, List<Text> levels,
+            List<Text> names, List<Text> costs, List<Button> details, Button dismiss,
+            ScrollRect bagScroll, ScrollRect skillScroll)
         {
-            _main = main;
-            _back = back;
             _avatar = avatar;
-            _title = title;
-            _titles = titles;
-            _values = values;
             _bagGold = bagGold;
             _icons = icons;
             _levels = levels;
+            _skillNames = names;
+            _costs = costs;
+            _details = details;
+            _dismiss = dismiss;
+            _bagScroll = bagScroll;
+            _skillScroll = skillScroll;
         }
 
         private InputAction _menuAction;
@@ -175,7 +180,7 @@ namespace MaPhap.UI
         public string GoldText => _goldText != null ? _goldText.text : "";
         public bool DeathPanelOpen => _deathPanel != null && _deathPanel.activeSelf;
         public Button GoHomeButton => _goHomeButton;
-        public string SkillInfoText => _skillInfoText != null ? _skillInfoText.text : "";
+        public string SkillInfoText => SkillInfo(_skill1, _element, _skills);
 
         private void Awake()
         {
@@ -210,8 +215,14 @@ namespace MaPhap.UI
 
             if (_goHomeButton != null && _respawn != null) _goHomeButton.onClick.AddListener(() => _respawn.GoHome());
             if (_switchButton != null && _focus != null) _switchButton.onClick.AddListener(_focus.FocusNext);
-            _back.onClick.AddListener(() => ShowTab(-1));
-            _avatar.onClick.AddListener(() => OpenPage(1));
+            FitMenu();
+            _avatar.onClick.AddListener(() => OpenPage(SkillTab));
+            _dismiss.onClick.AddListener(() => ShowSkill(-1));
+            for (int i = 0; i < _details.Count; i++)
+            {
+                int index = i;
+                _details[i].onClick.AddListener(() => ShowSkill(index));
+            }
             if (_menuButton != null) _menuButton.onClick.AddListener(ToggleMenu);
             if (_closeButton != null) _closeButton.onClick.AddListener(() => SetMenuOpen(false));
             for (int i = 0; i < _tabButtons.Count; i++)
@@ -237,7 +248,7 @@ namespace MaPhap.UI
             if (_unlocks != null) _unlocks.Changed += RefreshLocks;
             RefreshLocks();
             SetMenuOpen(false);
-            ShowTab(-1);
+            ShowTab(BagTab);
             RefreshBars();
         }
 
@@ -246,10 +257,7 @@ namespace MaPhap.UI
             if (_menuAction.WasPressedThisFrame())
             {
                 if (PopupOpen) CloseUpgrade(); // K/Esc đóng bảng cộng điểm trước, rồi mới đóng menu
-                else if (!MenuOpen && Keyboard.current != null && Keyboard.current.kKey.wasPressedThisFrame)
-                    OpenPage(0);
-                else if (MenuOpen && _currentTab >= 0 && Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
-                    ShowTab(-1);
+                else if (MenuOpen && _selectedSkill >= 0) ShowSkill(-1);
                 else ToggleMenu();
             }
 
@@ -268,7 +276,7 @@ namespace MaPhap.UI
         private void RefreshLocks()
         {
             for (int i = 0; i < _slots.Count; i++) _slots[i].SetLocked(_unlocks != null ? !_unlocks.IsUnlocked(i + 1) : i > 0);
-            if (MenuOpen && _currentTab == 3) RefreshSkills();
+            if (MenuOpen && _currentTab == SkillTab) RefreshSkills();
         }
 
         public void ToggleMenu() => SetMenuOpen(!MenuOpen);
@@ -278,7 +286,7 @@ namespace MaPhap.UI
             if (_menuPanel == null) return;
             _menuPanel.SetActive(open);
             if (!open) CloseUpgrade();
-            else ShowTab(-1);
+            else ShowTab(BagTab);
         }
 
         private void OpenPage(int index)
@@ -287,15 +295,28 @@ namespace MaPhap.UI
             ShowTab(index);
         }
 
+        private void OnRectTransformDimensionsChange() => FitMenu();
+
+        private void FitMenu()
+        {
+            if (_menuPanel == null || !(transform is RectTransform canvas)) return;
+            var panel = (RectTransform)_menuPanel.transform;
+            if (canvas.rect.height > 0) panel.localScale = Vector3.one * (canvas.rect.height / panel.rect.height);
+        }
+
         public void ShowTab(int tab)
         {
-            _currentTab = Mathf.Clamp(tab, -1, _tabPages.Count - 1);
-            _main.SetActive(_currentTab < 0);
-            _back.gameObject.SetActive(_currentTab >= 0);
-            _title.text = _currentTab < 0 ? "Menu" : _titles[_currentTab];
-            if (_currentTab == 3) RefreshSkills();
+            _currentTab = Mathf.Clamp(tab, 0, _tabPages.Count - 1);
+            ShowSkill(-1);
+            if (_currentTab == SkillTab) RefreshSkills();
             for (int i = 0; i < _tabPages.Count; i++) _tabPages[i].SetActive(i == _currentTab);
             for (int i = 0; i < _tabButtons.Count; i++) _tabButtons[i].interactable = i != _currentTab;
+            var list = _currentTab == SkillTab ? _skillScroll : _currentTab == BagTab ? _bagScroll : null;
+            if (list != null)
+            {
+                list.StopMovement();
+                list.content.anchoredPosition = Vector2.zero;
+            }
             CloseUpgrade();
             RefreshMenu();
         }
@@ -349,10 +370,33 @@ namespace MaPhap.UI
             {
                 _icons[i].sprite = _slots[i].IconSprite;
                 _icons[i].enabled = _icons[i].sprite != null;
-                ActiveSkill skill = i == 0 ? _skill1 : _skills.Find(s => s.Definition.Slot == i + 1);
-                _levels[i].text = skill == null || _slots[i].Locked ? "Khóa" : $"{skill.Level}/7";
+                ActiveSkill skill = SkillAt(i);
+                _levels[i].text = skill == null || _slots[i].Locked ? "Khóa" : $"Cấp {skill.Level}/7";
+                _skillNames[i].text = SkillName(i, skill);
+                _costs[i].text = skill == null ? "" : $"{skill.CurrentKiCost} KI    •    Hồi {skill.CurrentCooldown:0.##} giây";
             }
-            if (_skillInfoText != null) _skillInfoText.text = SkillInfo(_skill1, _element, _skills);
+            if (_selectedSkill >= 0) ShowSkill(_selectedSkill);
+        }
+
+        private ActiveSkill SkillAt(int index) =>
+            index == 0 ? _skill1 : _skills.Find(s => s != null && s.Definition != null && s.Definition.Slot == index + 1);
+
+        private static string SkillName(int index, ActiveSkill skill) =>
+            index == 0 ? "Đấm đá nguyên tố" : skill != null ? skill.Title : "Chưa học";
+
+        private void ShowSkill(int index)
+        {
+            _selectedSkill = index;
+            _dismiss.transform.parent.gameObject.SetActive(index >= 0);
+            if (index < 0) return;
+            var skill = SkillAt(index);
+            if (skill == null) { _skillInfoText.text = "Chưa học"; return; }
+            var scroll = _skillInfoText.GetComponentInParent<ScrollRect>(true);
+            scroll.StopMovement();
+            _skillInfoText.rectTransform.anchoredPosition = Vector2.zero;
+            string description = index == 0 ? SkillInfo(_skill1, _element) : skill.Describe();
+            _skillInfoText.text = $"<color=#284988>{SkillName(index, skill)}</color>     {_levels[index].text}\n" +
+                $"<color=#21663F>{_costs[index].text}</color>\n\n{description}";
         }
 
         private void RefreshGold(long gold)
@@ -364,7 +408,7 @@ namespace MaPhap.UI
         private void RefreshBars()
         {
             if (_stats == null) return;
-            if (MenuOpen && _currentTab == 0) RefreshProfile();
+            if (MenuOpen) _menuTinhText.text = HeaderText(_stats, _currentTab);
             if (_deathPanel != null) _deathPanel.SetActive(_stats.IsDead);
             if (_hpFill != null) _hpFill.fillAmount = _stats.MaxHp > 0 ? (float)_stats.Hp / _stats.MaxHp : 0f;
             if (_kiFill != null) _kiFill.fillAmount = _stats.MaxKi > 0 ? (float)_stats.Ki / _stats.MaxKi : 0f;
@@ -373,22 +417,22 @@ namespace MaPhap.UI
             if (_tinhLucText != null) _tinhLucText.text = $"Tinh Lực: {NumberFormat.Short(_stats.TinhLuc)}"; // số đầy đủ ở menu K
         }
 
-        private void RefreshProfile()
+        public static string HeaderText(CharacterStats s, int tab)
         {
-            _values[0].text = NumberFormat.Full(_stats.TinhLuc);
-            _values[1].text = NumberFormat.Full(_stats.TinhNang);
-            _values[2].text = $"{NumberFormat.Full(_stats.Hp)} / {NumberFormat.Full(_stats.MaxHp)}";
-            _values[3].text = $"{NumberFormat.Full(_stats.Ki)} / {NumberFormat.Full(_stats.MaxKi)}";
-            _values[4].text = NumberFormat.Full(_stats.CongLuc);
-            _values[5].text = NumberFormat.Full(_stats.Giap);
-            _values[6].text = $"{_stats.ChiMang}%";
+            string tl = NumberFormat.Full(s.TinhLuc), tn = NumberFormat.Full(s.TinhNang);
+            if (tab == BagTab)
+                return $"HP  {NumberFormat.Full(s.Hp)} / {NumberFormat.Full(s.MaxHp)}\n" +
+                    $"KI   {NumberFormat.Full(s.Ki)} / {NumberFormat.Full(s.MaxKi)}\n" +
+                    $"Sức đánh  {NumberFormat.Full(s.CongLuc)}\nGiáp  {NumberFormat.Full(s.Giap)}    Chí mạng  {s.ChiMang}%\n" +
+                    $"<color=#FFE985>TL {NumberFormat.Short(s.TinhLuc)}    TN {NumberFormat.Short(s.TinhNang)}</color>";
+            if (tab == SkillTab) return $"M1   •   Tiềm năng\n<color=#FFE985>Tinh Năng: {tn}</color>\nTinh Lực: {tl}";
+            return $"M1\n{s.StageName}\n<color=#FFE985>Tinh Lực: {tl}</color>";
         }
 
         private void RefreshMenu()
         {
             if (_stats == null || !MenuOpen) return;
-            if (_currentTab == 0) RefreshProfile();
-            if (_menuTinhText != null) _menuTinhText.text = MenuTinhText(_stats);
+            _menuTinhText.text = HeaderText(_stats, _currentTab);
             foreach (StatRowView row in _statRows) row.Refresh(_stats);
             if (PopupOpen) _popup.Refresh(_stats, _popupStat, _popupLabel);
         }
