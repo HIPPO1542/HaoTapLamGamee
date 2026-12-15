@@ -198,15 +198,9 @@ namespace MaPhap.Skills
             float dir = facingRight ? 1f : -1f;
             // Nắm đấm ngang ngực, cú đá thấp hơn.
             Vector3 pos = transform.position + new Vector3(dir * _skill.RangeUnits * 0.75f, kick ? -0.3f : 0.05f, 0f);
-            var go = new GameObject("Strike_Energy");
-            go.transform.position = pos;
-            go.transform.localScale = Vector3.one * (finisher ? 1.9f : 1.2f); // đòn kết to hơn
-            var sr = go.AddComponent<SpriteRenderer>();
-            sr.sprite = sprite;
             // Hình riêng của hệ đã có màu sẵn; hình chung (trắng) thì tô màu hệ.
-            sr.color = sprite == _energySprite ? CurrentEnergyColor : Color.white;
-            sr.sortingOrder = 20;
-            go.AddComponent<FadeAndGrow>();
+            Sprite[] frames = _element != null && _element.Current != null ? _element.Current.HitFrames : null;
+            FrameFx.Burst("Strike_Energy", frames, sprite, sprite == _energySprite ? CurrentEnergyColor : Color.white, pos, finisher ? 1.6f : 1f, 20);
         }
     }
 }

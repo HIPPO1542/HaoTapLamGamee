@@ -64,6 +64,13 @@ namespace MaPhap.Elements
         [Tooltip("Vùng ô 7 được tô màu hệ; Ám Ảnh là dây xích")]
         [SerializeField] private Sprite _controlFx;
 
+        [Tooltip("Chớp nổ khi ô 6, 7 trúng (trống thì không có)")]
+        [SerializeField] private Sprite[] _hitFrames = new Sprite[0];
+
+        public Sprite[] HitFrames => _hitFrames;
+        /// <summary>Tool Editor gán dải khung hình.</summary>
+        public void SetupFrames(Sprite[] hit) => _hitFrames = hit;
+
         public VariantType Type => _type;
         public string DisplayName => _displayName;
         public Color Color => _color;

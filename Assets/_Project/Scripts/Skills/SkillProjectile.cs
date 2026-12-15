@@ -18,6 +18,7 @@ namespace MaPhap.Skills
         private RangedStrikeSkill.Cast _cast;
         private Skill2Trait _trait;
         private Sprite _impactSprite;
+        private Sprite[] _impactFrames;
         private Vector2 _start, _delta;
         private float _arcHeight, _duration, _time;
         private int _weakenPercent;
@@ -39,6 +40,8 @@ namespace MaPhap.Skills
             p._cast = cast;
             p._trait = trait;
             p._impactSprite = element.StrikeSprite;
+            p._impactFrames = element.HitFrames;
+            if (element.ShotFrames.Length > 0) FrameFx.Attach(sr, element.ShotFrames, 14f, true);
             p._start = start;
             p._delta = delta;
             p._arcHeight = trait.Arc ? Mathf.Min(1f, delta.magnitude * 0.25f) : 0f;
@@ -117,14 +120,7 @@ namespace MaPhap.Skills
 
         private void SpawnImpact(Vector2 point)
         {
-            if (_impactSprite == null) return;
-            var go = new GameObject("Skill2_Impact");
-            go.transform.position = point;
-            go.transform.localScale = Vector3.one * (_trait.ExplodePixels > 0f ? 2.2f : 1.5f);
-            var sr = go.AddComponent<SpriteRenderer>();
-            sr.sprite = _impactSprite;
-            sr.sortingOrder = 21;
-            go.AddComponent<FadeAndGrow>();
+            FrameFx.Burst("Skill2_Impact", _impactFrames, _impactSprite, Color.white, point, _trait.ExplodePixels > 0f ? 2f : 1.3f, 21);
         }
     }
 }

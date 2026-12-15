@@ -110,4 +110,15 @@ MonoBehaviour:
     KiPercentPerBlock: 0
   _skill5Icon: {fileID: 21300000, guid: c02096ac154988648aff8f8084b0208d, type: 3}
   _skill5Fx: {fileID: 21300000, guid: 470c11aff9ee6d14a97fb38bbbf98ce2, type: 3}
+  _hitFrames:
+  - {fileID: 21300000, guid: 82c70902e83750e45a87183de5aab671, type: 3}
+  - {fileID: 21300000, guid: 9713b6e26e3eca94d97b28f896b9d112, type: 3}
+  - {fileID: 21300000, guid: 50a3d71c4346df0488f53b24ec6fc581, type: 3}
+  - {fileID: 21300000, guid: a4fad51205874a24dbb74eb88e4d8911, type: 3}
+  - {fileID: 21300000, guid: dbaa697340f3fda4ea30c55591474a22, type: 3}
+  _shotFrames:
+  - {fileID: 21300000, guid: cbd6e1c26629b764985270a2ff024028, type: 3}
+  - {fileID: 21300000, guid: b337b5d62026bc74fbc7b023e2213096, type: 3}
+  - {fileID: 21300000, guid: d27d58037420d2e4db11238805e6f3dc, type: 3}
+  - {fileID: 21300000, guid: 6079b3aee6c07134eba06aaa65355344, type: 3}
   _dataVersion: 8

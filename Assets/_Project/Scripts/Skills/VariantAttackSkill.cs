@@ -59,6 +59,7 @@ namespace MaPhap.Skills
                     break;
                 case VariantType.AmAnh:
                     SpawnLine(v.AttackFx, me, target.transform.position, 0.35f);
+                    SpawnImpact(v, target.transform.position, 1.3f);
                     StartCoroutine(Corrode(v, _level, target));
                     break;
                 case VariantType.TrieuHoan:
@@ -78,6 +79,7 @@ namespace MaPhap.Skills
             {
                 Vector2 at = target.transform.position;
                 SpawnLine(v.AttackFx, from, at, 0.25f);
+                SpawnImpact(v, at, 1.3f);
                 struck.Add(target);
                 HitTarget(null, level, target, percent, false, i == 0);
                 percent *= 1f - a.BounceFalloffPercent / 100f;
@@ -95,6 +97,7 @@ namespace MaPhap.Skills
                 foreach (Damageable d in z.Find(false))
                 {
                     HitTarget(null, level, d, a.TickPercent, false, false);
+                    SpawnImpact(v, d.transform.position, 0.8f);
                     // Hút về tâm bão, tâm đang chạy nên kéo tới chỗ tâm ở nhịp sau.
                     float dx = z.Center.x + z.Velocity.x * a.Interval - d.transform.position.x;
                     d.GetComponent<ICrowdControl>()?.Push(dx, a.Interval);
@@ -126,7 +129,11 @@ namespace MaPhap.Skills
             // Hồi chiêu chỉ đếm sau khi linh thú biến mất.
             _cooldown.Trigger(Time.time, a.Duration + cooldown);
             Pet = SpiritPet.Spawn(GetComponent<Damageable>(), _focus, v.AttackFx, hp, a.Duration, a.Interval,
-                target => HitTarget(null, level, target, a.TickPercent, false, false),
+                target =>
+                {
+                    SpawnImpact(v, target.transform.position, 0.9f);
+                    HitTarget(null, level, target, a.TickPercent, false, false);
+                },
                 () =>
                 {
                     Pet = null;

@@ -283,7 +283,10 @@ namespace MaPhap.Editor
             marker.enabled = false;
             player.AddComponent<PlayerFocus>().Setup(marker);
             player.AddComponent<PlayerAutoAttack>();
-            player.AddComponent<PlayerAnimator>().Setup(visual, EnsurePlayerAnimation());
+            PlayerAnimationSet animationSet = EnsurePlayerAnimation();
+            PlayerAnimationSet.Clip idle = animationSet.Get(PlayerAnim.Idle);
+            if (idle != null) visual.sprite = idle.Frames[0];
+            player.AddComponent<PlayerAnimator>().Setup(visual, animationSet);
             player.AddComponent<SkillFeedback>().Setup(EnsureFeedback(), visual, EnsurePlaceholder("UI_White", PlaceholderArt.UiWhite(), false, UiArtDir));
 
             // Cọc tập (vật thử tạm thời để đánh thử Chiêu 1)
@@ -536,10 +539,23 @@ namespace MaPhap.Editor
                     def.SetupSkill5(ElementPresets.Skill5(t), ElementIcon(5, t), EnsurePlaceholder("FX_ZoneCircle", PlaceholderSkillIcons.ZoneCircle(), false, ElementArtDir));
                     EditorUtility.SetDirty(def);
                 }
+                def.SetupFrames(LoadFrames($"Hit_{t}"), LoadFrames($"Shot_{t}"));
+                EditorUtility.SetDirty(def);
                 list.Add(def);
             }
             AssetDatabase.SaveAssets();
             return list;
+        }
+
+        /// <summary>Dải khung hình hiệu ứng: Art/Placeholder/Fx/FX_{tên}_{số}.png. Thay hình = ghi đè PNG cùng tên.</summary>
+        private static Sprite[] LoadFrames(string name)
+        {
+            const string dir = "Assets/_Project/Art/Placeholder/Fx";
+            EnsureFolder(dir);
+            var frames = new List<Sprite>();
+            for (int i = 0; File.Exists($"{dir}/FX_{name}_{i}.png"); i++)
+                frames.Add(ImportPixelSprite($"{dir}/FX_{name}_{i}.png", new Vector2(0.5f, 0.5f)));
+            return frames.ToArray();
         }
 
         /// <summary>4 hệ Dị Biến. Asset đã có thì giữ nguyên.</summary>
@@ -575,6 +591,8 @@ namespace MaPhap.Editor
                             : EnsurePlaceholder("FX_ZoneCircle", PlaceholderSkillIcons.ZoneCircle(), false, ElementArtDir));
                     AssetDatabase.CreateAsset(def, path);
                 }
+                def.SetupFrames(LoadFrames($"Hit_{t}"));
+                EditorUtility.SetDirty(def);
                 list.Add(def);
             }
             AssetDatabase.SaveAssets();

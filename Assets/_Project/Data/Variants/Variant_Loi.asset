@@ -43,3 +43,9 @@ MonoBehaviour:
   _controlIcon: {fileID: 21300000, guid: e6ef6b46be607d045b0ee31bfc138bcf, type: 3}
   _attackFx: {fileID: 21300000, guid: 2a7ab9f7112dc304a8afa23a542cba43, type: 3}
   _controlFx: {fileID: 21300000, guid: 470c11aff9ee6d14a97fb38bbbf98ce2, type: 3}
+  _hitFrames:
+  - {fileID: 21300000, guid: 44fbfa317ff5f9349be107b793319e1d, type: 3}
+  - {fileID: 21300000, guid: 67f6d6adf4ceaa242accc347c4e4bad7, type: 3}
+  - {fileID: 21300000, guid: 81f32c2b5158ab94d9e054065479661d, type: 3}
+  - {fileID: 21300000, guid: 7062239afe7fbb84ab3714bc7adc0b51, type: 3}
+  - {fileID: 21300000, guid: 57500d1a994aba445bed39144d4aad31, type: 3}

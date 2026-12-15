@@ -174,14 +174,13 @@ namespace MaPhap.Skills
         /// <summary>Hình chớp tại chỗ trúng, dùng hình đòn đánh của hệ (hình tạm).</summary>
         protected static void SpawnImpact(ElementDefinition element, Vector2 at, float scale)
         {
-            if (element == null || element.StrikeSprite == null) return;
-            var go = new GameObject("Skill_Impact");
-            go.transform.position = at;
-            go.transform.localScale = Vector3.one * scale;
-            var sr = go.AddComponent<SpriteRenderer>();
-            sr.sprite = element.StrikeSprite;
-            sr.sortingOrder = 21;
-            go.AddComponent<FadeAndGrow>();
+            if (element != null) FrameFx.Burst("Skill_Impact", element.HitFrames, element.StrikeSprite, Color.white, at, scale * 0.75f, 21);
+        }
+
+        /// <summary>Chớp nổ của hệ Dị Biến (chỉ khi đã có dải khung hình).</summary>
+        protected static void SpawnImpact(VariantDefinition variant, Vector2 at, float scale)
+        {
+            if (variant != null) FrameFx.Burst("Variant_Impact", variant.HitFrames, null, Color.white, at, scale, 21);
         }
 
         /// <summary>Kéo dài một hình từ điểm này tới điểm kia rồi mờ dần (tàn ảnh, dây leo, tia sét).</summary>

@@ -44,6 +44,9 @@ namespace MaPhap.Elements
         [SerializeField] private Sprite _skill5Icon;
         [Tooltip("Vầng sáng / kết giới ô 5, được tô màu hệ")]
         [SerializeField] private Sprite _skill5Fx;
+        [Header("Hiệu ứng nhiều khung (trống thì dùng hình một khung ở trên)")]
+        [SerializeField] private Sprite[] _hitFrames = new Sprite[0];
+        [SerializeField] private Sprite[] _shotFrames = new Sprite[0];
         [SerializeField, HideInInspector] private int _dataVersion;
 
         public ElementType Type => _type;
@@ -51,6 +54,10 @@ namespace MaPhap.Elements
         public Color EnergyColor => _energyColor;
         public Sprite StrikeSprite => _strikeSprite;
         public Sprite Icon => _icon;
+        /// <summary>Chớp nổ khi đòn của hệ trúng.</summary>
+        public Sprite[] HitFrames => _hitFrames;
+        /// <summary>Đạn ô 2 đang bay, hướng sang phải.</summary>
+        public Sprite[] ShotFrames => _shotFrames;
         public ElementCombat Combat => _combat;
         public StatBonus Bonus => _bonus;
         public Skill1Trait Skill1 => _skill1;
@@ -66,6 +73,13 @@ namespace MaPhap.Elements
         public Sprite Skill5Icon => _skill5Icon;
         public Sprite Skill5Fx => _skill5Fx;
         public int DataVersion => _dataVersion;
+
+        /// <summary>Tool Editor gán dải khung hình.</summary>
+        public void SetupFrames(Sprite[] hit, Sprite[] shot)
+        {
+            _hitFrames = hit;
+            _shotFrames = shot;
+        }
 
         /// <summary>Tool Editor gán dữ liệu khi tạo asset.</summary>
         public void Setup(ElementType type, string displayName, Color energyColor, Sprite strikeSprite, Sprite icon)

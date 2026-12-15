@@ -71,6 +71,7 @@ namespace MaPhap.Skills
             foreach (Damageable d in _found.ToArray())
             {
                 HitTarget(null, _level, d, c.HitPercent, false, d == target);
+                SpawnImpact(v, d.transform.position, 1.1f);
                 if (d.Stats.IsDead) continue;
                 var status = d.GetComponent<StatusEffects>();
                 var body = d.GetComponent<ICrowdControl>();

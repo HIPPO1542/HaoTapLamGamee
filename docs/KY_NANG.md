@@ -100,3 +100,4 @@ Bản thử mở sẵn, phím T đổi Không Gian → Tâm Linh → Quang. Số
 - Mục tiêu: con Hào tự bấm, Tab hoặc nút "Đổi mục tiêu" được giữ tới khi nó chết hoặc đi xa, kể cả khi đánh trúng con khác. Chưa tự chọn con nào thì máy chọn con gần nhất.
 - Sát thương có phần lẻ thì làm tròn lên (`DamageCalculator.RoundUp`). Âm thanh đang tắt: bỏ chọn `Muted` trong `Data/SkillFeedback.asset` để bật lại.
 - Animation nhân vật: PNG trong `Art/Placeholder/M1/`, tốc độ trong `Data/M1Animation.asset`. Hình do Codex vẽ, là bản nháp, chưa được duyệt vào `Art/Final/`.
+- Hiệu ứng nhiều khung: `Art/Placeholder/Fx/FX_Hit_*` (chớp nổ 5 hệ, 4 Dị Biến) và `FX_Shot_*` (đạn ô 2), phát bằng `FrameFx`. Hình Codex vẽ, bản nháp. Còn hình tạm cũ: ô 3 Kim, vùng ô 4, vòng ô 5, lốc và linh thú ô 6, vùng ô 7, Lĩnh Vực ô 8, icon kỹ năng.
