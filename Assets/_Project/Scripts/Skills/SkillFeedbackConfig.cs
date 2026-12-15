@@ -8,14 +8,10 @@ namespace MaPhap.Skills
         CastKim, CastMoc, CastThuy, CastHoa, CastTho, Zap, Wind, Dark, Summon, Domain,
     }
 
-    /// <summary>Cảm giác đòn đánh: rung, tia lửa, quái giật, âm thanh. Chỉ là hiển thị, không ảnh hưởng sát thương.</summary>
+    /// <summary>Cảm giác đòn đánh: tia lửa, quái giật, âm thanh. Chỉ là hiển thị, không ảnh hưởng sát thương.</summary>
     [CreateAssetMenu(menuName = "MaPhap/Cảm giác đòn đánh", fileName = "SkillFeedback")]
     public class SkillFeedbackConfig : ScriptableObject
     {
-        [Header("Rung màn hình (unit, giây)")]
-        [SerializeField] private float _lightShake = 0.04f;
-        [SerializeField] private float _heavyShake = 0.14f;
-        [SerializeField] private float _shakeDuration = 0.18f;
         [Header("Quái giật khi trúng đòn (unit)")]
         [SerializeField] private float _lightFlinch = 0.12f;
         [SerializeField] private float _heavyFlinch = 0.28f;
@@ -30,9 +26,6 @@ namespace MaPhap.Skills
         [SerializeField, Range(0f, 1f)] private float _volume = 0.55f;
         [SerializeField] private AudioClip[] _clips = new AudioClip[0];
 
-        public float LightShake => _lightShake;
-        public float HeavyShake => _heavyShake;
-        public float ShakeDuration => _shakeDuration;
         public float LightFlinch => _lightFlinch;
         public float HeavyFlinch => _heavyFlinch;
         public int LightSparks => _lightSparks;

@@ -3,13 +3,12 @@ using System.Collections.Generic;
 using MaPhap.Combat;
 using MaPhap.Elements;
 using MaPhap.Player;
-using MaPhap.World;
 using UnityEngine;
 
 namespace MaPhap.Skills
 {
     /// <summary>
-    /// Nghe mọi chiêu của nhân vật rồi thêm cảm giác: rung màn hình, quái giật, tia lửa, chồm người, âm thanh.
+    /// Nghe mọi chiêu của nhân vật rồi thêm cảm giác: quái giật, tia lửa, chồm người, âm thanh.
     /// Không đụng tới sát thương, nên tắt component này thì trận đấu vẫn y nguyên.
     /// </summary>
     public class SkillFeedback : MonoBehaviour
@@ -33,7 +32,6 @@ namespace MaPhap.Skills
         private PlayerVariant _variant;
         private PlayerDomain _domain;
         private Damageable _me;
-        private CameraFollow2D _camera;
         private float _lunge, _lungeTime = LungeDuration, _nextHitSound;
 
         /// <summary>Số lần đã phản hồi trúng đòn (test).</summary>
@@ -63,11 +61,6 @@ namespace MaPhap.Skills
                 _voices[i].playOnAwake = false;
                 _voices[i].spatialBlend = 0f;
             }
-        }
-
-        private void Start()
-        {
-            if (Camera.main != null) _camera = Camera.main.GetComponent<CameraFollow2D>();
         }
 
         private void OnEnable()
@@ -133,7 +126,6 @@ namespace MaPhap.Skills
             // Năng lượng tụ quanh người lúc ra chiêu.
             HitSpark.Spawn(_pixel, (Vector2)transform.position + new Vector2(0f, 0.1f), 0f, ColorOf(slot), slot >= 4 ? 16 : 8, slot >= 4 ? 5f : 3.5f);
             if (slot == 2) Lunge(-_config.CastRecoil);
-            if (slot == 4 || slot == 8) Shake(_config.HeavyShake);
         }
 
         private void OnStruck(StrikeResult r)
@@ -155,7 +147,6 @@ namespace MaPhap.Skills
             Vector2 point = (Vector2)target.transform.position + new Vector2(-dir * 0.2f, 0.1f);
             HitSpark.Spawn(_pixel, point, dir, ColorOf(slot), heavy ? _config.HeavySparks : _config.LightSparks, heavy ? 8f : 5f);
             HitFlinch.Play(target, dir, heavy ? _config.HeavyFlinch : _config.LightFlinch);
-            if (heavy || slot <= 3) Shake(heavy ? _config.HeavyShake : _config.LightShake);
             if (Time.time < _nextHitSound) return; // trúng nhiều con một lúc thì chỉ kêu một tiếng
             _nextHitSound = Time.time + SoundGap;
             Play(heavy ? Sfx.HitHeavy : Sfx.HitLight, heavy ? 1f : slot == 1 ? 0.8f : 0.45f);
@@ -166,16 +157,10 @@ namespace MaPhap.Skills
             bool broken = _me.Stats.Shield <= 0;
             Play(broken ? Sfx.ShieldBreak : Sfx.ShieldBlock, 0.9f);
             HitSpark.Spawn(_pixel, (Vector2)transform.position + new Vector2(0f, 0.1f), 0f, ColorOf(5), broken ? 22 : 8, broken ? 7f : 5f, broken ? 0.16f : 0.11f);
-            if (!broken) return;
-            Shake(_config.HeavyShake);
-            CombatText.Show(transform.position + new Vector3(0f, 1.6f, 0f), "Vỡ khiên", CombatText.Notice);
+            if (broken) CombatText.Show(transform.position + new Vector3(0f, 1.6f, 0f), "Vỡ khiên", CombatText.Notice);
         }
 
-        private void OnHurt(long dealt, bool critical)
-        {
-            Play(Sfx.Hurt, 0.5f);
-            Shake(critical ? _config.HeavyShake : _config.LightShake);
-        }
+        private void OnHurt(long dealt, bool critical) => Play(Sfx.Hurt, 0.5f);
 
         /// <summary>Phát một tiếng, cao độ lệch nhẹ để đánh liên tục không bị đều đều.</summary>
         public void Play(Sfx sound, float volume)
@@ -185,11 +170,6 @@ namespace MaPhap.Skills
             _voice = (_voice + 1) % _voices.Length;
             _voices[_voice].pitch = UnityEngine.Random.Range(0.94f, 1.07f);
             _voices[_voice].PlayOneShot(clip, volume * _config.Volume);
-        }
-
-        private void Shake(float amplitude)
-        {
-            if (_camera != null) _camera.Shake(amplitude, _config.ShakeDuration);
         }
 
         private void Lunge(float forward)

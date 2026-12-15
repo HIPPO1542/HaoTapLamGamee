@@ -12,9 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cf47123e6767c044e8264cc6c5faea1c, type: 3}
   m_Name: SkillFeedback
   m_EditorClassIdentifier: MaPhap.Runtime::MaPhap.Skills.SkillFeedbackConfig
-  _lightShake: 0.04
-  _heavyShake: 0.14
-  _shakeDuration: 0.18
   _lightFlinch: 0.12
   _heavyFlinch: 0.28
   _lightSparks: 6
