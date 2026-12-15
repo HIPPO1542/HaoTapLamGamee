@@ -6,7 +6,7 @@ using UnityEngine.UI;
 namespace MaPhap.UI
 {
     /// <summary>
-    /// Một dòng chỉ số trong tab Nhân vật: dòng 1 "Tên: giá trị", dòng 2 "+20 HP cần 1.200 TN",
+    /// Một dòng chỉ số trong mục Tiềm năng: dòng 1 "Tên: giá trị", dòng 2 "+20 HP cần 1.200 TN",
     /// nút "+" bên phải mở bảng cộng điểm (+1/+10/+100).
     /// </summary>
     [Serializable]
@@ -49,7 +49,7 @@ namespace MaPhap.UI
         public static string FormatValue(StatType stat, long v) =>
             stat == StatType.ChiMang ? $"{v}%" : NumberFormat.Full(v);
 
-        /// <summary>"+20 HP", "+200 KI", "+1 Công Lực", "+1% Chí Mạng".</summary>
+        /// <summary>"+20 HP", "+200 KI", "+1 Sức đánh", "+1% Chí Mạng".</summary>
         public static string FormatGain(StatType stat, int count)
         {
             long amount = StatUpgradeRules.Step(stat) * count;
@@ -57,7 +57,7 @@ namespace MaPhap.UI
             {
                 StatType.Hp => $"+{NumberFormat.Full(amount)} HP",
                 StatType.Ki => $"+{NumberFormat.Full(amount)} KI",
-                StatType.CongLuc => $"+{NumberFormat.Full(amount)} Công Lực",
+                StatType.CongLuc => $"+{NumberFormat.Full(amount)} Sức đánh",
                 StatType.Giap => $"+{NumberFormat.Full(amount)} Giáp",
                 _ => $"+{NumberFormat.Full(amount)}% Chí Mạng",
             };

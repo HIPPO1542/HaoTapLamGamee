@@ -6,6 +6,7 @@ using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.TestTools;
+using UnityEngine.UI;
 
 namespace MaPhap.Tests
 {
@@ -61,12 +62,51 @@ namespace MaPhap.Tests
         }
 
         [UnityTest]
-        public IEnumerator Menu_OpensTabs_AndUpgradesStatWithTinhNang()
+        public IEnumerator Menu_OpensSixPages_AndReturnsToList()
         {
             Assert.IsFalse(_hud.MenuOpen);
             _hud.ToggleMenu();
             Assert.IsTrue(_hud.MenuOpen);
-            Assert.AreEqual(0, _hud.CurrentTab);
+            Assert.AreEqual(-1, _hud.CurrentTab);
+            Transform panel = _hud.transform.Find("MenuPanel");
+            string[] pages = { "BanThan", "TiemNang", "HanhTrang", "KyNang", "NhiemVu", "ChucNang" };
+            for (int i = 0; i < pages.Length; i++)
+            {
+                panel.Find("Main/Open_" + pages[i]).GetComponent<Button>().onClick.Invoke();
+                Assert.AreEqual(i, _hud.CurrentTab);
+                foreach (string page in pages)
+                    Assert.AreEqual(page == pages[i], panel.Find("Win_" + page).gameObject.activeInHierarchy);
+                Assert.IsFalse(panel.Find("Main").gameObject.activeSelf);
+                panel.Find("Back").GetComponent<Button>().onClick.Invoke();
+                Assert.IsTrue(panel.Find("Main").gameObject.activeInHierarchy);
+            }
+            Assert.IsNull(panel.Find("Win_BanThan").GetComponentInChildren<Button>(true));
+            Assert.IsNotNull(panel.Find("Win_HanhTrang/BagSlot_29"));
+            Assert.IsNotNull(panel.Find("Win_KyNang/Skill_8"));
+            _hud.ShowTab(0);
+            var hp = panel.Find("Win_BanThan/Stat_HP/Value").GetComponent<Text>();
+            Assert.AreEqual("200 / 200", hp.text);
+            _stats.TakeDamage(50);
+            Assert.AreEqual("150 / 200", hp.text);
+            _hud.ShowTab(2);
+            _skill.GetComponent<MaPhap.Player.PlayerWallet>().Add(1234);
+            Assert.AreEqual("Vàng: 1.234", panel.Find("Win_HanhTrang/Gold").GetComponent<Text>().text);
+            _hud.ShowTab(3);
+            for (int i = 1; i <= 8; i++)
+            {
+                Transform slot = panel.Find("Win_KyNang/Skill_" + i);
+                Assert.IsNotNull(slot.Find("Icon").GetComponent<Image>().sprite);
+                StringAssert.EndsWith("/7", panel.Find("Win_KyNang/Level_" + i).GetComponent<Text>().text);
+            }
+            yield return null;
+        }
+
+        [UnityTest]
+        public IEnumerator Avatar_OpensPotential_AndUpgradesStatWithTinhNang()
+        {
+            _hud.transform.Find("PlayerFrame/PortraitFrame").GetComponent<Button>().onClick.Invoke();
+            Assert.IsTrue(_hud.MenuOpen);
+            Assert.AreEqual(1, _hud.CurrentTab);
 
             StatRowView hpRow = null;
             foreach (StatRowView r in _hud.StatRows) if (r.Stat == StatType.Hp) hpRow = r;
@@ -96,11 +136,11 @@ namespace MaPhap.Tests
             Assert.IsFalse(_hud.PopupOpen);
             Assert.IsTrue(_hud.MenuOpen, "Đóng bảng cộng điểm không đóng menu");
 
-            _hud.ShowTab(2);
-            Assert.AreEqual(2, _hud.CurrentTab);
+            _hud.ShowTab(3);
+            Assert.AreEqual(3, _hud.CurrentTab);
             Transform menu = GameObject.Find("HUD").transform.Find("MenuPanel");
-            Assert.IsTrue(menu.Find("Page_KyNang").gameObject.activeSelf);
-            Assert.IsFalse(menu.Find("Page_NhanVat").gameObject.activeSelf, "Tab khác phải ẩn");
+            Assert.IsTrue(menu.Find("Win_KyNang").gameObject.activeSelf);
+            Assert.IsFalse(menu.Find("Win_TiemNang").gameObject.activeSelf, "Tab khác phải ẩn");
 
             _hud.SetMenuOpen(false);
             Assert.IsFalse(_hud.MenuOpen);

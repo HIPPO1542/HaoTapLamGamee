@@ -884,12 +884,10 @@ namespace MaPhap.Editor
                 {
                     menu.gameObject.SetActive(true);
                     RenderShot(cam, Path.ChangeExtension(outPath, null) + "_menu.png");
-                    Transform charPage = menu.Find("Page_NhanVat"), skillPage = menu.Find("Page_KyNang");
-                    charPage.gameObject.SetActive(false);
-                    skillPage.gameObject.SetActive(true);
+                    var hud = hudCanvas.GetComponent<MaPhap.UI.HudController>();
+                    hud.ShowTab(3);
                     RenderShot(cam, Path.ChangeExtension(outPath, null) + "_kynang.png");
-                    skillPage.gameObject.SetActive(false);
-                    charPage.gameObject.SetActive(true);
+                    hud.ShowTab(1);
                 }
                 Transform death = hudCanvas.transform.Find("DeathPanel");
                 GameObject m1 = GameObject.Find("M1");
