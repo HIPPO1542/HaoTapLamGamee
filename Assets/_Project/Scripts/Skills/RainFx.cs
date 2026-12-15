@@ -2,13 +2,14 @@ using UnityEngine;
 
 namespace MaPhap.Skills
 {
-    /// <summary>Mưa đá lạnh của ô 4 hệ Thủy: mây đen ập tới, hạt mưa quất chéo xuống, chạm đất thì nổ tung. Chỉ là hình.</summary>
+    /// <summary>Mưa đá lạnh của ô 4 hệ Thủy: mây đen ập tới, hạt mưa trút thẳng xuống ngay dưới mây, chạm đất thì nổ tung. Chỉ là hình.</summary>
     public class RainFx : MonoBehaviour
     {
         private const int Drops = 70;
-        private const float CloudHeight = 4.6f, Speed = 24f, Slant = -0.28f;
+        private const float CloudHeight = 4.6f, Speed = 22f;
 
         private readonly Transform[] _drops = new Transform[Drops];
+        private readonly float[] _phase = new float[Drops], _speed = new float[Drops];
         private Sprite[] _splash;
         private Vector2 _ground;
         private float _radius, _until, _nextSplash;
@@ -27,12 +28,13 @@ namespace MaPhap.Skills
             {
                 var sr = new GameObject("Drop").AddComponent<SpriteRenderer>();
                 sr.transform.SetParent(fx.transform, false);
-                sr.transform.rotation = Quaternion.Euler(0f, 0f, Mathf.Atan(-Slant) * -Mathf.Rad2Deg);
                 sr.sprite = drop;
                 sr.transform.localScale = Vector3.one * (i % 2 == 0 ? 1.5f : 1f);
                 sr.sortingOrder = i % 3 == 0 ? 4 : 18; // có hạt trước, có hạt sau người
                 fx._drops[i] = sr.transform;
-                fx.Restart(i, Random.Range(0f, CloudHeight));
+                fx._phase[i] = (i + Random.value) / Drops * CloudHeight; // rải đều theo chiều cao để mưa liền mạch
+                fx._speed[i] = Speed * Random.Range(0.8f, 1.2f);
+                fx.Place(i);
             }
             if (cloud != null && cloud.Length > 0)
             {
@@ -42,14 +44,15 @@ namespace MaPhap.Skills
                 {
                     float x = n == 1 ? 0f : Mathf.Lerp(-radius + width * 0.35f, radius - width * 0.35f, i / (n - 1f));
                     StagedFx.Spawn("Cloud", cloud, ground + new Vector2(x, CloudHeight + (i % 2) * 0.3f), 1f, 19 - i % 2, 7f,
-                        0, cloud.Length - 1, duration, i * 0.04f);
+                        0, cloud.Length - 1, duration);
                 }
             }
             return fx;
         }
 
-        private void Restart(int i, float height) =>
-            _drops[i].position = _ground + new Vector2(Random.Range(-_radius, _radius) - Slant * height, height);
+        /// <summary>Đặt hạt vào một cột ngẫu nhiên trong vùng, cao đúng theo quãng đã rơi.</summary>
+        private void Place(int i) =>
+            _drops[i].position = _ground + new Vector2(Random.Range(-_radius, _radius), CloudHeight - _phase[i]);
 
         private void Update()
         {
@@ -58,17 +61,22 @@ namespace MaPhap.Skills
                 Destroy(gameObject);
                 return;
             }
-            var step = new Vector3(Slant, -1f, 0f) * (Speed * Time.deltaTime);
             for (int i = 0; i < Drops; i++)
             {
-                _drops[i].position += step;
-                if (_drops[i].position.y > _ground.y) continue;
+                float step = _speed[i] * Time.deltaTime;
+                _phase[i] += step;
+                if (_phase[i] < CloudHeight)
+                {
+                    _drops[i].position += Vector3.down * step;
+                    continue;
+                }
                 if (Time.time >= _nextSplash)
                 {
                     _nextSplash = Time.time + 0.03f;
                     StagedFx.Spawn("Splash", _splash, new Vector2(_drops[i].position.x, _ground.y), Random.Range(0.55f, 0.9f), 17, 24f);
                 }
-                Restart(i, CloudHeight + Random.Range(0f, 2f));
+                _phase[i] = Mathf.Repeat(_phase[i], CloudHeight);
+                Place(i);
             }
         }
     }
