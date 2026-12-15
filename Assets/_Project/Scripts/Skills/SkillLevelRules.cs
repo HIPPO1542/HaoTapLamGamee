@@ -14,6 +14,7 @@ namespace MaPhap.Skills
         private static readonly float[] DamageMultipliers = { 1.00f, 1.15f, 1.30f, 1.50f, 1.70f, 1.95f, 2.25f };
         private static readonly float[] KiPercentMultipliers = { 1.00f, 1.05f, 1.10f, 1.15f, 1.22f, 1.30f, 1.40f };
         private static readonly float[] CooldownMultipliers = { 1.00f, 0.97f, 0.94f, 0.90f, 0.87f, 0.84f, 0.80f };
+        private static readonly float[] RangeMultipliers = { 1.00f, 1.05f, 1.05f, 1.05f, 1.05f, 1.15f, 1.15f };
         private static readonly int[] ProcBonus = { 0, 0, 2, 2, 5, 5, 5 };
 
         public static int Clamp(int level) => Math.Max(1, Math.Min(MaxLevel, level));
@@ -26,6 +27,9 @@ namespace MaPhap.Skills
 
         /// <summary>Hệ số hồi chiêu: cấp 7 = 80% (trần).</summary>
         public static float CooldownMultiplier(int level) => CooldownMultipliers[Clamp(level) - 1];
+
+        /// <summary>Hệ số tầm: cấp 2 +5%, cấp 6 thêm +10%.</summary>
+        public static float RangeMultiplier(int level) => RangeMultipliers[Clamp(level) - 1];
 
         /// <summary>Điểm % cơ hội gây hiệu ứng nguyên tố cộng thêm: cấp 3 +2, cấp 5 +5 (tổng).</summary>
         public static int ProcChanceBonus(int level) => ProcBonus[Clamp(level) - 1];

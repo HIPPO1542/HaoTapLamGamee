@@ -1,0 +1,128 @@
+using System.Collections.Generic;
+using MaPhap.Combat;
+using MaPhap.Elements;
+using UnityEngine;
+
+namespace MaPhap.Skills
+{
+    /// <summary>Viên đạn của ô 2: bay thẳng hoặc vòng cung, trúng một mục tiêu rồi biến mất, đụng tường/đất thì tan.</summary>
+    public class SkillProjectile : MonoBehaviour
+    {
+        private const float HitRadius = 0.18f;
+
+        private static readonly List<RaycastHit2D> Hits = new List<RaycastHit2D>();
+        private static readonly List<Collider2D> Overlaps = new List<Collider2D>();
+
+        private RangedStrikeSkill _owner;
+        private RangedStrikeSkill.Cast _cast;
+        private Skill2Trait _trait;
+        private Sprite _impactSprite;
+        private Vector2 _start, _delta;
+        private float _arcHeight, _duration, _time;
+
+        /// <param name="delta">Từ điểm bắn tới điểm cuối.</param>
+        public static SkillProjectile Launch(RangedStrikeSkill owner, RangedStrikeSkill.Cast cast, in Skill2Trait trait,
+            ElementDefinition element, Vector2 start, Vector2 delta)
+        {
+            var go = new GameObject("Skill2_Projectile");
+            go.transform.position = start;
+            var sr = go.AddComponent<SpriteRenderer>();
+            sr.sprite = element.Skill2Sprite;
+            sr.sortingOrder = 20;
+            var p = go.AddComponent<SkillProjectile>();
+            p._owner = owner;
+            p._cast = cast;
+            p._trait = trait;
+            p._impactSprite = element.StrikeSprite;
+            p._start = start;
+            p._delta = delta;
+            p._arcHeight = trait.Arc ? Mathf.Min(1f, delta.magnitude * 0.25f) : 0f;
+            p._duration = Mathf.Max(0.05f, delta.magnitude / Mathf.Max(1f, trait.SpeedPixels / 32f));
+            p.Face(p.PositionAt(0.05f) - start);
+            return p;
+        }
+
+        private Vector2 PositionAt(float t) => _start + _delta * t + new Vector2(0f, 4f * _arcHeight * t * (1f - t));
+
+        private void Face(Vector2 direction)
+        {
+            if (direction.sqrMagnitude < 1e-6f) return;
+            // Hình vẽ hướng sang phải.
+            transform.rotation = Quaternion.Euler(0f, 0f, Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg);
+        }
+
+        private void Update()
+        {
+            if (_owner == null)
+            {
+                Destroy(gameObject);
+                return;
+            }
+            Vector2 from = transform.position;
+            _time += Time.deltaTime;
+            float t = Mathf.Min(1f, _time / _duration);
+            Vector2 to = PositionAt(t);
+            Vector2 step = to - from;
+            if (step.sqrMagnitude > 1e-8f)
+            {
+                Hits.Clear();
+                Physics2D.CircleCast(from, HitRadius, step.normalized, ContactFilter2D.noFilter, Hits, step.magnitude);
+                Hits.Sort((a, b) => a.distance.CompareTo(b.distance));
+                foreach (RaycastHit2D hit in Hits)
+                {
+                    Damageable d = hit.collider.GetComponentInParent<Damageable>();
+                    if (d != null)
+                    {
+                        if (d.transform == _owner.transform || d.Stats.IsDead) continue;
+                        End(from + step.normalized * hit.distance, d);
+                        return;
+                    }
+                    if (hit.collider.isTrigger || hit.collider.usedByEffector) continue; // bục một chiều thì bay xuyên
+                    End(from + step.normalized * hit.distance, null);
+                    return;
+                }
+                Face(step);
+            }
+            transform.position = to;
+            if (t >= 1f) End(to, null);
+        }
+
+        private void End(Vector2 point, Damageable target)
+        {
+            if (target == null && _trait.ExplodePixels > 0f) target = NearestInBlast(point);
+            if (target != null) _owner.OnProjectileHit(_cast, target);
+            SpawnImpact(point);
+            Destroy(gameObject);
+        }
+
+        private Damageable NearestInBlast(Vector2 point)
+        {
+            Overlaps.Clear();
+            Physics2D.OverlapCircle(point, _trait.ExplodePixels / 32f, ContactFilter2D.noFilter, Overlaps);
+            Damageable best = null;
+            float bestDistance = float.MaxValue;
+            foreach (Collider2D col in Overlaps)
+            {
+                Damageable d = col.GetComponentInParent<Damageable>();
+                if (d == null || d.transform == _owner.transform || d.Stats.IsDead) continue;
+                float distance = Vector2.Distance(point, d.transform.position);
+                if (distance >= bestDistance) continue;
+                best = d;
+                bestDistance = distance;
+            }
+            return best;
+        }
+
+        private void SpawnImpact(Vector2 point)
+        {
+            if (_impactSprite == null) return;
+            var go = new GameObject("Skill2_Impact");
+            go.transform.position = point;
+            if (_trait.ExplodePixels > 0f) go.transform.localScale = Vector3.one * 1.5f;
+            var sr = go.AddComponent<SpriteRenderer>();
+            sr.sprite = _impactSprite;
+            sr.sortingOrder = 21;
+            go.AddComponent<FadeAndGrow>();
+        }
+    }
+}

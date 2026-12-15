@@ -19,6 +19,16 @@ namespace MaPhap.UI
             _lock = lockOverlay;
         }
 
+        public Sprite IconSprite => _icon != null ? _icon.sprite : null;
+
+        /// <summary>Đổi icon (ô 2 đổi theo hệ).</summary>
+        public void SetIcon(Sprite sprite)
+        {
+            if (_icon == null) return;
+            _icon.sprite = sprite;
+            _icon.enabled = !Locked && sprite != null;
+        }
+
         public bool Locked => _lock != null && _lock.activeSelf;
 
         public void SetLocked(bool locked)

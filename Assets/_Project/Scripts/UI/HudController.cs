@@ -20,8 +20,8 @@ namespace MaPhap.UI
         [Header("Nguồn dữ liệu")]
         [SerializeField] private CharacterStatsComponent _player;
         [SerializeField] private MeleeStrikeSkill _skill1;
-        [Tooltip("Số ô kỹ năng đã mở (phím 1 có từ đầu)")]
-        [SerializeField, Range(0, 8)] private int _unlockedSlots = 1;
+        [SerializeField] private RangedStrikeSkill _skill2;
+        [SerializeField] private SkillUnlocks _unlocks;
 
         [Header("Khung nhân vật")]
         [SerializeField] private Image _hpFill;
@@ -96,6 +96,13 @@ namespace MaPhap.UI
             _skillInfoText = skillInfo;
         }
 
+        /// <summary>Tool Editor gán ô 2 và trạng thái khóa/mở ô.</summary>
+        public void BindSkills(RangedStrikeSkill skill2, SkillUnlocks unlocks)
+        {
+            _skill2 = skill2;
+            _unlocks = unlocks;
+        }
+
         /// <summary>Tool Editor gán phần Vàng.</summary>
         public void BindWallet(PlayerWallet wallet, Text goldText)
         {
@@ -168,7 +175,8 @@ namespace MaPhap.UI
                 _popup.Close.onClick.AddListener(CloseUpgrade);
             }
 
-            for (int i = 0; i < _slots.Count; i++) _slots[i].SetLocked(i >= _unlockedSlots);
+            if (_unlocks != null) _unlocks.Changed += RefreshLocks;
+            RefreshLocks();
             SetMenuOpen(false);
             ShowTab(0);
             RefreshBars();
@@ -182,11 +190,20 @@ namespace MaPhap.UI
                 else ToggleMenu();
             }
 
-            if (_skill1 != null && _skill1.Definition != null && _slots.Count > 0)
-            {
-                float cd = _skill1.CurrentCooldown;
-                _slots[0].SetCooldown(cd > 0f ? _skill1.CooldownRemaining / cd : 0f);
-            }
+            ShowCooldown(_skill1);
+            ShowCooldown(_skill2);
+        }
+
+        private void ShowCooldown(ActiveSkill skill)
+        {
+            if (skill == null || skill.Definition == null || skill.Definition.Slot > _slots.Count) return;
+            float cd = skill.CurrentCooldown;
+            _slots[skill.Definition.Slot - 1].SetCooldown(cd > 0f ? skill.CooldownRemaining / cd : 0f);
+        }
+
+        private void RefreshLocks()
+        {
+            for (int i = 0; i < _slots.Count; i++) _slots[i].SetLocked(_unlocks != null ? !_unlocks.IsUnlocked(i + 1) : i > 0);
         }
 
         public void ToggleMenu() => SetMenuOpen(!MenuOpen);
@@ -245,7 +262,8 @@ namespace MaPhap.UI
                 _elementText.text = el != null ? "Hệ " + el.DisplayName : "";
                 if (el != null) _elementText.color = el.EnergyColor;
             }
-            if (_skillInfoText != null) _skillInfoText.text = SkillInfo(_skill1, _element);
+            if (_slots.Count > 1) _slots[1].SetIcon(el != null ? el.Skill2Sprite : null);
+            if (_skillInfoText != null) _skillInfoText.text = SkillInfo(_skill1, _element, _skill2);
             RefreshMenu();
         }
 
@@ -274,7 +292,7 @@ namespace MaPhap.UI
         }
 
         /// <summary>Nội dung tab Kỹ năng: Chiêu 1 theo hệ đang dùng và bảng so sánh 5 hệ.</summary>
-        public static string SkillInfo(MeleeStrikeSkill skill1, PlayerElement element)
+        public static string SkillInfo(MeleeStrikeSkill skill1, PlayerElement element, RangedStrikeSkill skill2 = null)
         {
             var sb = new System.Text.StringBuilder();
             SkillDefinition def = skill1 != null ? skill1.Definition : null;
@@ -286,7 +304,12 @@ namespace MaPhap.UI
                 for (int i = 0; i < def.ComboLength; i++) parts.Add(Mathf.RoundToInt(basePct * def.ComboPercent(i) / 100f).ToString());
                 sb.Append($"1. Đấm, đá, đòn kết tay không bọc nguyên tố (cấp {skill1.Level}/7): {string.Join("/", parts)}% Công Lực, mỗi đòn tốn {skill1.CurrentKiCost} KI, hồi {skill1.CurrentCooldown:0.0#} giây\n");
             }
-            sb.Append("2 – 5. Học qua nhiệm vụ và NPC Đạo Sư   6 – 7. Đột phá lần 1   8. Lĩnh Vực (Đột phá lần 2)\n\n");
+            if (skill2 != null && cur != null)
+            {
+                sb.Append($"2. {cur.Skill2.Name} (cấp {skill2.Level}/7): {cur.Skill2.Describe()}, tốn {skill2.CurrentKiCost} KI, hồi {skill2.CurrentCooldown:0.0#} giây\n");
+                sb.Append("3 – 5. Học qua NPC Đạo Sư   6 – 7. Đột phá lần 1   8. Lĩnh Vực (Đột phá lần 2)\n\n");
+            }
+            else sb.Append("2 – 5. Học qua nhiệm vụ và NPC Đạo Sư   6 – 7. Đột phá lần 1   8. Lĩnh Vực (Đột phá lần 2)\n\n");
             if (element != null)
             {
                 sb.Append("Các hệ (bản thử: Q đổi hệ)\n");

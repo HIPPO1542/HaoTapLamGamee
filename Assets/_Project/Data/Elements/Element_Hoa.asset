@@ -40,4 +40,20 @@ MonoBehaviour:
     SplashPixels: 24
     SplashPercent: 50
     FinisherKnockbackMultiplier: 1
-  _dataVersion: 4
+  _skill2:
+    Name: "H\u1ECFa C\u1EA7u N\xE9n"
+    DamagePercent: 340
+    GiapMultiplier: 0
+    Count: 1
+    SpreadDegrees: 0
+    RangePixels: 256
+    SpeedPixels: 600
+    Arc: 0
+    ExplodePixels: 32
+    KiCostPercent: 100
+    CritBonus: 0
+    CritMultiplier: 0
+    BonusVsPoisoned: 0
+    BonusVsSlowed: 0
+  _skill2Sprite: {fileID: 21300000, guid: 31bf26c9b449f444f9f7728a3e7c0042, type: 3}
+  _dataVersion: 5

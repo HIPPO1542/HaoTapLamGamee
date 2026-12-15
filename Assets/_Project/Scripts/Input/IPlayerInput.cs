@@ -13,5 +13,8 @@ namespace MaPhap.Input
 
         /// <summary>Trả true một lần cho mỗi lần bấm Chiêu 1 (đấm/đá).</summary>
         bool ConsumeAttack();
+
+        /// <summary>Trả true một lần cho mỗi lần bấm ô kỹ năng 2–8. Nguồn không hỗ trợ thì luôn false.</summary>
+        bool ConsumeSkill(int slot) => false;
     }
 }

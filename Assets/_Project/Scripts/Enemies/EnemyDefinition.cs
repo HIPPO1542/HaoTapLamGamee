@@ -22,7 +22,7 @@ namespace MaPhap.Enemies
         [SerializeField] private float _patrolSpeed = 1.2f;
         [SerializeField] private float _chaseSpeed = 2.8f;
         [Tooltip("Mục tiêu rời chỗ ở của quái quá khoảng này thì quái bỏ đuổi")]
-        [SerializeField] private float _leash = 8f;
+        [SerializeField] private float _leash = 13f;
 
         [Header("Đánh - SỐ TẠM")]
         [SerializeField] private float _attackRange = 1.25f;

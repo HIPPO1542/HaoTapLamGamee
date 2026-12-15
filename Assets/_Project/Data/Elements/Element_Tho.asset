@@ -40,4 +40,20 @@ MonoBehaviour:
     SplashPixels: 0
     SplashPercent: 0
     FinisherKnockbackMultiplier: 2
-  _dataVersion: 4
+  _skill2:
+    Name: "Phi Th\u1EA1ch K\xEDch"
+    DamagePercent: 200
+    GiapMultiplier: 30
+    Count: 1
+    SpreadDegrees: 0
+    RangePixels: 192
+    SpeedPixels: 480
+    Arc: 1
+    ExplodePixels: 0
+    KiCostPercent: 100
+    CritBonus: 0
+    CritMultiplier: 0
+    BonusVsPoisoned: 0
+    BonusVsSlowed: 0
+  _skill2Sprite: {fileID: 21300000, guid: 89c64cce09261534491ab46f7fcb543a, type: 3}
+  _dataVersion: 5

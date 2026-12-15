@@ -12,6 +12,7 @@ namespace MaPhap.Skills
 
         private SpriteRenderer _renderer;
         private Color _baseColor;
+        private float _baseScale = 1f;
         private float _time;
 
         private void Awake()
@@ -22,14 +23,15 @@ namespace MaPhap.Skills
         private void Start()
         {
             _baseColor = _renderer.color;
-            transform.localScale = Vector3.one * _startScale;
+            _baseScale = transform.localScale.x; // giữ cỡ riêng của hiệu ứng (đòn kết, nổ lớn)
+            transform.localScale = Vector3.one * (_baseScale * _startScale);
         }
 
         private void Update()
         {
             _time += Time.deltaTime;
             float t = Mathf.Clamp01(_time / _duration);
-            transform.localScale = Vector3.one * Mathf.Lerp(_startScale, _endScale, t);
+            transform.localScale = Vector3.one * (_baseScale * Mathf.Lerp(_startScale, _endScale, t));
             Color c = _baseColor;
             c.a = _baseColor.a * (1f - t);
             _renderer.color = c;

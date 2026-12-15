@@ -34,6 +34,7 @@ namespace MaPhap.Editor
         private const string StatsConfigPath = DataDir + "/M1_Stats.asset";
         private const string DummyStatsPath = DataDir + "/CocTap_Stats.asset";
         private const string Skill1Path = DataDir + "/Skill1_DamDa.asset";
+        private const string Skill2Path = DataDir + "/Skill2_TamXa.asset";
         private const string PhysicsMaterialPath = DataDir + "/NoFriction.physicsMaterial2D";
         private const string EnemyDataDir = DataDir + "/Enemies";
         private const string EnemyArtDir = "Assets/_Project/Art/Placeholder/Enemies";
@@ -118,6 +119,7 @@ namespace MaPhap.Editor
                 EditorUtility.SetDirty(skill1);
                 AssetDatabase.SaveAssets();
             }
+            SkillDefinition skill2 = EnsureSkill2();
             dummyStats = AssetDatabase.LoadAssetAtPath<CharacterStatsConfig>(DummyStatsPath);
             noFriction = AssetDatabase.LoadAssetAtPath<PhysicsMaterial2D>(PhysicsMaterialPath);
 
@@ -213,6 +215,20 @@ namespace MaPhap.Editor
             strikeSo.FindProperty("_element").objectReferenceValue = playerElement;
             strikeSo.ApplyModifiedPropertiesWithoutUndo();
 
+            // Ô 2 tầm xa. TẠM cho bản thử: mở sẵn ô 1–2, game thật chỉ có ô 1, ô 2 do NPC Đạo Sư mở.
+            var unlocks = player.AddComponent<SkillUnlocks>();
+            unlocks.Setup(2);
+            var ranged = player.AddComponent<RangedStrikeSkill>();
+            var rangedSo = new SerializedObject(ranged);
+            rangedSo.FindProperty("_skill").objectReferenceValue = skill2;
+            rangedSo.FindProperty("_motor").objectReferenceValue = motor;
+            rangedSo.FindProperty("_stats").objectReferenceValue = statsComp;
+            rangedSo.FindProperty("_element").objectReferenceValue = playerElement;
+            rangedSo.FindProperty("_unlocks").objectReferenceValue = unlocks;
+            rangedSo.FindProperty("_body").objectReferenceValue = visual;
+            rangedSo.FindProperty("_castSprite").objectReferenceValue = m1Punch;
+            rangedSo.ApplyModifiedPropertiesWithoutUndo();
+
             // Cọc tập (vật thử tạm thời để đánh thử Chiêu 1)
             var dummy = new GameObject("CocTap");
             dummy.transform.position = new Vector3(4f, 0.75f, 0f);
@@ -261,6 +277,19 @@ namespace MaPhap.Editor
             AddToBuildSettings(ScenePath);
             AssetDatabase.SaveAssets();
             Debug.Log($"[MaPhap] Đã dựng scene {ScenePath}");
+        }
+
+        /// <summary>Ô 2: KI cố định theo cấp và hồi 3,5s (bảng Hào duyệt 15/12). Sát thương, tầm bay theo hệ nằm ở asset Element_*.</summary>
+        private static SkillDefinition EnsureSkill2()
+        {
+            var def = AssetDatabase.LoadAssetAtPath<SkillDefinition>(Skill2Path);
+            if (def != null) return def;
+            def = ScriptableObject.CreateInstance<SkillDefinition>();
+            def.SetupIdentity("Tầm xa một mục tiêu", 2);
+            def.SetupLevels(KiCostMode.Fixed, new long[] { 5, 50, 440, 2_300, 6_100, 10_000, 28_000 }, 0f, 3.5f, 100f);
+            def.SetupCombo(new float[0], new float[0], 0f, 0f);
+            AssetDatabase.CreateAsset(def, Skill2Path);
+            return def;
         }
 
         /// <summary>Số liệu quái theo tài liệu thế giới (15/12). Asset đã có thì giữ nguyên chỉnh sửa của Hào.</summary>
@@ -426,6 +455,7 @@ namespace MaPhap.Editor
                     // Asset cũ theo bảng số trước: cập nhật theo bảng Hào chốt mới nhất.
                     def.SetupCombat(ElementPresets.Combat(t), ElementPresets.Bonus(t), ElementPresets.DataVersion);
                     def.SetupSkill1(ElementPresets.Skill1(t));
+                    def.SetupSkill2(ElementPresets.Skill2(t), EnsurePlaceholder($"FX_Skill2_{t}", PlaceholderSkillArt.Projectile(t), false, ElementArtDir));
                     EditorUtility.SetDirty(def);
                 }
                 list.Add(def);
@@ -494,6 +524,25 @@ namespace MaPhap.Editor
                 if (parallax != null) parallax.transform.position -= shift;
             }
 
+            // Ảnh đạn ô 2 của 5 hệ (không lưu scene)
+            var shotElement = UnityEngine.Object.FindAnyObjectByType<PlayerElement>();
+            if (shotElement != null)
+            {
+                var shots = new List<GameObject>();
+                for (int i = 0; i < shotElement.Elements.Count; i++)
+                {
+                    var go = new GameObject("Skill2_Preview");
+                    go.transform.position = shotElement.transform.position + new Vector3(-4f + i * 2.2f, 2.6f, 0f);
+                    go.transform.localScale = Vector3.one * 1.5f;
+                    var sr = go.AddComponent<SpriteRenderer>();
+                    sr.sprite = shotElement.Elements[i].Skill2Sprite;
+                    sr.sortingOrder = 30;
+                    shots.Add(go);
+                }
+                RenderShot(cam, Path.ChangeExtension(outPath, null) + "_o2.png");
+                foreach (GameObject go in shots) UnityEngine.Object.DestroyImmediate(go);
+            }
+
             // Ảnh so sánh hiệu ứng 5 hệ (đặt tạm cạnh nhân vật, không lưu scene)
             var playerElement = UnityEngine.Object.FindAnyObjectByType<PlayerElement>();
             if (playerElement != null)
@@ -522,6 +571,12 @@ namespace MaPhap.Editor
                 {
                     menu.gameObject.SetActive(true);
                     RenderShot(cam, Path.ChangeExtension(outPath, null) + "_menu.png");
+                    Transform charPage = menu.Find("Page_NhanVat"), skillPage = menu.Find("Page_KyNang");
+                    charPage.gameObject.SetActive(false);
+                    skillPage.gameObject.SetActive(true);
+                    RenderShot(cam, Path.ChangeExtension(outPath, null) + "_kynang.png");
+                    skillPage.gameObject.SetActive(false);
+                    charPage.gameObject.SetActive(true);
                 }
                 Transform death = hudCanvas.transform.Find("DeathPanel");
                 GameObject m1 = GameObject.Find("M1");

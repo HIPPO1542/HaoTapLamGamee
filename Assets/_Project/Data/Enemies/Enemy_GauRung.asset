@@ -22,7 +22,7 @@ MonoBehaviour:
   _patrolRadius: 2.5
   _patrolSpeed: 1.2
   _chaseSpeed: 2.2
-  _leash: 8
+  _leash: 13
   _attackRange: 1.5
   _attackHeight: 1.2
   _attackInterval: 2

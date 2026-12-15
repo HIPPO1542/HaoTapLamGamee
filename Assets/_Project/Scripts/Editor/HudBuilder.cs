@@ -110,6 +110,9 @@ namespace MaPhap.Editor
             hud.BindWallet(player.GetComponent<PlayerWallet>(), goldText);
 
             // ---------- Thanh kỹ năng (dưới giữa) ----------
+            var skill2 = player.GetComponent<RangedStrikeSkill>();
+            var unlocks = player.GetComponent<SkillUnlocks>();
+            hud.BindSkills(skill2, unlocks);
             const int slotCount = 8, slotSize = 60, gap = 6, pad = 8;
             float barW = slotCount * slotSize + (slotCount - 1) * gap + pad * 2;
             RectTransform skillBar = Img("SkillBar", r, sp.Panel, Color.white, true).rectTransform;
@@ -120,9 +123,11 @@ namespace MaPhap.Editor
                 RectTransform slot = Img($"Slot_{i + 1}", skillBar, sp.Slot, Color.white, true).rectTransform;
                 Place(slot, new Vector2(0, 0), new Vector2(pad + i * (slotSize + gap), pad), new Vector2(slotSize, slotSize), Vector2.zero);
 
-                Image icon = Img("Icon", slot, i == 0 ? sp.Skill1Icon : null, Color.white, false);
+                bool open = unlocks != null ? unlocks.IsUnlocked(i + 1) : i == 0;
+                Image icon = Img("Icon", slot, i == 0 ? sp.Skill1Icon : i == 1 && el != null ? el.Skill2Sprite : null, Color.white, false);
                 Stretch(icon.rectTransform, 7);
-                icon.enabled = i == 0;
+                icon.preserveAspect = true;
+                icon.enabled = open && icon.sprite != null;
 
                 Image cd = Img("Cooldown", slot, sp.White, new Color(0f, 0f, 0f, 0.6f), false);
                 Stretch(cd.rectTransform, 4);
@@ -137,7 +142,7 @@ namespace MaPhap.Editor
                 Stretch(lockBg.rectTransform, 4);
                 Image lockIcon = Img("Icon", lockBg.transform, sp.Lock, Color.white, false);
                 Place(lockIcon.rectTransform, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(24, 24), new Vector2(0.5f, 0.5f));
-                lockBg.gameObject.SetActive(i != 0);
+                lockBg.gameObject.SetActive(!open);
 
                 Text key = Txt("Key", slot, (i + 1).ToString(), 13, Color.white, TextAnchor.UpperLeft, FontStyle.Bold);
                 Place(key.rectTransform, new Vector2(0, 1), new Vector2(5, -2), new Vector2(20, 18));
@@ -290,7 +295,7 @@ namespace MaPhap.Editor
             hud.Bind(player, skill1, hpFill, hpText, kiFill, kiText, tinhLuc, slots, menu.gameObject, menuButton, close,
                 tabButtons, pages, tinhHeader, rows, popup);
             hud.BindElement(element, elementIcon, elementText, skillText);
-            skillText.text = HudController.SkillInfo(skill1, element);
+            skillText.text = HudController.SkillInfo(skill1, element, skill2);
             pageBag.gameObject.SetActive(false);
             pageSkill.gameObject.SetActive(false);
             tabButtons[0].interactable = false;

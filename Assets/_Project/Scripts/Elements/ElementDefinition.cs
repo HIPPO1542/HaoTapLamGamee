@@ -25,6 +25,10 @@ namespace MaPhap.Elements
         [SerializeField] private StatBonus _bonus;
         [Tooltip("Đặc trưng Chiêu 1 của hệ")]
         [SerializeField] private Skill1Trait _skill1 = Skill1Trait.Neutral;
+        [Tooltip("Chiêu ô 2 (tầm xa) của hệ")]
+        [SerializeField] private Skill2Trait _skill2;
+        [Tooltip("Hình đạn ô 2, quay sang phải; cũng là icon ô 2 (hình tạm, thay được)")]
+        [SerializeField] private Sprite _skill2Sprite;
         [SerializeField, HideInInspector] private int _dataVersion;
 
         public ElementType Type => _type;
@@ -35,6 +39,8 @@ namespace MaPhap.Elements
         public ElementCombat Combat => _combat;
         public StatBonus Bonus => _bonus;
         public Skill1Trait Skill1 => _skill1;
+        public Skill2Trait Skill2 => _skill2;
+        public Sprite Skill2Sprite => _skill2Sprite;
         public int DataVersion => _dataVersion;
 
         /// <summary>Tool Editor gán dữ liệu khi tạo asset.</summary>
@@ -57,5 +63,12 @@ namespace MaPhap.Elements
 
         /// <summary>Tool Editor gán đặc trưng Chiêu 1.</summary>
         public void SetupSkill1(in Skill1Trait trait) => _skill1 = trait;
+
+        /// <summary>Tool Editor gán chiêu ô 2. Hình đã gán sẵn thì giữ nguyên.</summary>
+        public void SetupSkill2(in Skill2Trait trait, Sprite sprite)
+        {
+            _skill2 = trait;
+            if (_skill2Sprite == null) _skill2Sprite = sprite;
+        }
     }
 }

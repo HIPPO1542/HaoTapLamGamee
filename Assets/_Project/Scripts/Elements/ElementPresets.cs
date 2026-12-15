@@ -9,7 +9,7 @@ namespace MaPhap.Elements
     public static class ElementPresets
     {
         /// <summary>Tăng khi bảng số đổi, để tool cập nhật lại asset cũ.</summary>
-        public const int DataVersion = 4;
+        public const int DataVersion = 5;
 
         public static ElementCombat Combat(ElementType t) => t switch
         {
@@ -47,5 +47,36 @@ namespace MaPhap.Elements
                 default: s.FinisherKnockbackMultiplier = 2f; break;
             }
             return s;
-        }    }
+        }
+
+        /// <summary>Chiêu ô 2 theo bảng số liệu kỹ năng Hào duyệt 15/12. Tốc độ bay của Mộc, Hỏa, Thổ là số tạm (bảng chưa ghi).</summary>
+        public static Skill2Trait Skill2(ElementType t) => t switch
+        {
+            ElementType.Kim => new Skill2Trait
+            {
+                Name = "Xuyên Tâm Chỉ", DamagePercent = 300f, Count = 1, RangePixels = 320f, SpeedPixels = 800f,
+                KiCostPercent = 85, CritBonus = 10, CritMultiplier = 2.5f,
+            },
+            ElementType.Moc => new Skill2Trait
+            {
+                Name = "Độc Châm Liên Xạ", DamagePercent = 90f, Count = 3, SpreadDegrees = 15f, RangePixels = 224f, SpeedPixels = 700f,
+                KiCostPercent = 100, BonusVsPoisoned = 30,
+            },
+            ElementType.Thuy => new Skill2Trait
+            {
+                Name = "Thủy Tiễn Xoáy", DamagePercent = 280f, Count = 1, RangePixels = 288f, SpeedPixels = 700f,
+                KiCostPercent = 100, BonusVsSlowed = 40,
+            },
+            ElementType.Hoa => new Skill2Trait
+            {
+                Name = "Hỏa Cầu Nén", DamagePercent = 340f, Count = 1, RangePixels = 256f, SpeedPixels = 600f,
+                KiCostPercent = 100, ExplodePixels = 32f,
+            },
+            _ => new Skill2Trait
+            {
+                Name = "Phi Thạch Kích", DamagePercent = 200f, GiapMultiplier = 30, Count = 1, RangePixels = 192f, SpeedPixels = 480f,
+                Arc = true, KiCostPercent = 100,
+            },
+        };
+    }
 }

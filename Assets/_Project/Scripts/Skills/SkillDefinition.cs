@@ -94,6 +94,13 @@ namespace MaPhap.Skills
         public float GetCooldown(int level) => _cooldown * SkillLevelRules.CooldownMultiplier(level);
         public float GetDamagePercent(int level) => _damagePercent * SkillLevelRules.DamageMultiplier(level);
 
+        /// <summary>Tool Editor đặt tên và ô khi tạo asset.</summary>
+        public void SetupIdentity(string displayName, int slot)
+        {
+            _displayName = displayName;
+            _slot = slot;
+        }
+
         /// <summary>Tool Editor cập nhật asset cũ theo bảng số mới.</summary>
         public void SetupLevels(KiCostMode mode, long[] kiCostByLevel, float kiPercentOfMax, float cooldown, float damagePercent)
         {
