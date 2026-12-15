@@ -16,6 +16,7 @@ namespace MaPhap.Player
         [Tooltip("Tốc độ bay tối đa")] public float FlySpeed;
         [Tooltip("Gia tốc khi bay")] public float FlyAcceleration;
         [Tooltip("Đang bay mà không bấm gì và không ra chiêu quá chừng này giây thì rơi xuống")] public float HoverTime;
+        [Tooltip("Bay tốn bao nhiêu % KI tối đa mỗi giây (ít nhất 1 KI), trả trước từng giây")] public float FlyKiPercentPerSecond;
 
         public static MovementSettings Default => new MovementSettings
         {
@@ -28,6 +29,7 @@ namespace MaPhap.Player
             FlySpeed = 6f,
             FlyAcceleration = 30f,
             HoverTime = 1f,
+            FlyKiPercentPerSecond = 1f,
         };
     }
 }

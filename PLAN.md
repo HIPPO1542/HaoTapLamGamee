@@ -15,7 +15,7 @@ Ký hiệu: `[ ]` chưa làm · `[~]` đang làm · `[x]` xong (đã kiểm th�
 ## Giai đoạn 1 — Bản chơi thử một người (prototype)
 Hình tạm vẽ bằng code, dễ thay bằng sprite thật.
 - [x] 1.1 Scene Bìa rừng: mặt đất + parallax đơn giản (L1, L2, L3, L6), camera bám theo
-- [x] 1.2 M1: đi, nhảy, bay (A/D đi; W hoặc Space nhảy, bấm lần nữa khi đang trên không thì bay (Hào đổi 15/12, thay cách W bật bay); khi bay WASD đi 4 hướng, chạm đất thì đáp; không bấm gì và không ra chiêu 1 giây thì rơi; bay chưa tốn KI, chờ Hào)
+- [x] 1.2 M1: đi, nhảy, bay (A/D đi; W hoặc Space nhảy, bấm lần nữa khi đang trên không thì bay (Hào đổi 15/12, thay cách W bật bay); khi bay WASD đi 4 hướng, chạm đất thì đáp; không bấm gì và không ra chiêu 1 giây thì rơi; bay tốn 1% KI tối đa mỗi giây, ít nhất 1 (Hào chốt bay tốn KI 15/12, mức do Claude chọn); hết KI thì rơi)
 - [x] 1.3 Chỉ số kiểu NRO (Hào duyệt 2026-12-11): HP, KI, Công Lực, Giáp, Chí Mạng; Tinh Lực + Tinh Năng nhận theo sát thương; cộng chỉ số bằng Tinh Năng (HP/KI +20, Công Lực/Giáp/Chí Mạng +1, giá tăng dần, x1/x10/x100); giới hạn chỉ số theo mốc đột phá; sát thương = Công Lực × % chiêu ±10%, chí mạng ×2, trừ thẳng Giáp, tối thiểu 1; HP/KI chỉ hồi bằng vật phẩm (Hào chốt), không tự hồi. Chỉ số ban đầu HP 200, KI 100, Công Lực 10 (Hào duyệt). Số liệu tạm trong Data/M1_Stats.asset
 - [x] 1.4 Chiêu 1 đấm/đá bọc nguyên tố: chuỗi 3 đòn đấm, đá, đòn kết (100/100/150%, tầm 48/48/56px), nối trong 1s sau hồi chiêu; hồi 0,6s; KI cấp 1 = 2 (bảng 7 cấp trong docs/KY_NANG.md); đặc trưng 5 hệ; không vũ khí, không vệt chém (phím J hoặc 1; có cọc tập tạm để thử)
 - [x] 1.5 Đổi 5 nguyên tố Kim/Mộc/Thủy/Hỏa/Thổ bằng phím (chỉ bản thử để test; game thật chọn 1 hệ khi tạo nhân vật, Hào chốt 2026-12-11), mỗi nguyên tố hiệu ứng riêng

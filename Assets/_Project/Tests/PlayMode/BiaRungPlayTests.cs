@@ -180,6 +180,25 @@ namespace MaPhap.Tests
         }
 
         [UnityTest]
+        public IEnumerator M1_FlyingCostsKi_FallsWhenOut()
+        {
+            CharacterStats s = _motor.GetComponent<CharacterStatsComponent>().Stats;
+            s.TrySpendKi(s.Ki - 3); // còn đủ 3 giây bay (1 KI mỗi giây)
+            yield return DoubleJump();
+            Assert.AreEqual(2, s.Ki, "Cất cánh trả trước 1 giây");
+            _input.MoveValue = Vector2.up;
+            yield return new WaitForSeconds(2.5f);
+            Assert.AreEqual(0, s.Ki);
+            Assert.IsTrue(_motor.IsFlying);
+            yield return new WaitForSeconds(0.6f);
+            Assert.IsFalse(_motor.IsFlying, "Hết KI thì rơi");
+            _input.MoveValue = Vector2.zero;
+            _input.Jump = true;
+            yield return new WaitForSeconds(0.1f);
+            Assert.IsFalse(_motor.IsFlying, "Hết KI thì không cất cánh được");
+        }
+
+        [UnityTest]
         public IEnumerator M1_AttackingInAir_KeepsHovering()
         {
             yield return DoubleJump();

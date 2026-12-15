@@ -23,6 +23,7 @@ namespace MaPhap.Player
         private bool _jumpQueued;
         private Collider2D _collider;
         private float _hoverIdle;
+        private float _flyPaidFor;
 
         public bool IsGrounded { get; private set; }
         public bool IsFlying { get; private set; }
@@ -94,10 +95,24 @@ namespace MaPhap.Player
             }
             _hoverIdle = move.sqrMagnitude > 0.01f ? 0f : _hoverIdle + Time.fixedDeltaTime;
             bool nextFlying = canFly && PlayerMovementLogic.NextFlying(IsFlying, IsGrounded, move, _jumpQueued, _hoverIdle, Settings);
+            if (nextFlying) nextFlying = PayFlight(); // hết KI thì rơi, không cất cánh được
             if (nextFlying != IsFlying) SetFlying(nextFlying);
             _body.linearVelocity = PlayerMovementLogic.Step(_body.linearVelocity, move, IsGrounded, IsFlying,
                 _jumpQueued, Settings, Time.fixedDeltaTime);
             _jumpQueued = false;
+        }
+
+        /// <summary>Trả trước KI cho từng giây bay. False nếu không đủ KI.</summary>
+        private bool PayFlight()
+        {
+            if (IsFlying)
+            {
+                _flyPaidFor -= Time.fixedDeltaTime;
+                if (_flyPaidFor > 0f) return true;
+            }
+            if (_stats != null && !_stats.Stats.TrySpendKi(PlayerMovementLogic.FlyKiPerSecond(_stats.Stats.MaxKi, Settings))) return false;
+            _flyPaidFor = 1f;
+            return true;
         }
 
         private bool CheckGrounded()

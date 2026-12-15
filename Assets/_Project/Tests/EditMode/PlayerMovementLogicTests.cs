@@ -84,6 +84,14 @@ namespace MaPhap.Tests
         }
 
         [Test]
+        public void FlyKi_IsOnePercentOfMaxKi_AtLeastOne()
+        {
+            Assert.AreEqual(1, PlayerMovementLogic.FlyKiPerSecond(100, S));
+            Assert.AreEqual(1, PlayerMovementLogic.FlyKiPerSecond(20, S));
+            Assert.AreEqual(5_000, PlayerMovementLogic.FlyKiPerSecond(500_000, S));
+        }
+
+        [Test]
         public void Fly_JumpDoesNothing()
         {
             Vector2 v = PlayerMovementLogic.Step(Vector2.zero, Vector2.zero, true, true, true, S, Dt);

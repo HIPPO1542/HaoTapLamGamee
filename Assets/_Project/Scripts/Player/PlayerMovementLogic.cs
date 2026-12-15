@@ -19,6 +19,10 @@ namespace MaPhap.Player
             return idleTime < s.HoverTime;
         }
 
+        /// <summary>KI tốn cho một giây bay: theo % KI tối đa để mốc sức mạnh nào cũng bay được lâu như nhau.</summary>
+        public static long FlyKiPerSecond(long maxKi, in MovementSettings s) =>
+            s.FlyKiPercentPerSecond <= 0f ? 0 : System.Math.Max(1, (long)System.Math.Round(maxKi * (double)s.FlyKiPercentPerSecond / 100.0));
+
         /// <param name="velocity">Vận tốc hiện tại (trọng lực đã do Rigidbody2D cộng vào).</param>
         /// <param name="move">Input -1..1 mỗi trục.</param>
         public static Vector2 Step(Vector2 velocity, Vector2 move, bool grounded, bool flying, bool jumpPressed,
