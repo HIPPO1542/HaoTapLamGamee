@@ -35,8 +35,23 @@ namespace MaPhap.Player
             ShowTombstone(false);
         }
 
-        private void OnEnable() => _stats.Died += OnDied;
-        private void OnDisable() => _stats.Died -= OnDied;
+        private void OnEnable()
+        {
+            _stats.Died += OnDied;
+            _stats.HpChanged += OnHpChanged;
+        }
+
+        private void OnDisable()
+        {
+            _stats.Died -= OnDied;
+            _stats.HpChanged -= OnHpChanged;
+        }
+
+        /// <summary>Sống lại bằng cách nào thì bia mộ cũng phải mất.</summary>
+        private void OnHpChanged(long hp, long max)
+        {
+            if (hp > 0 && TombstoneVisible) ShowTombstone(false);
+        }
 
         private void OnDied() => ShowTombstone(true);
 

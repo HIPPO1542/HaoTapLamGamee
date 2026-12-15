@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using MaPhap.Stats;
 using UnityEngine;
+using Unity.Scripting.LifecycleManagement;
 
 namespace MaPhap.Combat
 {
@@ -35,6 +36,7 @@ namespace MaPhap.Combat
 
     /// <summary>Các buff đang có trên nhân vật. Cùng tên thì làm mới, không cộng dồn; khiên mới thay khiên cũ.</summary>
     [RequireComponent(typeof(Damageable))]
+    [NoAutoStaticsCleanup]
     public class CombatBuffs : MonoBehaviour
     {
         private static bool _reflecting; // đòn dội lại không dội tiếp

@@ -2,11 +2,13 @@ using System.Collections.Generic;
 using MaPhap.Combat;
 using MaPhap.Elements;
 using UnityEngine;
+using Unity.Scripting.LifecycleManagement;
 
 namespace MaPhap.Skills
 {
     /// <summary>Lĩnh Vực đang mở trên sân. Một khu vực chỉ có một: cái mở sau xóa cái cũ nếu hai vùng chạm nhau.</summary>
     [RequireComponent(typeof(SkillZone))]
+    [NoAutoStaticsCleanup]
     public class DomainField : MonoBehaviour
     {
         private static readonly List<DomainField> Active = new List<DomainField>();

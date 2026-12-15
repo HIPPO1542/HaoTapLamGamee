@@ -129,7 +129,11 @@ namespace MaPhap.Player
             }
             _hoverIdle = move.sqrMagnitude > 0.01f ? 0f : _hoverIdle + Time.fixedDeltaTime;
             bool nextFlying = canFly && PlayerMovementLogic.NextFlying(IsFlying, IsGrounded, move, _jumpQueued, _hoverIdle, Settings);
-            if (nextFlying) nextFlying = PayFlight(); // hết KI thì rơi, không cất cánh được
+            if (nextFlying && !PayFlight()) // hết KI thì rơi, không cất cánh được
+            {
+                nextFlying = false;
+                CombatText.Show(transform.position + new Vector3(0f, 0.9f, 0f), "Hết KI, không bay được", CombatText.Notice);
+            }
             if (nextFlying != IsFlying) SetFlying(nextFlying);
             MovementSettings settings = Settings;
             if (_buffs != null)

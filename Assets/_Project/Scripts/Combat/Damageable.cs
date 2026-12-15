@@ -3,10 +3,12 @@ using System.Collections;
 using System.Collections.Generic;
 using MaPhap.Stats;
 using UnityEngine;
+using Unity.Scripting.LifecycleManagement;
 
 namespace MaPhap.Combat
 {
     /// <summary>Vật có thể nhận đòn (M1, quái, cọc tập). Giáp được trừ trong CharacterStats.</summary>
+    [NoAutoStaticsCleanup]
     public class Damageable : MonoBehaviour
     {
         [SerializeField] private CharacterStatsComponent _stats;

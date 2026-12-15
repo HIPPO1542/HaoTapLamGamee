@@ -9,6 +9,7 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem.UI;
 using UnityEngine.UI;
+using Unity.Scripting.LifecycleManagement;
 
 namespace MaPhap.Editor
 {
@@ -27,6 +28,7 @@ namespace MaPhap.Editor
     }
 
     /// <summary>Dựng HUD + Menu bằng uGUI, bố cục kiểu MMORPG chibi cổ điển. Gọi từ BiaRungSceneBuilder.</summary>
+    [NoAutoStaticsCleanup]
     public static class HudBuilder
     {
         private static Font _font;
@@ -433,6 +435,7 @@ namespace MaPhap.Editor
             colors.disabledColor = new Color(0.55f, 0.55f, 0.55f, 0.8f);
             colors.highlightedColor = new Color(1f, 0.95f, 0.8f);
             b.colors = colors;
+            b.navigation = new Navigation { mode = Navigation.Mode.None }; // bấm chuột xong, phím Enter/WASD không điều khiển nút nữa
             Text t = Txt("Text", img.transform, label, fontSize, Color.white, TextAnchor.MiddleCenter, FontStyle.Bold);
             Stretch(t.rectTransform, 0);
             return b;

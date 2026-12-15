@@ -6,6 +6,7 @@ using MaPhap.Elements;
 using MaPhap.Player;
 using MaPhap.Stats;
 using UnityEngine;
+using Unity.Scripting.LifecycleManagement;
 
 namespace MaPhap.Skills
 {
@@ -13,6 +14,7 @@ namespace MaPhap.Skills
     /// Khung chung cho mọi ô kỹ năng: cấp, khóa/mở ô, tốn KI, hồi chiêu, bị choáng/đóng băng thì không dùng được.
     /// Mỗi ô kế thừa và chỉ viết phần riêng của chiêu.
     /// </summary>
+    [NoAutoStaticsCleanup]
     public abstract class ActiveSkill : MonoBehaviour
     {
         [SerializeField] protected SkillDefinition _skill;

@@ -30,9 +30,9 @@ namespace MaPhap.UI
 
         private void Show(Damageable target, long dealt, bool critical)
         {
-            // Lệch ngang xen kẽ để nhiều số cùng lúc không đè lên nhau.
-            float x = (_count++ % 3 - 1) * 0.35f;
-            Spawn(target.transform.position + new Vector3(x, 0.35f, 0f), dealt, critical, target.GetComponent<PlayerMotor2D>() != null);
+            // Lệch xen kẽ cả ngang lẫn dọc để nhiều số cùng lúc không dính vào nhau.
+            int lane = _count++ % 3;
+            Spawn(target.transform.position + new Vector3((lane - 1) * 0.5f, 0.2f + lane * 0.3f, 0f), dealt, critical, target.GetComponent<PlayerMotor2D>() != null);
         }
 
         public static FloatingNumber Spawn(Vector3 position, long dealt, bool critical, bool onPlayer)

@@ -311,7 +311,7 @@ namespace MaPhap.UI
             if (_kiFill != null) _kiFill.fillAmount = _stats.MaxKi > 0 ? (float)_stats.Ki / _stats.MaxKi : 0f;
             if (_hpText != null) _hpText.text = $"{NumberFormat.Full(_stats.Hp)}/{NumberFormat.Full(_stats.MaxHp)}";
             if (_kiText != null) _kiText.text = $"{NumberFormat.Full(_stats.Ki)}/{NumberFormat.Full(_stats.MaxKi)}";
-            if (_tinhLucText != null) _tinhLucText.text = $"Tinh Lực: {NumberFormat.Full(_stats.TinhLuc)}";
+            if (_tinhLucText != null) _tinhLucText.text = $"Tinh Lực: {NumberFormat.Short(_stats.TinhLuc)}"; // số đầy đủ ở menu K
         }
 
         private void RefreshMenu()

@@ -1,10 +1,12 @@
 using System.Collections.Generic;
 using MaPhap.Combat;
 using UnityEngine;
+using Unity.Scripting.LifecycleManagement;
 
 namespace MaPhap.Skills
 {
     /// <summary>Tìm mục tiêu cho kỹ năng: địch (quái, cọc tập) hoặc phe người chơi (mình, đồng đội, linh thú).</summary>
+    [NoAutoStaticsCleanup]
     public static class SkillTargets
     {
         private static readonly List<Collider2D> Overlaps = new List<Collider2D>();

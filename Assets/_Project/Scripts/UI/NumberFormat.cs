@@ -1,8 +1,10 @@
 using System.Globalization;
+using Unity.Scripting.LifecycleManagement;
 
 namespace MaPhap.UI
 {
     /// <summary>Định dạng số kiểu Việt Nam: 1234567 -> "1.234.567"; số lớn rút gọn "1,2 Tr", "3,5 Tỷ".</summary>
+    [NoAutoStaticsCleanup]
     public static class NumberFormat
     {
         private static readonly NumberFormatInfo Vi = new NumberFormatInfo

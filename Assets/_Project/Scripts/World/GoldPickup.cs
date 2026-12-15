@@ -1,9 +1,11 @@
 using System.Collections.Generic;
 using UnityEngine;
+using Unity.Scripting.LifecycleManagement;
 
 namespace MaPhap.World
 {
     /// <summary>Một đống Vàng trên đất. Tự biến mất khi hết hạn.</summary>
+    [NoAutoStaticsCleanup]
     public class GoldPickup : MonoBehaviour
     {
         private static readonly List<GoldPickup> ActiveList = new List<GoldPickup>();

@@ -86,3 +86,8 @@ Bản thử mở sẵn, phím T đổi Không Gian → Tâm Linh → Quang. Số
 
 ## Chưa làm
 Đột biến cấp 4 và cấp 7 của từng ô (chờ có hệ thống nâng cấp kỹ năng) và các phần ghi "Chờ PvP" ở trên.
+
+## Chơi thử 15/12: lỗi đã sửa
+- Bay lên quá mép trên màn hình: thêm trần map. Bục thấp cấn đầu người đứng dưới: chỉ lớp mặt bục là đứng được.
+- Tự chọn mục tiêu đổi theo con gần nhất; Tab, bấm chọn hoặc đánh trúng thì giữ con đó.
+- `PlayGuard` (Editor): đang Play thì không nạp code mới, scene trên đĩa đổi thì tự mở lại. Phím F8 khi chơi thử trong Editor: hồi đầy HP và KI (không thuộc game).

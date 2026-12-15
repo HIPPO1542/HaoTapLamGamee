@@ -1,10 +1,12 @@
 using System.Collections.Generic;
 using UnityEngine;
+using Unity.Scripting.LifecycleManagement;
 
 namespace MaPhap.Combat
 {
     /// <summary>Gắn lên quái, cọc tập để người chơi chọn làm mục tiêu: tên, chân dung, vị trí dấu tam giác.</summary>
     [RequireComponent(typeof(Damageable))]
+    [NoAutoStaticsCleanup]
     public class FocusTarget : MonoBehaviour
     {
         private static readonly List<FocusTarget> ActiveList = new List<FocusTarget>();

@@ -1,9 +1,11 @@
 using System;
 using UnityEngine;
+using Unity.Scripting.LifecycleManagement;
 
 namespace MaPhap.Combat
 {
     /// <summary>Chữ nổi trong trận (hồi máu, thiếu KI...). Giao diện nghe sự kiện này rồi vẽ.</summary>
+    [NoAutoStaticsCleanup]
     public static class CombatText
     {
         public static readonly Color Heal = new Color(0.45f, 1f, 0.45f);

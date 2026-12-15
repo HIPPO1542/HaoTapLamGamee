@@ -2,10 +2,12 @@ using System.Collections.Generic;
 using MaPhap.Combat;
 using MaPhap.Elements;
 using UnityEngine;
+using Unity.Scripting.LifecycleManagement;
 
 namespace MaPhap.Skills
 {
     /// <summary>Viên đạn của ô 2: bay thẳng hoặc vòng cung, trúng một mục tiêu rồi biến mất, đụng tường/đất thì tan.</summary>
+    [NoAutoStaticsCleanup]
     public class SkillProjectile : MonoBehaviour
     {
         private const float HitRadius = 0.18f;

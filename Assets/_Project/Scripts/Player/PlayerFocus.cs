@@ -19,6 +19,7 @@ namespace MaPhap.Player
         [Tooltip("Xa hơn khoảng này thì bỏ chọn (unit)")]
         [SerializeField] private float _loseRange = 12f;
         [SerializeField] private float _clickPadding = 0.3f;
+        private const float SwitchMargin = 1f;
         [Tooltip("Dấu tam giác nhỏ trên đầu mục tiêu (hình tạm, thay được)")]
         [SerializeField] private SpriteRenderer _marker;
 
@@ -26,6 +27,9 @@ namespace MaPhap.Player
         private readonly List<Damageable> _hitThisFrame = new List<Damageable>();
         private ActiveSkill[] _skills;
         private InputAction _next;
+
+        // Người chơi tự chọn (Tab, bấm, đánh trúng) thì giữ; máy tự chọn thì đổi theo con gần nhất.
+        private bool _manual;
 
         public FocusTarget Current { get; private set; }
         public SpriteRenderer Marker => _marker;
@@ -69,7 +73,13 @@ namespace MaPhap.Player
         {
             SwitchToStruckTarget();
             if (Current != null && (!Current.Alive || DistanceTo(Current) > _loseRange)) Current = null;
-            if (Current == null) Current = Nearest();
+            if (Current == null) _manual = false;
+            if (!_manual)
+            {
+                FocusTarget near = Nearest();
+                // Gần hơn hẳn mới đổi, để dấu chọn không nhảy qua lại giữa hai con.
+                if (Current == null || (near != null && DistanceTo(near) < DistanceTo(Current) - SwitchMargin)) Current = near;
+            }
 
             if (_marker == null) return;
             _marker.enabled = Current != null;
@@ -88,6 +98,7 @@ namespace MaPhap.Player
                     FocusTarget t = d != null ? d.GetComponent<FocusTarget>() : null;
                     if (t == null || !t.Alive) continue;
                     Current = t;
+                    _manual = true;
                     break;
                 }
             }
@@ -98,6 +109,7 @@ namespace MaPhap.Player
         {
             if (target == null || !target.Alive || DistanceTo(target) > _loseRange) return false;
             Current = target;
+            _manual = true;
             return true;
         }
 
@@ -126,6 +138,7 @@ namespace MaPhap.Player
             if (_candidates.Count == 0) return;
             _candidates.Sort((a, b) => a.transform.position.x.CompareTo(b.transform.position.x));
             Current = _candidates[(_candidates.IndexOf(Current) + 1) % _candidates.Count];
+            _manual = true;
         }
 
         private FocusTarget Nearest()

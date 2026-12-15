@@ -186,6 +186,11 @@ namespace MaPhap.Editor
             bounds.SetParent(map);
             CreateWall("Wall_Left", bounds, MapMinX - 0.5f);
             CreateWall("Wall_Right", bounds, MapMaxX + 0.5f);
+            // Trần: bay tới mép trên màn hình là dừng, không mất khỏi khung hình.
+            var ceiling = new GameObject("Ceiling");
+            ceiling.transform.SetParent(bounds);
+            ceiling.transform.position = new Vector3((MapMinX + MapMaxX) * 0.5f, CameraMaxY + CameraSize + 0.5f, 0f);
+            ceiling.AddComponent<BoxCollider2D>().size = new Vector2(mapW + 2f, 1f);
 
             // Nhân vật M1
             var player = new GameObject("M1");
@@ -431,6 +436,10 @@ namespace MaPhap.Editor
             box.size = size;
             if (oneWay)
             {
+                // Chỉ lớp cỏ trên mặt là đứng được; để cả khối thì bục thấp cấn đầu người đứng bên dưới.
+                const float top = 0.3f;
+                box.size = new Vector2(size.x, top);
+                box.offset = new Vector2(0f, (size.y - top) * 0.5f);
                 box.usedByEffector = true;
                 var effector = sr.gameObject.AddComponent<PlatformEffector2D>();
                 effector.useOneWay = true;

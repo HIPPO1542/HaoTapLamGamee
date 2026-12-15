@@ -161,7 +161,11 @@ namespace MaPhap.Skills
             if (ts != null && ts.IsBoss) return;
             Rigidbody2D rb = target.GetComponent<Rigidbody2D>();
             if (rb == null || rb.bodyType == RigidbodyType2D.Static) return;
-            rb.position += new Vector2(dir * pixels / 32f, 0f);
+            float room = pixels / 32f;
+            foreach (RaycastHit2D hit in Physics2D.RaycastAll(rb.position, new Vector2(dir, 0f), room + 0.5f))
+                if (!hit.collider.isTrigger && !hit.collider.usedByEffector && hit.collider.GetComponentInParent<Damageable>() == null)
+                    room = Mathf.Min(room, Mathf.Max(0f, hit.distance - 0.5f)); // dừng trước tường
+            rb.position += new Vector2(dir * room, 0f);
         }
 
         private void SpawnEnergy(bool facingRight, bool kick, bool finisher)
