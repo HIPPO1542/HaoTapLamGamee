@@ -109,6 +109,29 @@ namespace MaPhap.Editor
             Place(goldText.rectTransform, new Vector2(1, 1), new Vector2(-14, -52), new Vector2(300, 24), new Vector2(1, 1));
             hud.BindWallet(player.GetComponent<PlayerWallet>(), goldText);
 
+            // ---------- Khung quái đang chọn (trên phải, dưới tên map và dòng Vàng) ----------
+            RectTransform target = Img("TargetFrame", r, sp.Panel, Color.white, true).rectTransform;
+            Place(target, new Vector2(1, 1), new Vector2(-10, -80), new Vector2(302, 94), new Vector2(1, 1));
+            RectTransform tSlot = Img("PortraitFrame", target, sp.Slot, Color.white, true).rectTransform;
+            Place(tSlot, new Vector2(0, 1), new Vector2(9, -11), new Vector2(72, 72));
+            Image tPortrait = Img("Portrait", tSlot, null, Color.white, false);
+            Stretch(tPortrait.rectTransform, 7);
+            tPortrait.preserveAspect = true;
+            Text tName = Txt("Name", target, "", 15, Gold, TextAnchor.MiddleLeft, FontStyle.Bold);
+            Place(tName.rectTransform, new Vector2(0, 1), new Vector2(88, -8), new Vector2(206, 20));
+            tName.resizeTextForBestFit = true; // tên Siêu Quái dài
+            tName.resizeTextMinSize = 10;
+            tName.resizeTextMaxSize = 15;
+            Bar("HP", target, new Vector2(88, -30), HpRed, sp, out Image tFill, out Text tHp);
+            ((RectTransform)tFill.transform.parent).sizeDelta = new Vector2(204, 20);
+            Text tInfo = Txt("Info", target, "", 13, Color.white, TextAnchor.MiddleLeft, FontStyle.Normal);
+            Place(tInfo.rectTransform, new Vector2(0, 1), new Vector2(88, -52), new Vector2(206, 18));
+            Text tStatus = Txt("Status", target, "", 13, new Color(0.75f, 0.9f, 1f), TextAnchor.MiddleLeft, FontStyle.Normal);
+            Place(tStatus.rectTransform, new Vector2(0, 1), new Vector2(88, -70), new Vector2(206, 18));
+            root.AddComponent<TargetFrameView>().Bind(player.GetComponent<PlayerFocus>(), element, target.gameObject, tPortrait, tName, tFill, tHp, tInfo, tStatus);
+            target.gameObject.SetActive(false);
+            root.AddComponent<DamageNumbers>();
+
             // ---------- Thanh kỹ năng (dưới giữa) ----------
             var skill2 = player.GetComponent<RangedStrikeSkill>();
             var unlocks = player.GetComponent<SkillUnlocks>();

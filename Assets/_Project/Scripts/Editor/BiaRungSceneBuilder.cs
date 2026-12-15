@@ -10,6 +10,7 @@ using MaPhap.Placeholder;
 using MaPhap.Player;
 using MaPhap.Skills;
 using MaPhap.Stats;
+using MaPhap.UI;
 using MaPhap.World;
 using UnityEditor;
 using UnityEditor.SceneManagement;
@@ -229,6 +230,11 @@ namespace MaPhap.Editor
             rangedSo.FindProperty("_castSprite").objectReferenceValue = m1Punch;
             rangedSo.ApplyModifiedPropertiesWithoutUndo();
 
+            // Chọn mục tiêu: tam giác nhỏ trên đầu quái (hình tạm)
+            var marker = CreateSprite("FocusMarker", EnsurePlaceholder("FocusMarker", PlaceholderEnemyArt.FocusMarker(), false, EnemyArtDir), null, 22);
+            marker.enabled = false;
+            player.AddComponent<PlayerFocus>().Setup(marker);
+
             // Cọc tập (vật thử tạm thời để đánh thử Chiêu 1)
             var dummy = new GameObject("CocTap");
             dummy.transform.position = new Vector3(4f, 0.75f, 0f);
@@ -244,6 +250,7 @@ namespace MaPhap.Editor
             dummyDamageable.Setup(dummyStatsComp, dummyVisual);
             dummy.AddComponent<StatusEffects>();
             dummy.AddComponent<TrainingDummy>();
+            dummy.AddComponent<FocusTarget>().Setup("Cọc tập", dummyVisual, dummyCol, 1.05f);
 
             // Quái (đặt xa cọc tập): Sói gần, Gấu ở sâu trong rừng.
             Sprite white = EnsurePlaceholder("UI_White", PlaceholderArt.UiWhite(), false, UiArtDir);
@@ -329,6 +336,8 @@ namespace MaPhap.Editor
             damageable.Setup(stats, visual);
             damageable.GivesTinh = true;
             go.AddComponent<StatusEffects>();
+
+            go.AddComponent<FocusTarget>().Setup(def.DisplayName, visual, col, size.y * 0.5f + 0.95f); // trên bảng tên
 
             const float barWidth = 1.2f;
             var plateGo = new GameObject("Nameplate");
@@ -518,7 +527,25 @@ namespace MaPhap.Editor
                 cam.transform.position += shift;
                 if (parallax != null) parallax.transform.position += shift;
                 GoldPickup pile = GoldPickup.Spawn(new Vector3(36f, 0.2f, 0f), 20, null, enemies[0].Definition.GoldSprite);
+                // Cho con đang chọn có số liệu và mất máu như khi chơi
+                var shown = enemies.OrderBy(e => Mathf.Abs(e.transform.position.x - 33f)).First().GetComponent<FocusTarget>();
+                EnemyController shownEnemy = shown.GetComponent<EnemyController>();
+                CharacterStats shownStats = shown.Damageable.Stats;
+                shownStats.ResetBase(EnemyRules.RollStats(shownEnemy.Definition, false, new System.Random(5)));
+                shownStats.TakeDamage(shownStats.MaxHp * 2 / 5);
+                var view = UnityEngine.Object.FindAnyObjectByType<TargetFrameView>();
+                SpriteRenderer mark = UnityEngine.Object.FindAnyObjectByType<PlayerFocus>().Marker;
+                view.Show(shown);
+                mark.enabled = true;
+                mark.transform.position = shown.MarkerPosition;
+                Vector3 at = shown.transform.position;
+                GameObject n1 = DamageNumbers.Spawn(at + new Vector3(-1.2f, 0.6f, 0f), 34, false, false).gameObject;
+                GameObject n2 = DamageNumbers.Spawn(at + new Vector3(1.5f, 0.6f, 0f), 80, true, false).gameObject;
                 RenderShot(cam, Path.ChangeExtension(outPath, null) + "_quai.png");
+                view.Show(null);
+                mark.enabled = false;
+                UnityEngine.Object.DestroyImmediate(n1);
+                UnityEngine.Object.DestroyImmediate(n2);
                 UnityEngine.Object.DestroyImmediate(pile.gameObject);
                 cam.transform.position = camPos;
                 if (parallax != null) parallax.transform.position -= shift;

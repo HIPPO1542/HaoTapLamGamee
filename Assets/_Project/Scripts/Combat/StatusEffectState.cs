@@ -146,6 +146,20 @@ namespace MaPhap.Combat
             return dmg;
         }
 
+        /// <summary>Tên các hiệu ứng đang dính, cho giao diện. Rỗng nếu không có.</summary>
+        public string Describe(float now)
+        {
+            string s = "";
+            void Add(bool on, string name) { if (on) s += s.Length > 0 ? ", " + name : name; }
+            Add(IsStunned(now), "Choáng");
+            Add(IsFrozen(now), "Đóng băng");
+            Add(IsSlowed(now), "Bị chậm");
+            Add(IsBleeding(now), "Chảy máu");
+            Add(IsPoisoned(now), "Trúng độc");
+            Add(IsBurning(now), "Thiêu đốt");
+            return s;
+        }
+
         public void Clear()
         {
             _bleedUntil = _poisonUntil = _frozenUntil = _slowUntil = _burnUntil = _stunnedUntil = _noFlyUntil = 0f;

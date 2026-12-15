@@ -119,6 +119,26 @@ namespace MaPhap.Tests
             Assert.IsTrue(_skill.TryCast());
         }
 
+        /// <summary>Hào báo chiêu 2 không gây sát thương: trước đây bay cao nửa ô là đạn qua đầu Sói.</summary>
+        [UnityTest]
+        public IEnumerator HitsWolf_WhileFlyingAtAnyHeight([Values] ElementType type, [Values(0.75f, 1.75f, 3f)] float height)
+        {
+            EnemyController wolf = Object.FindObjectsByType<EnemyController>().OrderBy(e => e.Home.x).First();
+            wolf.enabled = false; // đứng yên
+            _element.Set(type);
+            _skill.GetComponent<PlayerMotor2D>().SetFlying(height > 1f);
+            _skill.GetComponent<PlayerMotor2D>().enabled = false;
+            _body.linearVelocity = Vector2.zero;
+            _body.position = new Vector2(wolf.transform.position.x - 3f, height);
+            yield return new WaitForFixedUpdate();
+            yield return new WaitForFixedUpdate();
+            Assert.IsTrue(_skill.TryCast());
+            yield return new WaitForSeconds(0.6f);
+            Assert.GreaterOrEqual(_hits.Count, 1, "Phải trúng Sói");
+            Assert.Less(wolf.Stats.Hp, wolf.Stats.MaxHp);
+            Assert.Greater(Object.FindObjectsByType<FloatingNumber>().Length, 0, "Phải hiện số sát thương");
+        }
+
         [UnityTest]
         public IEnumerator OutOfRange_Misses()
         {

@@ -96,6 +96,8 @@ namespace MaPhap.Enemies
             State = EnemyState.Patrol;
             SetVisible(true);
             if (_visual != null) _visual.transform.localScale = Vector3.one * (isSuper ? 1.25f : 1f);
+            var focus = GetComponent<FocusTarget>();
+            if (focus != null) focus.DisplayName = isSuper ? "Siêu Quái " + _definition.DisplayName : _definition.DisplayName;
             if (_nameplate != null)
             {
                 _nameplate.SetName(_definition.DisplayName, isSuper);

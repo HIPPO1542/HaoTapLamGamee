@@ -1,0 +1,148 @@
+using System.Collections.Generic;
+using MaPhap.Combat;
+using MaPhap.Skills;
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
+
+namespace MaPhap.Player
+{
+    /// <summary>
+    /// Chọn mục tiêu: tự chọn con gần nhất, Tab đổi con kế, bấm chuột (hoặc chạm) vào con nào thì chọn con đó,
+    /// đánh trúng con khác thì chuyển sang con đó. Con đang chọn chết hoặc đi xa thì bỏ chọn.
+    /// Ô 2 bắn về phía con đang chọn khi nó ở phía trước; Chiêu 1 không đổi.
+    /// </summary>
+    public class PlayerFocus : MonoBehaviour
+    {
+        [Tooltip("Tự chọn và Tab trong khoảng này (unit)")]
+        [SerializeField] private float _acquireRange = 9f;
+        [Tooltip("Xa hơn khoảng này thì bỏ chọn (unit)")]
+        [SerializeField] private float _loseRange = 12f;
+        [SerializeField] private float _clickPadding = 0.3f;
+        [Tooltip("Dấu tam giác nhỏ trên đầu mục tiêu (hình tạm, thay được)")]
+        [SerializeField] private SpriteRenderer _marker;
+
+        private readonly List<FocusTarget> _candidates = new List<FocusTarget>();
+        private readonly List<Damageable> _hitThisFrame = new List<Damageable>();
+        private ActiveSkill[] _skills;
+        private InputAction _next;
+
+        public FocusTarget Current { get; private set; }
+        public SpriteRenderer Marker => _marker;
+
+        /// <summary>Tool Editor gán dấu tam giác.</summary>
+        public void Setup(SpriteRenderer marker) => _marker = marker;
+
+        private void Awake()
+        {
+            _skills = GetComponents<ActiveSkill>();
+            _next = new InputAction("NextTarget", InputActionType.Button);
+            _next.AddBinding("<Keyboard>/tab");
+        }
+
+        private void OnEnable()
+        {
+            _next.Enable();
+            foreach (ActiveSkill s in _skills) s.DirectHit += OnDirectHit;
+        }
+
+        private void OnDisable()
+        {
+            _next.Disable();
+            foreach (ActiveSkill s in _skills) s.DirectHit -= OnDirectHit;
+        }
+
+        private void OnDestroy() => _next.Dispose();
+
+        private void OnDirectHit(Damageable target) => _hitThisFrame.Add(target);
+
+        private void Update()
+        {
+            if (_next.WasPressedThisFrame()) FocusNext();
+            Pointer pointer = Pointer.current;
+            if (pointer == null || !pointer.press.wasPressedThisFrame || Camera.main == null) return;
+            if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject()) return; // đang bấm nút giao diện
+            FocusAt(Camera.main.ScreenToWorldPoint(pointer.position.ReadValue()));
+        }
+
+        private void LateUpdate()
+        {
+            SwitchToStruckTarget();
+            if (Current != null && (!Current.Alive || DistanceTo(Current) > _loseRange)) Current = null;
+            if (Current == null) Current = Nearest();
+
+            if (_marker == null) return;
+            _marker.enabled = Current != null;
+            if (Current != null)
+                _marker.transform.position = Current.MarkerPosition + new Vector3(0f, Mathf.Sin(Time.time * 6f) * 0.05f, 0f);
+        }
+
+        /// <summary>Đánh trúng nhiều con mà có con đang chọn thì giữ nguyên.</summary>
+        private void SwitchToStruckTarget()
+        {
+            if (_hitThisFrame.Count == 0) return;
+            if (Current == null || !_hitThisFrame.Contains(Current.Damageable))
+            {
+                foreach (Damageable d in _hitThisFrame)
+                {
+                    FocusTarget t = d != null ? d.GetComponent<FocusTarget>() : null;
+                    if (t == null || !t.Alive) continue;
+                    Current = t;
+                    break;
+                }
+            }
+            _hitThisFrame.Clear();
+        }
+
+        public bool Focus(FocusTarget target)
+        {
+            if (target == null || !target.Alive || DistanceTo(target) > _loseRange) return false;
+            Current = target;
+            return true;
+        }
+
+        /// <summary>Chọn con ở điểm bấm (tọa độ thế giới). Bấm chỗ trống thì giữ mục tiêu cũ.</summary>
+        public bool FocusAt(Vector2 point)
+        {
+            FocusTarget best = null;
+            float bestDistance = float.MaxValue;
+            foreach (FocusTarget t in FocusTarget.Active)
+            {
+                if (!t.Alive || !t.Contains(point, _clickPadding)) continue;
+                float d = Vector2.Distance(point, t.transform.position);
+                if (d >= bestDistance) continue;
+                best = t;
+                bestDistance = d;
+            }
+            return Focus(best);
+        }
+
+        /// <summary>Đổi sang con kế bên phải, hết thì quay lại con ngoài cùng bên trái.</summary>
+        public void FocusNext()
+        {
+            _candidates.Clear();
+            foreach (FocusTarget t in FocusTarget.Active)
+                if (t.Alive && DistanceTo(t) <= _acquireRange) _candidates.Add(t);
+            if (_candidates.Count == 0) return;
+            _candidates.Sort((a, b) => a.transform.position.x.CompareTo(b.transform.position.x));
+            Current = _candidates[(_candidates.IndexOf(Current) + 1) % _candidates.Count];
+        }
+
+        private FocusTarget Nearest()
+        {
+            FocusTarget best = null;
+            float bestDistance = _acquireRange;
+            foreach (FocusTarget t in FocusTarget.Active)
+            {
+                if (!t.Alive) continue;
+                float d = DistanceTo(t);
+                if (d > bestDistance) continue;
+                best = t;
+                bestDistance = d;
+            }
+            return best;
+        }
+
+        private float DistanceTo(FocusTarget t) => Vector2.Distance(transform.position, t.transform.position);
+    }
+}

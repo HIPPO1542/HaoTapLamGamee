@@ -106,6 +106,7 @@ namespace MaPhap.Skills
                 total += HitTarget(me, element, procBonus, trait, target, percent, true, ref procs);
                 hits++;
                 _directHits.Add(target);
+                RaiseDirectHit(target);
                 if (finisher) Knockback(target, dir, _skill.FinisherKnockbackPixels * Mathf.Max(1f, trait.FinisherKnockbackMultiplier));
             }
 

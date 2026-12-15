@@ -34,6 +34,10 @@ namespace MaPhap.Skills
         private Sprite _idleSprite;
         private Coroutine _poseRoutine;
 
+        /// <summary>Chiêu trúng trực tiếp một mục tiêu (không gồm phần lan và sát thương theo giây).</summary>
+        public event Action<Damageable> DirectHit;
+        protected void RaiseDirectHit(Damageable target) => DirectHit?.Invoke(target);
+
         public SkillDefinition Definition => _skill;
         public int Level => _level;
         public PlayerElement Element => _element;

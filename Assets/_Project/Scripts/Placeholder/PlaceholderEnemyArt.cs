@@ -78,6 +78,19 @@ namespace MaPhap.Placeholder
             return c;
         }
 
+        /// <summary>Tam giác nhỏ chỉ xuống đầu mục tiêu đang chọn. 14x11.</summary>
+        public static PixelCanvas FocusMarker()
+        {
+            var c = new PixelCanvas(14, 11);
+            for (int y = 1; y < 10; y++)
+            {
+                int half = (y + 2) / 2;
+                c.FillRect(7 - half, y, half * 2, 1, y > 7 ? C("#FFF2A8") : C("#FFC62E"));
+            }
+            c.Outline(C("#5A2A08"));
+            return c;
+        }
+
         /// <summary>Bia mộ khi nhân vật chết. 32x36.</summary>
         public static PixelCanvas Tombstone()
         {

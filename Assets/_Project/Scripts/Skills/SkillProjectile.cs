@@ -78,7 +78,16 @@ namespace MaPhap.Skills
                         return;
                     }
                     if (hit.collider.isTrigger || hit.collider.usedByEffector) continue; // bục một chiều thì bay xuyên
-                    End(from + step.normalized * hit.distance, null);
+                    Vector2 point = from + step.normalized * hit.distance;
+                    if (_trait.Count > 1 && hit.normal.y > 0.7f && Mathf.Abs(_delta.x) > 0.5f)
+                    {
+                        // Loạt nhiều viên: viên thấp nhất của quạt lướt sát mặt đất thay vì cắm xuống.
+                        to = point + new Vector2(0f, 0.02f);
+                        _delta.y = 0f;
+                        _start = to - _delta * t;
+                        break;
+                    }
+                    End(point, null);
                     return;
                 }
                 Face(step);

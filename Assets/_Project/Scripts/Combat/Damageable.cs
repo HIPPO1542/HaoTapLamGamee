@@ -26,6 +26,8 @@ namespace MaPhap.Combat
 
         /// <summary>(sát thương thực nhận, có chí mạng không)</summary>
         public event Action<long, bool> Damaged;
+        /// <summary>(mục tiêu, HP thực mất, chí mạng) của mọi vật, cho số sát thương nổi.</summary>
+        public static event Action<Damageable, long, bool> AnyDamaged;
         /// <summary>(người đánh, HP thực mất). Chỉ gọi khi biết người đánh, kể cả sát thương theo giây.</summary>
         public event Action<CharacterStats, long> HitBy;
 
@@ -76,6 +78,7 @@ namespace MaPhap.Combat
                 _flash = StartCoroutine(Flash());
             }
             Damaged?.Invoke(dealt, critical);
+            AnyDamaged?.Invoke(this, dealt, critical);
             return dealt;
         }
 

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using MaPhap.Combat;
 using MaPhap.Elements;
+using MaPhap.Player;
 using MaPhap.Stats;
 using UnityEngine;
 
@@ -15,7 +16,17 @@ namespace MaPhap.Skills
     {
         [SerializeField] private Sprite _castSprite;
 
+        /// <summary>Quái đứng chồng lên mình, hơi lệch ra sau vẫn tính là phía trước (unit).</summary>
+        private const float BehindTolerance = 0.5f;
+
         private readonly List<Collider2D> _overlaps = new List<Collider2D>();
+        private PlayerFocus _focus;
+
+        protected override void Awake()
+        {
+            base.Awake();
+            _focus = GetComponent<PlayerFocus>();
+        }
 
         protected override int KiCostPercent => CurrentElement != null ? CurrentElement.Skill2.KiCostPercent : 100;
 
@@ -36,14 +47,18 @@ namespace MaPhap.Skills
             bool right = _motor == null || _motor.FacingRight;
             float dir = right ? 1f : -1f;
             float range = t.RangePixels / 32f * SkillLevelRules.RangeMultiplier(_level);
-            Vector2 origin = (Vector2)transform.position + new Vector2(dir * 0.35f, 0.05f);
+            Vector2 body = (Vector2)transform.position + new Vector2(0f, 0.05f);
             var cast = new Cast(element, _level);
+            // Ngắm vào quái đang chọn (hoặc con gần nhất) ở phía trước, kể cả khi mình đang bay. Không có ai thì bắn thẳng.
+            Damageable aim = FindAim(body, dir, range);
+            Vector2 toAim = aim != null ? (Vector2)aim.transform.position - body : new Vector2(dir * range, 0f);
+            Vector2 aimDir = toAim.sqrMagnitude > 1e-4f ? toAim.normalized : new Vector2(dir, 0f);
+            Vector2 origin = body + aimDir * Mathf.Min(0.35f, toAim.magnitude * 0.5f);
 
             if (t.Arc)
             {
-                // Ném vòng cung: rơi đúng chỗ mục tiêu gần nhất phía trước, không có ai thì rơi ở cuối tầm.
-                Damageable aim = NearestAhead(origin, dir, range);
-                Vector2 end = aim != null ? (Vector2)aim.transform.position : origin + new Vector2(dir * range, -0.6f);
+                // Ném vòng cung: rơi đúng chỗ mục tiêu, không có ai thì rơi ở cuối tầm.
+                Vector2 end = aim != null ? (Vector2)aim.transform.position : body + new Vector2(dir * range, -0.6f);
                 SkillProjectile.Launch(this, cast, t, element, origin, end - origin);
             }
             else
@@ -51,8 +66,8 @@ namespace MaPhap.Skills
                 for (int i = 0; i < t.Count; i++)
                 {
                     float angle = t.Count > 1 ? Mathf.Lerp(t.SpreadDegrees * 0.5f, -t.SpreadDegrees * 0.5f, i / (t.Count - 1f)) : 0f;
-                    float rad = angle * Mathf.Deg2Rad;
-                    SkillProjectile.Launch(this, cast, t, element, origin, new Vector2(dir * Mathf.Cos(rad), Mathf.Sin(rad)) * range);
+                    Vector2 d = Quaternion.Euler(0f, 0f, angle) * aimDir;
+                    SkillProjectile.Launch(this, cast, t, element, origin, d * range);
                 }
             }
             ShowPose(_castSprite);
@@ -83,23 +98,29 @@ namespace MaPhap.Skills
                 CanProc = !cast.ProcRolled,
             };
             cast.ProcRolled = true;
-            Hit?.Invoke(target, SkillHit.Deal(me, cast.Element, target, spec, _rng));
+            SkillHitResult result = SkillHit.Deal(me, cast.Element, target, spec, _rng);
+            RaiseDirectHit(target);
+            Hit?.Invoke(target, result);
         }
 
-        private Damageable NearestAhead(Vector2 origin, float dir, float range)
+        /// <summary>Mục tiêu ở phía trước và trong tầm: ưu tiên con đang chọn, không thì con gần nhất.</summary>
+        private Damageable FindAim(Vector2 from, float dir, float range)
         {
             _overlaps.Clear();
-            Physics2D.OverlapBox(origin + new Vector2(dir * range * 0.5f, 0f), new Vector2(range, 4f), 0f, ContactFilter2D.noFilter, _overlaps);
+            Physics2D.OverlapCircle(from, range, ContactFilter2D.noFilter, _overlaps);
+            Damageable focused = _focus != null && _focus.Current != null ? _focus.Current.Damageable : null;
             Damageable best = null;
             float bestDistance = float.MaxValue;
             foreach (Collider2D col in _overlaps)
             {
                 Damageable d = col.GetComponentInParent<Damageable>();
                 if (d == null || d.transform == transform || d.Stats.IsDead) continue;
-                float dx = (d.transform.position.x - origin.x) * dir;
-                if (dx < 0f || dx > range || dx >= bestDistance) continue;
+                Vector2 to = (Vector2)d.transform.position - from;
+                if (to.x * dir < -BehindTolerance || to.magnitude > range) continue;
+                if (d == focused) return d;
+                if (to.magnitude >= bestDistance) continue;
                 best = d;
-                bestDistance = dx;
+                bestDistance = to.magnitude;
             }
             return best;
         }
