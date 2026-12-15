@@ -75,3 +75,14 @@ Bản thử mở sẵn, phím R đổi Lôi → Phong → Ám Ảnh → Triệu 
 - Linh thú tự đánh con chủ đang chọn, không có thì con gần chủ nhất (trong 224px); quái chưa đánh thẳng linh thú, nó chỉ mất máu phần chịu thay chủ.
 - Tê liệt, trói: cùng loại không dính lại trong 6 giây; bị khống chế kiểu khác nối tiếp trong 6 giây thì chỉ còn nửa thời gian. Siêu Quái miễn tê liệt, trói, giam (vẫn bị ngắt đòn và bị đẩy); Boss không bị đẩy.
 - Chờ PvP: Lôi yếu đi lên người có khiên Thổ, Ám Ảnh che tầm nhìn.
+
+## Ô 8 Lĩnh Vực (đã làm, `DomainSkill`, `DomainField`, asset Data/Domains)
+Bản thử mở sẵn, phím T đổi Không Gian → Tâm Linh → Quang. Số theo bảng duyệt. Claude chọn phần bảng chưa ghi:
+- Vận 0,6 giây, vẫn đi lại được; bị khống chế lúc đang vận thì hỏng chiêu, mất KI và hồi chiêu. Vùng mở tại chỗ đứng lúc vận xong.
+- Hai vùng chạm nhau thì cái mở sau xóa cái cũ, chưa xét "ngang lực chiến".
+- Không Gian: cấm lướt và giảm đạn chỉ áp cho phe địch. Quái hiện chưa lướt, chưa bắn nên lúc này chỉ thấy được +15% hồi chiêu.
+- Tâm Linh: Siêu Quái không bị đảo hướng, vẫn bị giảm Giáp.
+- Quang: hiện đánh mọi quái; khi có PvP thì với người chơi chỉ đánh hệ Ám Ảnh.
+
+## Chưa làm
+Đột biến cấp 4 và cấp 7 của từng ô (chờ có hệ thống nâng cấp kỹ năng) và các phần ghi "Chờ PvP" ở trên.

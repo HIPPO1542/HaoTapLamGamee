@@ -238,6 +238,14 @@ namespace MaPhap.Stats
             return dmg;
         }
 
+        /// <summary>Bị hút KI (Lĩnh Vực Tâm Linh): mất được bao nhiêu thì mất, không báo thiếu.</summary>
+        public void DrainKi(long amount)
+        {
+            if (IsDead || amount <= 0 || Ki == 0) return;
+            Ki = Math.Max(0, Ki - amount);
+            KiChanged?.Invoke(Ki, MaxKi);
+        }
+
         /// <summary>Tự trả HP cho chiêu: không qua Giáp và khiên, không tự giết mình.</summary>
         public void PayHp(long amount)
         {

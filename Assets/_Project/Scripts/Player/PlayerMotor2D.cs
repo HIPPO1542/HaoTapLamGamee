@@ -118,7 +118,7 @@ namespace MaPhap.Player
             {
                 // Đóng băng/choáng: đứng yên, không nhảy. Bị chậm: đi chậm. Choáng xong: mất bay một lúc.
                 if (!_status.CanMove) _jumpQueued = false;
-                move *= _status.MoveSpeedMultiplier;
+                move *= _status.MoveSpeedMultiplier * _status.MoveDirection;
                 canFly = _status.CanFly;
             }
             if (IsDead) // gục: rơi xuống, không điều khiển được

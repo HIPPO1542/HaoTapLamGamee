@@ -62,6 +62,10 @@ namespace MaPhap.Combat
         public bool ApplyRoot(float duration) => !ImmuneHardControl && _state.ApplyRoot(duration, Time.time);
         public void ApplyWither(int healReducePercent, float duration) => _state.ApplyWither(healReducePercent, duration, Time.time);
 
+        public void ApplyConfuse(float duration) { if (!ImmuneHardControl) _state.ApplyConfuse(duration, Time.time); }
+        public void ApplyGiapBreak(int percent, float duration) => _state.ApplyGiapBreak(percent, duration, Time.time);
+        public float MoveDirection => _state.MoveDirection(Time.time);
+
         private void Update()
         {
             if (_damageable == null) return;

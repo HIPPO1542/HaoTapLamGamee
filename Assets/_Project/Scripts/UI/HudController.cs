@@ -37,6 +37,7 @@ namespace MaPhap.UI
         [SerializeField] private Text _skillInfoText;
 
         [SerializeField] private PlayerVariant _variant;
+        [SerializeField] private PlayerDomain _domain;
         [SerializeField] private CombatBuffs _buffs;
         [SerializeField] private Text _buffText;
 
@@ -109,8 +110,12 @@ namespace MaPhap.UI
             _unlocks = unlocks;
         }
 
-        /// <summary>Tool Editor gán Dị Biến đang chọn, để đổi icon ô 6–7.</summary>
-        public void BindChoices(PlayerVariant variant) => _variant = variant;
+        /// <summary>Tool Editor gán Dị Biến và Lĩnh Vực đang chọn, để đổi icon ô 6–8.</summary>
+        public void BindChoices(PlayerVariant variant, PlayerDomain domain)
+        {
+            _variant = variant;
+            _domain = domain;
+        }
 
         /// <summary>Tool Editor gán dòng buff.</summary>
         public void BindBuffs(CombatBuffs buffs, Text text)
@@ -168,6 +173,7 @@ namespace MaPhap.UI
 
             if (_element != null) _element.Changed += _ => RefreshElement();
             if (_variant != null) _variant.Changed += RefreshSkills;
+            if (_domain != null) _domain.Changed += RefreshSkills;
             RefreshElement();
 
             if (_goHomeButton != null && _respawn != null) _goHomeButton.onClick.AddListener(() => _respawn.GoHome());
@@ -332,7 +338,7 @@ namespace MaPhap.UI
             if (skills != null)
                 foreach (ActiveSkill s in skills)
                     sb.Append($"{s.Definition.Slot}. {s.Title} (cấp {s.Level}/7): {s.Describe()}. Tốn {s.CurrentKiCost} KI, hồi {s.CurrentCooldown:0.0#} giây\n");
-            sb.Append("Cách mở: ô 2 – 5 học ở NPC Đạo Sư, ô 6 – 7 Đột phá lần 1, ô 8 Đột phá lần 2\nBản thử mở sẵn, phím R đổi Dị Biến\n\n");
+            sb.Append("Cách mở: ô 2 – 5 học ở NPC Đạo Sư, ô 6 – 7 Đột phá lần 1, ô 8 Đột phá lần 2\nBản thử mở sẵn, phím R đổi Dị Biến, phím T đổi Lĩnh Vực\n\n");
             if (element != null)
             {
                 sb.Append("Các hệ (bản thử: Q đổi hệ)\n");

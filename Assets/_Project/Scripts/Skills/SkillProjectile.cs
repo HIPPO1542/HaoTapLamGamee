@@ -18,6 +18,7 @@ namespace MaPhap.Skills
         private Sprite _impactSprite;
         private Vector2 _start, _delta;
         private float _arcHeight, _duration, _time;
+        private int _weakenPercent;
 
         /// <param name="delta">Từ điểm bắn tới điểm cuối.</param>
         public static SkillProjectile Launch(RangedStrikeSkill owner, RangedStrikeSkill.Cast cast, in Skill2Trait trait,
@@ -58,6 +59,7 @@ namespace MaPhap.Skills
                 return;
             }
             Vector2 from = transform.position;
+            _weakenPercent = Mathf.Max(_weakenPercent, DomainField.ProjectileReducePercent(from, true));
             _time += Time.deltaTime;
             float t = Mathf.Min(1f, _time / _duration);
             Vector2 to = PositionAt(t);
@@ -98,7 +100,7 @@ namespace MaPhap.Skills
         private void End(Vector2 point, Damageable target)
         {
             if (target == null && _trait.ExplodePixels > 0f) target = SkillTargets.Nearest(point, _trait.ExplodePixels / 32f);
-            if (target != null) _owner.OnProjectileHit(_cast, target);
+            if (target != null) _owner.OnProjectileHit(_cast, target, _weakenPercent);
             SpawnImpact(point);
             Destroy(gameObject);
         }

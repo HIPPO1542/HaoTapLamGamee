@@ -103,12 +103,19 @@ namespace MaPhap.Skills
             if (_motor.Input.ConsumeSkill(_skill.Slot)) TryCast();
         }
 
+        private void LateUpdate()
+        {
+            if (_buffs == null) return;
+            float extra = _buffs.CooldownSpeedMultiplier - 1f;
+            if (extra > 0f) _cooldown.Advance(Time.deltaTime * extra);
+        }
+
         protected float RangeMultiplier => SkillLevelRules.RangeMultiplier(_level);
 
         /// <summary>Gây <paramref name="percent"/>% Công Lực (số cấp 1) lên một mục tiêu, đã nhân cấp và buff sát thương.</summary>
         /// <param name="canProc">Cho gieo hiệu ứng hệ. Chiêu nhiều nhịp chỉ gieo một lần cho mỗi mục tiêu.</param>
         /// <param name="direct">Đòn trúng trực tiếp thì chuyển mục tiêu đang chọn sang con này.</param>
-        protected SkillHitResult HitTarget(ElementDefinition element, int level, Damageable target, float percent, bool canProc, bool direct)
+        protected SkillHitResult HitTarget(ElementDefinition element, int level, Damageable target, float percent, bool canProc, bool direct, int giapIgnorePercent = 0)
         {
             CharacterStats me = _stats.Stats;
             var spec = new SkillHitSpec
@@ -116,6 +123,7 @@ namespace MaPhap.Skills
                 Percent = percent * SkillLevelRules.DamageMultiplier(level) * (100 + me.Bonus.DamagePercent) / 100f,
                 ProcBonus = SkillLevelRules.ProcChanceBonus(level),
                 CanProc = canProc,
+                GiapIgnorePercent = giapIgnorePercent,
             };
             SkillHitResult result = SkillHit.Deal(me, element, target, spec, _rng);
             if (direct) RaiseDirectHit(target);

@@ -32,7 +32,7 @@ Hình tạm vẽ bằng code, dễ thay bằng sprite thật.
 - [x] 2.4 Ô 5 buff/khiên đủ 5 hệ (phím 5), dòng buff dưới khung nhân vật
 - [x] Khóa/mở kỹ năng (phím 1 có từ đầu; NPC Đạo Sư mở ô 2–5 ở giai đoạn 4)
 - [x] 2.5 Ô 6–7 Dị Biến: Lôi, Phong, Ám Ảnh, Triệu Hoán (phím 6, 7; bản thử phím R đổi hệ)
-- [ ] 2.6 Ô 8 Lĩnh Vực
+- [x] 2.6 Ô 8 Lĩnh Vực: Không Gian, Tâm Linh, Quang (phím 8; bản thử phím T đổi). Bản thử mở sẵn cả 8 ô. Chưa làm: đột biến cấp 4/7, phần chỉ có ý nghĩa khi PvP (xem cuối docs/KY_NANG.md)
 
 ## Giai đoạn 3 — Map và parallax
 - [ ] Hệ parallax đủ lớp L1, L2, L2.5, L3, L4, L5, L6, FX

@@ -52,6 +52,9 @@ namespace MaPhap.Combat
         // Dị Biến: tê liệt → chậm tốc đánh, trói chân, ăn mòn (giảm hồi phục)
         private float _paralyzedUntil, _attackSlowUntil, _rootedUntil, _witherUntil;
         private int _attackSlowPercent, _witherHealPercent;
+        // Lĩnh Vực Tâm Linh: hoảng loạn (đi ngược hướng), phá Giáp
+        private float _confusedUntil, _giapBreakUntil;
+        private int _giapBreakPercent;
 
         public void ApplyBleed(float duration, int critTakenPercent, long tickDamage, float now)
         {
@@ -86,6 +89,7 @@ namespace MaPhap.Combat
             else if (IsFrozen(now)) _frozenUntil = _slowUntil = now;
             else if (IsParalyzed(now)) _paralyzedUntil = _attackSlowUntil = now;
             else if (IsRooted(now)) _rootedUntil = now;
+            else if (IsConfused(now)) _confusedUntil = now;
             else if (IsBurning(now)) ClearBurn();
             else if (IsBleeding(now)) _bleedUntil = _bleedNextTick = 0f;
             else if (IsPoisoned(now)) _poisonUntil = 0f;
@@ -156,6 +160,19 @@ namespace MaPhap.Combat
             _witherUntil = now + duration;
         }
 
+        /// <summary>Hoảng loạn: đi ngược hướng muốn đi.</summary>
+        public void ApplyConfuse(float duration, float now) => _confusedUntil = Math.Max(_confusedUntil, now + duration);
+
+        public void ApplyGiapBreak(int percent, float duration, float now)
+        {
+            _giapBreakPercent = Clamp(percent);
+            _giapBreakUntil = now + duration;
+        }
+
+        public bool IsConfused(float now) => now < _confusedUntil;
+        /// <summary>1 bình thường, -1 khi hoảng loạn.</summary>
+        public float MoveDirection(float now) => IsConfused(now) ? -1f : 1f;
+
         private bool TryControl(ref float immuneUntil, ref float duration, float now)
         {
             if (duration <= 0f || now < immuneUntil) return false;
@@ -184,7 +201,11 @@ namespace MaPhap.Combat
         public float AttackSpeedMultiplier(float now) =>
             Math.Min(IsSlowed(now) ? 1f - _slowPercent / 100f : 1f, now < _attackSlowUntil ? 1f - _attackSlowPercent / 100f : 1f);
         public float CritTakenMultiplier(float now) => IsBleeding(now) ? 1f + _bleedCritTakenPercent / 100f : 1f;
-        public int GiapReducePercent(float now) => IsPoisoned(now) ? _poisonGiapPercent : 0;
+        public int GiapReducePercent(float now)
+        {
+            int poison = IsPoisoned(now) ? _poisonGiapPercent : 0, broken = now < _giapBreakUntil ? _giapBreakPercent : 0;
+            return 100 - (100 - poison) * (100 - broken) / 100;
+        }
         public int HealReducePercent(float now) =>
             Math.Max(IsPoisoned(now) ? _poisonHealPercent : 0, IsWithered(now) ? _witherHealPercent : 0);
 
@@ -222,7 +243,9 @@ namespace MaPhap.Combat
             Add(IsFrozen(now), "Đóng băng");
             Add(IsParalyzed(now), "Tê liệt");
             Add(IsRooted(now), "Bị trói");
+            Add(IsConfused(now), "Hoảng loạn");
             Add(IsSlowed(now), "Bị chậm");
+            Add(now < _giapBreakUntil, "Giảm Giáp");
             Add(IsBleeding(now), "Chảy máu");
             Add(IsPoisoned(now), "Trúng độc");
             Add(IsBurning(now), "Thiêu đốt");
@@ -235,7 +258,7 @@ namespace MaPhap.Combat
             _bleedUntil = _poisonUntil = _frozenUntil = _slowUntil = _burnUntil = _stunnedUntil = _noFlyUntil = 0f;
             _freezeImmuneUntil = _stunImmuneUntil = _slowBlockedUntil = 0f;
             _paralyzeImmuneUntil = _rootImmuneUntil = _chainUntil = 0f;
-            _paralyzedUntil = _attackSlowUntil = _rootedUntil = _witherUntil = 0f;
+            _paralyzedUntil = _attackSlowUntil = _rootedUntil = _witherUntil = _confusedUntil = _giapBreakUntil = 0f;
             _bleedNextTick = _burnNextTick = 0f;
         }
 

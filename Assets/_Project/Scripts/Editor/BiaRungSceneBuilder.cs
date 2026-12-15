@@ -41,6 +41,8 @@ namespace MaPhap.Editor
         private const string Skill5Path = DataDir + "/Skill5_HoTro.asset";
         private const string Skill6Path = DataDir + "/Skill6_DiBien.asset";
         private const string Skill7Path = DataDir + "/Skill7_KhongChe.asset";
+        private const string Skill8Path = DataDir + "/Skill8_LinhVuc.asset";
+        private const string DomainDataDir = DataDir + "/Domains";
         private const string VariantDataDir = DataDir + "/Variants";
         private const string PhysicsMaterialPath = DataDir + "/NoFriction.physicsMaterial2D";
         private const string EnemyDataDir = DataDir + "/Enemies";
@@ -134,7 +136,9 @@ namespace MaPhap.Editor
             // Ô 6–8 tốn % KI tối đa.
             SkillDefinition skill6 = EnsureSkill(Skill6Path, "Dị Biến tấn công", 6, 14f, KiCostMode.PercentOfMaxKi, new long[0], 16f);
             SkillDefinition skill7 = EnsureSkill(Skill7Path, "Dị Biến khống chế", 7, 19f, KiCostMode.PercentOfMaxKi, new long[0], 20f);
+            SkillDefinition skill8 = EnsureSkill(Skill8Path, "Lĩnh Vực", 8, 50f, KiCostMode.PercentOfMaxKi, new long[0], 35f);
             List<VariantDefinition> variants = EnsureVariants();
+            List<DomainDefinition> domains = EnsureDomains();
             dummyStats = AssetDatabase.LoadAssetAtPath<CharacterStatsConfig>(DummyStatsPath);
             noFriction = AssetDatabase.LoadAssetAtPath<PhysicsMaterial2D>(PhysicsMaterialPath);
 
@@ -233,11 +237,13 @@ namespace MaPhap.Editor
             strikeSo.FindProperty("_element").objectReferenceValue = playerElement;
             strikeSo.ApplyModifiedPropertiesWithoutUndo();
 
-            // TẠM cho bản thử: mở sẵn các ô đã làm. Game thật chỉ có ô 1, ô 2–5 do NPC Đạo Sư mở.
+            // TẠM cho bản thử: mở sẵn cả 8 ô. Game thật chỉ có ô 1; ô 2–5 do NPC Đạo Sư mở, ô 6–7 ở Đột phá lần 1, ô 8 ở Đột phá lần 2.
             var unlocks = player.AddComponent<SkillUnlocks>();
-            unlocks.Setup(7);
+            unlocks.Setup(SkillUnlocks.SlotCount);
             var playerVariant = player.AddComponent<PlayerVariant>();
             playerVariant.Setup(variants, "<Keyboard>/r"); // game thật: chọn khi Đột phá lần 1
+            var playerDomain = player.AddComponent<PlayerDomain>();
+            playerDomain.Setup(domains, "<Keyboard>/t"); // game thật: chọn khi Đột phá lần 2
             void Wire(ActiveSkill skill, SkillDefinition def)
             {
                 var sso = new SerializedObject(skill);
@@ -251,6 +257,8 @@ namespace MaPhap.Editor
                 if (cast != null) cast.objectReferenceValue = m1Punch;
                 SerializedProperty variant = sso.FindProperty("_variant");
                 if (variant != null) variant.objectReferenceValue = playerVariant;
+                SerializedProperty domain = sso.FindProperty("_domain");
+                if (domain != null) domain.objectReferenceValue = playerDomain;
                 SerializedProperty summoner = sso.FindProperty("_summoner");
                 if (summoner != null) summoner.objectReferenceValue = player.GetComponent<VariantAttackSkill>();
                 sso.ApplyModifiedPropertiesWithoutUndo();
@@ -261,6 +269,7 @@ namespace MaPhap.Editor
             Wire(player.AddComponent<SupportSkill>(), skill5);
             Wire(player.AddComponent<VariantAttackSkill>(), skill6);
             Wire(player.AddComponent<VariantControlSkill>(), skill7);
+            Wire(player.AddComponent<DomainSkill>(), skill8);
 
             // Chọn mục tiêu: tam giác nhỏ trên đầu quái (hình tạm)
             var marker = CreateSprite("FocusMarker", EnsurePlaceholder("FocusMarker", PlaceholderEnemyArt.FocusMarker(), false, EnemyArtDir), null, 22);
@@ -558,6 +567,30 @@ namespace MaPhap.Editor
             return list;
         }
 
+        /// <summary>3 Lĩnh Vực. Asset đã có thì giữ nguyên.</summary>
+        private static List<DomainDefinition> EnsureDomains()
+        {
+            EnsureFolder(DomainDataDir);
+            var list = new List<DomainDefinition>();
+            foreach (DomainType t in Enum.GetValues(typeof(DomainType)))
+            {
+                string path = $"{DomainDataDir}/Domain_{t}.asset";
+                var def = AssetDatabase.LoadAssetAtPath<DomainDefinition>(path);
+                if (def == null)
+                {
+                    Color32 color = PlaceholderSkillIcons.C(t switch { DomainType.KhongGian => "#6A7BFF", DomainType.TamLinh => "#E07BD0", _ => "#FFE27A" });
+                    def = ScriptableObject.CreateInstance<DomainDefinition>();
+                    def.Setup(t, DomainPresets.DisplayName(t), color, DomainPresets.Trait(t),
+                        EnsurePlaceholder($"Icon_Skill8_{t}", PlaceholderSkillIcons.DomainIcon((int)t, color), false, ElementArtDir),
+                        EnsurePlaceholder("FX_ZoneCircle", PlaceholderSkillIcons.ZoneCircle(), false, ElementArtDir));
+                    AssetDatabase.CreateAsset(def, path);
+                }
+                list.Add(def);
+            }
+            AssetDatabase.SaveAssets();
+            return list;
+        }
+
         private static Sprite ElementIcon(int slot, ElementType t) =>
             EnsurePlaceholder($"Icon_Skill{slot}_{t}", PlaceholderSkillIcons.ElementIcon(slot, t), false, ElementArtDir);
 
@@ -687,6 +720,21 @@ namespace MaPhap.Editor
                     }
                 }
                 RenderShot(cam, Path.ChangeExtension(outPath, null) + "_o67.png");
+                foreach (GameObject go in shots) UnityEngine.Object.DestroyImmediate(go);
+                shots.Clear();
+                // 3 Lĩnh Vực, đúng cỡ thật
+                IReadOnlyList<DomainDefinition> domains = shotElement.GetComponent<PlayerDomain>().Choices;
+                for (int i = 0; i < domains.Count; i++)
+                {
+                    Color tint = domains[i].Color;
+                    tint.a = 0.65f;
+                    Vector2 at = (Vector2)cam.transform.position + new Vector2(-6f + i * 6f, 0f);
+                    shots.Add(SkillZone.Circle(shotElement, "Preview", at, domains[i].Trait.RadiusPixels / 32f, 1f, 1f, null).WithVisual(domains[i].Fx, tint).gameObject);
+                    SpriteRenderer sr = CreateSprite("Preview", domains[i].Icon, null, 30);
+                    sr.transform.position = at;
+                    shots.Add(sr.gameObject);
+                }
+                RenderShot(cam, Path.ChangeExtension(outPath, null) + "_o8.png");
                 foreach (GameObject go in shots) UnityEngine.Object.DestroyImmediate(go);
             }
 

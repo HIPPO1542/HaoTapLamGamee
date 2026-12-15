@@ -27,7 +27,13 @@ namespace MaPhap.Skills
             ElementDefinition element = CurrentElement;
             if (element == null || _motor == null || _motor.IsDashing || (_myStatus != null && !_myStatus.CanMove)) return false;
             Skill3Trait t = element.Skill3;
-            if (t.DistancePixels <= 0f || !TryBegin(out _)) return false;
+            if (t.DistancePixels <= 0f) return false;
+            if (DomainField.BlocksDash(transform.position, true))
+            {
+                Notice("Không lướt được trong Lĩnh Vực");
+                return false;
+            }
+            if (!TryBegin(out _)) return false;
 
             float dir = _motor.FacingRight ? 1f : -1f;
             float range = t.DistancePixels / 32f * RangeMultiplier;

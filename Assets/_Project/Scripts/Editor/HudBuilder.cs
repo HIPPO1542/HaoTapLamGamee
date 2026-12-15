@@ -101,7 +101,7 @@ namespace MaPhap.Editor
             // Buff đang có, ngay dưới khung nhân vật
             Text buffText = Txt("Buffs", r, "", 14, Gold, TextAnchor.UpperLeft, FontStyle.Bold);
             Place(buffText.rectTransform, new Vector2(0, 1), new Vector2(16, -122), new Vector2(440, 40));
-            hud.BindChoices(player.GetComponent<PlayerVariant>());
+            hud.BindChoices(player.GetComponent<PlayerVariant>(), player.GetComponent<PlayerDomain>());
             hud.BindBuffs(player.GetComponent<CombatBuffs>(), buffText);
 
             // ---------- Tên map + nút Menu (trên phải) ----------

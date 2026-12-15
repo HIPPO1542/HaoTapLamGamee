@@ -56,11 +56,12 @@ namespace MaPhap.Skills
         }
 
         /// <summary>Viên đạn chạm mục tiêu (SkillProjectile gọi).</summary>
-        public void OnProjectileHit(Cast cast, Damageable target)
+        /// <param name="weakenPercent">% sát thương mất vì bay qua Lĩnh Vực Không Gian của địch.</param>
+        public void OnProjectileHit(Cast cast, Damageable target, int weakenPercent)
         {
             CharacterStats me = _stats.Stats;
             Skill2Trait t = cast.Element.Skill2;
-            float power = SkillLevelRules.DamageMultiplier(cast.Level) * (100 + me.Bonus.DamagePercent) / 100f;
+            float power = SkillLevelRules.DamageMultiplier(cast.Level) * (100 + me.Bonus.DamagePercent) / 100f * (100 - weakenPercent) / 100f;
             var status = target.GetComponent<StatusEffects>();
             if (status != null)
             {

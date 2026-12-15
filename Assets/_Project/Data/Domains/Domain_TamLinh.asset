@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 533733299f00408439e22a77414f89e8, type: 3}
+  m_Name: Domain_TamLinh
+  m_EditorClassIdentifier: MaPhap.Runtime::MaPhap.Elements.DomainDefinition
+  _type: 1
+  _displayName: "T\xE2m Linh"
+  _color: {r: 0.8784314, g: 0.48235294, b: 0.8156863, a: 1}
+  _trait:
+    Name: "Huy\u1EC5n C\u1EA3nh M\xEA T\xE2m"
+    RadiusPixels: 224
+    Duration: 5
+    CastTime: 0.6
+    BlocksDash: 0
+    ProjectileReducePercent: 0
+    CooldownSpeedPercent: 0
+    ReverseDuration: 1.5
+    GiapReducePercent: 20
+    KiDrainPercent: 2
+    BossEffectPercent: 50
+    HealPercent: 0
+    CleanseEvery: 0
+    TrueDamagePercent: 0
+  _icon: {fileID: 21300000, guid: 2bc8ae9ffb204e842a20711d8f71eac4, type: 3}
+  _fx: {fileID: 21300000, guid: 470c11aff9ee6d14a97fb38bbbf98ce2, type: 3}

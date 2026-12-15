@@ -66,7 +66,8 @@ namespace MaPhap.Tests
 
         [TestCase("Skill6_DiBien", 6, 16, 22, 14f)]
         [TestCase("Skill7_KhongChe", 7, 20, 28, 19f)]
-        public void Slots6And7_CostPercentOfMaxKi(string file, int slot, int kiLevel1, int kiLevel7, float cooldown)
+        [TestCase("Skill8_LinhVuc", 8, 35, 49, 50f)]
+        public void Slots6To8_CostPercentOfMaxKi(string file, int slot, int kiLevel1, int kiLevel7, float cooldown)
         {
             SkillDefinition def = Skill(file);
             Assert.AreEqual(slot, def.Slot);
@@ -86,6 +87,19 @@ namespace MaPhap.Tests
             Assert.AreEqual(control, v.Control.Name);
             Assert.AreEqual(kiPercent, v.KiCostPercent);
             Assert.IsTrue(v.AttackIcon != null && v.ControlIcon != null && v.AttackFx != null && v.ControlFx != null);
+        }
+
+        [TestCase(DomainType.KhongGian, "Hư Không Đoạn Tuyệt", 192f)]
+        [TestCase(DomainType.TamLinh, "Huyễn Cảnh Mê Tâm", 224f)]
+        [TestCase(DomainType.Quang, "Thánh Quang Thẩm Phán", 128f)]
+        public void Domains_MatchTable(DomainType t, string name, float radius)
+        {
+            var d = AssetDatabase.LoadAssetAtPath<DomainDefinition>($"Assets/_Project/Data/Domains/Domain_{t}.asset");
+            Assert.AreEqual(name, d.Trait.Name);
+            Assert.AreEqual(radius, d.Trait.RadiusPixels);
+            Assert.AreEqual(5f, d.Trait.Duration);
+            Assert.AreEqual(0.6f, d.Trait.CastTime);
+            Assert.IsNotNull(d.Icon);
         }
 
         [TestCase(ElementType.Kim, "Ảnh Kim Độn", 160f, 120f)]

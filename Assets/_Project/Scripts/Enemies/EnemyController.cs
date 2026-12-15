@@ -194,7 +194,7 @@ namespace MaPhap.Enemies
                     _pushSteps--;
                     vx = _pushVelocity;
                 }
-                else vx = _velocityX * _status.MoveSpeedMultiplier;
+                else vx = _velocityX * _status.MoveSpeedMultiplier * _status.MoveDirection;
                 if (Time.time < _confineUntil)
                 {
                     float next = Mathf.Clamp(_body.position.x + vx * Time.fixedDeltaTime, _confineX - _confineRadius, _confineX + _confineRadius);
