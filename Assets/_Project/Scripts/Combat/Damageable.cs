@@ -72,7 +72,7 @@ namespace MaPhap.Combat
             var status = GetComponent<StatusEffects>();
             if (status != null)
             {
-                if (critical) rawDamage = (long)System.Math.Round(rawDamage * (double)status.CritTakenMultiplier);
+                if (critical) rawDamage = DamageCalculator.RoundUp(rawDamage * (double)status.CritTakenMultiplier);
                 // Trúng độc giảm Giáp: gộp với phần xuyên giáp sẵn có.
                 int poison = status.GiapReducePercent;
                 if (poison > 0) giapIgnorePercent = 100 - (100 - giapIgnorePercent) * (100 - poison) / 100;

@@ -105,7 +105,7 @@ namespace MaPhap.Tests
             EnemyController wolf = _rig.Enemies[0];
             long wolfHp = wolf.Stats.Hp, ki = _rig.Me.Ki;
             _rig.MyBody.ReceiveHit(30, false, 100, wolf.Stats);
-            Assert.AreEqual(wolfHp - 4, wolf.Stats.Hp, "Dội lại 15% của 30");
+            Assert.AreEqual(wolfHp - 5, wolf.Stats.Hp, "Dội lại 15% của 30 = 4,5, làm tròn lên");
             Assert.AreEqual(ki + System.Math.Max(1, _rig.Me.MaxKi / 100), _rig.Me.Ki);
         }
     }

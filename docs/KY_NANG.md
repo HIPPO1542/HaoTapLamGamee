@@ -97,3 +97,6 @@ Bản thử mở sẵn, phím T đổi Không Gian → Tâm Linh → Quang. Số
 - Bấm phím đánh khi con đang chọn ở sau lưng và trong tầm: tự quay lại.
 - Cảm giác đòn (KHÔNG rung màn hình, Hào không thích; quái giật, tia lửa, chồm người, âm thanh) chỉnh ở `Data/SkillFeedback.asset`, không ảnh hưởng sát thương. Âm thanh trong `Audio/Placeholder/` là tạm, ghi đè WAV cùng tên để thay.
 - Khiên Thổ, Thủy: 6 mảnh bay quanh người, rụng dần theo lượng khiên còn lại. Ô 3 Kim: bóng vàng đứng lại dọc đường lướt rồi chém, xong quay lại nhìn con vừa chém.
+- Mục tiêu: con Hào tự bấm, Tab hoặc nút "Đổi mục tiêu" được giữ tới khi nó chết hoặc đi xa, kể cả khi đánh trúng con khác. Chưa tự chọn con nào thì máy chọn con gần nhất.
+- Sát thương có phần lẻ thì làm tròn lên (`DamageCalculator.RoundUp`). Âm thanh đang tắt: bỏ chọn `Muted` trong `Data/SkillFeedback.asset` để bật lại.
+- Animation nhân vật: PNG trong `Art/Placeholder/M1/`, tốc độ trong `Data/M1Animation.asset`. Hình do Codex vẽ, là bản nháp, chưa được duyệt vào `Art/Final/`.

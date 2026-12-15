@@ -69,6 +69,8 @@ namespace MaPhap.Editor
             Build();
         }
 
+        private const string PortraitPath = "Assets/_Project/Art/Placeholder/M1/M1_Portrait.png";
+
         /// <summary>Gọi từ dòng lệnh: -executeMethod MaPhap.Editor.BiaRungSceneBuilder.Build</summary>
         public static void Build()
         {
@@ -281,6 +283,7 @@ namespace MaPhap.Editor
             marker.enabled = false;
             player.AddComponent<PlayerFocus>().Setup(marker);
             player.AddComponent<PlayerAutoAttack>();
+            player.AddComponent<PlayerAnimator>().Setup(visual, EnsurePlayerAnimation());
             player.AddComponent<SkillFeedback>().Setup(EnsureFeedback(), visual, EnsurePlaceholder("UI_White", PlaceholderArt.UiWhite(), false, UiArtDir));
 
             // Cọc tập (vật thử tạm thời để đánh thử Chiêu 1)
@@ -321,7 +324,7 @@ namespace MaPhap.Editor
                 Paper = EnsurePlaceholder("UI_MenuPaper", PlaceholderArt.UiPaper(), false, UiArtDir, PlaceholderArt.UiBorder),
                 Skill1Icon = EnsurePlaceholder("Icon_Skill1_DamDa", PlaceholderArt.IconFist(), false, UiArtDir),
                 Lock = EnsurePlaceholder("Icon_Lock", PlaceholderArt.IconLock(), false, UiArtDir),
-                Portrait = m1,
+                Portrait = File.Exists(PortraitPath) ? ImportPixelSprite(PortraitPath, new Vector2(0.5f, 0.5f)) : m1,
             };
             HudBuilder.Build(statsComp, strike, playerElement, "Bìa rừng", hudSprites);
 
@@ -576,6 +579,63 @@ namespace MaPhap.Editor
             }
             AssetDatabase.SaveAssets();
             return list;
+        }
+
+        /// <summary>Nạp PNG vẽ sẵn thành sprite pixel art (Point, không nén, 32 PPU) với điểm neo cho trước.</summary>
+        private static Sprite ImportPixelSprite(string path, Vector2 pivot)
+        {
+            if (AssetImporter.GetAtPath(path) == null) AssetDatabase.ImportAsset(path, ImportAssetOptions.ForceSynchronousImport);
+            var importer = (TextureImporter)AssetImporter.GetAtPath(path);
+            var settings = new TextureImporterSettings();
+            importer.ReadTextureSettings(settings);
+            if (settings.spriteAlignment != (int)SpriteAlignment.Custom || settings.filterMode != FilterMode.Point)
+            {
+                importer.textureType = TextureImporterType.Sprite;
+                importer.spriteImportMode = SpriteImportMode.Single;
+                importer.textureCompression = TextureImporterCompression.Uncompressed;
+                importer.ReadTextureSettings(settings);
+                settings.spritePixelsPerUnit = PlaceholderArt.PixelsPerUnit;
+                settings.filterMode = FilterMode.Point;
+                settings.mipmapEnabled = false;
+                settings.alphaIsTransparency = true;
+                settings.wrapMode = TextureWrapMode.Clamp;
+                settings.spriteMeshType = SpriteMeshType.FullRect;
+                settings.spriteAlignment = (int)SpriteAlignment.Custom;
+                settings.spritePivot = pivot;
+                importer.SetTextureSettings(settings);
+                importer.SaveAndReimport();
+            }
+            return AssetDatabase.LoadAssetAtPath<Sprite>(path);
+        }
+
+        /// <summary>
+        /// Animation M1: đọc M1_{động tác}_{số}.png trong Art/Placeholder/M1 (khung 64x64, chân ở hàng thứ 8 từ dưới lên).
+        /// Thay hình = ghi đè PNG cùng tên. Tốc độ đã chỉnh trong asset thì giữ nguyên.
+        /// </summary>
+        private static PlayerAnimationSet EnsurePlayerAnimation()
+        {
+            const string dir = "Assets/_Project/Art/Placeholder/M1";
+            const float frame = 64f, feet = 8f;
+            EnsureFolder(dir);
+            var set = LoadOrCreate<PlayerAnimationSet>("Assets/_Project/Data/M1Animation.asset");
+            var fps = new[] { 5f, 12f, 10f, 6f, 18f, 18f, 16f, 12f, 9f };
+            var clips = new List<PlayerAnimationSet.Clip>();
+            foreach (PlayerAnim anim in (PlayerAnim[])Enum.GetValues(typeof(PlayerAnim)))
+            {
+                var frames = new List<Sprite>();
+                for (int i = 0; File.Exists($"{dir}/M1_{anim}_{i}.png"); i++)
+                {
+                    string path = $"{dir}/M1_{anim}_{i}.png";
+                    // Điểm neo: chân nằm đúng đáy collider (-0,75 unit = 24px dưới tâm nhân vật).
+                    frames.Add(ImportPixelSprite(path, new Vector2(0.5f, (feet + 24f) / frame)));
+                }
+                PlayerAnimationSet.Clip old = set.Get(anim);
+                clips.Add(new PlayerAnimationSet.Clip { Anim = anim, Fps = old != null ? old.Fps : fps[(int)anim], Frames = frames.ToArray() });
+            }
+            set.Setup(clips.ToArray());
+            EditorUtility.SetDirty(set);
+            AssetDatabase.SaveAssets();
+            return set;
         }
 
         /// <summary>Cấu hình cảm giác đòn đánh và âm thanh tạm. Clip đã gán, file WAV đã có thì giữ nguyên.</summary>

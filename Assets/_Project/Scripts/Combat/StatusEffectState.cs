@@ -229,7 +229,7 @@ namespace MaPhap.Combat
         public static long BurnTickDamage(long maxHp, float percent, bool isBoss, long bossCap)
         {
             if (maxHp <= 0 || percent <= 0f) return 0;
-            long dmg = Math.Max(1, (long)Math.Round(maxHp * percent / 100.0));
+            long dmg = Math.Max(1, MaPhap.Stats.DamageCalculator.RoundUp(maxHp * percent / 100.0));
             if (isBoss && bossCap > 0) dmg = Math.Min(dmg, bossCap);
             return dmg;
         }

@@ -142,7 +142,7 @@ namespace MaPhap.Combat
             Damageable source = Damageable.Find(attacker);
             if (source == null || source.Stats.IsDead) return;
             _reflecting = true;
-            try { source.ReceiveHit(System.Math.Max(1, (absorbed + hpLost) * reflect / 100), false, 100, me); }
+            try { source.ReceiveHit(System.Math.Max(1, DamageCalculator.RoundUp((absorbed + hpLost) * reflect / 100.0)), false, 100, me); }
             finally { _reflecting = false; }
         }
     }

@@ -23,6 +23,14 @@ namespace MaPhap.Stats
         public const float Variance = 0.10f;
         public const long CriticalMultiplier = 2;
 
+        /// <summary>Có phần lẻ thì làm tròn lên. Phần lẻ do sai số dấu phẩy động (số rất lớn) thì bỏ.</summary>
+        public static long RoundUp(double value)
+        {
+            double nearest = Math.Round(value);
+            double error = Math.Max(1e-6, Math.Abs(value) * 5e-7);
+            return (long)(Math.Abs(value - nearest) <= error ? nearest : Math.Ceiling(value));
+        }
+
         /// <param name="skillPercent">% Công Lực của chiêu (chiêu 1 = 100).</param>
         /// <param name="chiMangPercent">Tỉ lệ chí mạng 0..100.</param>
         /// <param name="flat">Sát thương cộng thẳng trước dao động.</param>
@@ -32,9 +40,9 @@ namespace MaPhap.Stats
         {
             double baseDamage = congLuc * (skillPercent / 100.0) + Math.Max(0, flat);
             double variance = 1.0 + (rng.NextDouble() * 2.0 - 1.0) * Variance;
-            long amount = Math.Max(1, (long)Math.Round(baseDamage * variance));
+            long amount = Math.Max(1, RoundUp(baseDamage * variance));
             bool crit = chiMangPercent > 0 && rng.NextDouble() * 100.0 < chiMangPercent;
-            if (crit) amount = (long)Math.Round(amount * (double)critMultiplier);
+            if (crit) amount = RoundUp(amount * (double)critMultiplier);
             return new DamageRoll(amount, crit);
         }
 
@@ -57,7 +65,7 @@ namespace MaPhap.Stats
         public static long ApplyCounter(long damageAfterGiap, int counterPercent)
         {
             if (damageAfterGiap <= 0 || counterPercent == 0) return damageAfterGiap;
-            return Math.Max(1, (long)Math.Round(damageAfterGiap * (100 + counterPercent) / 100.0));
+            return Math.Max(1, RoundUp(damageAfterGiap * (100 + counterPercent) / 100.0));
         }
     }
 }

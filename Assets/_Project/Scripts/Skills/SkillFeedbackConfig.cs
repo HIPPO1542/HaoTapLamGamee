@@ -23,6 +23,8 @@ namespace MaPhap.Skills
         [SerializeField] private float _finisherLunge = 0.38f;
         [SerializeField] private float _castRecoil = 0.14f;
         [Header("Âm thanh (tạm, thay được). Thứ tự theo enum Sfx")]
+        [Tooltip("Đang tắt theo yêu cầu của Hào (15/12). Bỏ chọn để bật lại")]
+        [SerializeField] private bool _muted = true;
         [SerializeField, Range(0f, 1f)] private float _volume = 0.55f;
         [SerializeField] private AudioClip[] _clips = new AudioClip[0];
 
@@ -33,7 +35,7 @@ namespace MaPhap.Skills
         public float StrikeLunge => _strikeLunge;
         public float FinisherLunge => _finisherLunge;
         public float CastRecoil => _castRecoil;
-        public float Volume => _volume;
+        public float Volume => _muted ? 0f : _volume;
 
         public AudioClip Clip(Sfx s) => (int)s < _clips.Length ? _clips[(int)s] : null;
 

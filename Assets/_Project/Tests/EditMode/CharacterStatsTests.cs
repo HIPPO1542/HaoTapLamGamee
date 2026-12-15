@@ -106,6 +106,15 @@ namespace MaPhap.Tests
         }
 
         [Test]
+        public void Damage_RoundsUp()
+        {
+            Assert.AreEqual(12, DamageCalculator.RoundUp(11.1));
+            Assert.AreEqual(12, DamageCalculator.RoundUp(12.0000001), "Sai số nhỏ không cộng thêm 1");
+            Assert.AreEqual(2_000_000_000, DamageCalculator.RoundUp(2_000_000_000.0));
+            Assert.AreEqual(13, DamageCalculator.ApplyCounter(11, 15)); // 12,65
+        }
+
+        [Test]
         public void DamageRoll_IsCongLucTimesPercent_WithinTenPercent()
         {
             var rng = new Random(1);

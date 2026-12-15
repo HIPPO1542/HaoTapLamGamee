@@ -10,7 +10,7 @@ namespace MaPhap.Player
     /// <summary>
     /// Chọn mục tiêu: tự chọn con gần nhất, Tab đổi con kế, bấm chuột (hoặc chạm) vào con nào thì chọn con đó,
     /// bấm vào nó lần nữa thì tự chạy tới đánh bằng Chiêu 1 (<see cref="PlayerAutoAttack"/>),
-    /// đánh trúng con khác thì chuyển sang con đó. Con đang chọn chết hoặc đi xa thì bỏ chọn.
+    /// Con người chơi tự chọn được giữ tới khi nó chết hoặc đi xa; con máy tự chọn thì đánh trúng con khác sẽ chuyển sang con đó.
     /// Ô 2 bắn về phía con đang chọn khi nó ở phía trước; Chiêu 1 không đổi.
     /// </summary>
     public class PlayerFocus : MonoBehaviour
@@ -29,8 +29,9 @@ namespace MaPhap.Player
         private ActiveSkill[] _skills;
         private InputAction _next;
 
-        // Người chơi tự chọn (Tab, bấm, đánh trúng) thì giữ; máy tự chọn thì đổi theo con gần nhất.
-        private bool _manual;
+        private enum Source { Nearest, Struck, Chosen } // Chosen: người chơi bấm, Tab hoặc nút "Đổi"
+
+        private Source _source;
         private PlayerAutoAttack _auto;
         private FocusTarget _clicked;
 
@@ -92,10 +93,10 @@ namespace MaPhap.Player
             if (Current != null && (!Current.Alive || DistanceTo(Current) > _loseRange)) Current = null;
             if (Current == null)
             {
-                _manual = false;
+                _source = Source.Nearest;
                 _clicked = null;
             }
-            if (!_manual)
+            if (_source == Source.Nearest)
             {
                 FocusTarget near = Nearest();
                 // Gần hơn hẳn mới đổi, để dấu chọn không nhảy qua lại giữa hai con.
@@ -110,19 +111,19 @@ namespace MaPhap.Player
                 _marker.transform.position = Current.MarkerPosition + new Vector3(0f, Mathf.Sin(Time.time * 6f) * 0.05f, 0f);
         }
 
-        /// <summary>Đánh trúng nhiều con mà có con đang chọn thì giữ nguyên.</summary>
+        /// <summary>Người chơi đã tự chọn, hoặc con đang chọn cũng trúng đòn, thì giữ nguyên.</summary>
         private void SwitchToStruckTarget()
         {
             if (_hitThisFrame.Count == 0) return;
             bool auto = _auto != null && _auto.Active; // đang tự đánh thì không đổi sang con trúng lây
-            if (!auto && (Current == null || !_hitThisFrame.Contains(Current.Damageable)))
+            if (!auto && _source != Source.Chosen && (Current == null || !_hitThisFrame.Contains(Current.Damageable)))
             {
                 foreach (Damageable d in _hitThisFrame)
                 {
                     FocusTarget t = d != null ? d.GetComponent<FocusTarget>() : null;
                     if (t == null || !t.Alive) continue;
                     Current = t;
-                    _manual = true;
+                    _source = Source.Struck;
                     break;
                 }
             }
@@ -133,7 +134,7 @@ namespace MaPhap.Player
         {
             if (target == null || !target.Alive || DistanceTo(target) > _loseRange) return false;
             Current = target;
-            _manual = true;
+            _source = Source.Chosen;
             return true;
         }
 
@@ -164,7 +165,7 @@ namespace MaPhap.Player
             if (_candidates.Count == 0) return;
             _candidates.Sort((a, b) => a.transform.position.x.CompareTo(b.transform.position.x));
             Current = _candidates[(_candidates.IndexOf(Current) + 1) % _candidates.Count];
-            _manual = true;
+            _source = Source.Chosen;
         }
 
         private FocusTarget Nearest()

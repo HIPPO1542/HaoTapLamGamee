@@ -10,6 +10,7 @@ using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.TestTools;
+using UnityEngine.UI;
 
 namespace MaPhap.Tests
 {
@@ -80,15 +81,28 @@ namespace MaPhap.Tests
         }
 
         [UnityTest]
-        public IEnumerator HittingAnotherEnemy_SwitchesFocus()
+        public IEnumerator ChosenTarget_IsKept_WhenHittingOrStandingNearAnother()
         {
             yield return StandAt(_wolves[0].transform.position.x - 0.9f);
             _focus.Focus(_wolves[1]);
             yield return null;
-            Assert.AreSame(_wolves[1], _focus.Current);
+            long hp = _wolves[0].Damageable.Stats.Hp;
             Assert.IsTrue(_focus.GetComponent<MeleeStrikeSkill>().TryStrike());
             yield return null;
-            Assert.AreSame(_wolves[0], _focus.Current);
+            Assert.Less(_wolves[0].Damageable.Stats.Hp, hp, "Con đứng gần vẫn trúng đòn");
+            Assert.AreSame(_wolves[1], _focus.Current, "Nhưng mục tiêu người chơi tự chọn được giữ");
+        }
+
+        [UnityTest]
+        public IEnumerator SwitchButton_ChangesTarget()
+        {
+            yield return StandAt(16f);
+            _focus.Focus(_wolves[0]);
+            Button button = Object.FindObjectsByType<Button>().First(b => b.name == "SwitchTargetButton");
+            button.onClick.Invoke();
+            Assert.AreSame(_wolves[1], _focus.Current);
+            yield return null;
+            Assert.AreSame(_wolves[1], _focus.Current);
         }
 
         [UnityTest]

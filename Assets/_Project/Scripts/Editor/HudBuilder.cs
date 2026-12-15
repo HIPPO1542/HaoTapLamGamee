@@ -185,6 +185,11 @@ namespace MaPhap.Editor
                 slots.Add(new SkillSlotView(icon, cd, lockBg.gameObject));
             }
 
+            // ---------- Nút đổi mục tiêu (phải thanh kỹ năng), giống phím Tab ----------
+            Button switchButton = Btn("SwitchTargetButton", r, "Đổi\nmục tiêu", sp.Button);
+            Place((RectTransform)switchButton.transform, new Vector2(0.5f, 0), new Vector2(barW * 0.5f + 8f, 10), new Vector2(84, slotSize + pad * 2), Vector2.zero);
+            hud.BindSwitchTarget(player.GetComponent<PlayerFocus>(), switchButton);
+
             // ---------- Bảng Menu: dọc bên trái màn hình, khung gỗ, nội dung nền giấy ----------
             const float menuW = 520f;
             RectTransform menu = Img("MenuPanel", r, sp.Wood, Color.white, true).rectTransform;

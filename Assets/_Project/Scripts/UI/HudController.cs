@@ -55,6 +55,8 @@ namespace MaPhap.UI
         [Header("Menu")]
         [SerializeField] private GameObject _menuPanel;
         [SerializeField] private Button _menuButton;
+        [SerializeField] private Button _switchButton;
+        [SerializeField] private PlayerFocus _focus;
         [SerializeField] private Button _closeButton;
         [SerializeField] private List<Button> _tabButtons = new List<Button>();
         [SerializeField] private List<GameObject> _tabPages = new List<GameObject>();
@@ -125,6 +127,12 @@ namespace MaPhap.UI
         }
 
         /// <summary>Tool Editor gán phần Vàng.</summary>
+        public void BindSwitchTarget(PlayerFocus focus, Button button)
+        {
+            _focus = focus;
+            _switchButton = button;
+        }
+
         public void BindWallet(PlayerWallet wallet, Text goldText)
         {
             _wallet = wallet;
@@ -177,6 +185,7 @@ namespace MaPhap.UI
             RefreshElement();
 
             if (_goHomeButton != null && _respawn != null) _goHomeButton.onClick.AddListener(() => _respawn.GoHome());
+            if (_switchButton != null && _focus != null) _switchButton.onClick.AddListener(_focus.FocusNext);
             if (_menuButton != null) _menuButton.onClick.AddListener(ToggleMenu);
             if (_closeButton != null) _closeButton.onClick.AddListener(() => SetMenuOpen(false));
             for (int i = 0; i < _tabButtons.Count; i++)

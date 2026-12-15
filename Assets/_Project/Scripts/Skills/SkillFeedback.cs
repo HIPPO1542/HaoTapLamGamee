@@ -166,7 +166,7 @@ namespace MaPhap.Skills
         public void Play(Sfx sound, float volume)
         {
             AudioClip clip = _config != null ? _config.Clip(sound) : null;
-            if (clip == null) return;
+            if (clip == null || _config.Volume <= 0f) return;
             _voice = (_voice + 1) % _voices.Length;
             _voices[_voice].pitch = UnityEngine.Random.Range(0.94f, 1.07f);
             _voices[_voice].PlayOneShot(clip, volume * _config.Volume);

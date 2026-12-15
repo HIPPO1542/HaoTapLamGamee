@@ -19,6 +19,7 @@ MonoBehaviour:
   _strikeLunge: 0.22
   _finisherLunge: 0.38
   _castRecoil: 0.14
+  _muted: 1
   _volume: 0.55
   _clips:
   - {fileID: 8300000, guid: dbd5f9337c01a9a40824d8968448f5a7, type: 3}

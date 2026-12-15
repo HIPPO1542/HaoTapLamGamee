@@ -37,6 +37,7 @@ namespace MaPhap.Skills
         protected PlayerFocus _focus;
         protected CombatBuffs _buffs;
         private Sprite _idleSprite;
+        private PlayerAnimator _animator;
         private Coroutine _poseRoutine;
 
         /// <summary>Chiêu trúng trực tiếp một mục tiêu (không gồm phần lan và sát thương theo giây).</summary>
@@ -97,6 +98,7 @@ namespace MaPhap.Skills
         {
             if (_body != null) _idleSprite = _body.sprite;
             _myStatus = GetComponent<StatusEffects>();
+            _animator = GetComponent<PlayerAnimator>();
             _focus = GetComponent<PlayerFocus>();
             _buffs = GetComponent<CombatBuffs>();
         }
@@ -232,6 +234,7 @@ namespace MaPhap.Skills
         protected void ShowPose(Sprite pose)
         {
             if (_body == null || pose == null) return;
+            if (_animator != null && _animator.Ready) return; // đã có animation thật nhiều khung
             if (_poseRoutine != null) StopCoroutine(_poseRoutine);
             _poseRoutine = StartCoroutine(PoseRoutine(pose));
         }
