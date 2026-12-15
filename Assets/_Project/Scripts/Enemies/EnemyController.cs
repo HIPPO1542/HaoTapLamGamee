@@ -1,0 +1,238 @@
+using MaPhap.Combat;
+using MaPhap.Stats;
+using MaPhap.World;
+using UnityEngine;
+
+namespace MaPhap.Enemies
+{
+    /// <summary>
+    /// Quái thường: đi tuần quanh chỗ ở, bị đánh thì đuổi và đánh trả, chết rồi hồi sinh sau vài giây.
+    /// Thân Kinematic và collider trigger nên người chơi đi xuyên qua được.
+    /// </summary>
+    [RequireComponent(typeof(Rigidbody2D), typeof(Damageable), typeof(StatusEffects))]
+    public class EnemyController : MonoBehaviour
+    {
+        [SerializeField] private EnemyDefinition _definition;
+        [SerializeField] private SpriteRenderer _visual;
+        [SerializeField] private Collider2D _collider;
+        [SerializeField] private EnemyNameplate _nameplate;
+
+        private readonly DamageLedger _ledger = new DamageLedger();
+        private System.Random _rng;
+        private Rigidbody2D _body;
+        private Damageable _damageable;
+        private StatusEffects _status;
+        private Damageable _target;
+        private Vector2 _home;
+        private float _velocityX;
+        private float _patrolX, _patrolPauseUntil;
+        private float _nextAttack, _hitAt = -1f, _lungeUntil;
+        private float _respawnAt;
+        private bool _facingRight = true;
+
+        public EnemyDefinition Definition => _definition;
+        public EnemyState State { get; private set; } = EnemyState.Patrol;
+        public bool IsSuper { get; private set; }
+        public Damageable Target => _target;
+        public Vector2 Home => _home;
+        public EnemyNameplate Nameplate => _nameplate;
+        public CharacterStats Stats => _damageable.Stats;
+
+        /// <summary>Tool Editor gán tham chiếu.</summary>
+        public void Setup(EnemyDefinition definition, SpriteRenderer visual, Collider2D col, EnemyNameplate nameplate)
+        {
+            _definition = definition;
+            _visual = visual;
+            _collider = col;
+            _nameplate = nameplate;
+        }
+
+        /// <summary>Cố định nguồn ngẫu nhiên (test).</summary>
+        public void SetRandom(System.Random rng) => _rng = rng;
+
+        private void Awake()
+        {
+            _rng = new System.Random(unchecked(System.Environment.TickCount * 397 ^ GetHashCode()));
+            _body = GetComponent<Rigidbody2D>();
+            _damageable = GetComponent<Damageable>();
+            _status = GetComponent<StatusEffects>();
+            _damageable.GivesTinh = true;
+            _home = transform.position;
+            if (_visual != null && _definition.Sprite != null) _visual.sprite = _definition.Sprite;
+            Spawn(false);
+        }
+
+        private void OnEnable()
+        {
+            _damageable.HitBy += OnHitBy;
+            Stats.HpChanged += OnHpChanged;
+        }
+
+        private void OnDisable()
+        {
+            _damageable.HitBy -= OnHitBy;
+            Stats.HpChanged -= OnHpChanged;
+        }
+
+        private void OnHpChanged(long hp, long max)
+        {
+            if (_nameplate != null) _nameplate.Refresh(Stats);
+        }
+
+        /// <summary>Quái xuất hiện ở chỗ ở với chỉ số mới. Siêu Quái: HP ×5, miễn đóng băng và choáng.</summary>
+        public void Spawn(bool isSuper)
+        {
+            IsSuper = isSuper;
+            _ledger.Clear();
+            _target = null;
+            _hitAt = -1f;
+            _velocityX = 0f;
+            Stats.ResetBase(EnemyRules.RollStats(_definition, isSuper, _rng));
+            _status.ImmuneHardControl = isSuper;
+            _body.position = _home;
+            transform.position = _home;
+            _patrolX = _home.x;
+            _patrolPauseUntil = Time.time + 1f;
+            State = EnemyState.Patrol;
+            SetVisible(true);
+            if (_visual != null) _visual.transform.localScale = Vector3.one * (isSuper ? 1.25f : 1f);
+            if (_nameplate != null)
+            {
+                _nameplate.SetName(_definition.DisplayName, isSuper);
+                _nameplate.Refresh(Stats);
+            }
+        }
+
+        private void OnHitBy(CharacterStats attacker, long dealt)
+        {
+            _ledger.Add(attacker, dealt);
+            if (Stats.IsDead || State == EnemyState.Dead) return;
+            if (State == EnemyState.Chase && _target != null) return; // đang đuổi người khác thì giữ mục tiêu
+            Damageable who = Damageable.Find(attacker);
+            if (who == null || who.Stats.IsDead) return;
+            if (Mathf.Abs(who.transform.position.x - _home.x) > _definition.Leash) return;
+            _target = who;
+            State = EnemyState.Chase;
+            _nextAttack = Mathf.Max(_nextAttack, Time.time + 0.4f);
+        }
+
+        private void Update()
+        {
+            float now = Time.time;
+            if (State == EnemyState.Dead)
+            {
+                if (now >= _respawnAt) Spawn(EnemyRules.Chance(_definition.SuperChance, _rng));
+                return;
+            }
+            // Kiểm ở đây thay vì sự kiện Died để đòn kết liễu đã được ghi vào sổ sát thương.
+            if (Stats.IsDead)
+            {
+                Die(now);
+                return;
+            }
+
+            _velocityX = 0f;
+            bool alive = _target != null && !_target.Stats.IsDead;
+            State = EnemyRules.Next(State, alive, alive ? Mathf.Abs(_target.transform.position.x - _home.x) : 0f,
+                Mathf.Abs(transform.position.x - _home.x), _definition.Leash);
+            if (State != EnemyState.Chase)
+            {
+                _target = null;
+                _hitAt = -1f;
+            }
+
+            if (!_status.CanAct) _hitAt = -1f; // đóng băng, choáng làm hụt đòn đang vung
+            else if (State == EnemyState.Chase) Chase(now);
+            else if (State == EnemyState.Return) MoveTo(_home.x, _definition.ChaseSpeed);
+            else Patrol(now);
+
+            if (_visual != null)
+            {
+                _visual.flipX = !_facingRight;
+                // Hình tạm chưa có hoạt ảnh đánh: nhích người tới trước khi ra đòn.
+                float lunge = now < _lungeUntil ? (_facingRight ? 0.2f : -0.2f) : 0f;
+                _visual.transform.localPosition = new Vector3(lunge, 0f, 0f);
+            }
+        }
+
+        private void FixedUpdate()
+        {
+            _body.linearVelocity = State == EnemyState.Dead
+                ? Vector2.zero
+                : new Vector2(_velocityX * _status.MoveSpeedMultiplier, 0f);
+        }
+
+        private void Patrol(float now)
+        {
+            if (now < _patrolPauseUntil) return;
+            if (Mathf.Abs(_patrolX - transform.position.x) <= 0.1f)
+            {
+                _patrolPauseUntil = now + 0.8f + (float)_rng.NextDouble() * 1.7f;
+                _patrolX = _home.x + ((float)_rng.NextDouble() * 2f - 1f) * _definition.PatrolRadius;
+                return;
+            }
+            MoveTo(_patrolX, _definition.PatrolSpeed);
+        }
+
+        private void Chase(float now)
+        {
+            Vector2 d = _target.transform.position - transform.position;
+            if (_hitAt >= 0f) // đang vung đòn
+            {
+                if (now < _hitAt) return;
+                _hitAt = -1f;
+                _lungeUntil = now + 0.15f;
+                // Rời tầm trong lúc quái vung thì né được đòn.
+                if (InReach(d, 1.15f))
+                {
+                    DamageRoll roll = DamageCalculator.Roll(Stats.CongLuc, 100f, Stats.ChiMang, _rng);
+                    _target.ReceiveHit(roll.Amount, roll.Critical, 0, Stats);
+                }
+                return;
+            }
+            if (Mathf.Abs(d.x) > 0.05f) _facingRight = d.x > 0f;
+            if (InReach(d, 1f) && now >= _nextAttack)
+            {
+                _hitAt = now + _definition.Windup;
+                _nextAttack = now + _definition.AttackInterval / Mathf.Max(0.1f, _status.AttackSpeedMultiplier);
+                return;
+            }
+            if (Mathf.Abs(d.x) > _definition.AttackRange * 0.8f)
+                MoveTo(_target.transform.position.x, _definition.ChaseSpeed);
+        }
+
+        private bool InReach(Vector2 d, float scale) =>
+            Mathf.Abs(d.x) <= _definition.AttackRange * scale && Mathf.Abs(d.y) <= _definition.AttackHeight;
+
+        private void MoveTo(float x, float speed)
+        {
+            float dx = x - transform.position.x;
+            if (Mathf.Abs(dx) <= 0.05f) return;
+            _facingRight = dx > 0f;
+            _velocityX = Mathf.Sign(dx) * speed;
+        }
+
+        private void Die(float now)
+        {
+            State = EnemyState.Dead;
+            _target = null;
+            _hitAt = -1f;
+            _velocityX = 0f;
+            _respawnAt = now + _definition.RespawnDelay;
+            long gold = EnemyRules.RollGold(_definition, _rng);
+            if (gold > 0)
+            {
+                float feet = _collider != null ? _collider.bounds.min.y : transform.position.y;
+                GoldPickup.Spawn(new Vector3(transform.position.x, feet + 0.2f, 0f), gold, _ledger.Top, _definition.GoldSprite);
+            }
+            SetVisible(false);
+        }
+
+        private void SetVisible(bool visible)
+        {
+            if (_visual != null) _visual.enabled = visible;
+            if (_collider != null) _collider.enabled = visible;
+            if (_nameplate != null) _nameplate.gameObject.SetActive(visible);
+        }
+    }
+}

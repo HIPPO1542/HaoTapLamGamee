@@ -27,6 +27,8 @@ namespace MaPhap.Tests
             _element = _skill.GetComponent<PlayerElement>();
             _me = _skill.GetComponent<CharacterStatsComponent>().Stats;
             _dummy = GameObject.Find("CocTap").GetComponent<Damageable>();
+            Assert.IsFalse(_dummy.GivesTinh, "Cọc tập không cho Tinh Lực");
+            _dummy.GivesTinh = true; // dùng cọc tập làm quái cho test
             yield return new WaitForSeconds(0.8f);
             _skill.GetComponent<Rigidbody2D>().position = new Vector2(3f, 0.75f);
             yield return new WaitForFixedUpdate();

@@ -4,6 +4,7 @@ using System.Linq;
 using System.Collections.Generic;
 using MaPhap.Combat;
 using MaPhap.Elements;
+using MaPhap.Enemies;
 using MaPhap.Input;
 using MaPhap.Placeholder;
 using MaPhap.Player;
@@ -34,6 +35,8 @@ namespace MaPhap.Editor
         private const string DummyStatsPath = DataDir + "/CocTap_Stats.asset";
         private const string Skill1Path = DataDir + "/Skill1_DamDa.asset";
         private const string PhysicsMaterialPath = DataDir + "/NoFriction.physicsMaterial2D";
+        private const string EnemyDataDir = DataDir + "/Enemies";
+        private const string EnemyArtDir = "Assets/_Project/Art/Placeholder/Enemies";
         private const string ElementDataDir = DataDir + "/Elements";
         private const string ElementArtDir = "Assets/_Project/Art/Placeholder/Elements";
 
@@ -188,6 +191,9 @@ namespace MaPhap.Editor
             statsSo.ApplyModifiedPropertiesWithoutUndo();
             player.AddComponent<Damageable>().Setup(statsComp, visual);
             player.AddComponent<StatusEffects>();
+            player.AddComponent<PlayerWallet>();
+            player.AddComponent<PlayerLootPicker>();
+            player.AddComponent<PlayerRespawn>().Setup(visual.transform);
             var strike = player.AddComponent<MeleeStrikeSkill>();
             var strikeSo = new SerializedObject(strike);
             strikeSo.FindProperty("_skill").objectReferenceValue = skill1;
@@ -215,9 +221,18 @@ namespace MaPhap.Editor
             dsComp.ApplyModifiedPropertiesWithoutUndo();
             var dummyDamageable = dummy.AddComponent<Damageable>();
             dummyDamageable.Setup(dummyStatsComp, dummyVisual);
-            dummyDamageable.GivesTinh = true; // TẠM: để thử cộng điểm khi chưa có quái, tắt khi làm xong PLAN 1.6
             dummy.AddComponent<StatusEffects>();
             dummy.AddComponent<TrainingDummy>();
+
+            // Quái (đặt xa cọc tập): Sói gần, Gấu ở sâu trong rừng.
+            Sprite white = EnsurePlaceholder("UI_White", PlaceholderArt.UiWhite(), false, UiArtDir);
+            EnemyDefinition wolf = EnsureEnemy("Enemy_SoiXam", "Sói Xám Mắt Đỏ", "Enemy_SoiXam", PlaceholderEnemyArt.Wolf,
+                350, 600, 15, 25, 15, 25, 3.2f, 1.2f);
+            EnemyDefinition bear = EnsureEnemy("Enemy_GauRung", "Gấu Rừng Độc Giáp", "Enemy_GauRung", PlaceholderEnemyArt.Bear,
+                900, 1100, 35, 42, 20, 30, 2.2f, 1.5f);
+            var enemyRoot = new GameObject("Enemies").transform;
+            foreach (float x in new[] { 14f, 19f, 26f, 32f }) CreateEnemy(wolf, x, enemyRoot, white);
+            foreach (float x in new[] { 42f, 50f, 59f }) CreateEnemy(bear, x, enemyRoot, white);
 
             // HUD + Menu (uGUI, bố cục kiểu MMORPG chibi)
             var hudSprites = new HudSprites
@@ -241,6 +256,63 @@ namespace MaPhap.Editor
             AddToBuildSettings(ScenePath);
             AssetDatabase.SaveAssets();
             Debug.Log($"[MaPhap] Đã dựng scene {ScenePath}");
+        }
+
+        /// <summary>Số liệu quái theo tài liệu thế giới (15/12). Asset đã có thì giữ nguyên chỉnh sửa của Hào.</summary>
+        private static EnemyDefinition EnsureEnemy(string assetName, string displayName, string artName, Func<PixelCanvas> art,
+            long hpMin, long hpMax, long congLucMin, long congLucMax, long goldMin, long goldMax, float chaseSpeed, float attackRange)
+        {
+            EnsureFolder(EnemyDataDir);
+            EnsureFolder(EnemyArtDir);
+            string path = $"{EnemyDataDir}/{assetName}.asset";
+            var def = AssetDatabase.LoadAssetAtPath<EnemyDefinition>(path);
+            if (def != null) return def;
+            Sprite sprite = EnsurePlaceholder(artName, art(), false, EnemyArtDir);
+            Sprite gold = EnsurePlaceholder("Item_Vang", PlaceholderEnemyArt.GoldPile(), false, EnemyArtDir);
+            def = ScriptableObject.CreateInstance<EnemyDefinition>();
+            def.Setup(displayName, sprite, gold, hpMin, hpMax, congLucMin, congLucMax, goldMin, goldMax, chaseSpeed, attackRange);
+            AssetDatabase.CreateAsset(def, path);
+            return def;
+        }
+
+        private static void CreateEnemy(EnemyDefinition def, float x, Transform parent, Sprite white)
+        {
+            Vector2 size = def.Sprite.bounds.size;
+            var go = new GameObject(def.DisplayName);
+            go.transform.SetParent(parent);
+            go.transform.position = new Vector3(x, size.y * 0.5f, 0f); // chân chạm đất y = 0
+            var visual = CreateSprite("Visual", def.Sprite, go.transform, 6);
+            var rb = go.AddComponent<Rigidbody2D>();
+            rb.bodyType = RigidbodyType2D.Kinematic;
+            rb.interpolation = RigidbodyInterpolation2D.Interpolate;
+            rb.freezeRotation = true;
+            var col = go.AddComponent<BoxCollider2D>();
+            col.isTrigger = true;
+            col.size = new Vector2(size.x * 0.7f, size.y * 0.9f);
+            col.offset = new Vector2(0f, -size.y * 0.05f);
+            var stats = go.AddComponent<CharacterStatsComponent>(); // chỉ số do EnemyController đặt khi xuất hiện
+            var damageable = go.AddComponent<Damageable>();
+            damageable.Setup(stats, visual);
+            damageable.GivesTinh = true;
+            go.AddComponent<StatusEffects>();
+
+            const float barWidth = 1.2f;
+            var plateGo = new GameObject("Nameplate");
+            plateGo.transform.SetParent(go.transform, false);
+            plateGo.transform.localPosition = new Vector3(0f, size.y * 0.5f + 0.2f, 0f);
+            var label = WorldLabel.Create(plateGo.transform, def.DisplayName, new Vector3(0f, 0.28f, 0f), Color.white, 16);
+            Vector2 px = white.bounds.size;
+            var back = CreateSprite("HpBack", white, plateGo.transform, 14);
+            back.color = new Color(0.08f, 0.06f, 0.06f, 0.9f);
+            back.transform.localScale = new Vector3((barWidth + 0.08f) / px.x, 0.17f / px.y, 1f);
+            var fill = CreateSprite("HpFill", white, plateGo.transform, 15);
+            fill.color = new Color(0.9f, 0.22f, 0.18f);
+            fill.transform.localScale = new Vector3(barWidth / px.x, 0.1f / px.y, 1f);
+            var plate = plateGo.AddComponent<EnemyNameplate>();
+            plate.Setup(label, back, fill, barWidth);
+            plate.SetFill(1f);
+
+            go.AddComponent<EnemyController>().Setup(def, visual, col, plate);
         }
 
         private static Transform CreateParallaxLayer(string name, Sprite sprite, Transform parent, Transform cam,
@@ -399,6 +471,23 @@ namespace MaPhap.Editor
                 hudCanvas.planeDistance = 1f;
             }
             RenderShot(cam, outPath);
+
+            // Ảnh quái: dời camera tạm tới chỗ quái, cho một con mất máu và đặt một đống Vàng (không lưu scene)
+            Vector3 camPos = cam.transform.position;
+            var enemies = UnityEngine.Object.FindObjectsByType<EnemyController>();
+            if (enemies.Length > 0)
+            {
+                foreach (EnemyController e in enemies) if (e.Nameplate != null) e.Nameplate.SetFill(0.6f);
+                Vector3 shift = new Vector3(37f - camPos.x, 0f, 0f);
+                GameObject parallax = GameObject.Find("Map_BiaRung/Parallax"); // ngoài Play nền không tự chạy theo camera
+                cam.transform.position += shift;
+                if (parallax != null) parallax.transform.position += shift;
+                GoldPickup pile = GoldPickup.Spawn(new Vector3(36f, 0.2f, 0f), 20, null, enemies[0].Definition.GoldSprite);
+                RenderShot(cam, Path.ChangeExtension(outPath, null) + "_quai.png");
+                UnityEngine.Object.DestroyImmediate(pile.gameObject);
+                cam.transform.position = camPos;
+                if (parallax != null) parallax.transform.position -= shift;
+            }
 
             // Ảnh so sánh hiệu ứng 5 hệ (đặt tạm cạnh nhân vật, không lưu scene)
             var playerElement = UnityEngine.Object.FindAnyObjectByType<PlayerElement>();

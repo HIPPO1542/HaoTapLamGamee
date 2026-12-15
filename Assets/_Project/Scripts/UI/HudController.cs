@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using MaPhap.Elements;
+using MaPhap.Player;
 using MaPhap.Skills;
 using MaPhap.Stats;
 using UnityEngine;
@@ -32,6 +33,11 @@ namespace MaPhap.UI
         [SerializeField] private Image _elementIcon;
         [SerializeField] private Text _elementText;
         [SerializeField] private Text _skillInfoText;
+
+        [SerializeField] private PlayerWallet _wallet;
+        [SerializeField] private Text _goldText;
+        [Tooltip("Hiện khi nhân vật gục")]
+        [SerializeField] private GameObject _deathNotice;
 
         [Header("Thanh kỹ năng")]
         [SerializeField] private List<SkillSlotView> _slots = new List<SkillSlotView>();
@@ -87,6 +93,16 @@ namespace MaPhap.UI
             _skillInfoText = skillInfo;
         }
 
+        /// <summary>Tool Editor gán phần Vàng và thông báo khi gục.</summary>
+        public void BindWallet(PlayerWallet wallet, Text goldText, GameObject deathNotice)
+        {
+            _wallet = wallet;
+            _goldText = goldText;
+            _deathNotice = deathNotice;
+        }
+
+        public string GoldText => _goldText != null ? _goldText.text : "";
+        public bool DeathNoticeVisible => _deathNotice != null && _deathNotice.activeSelf;
         public string SkillInfoText => _skillInfoText != null ? _skillInfoText.text : "";
 
         private void Awake()
@@ -111,6 +127,9 @@ namespace MaPhap.UI
                 _stats.TinhChanged += (_, __) => { RefreshBars(); RefreshMenu(); };
                 _stats.StatUpgraded += _ => RefreshMenu();
             }
+
+            if (_wallet != null) _wallet.Changed += RefreshGold;
+            RefreshGold(_wallet != null ? _wallet.Gold : 0);
 
             if (_element != null) _element.Changed += _ => RefreshElement();
             RefreshElement();
@@ -218,9 +237,15 @@ namespace MaPhap.UI
             RefreshMenu();
         }
 
+        private void RefreshGold(long gold)
+        {
+            if (_goldText != null) _goldText.text = $"Vàng: {NumberFormat.Full(gold)}";
+        }
+
         private void RefreshBars()
         {
             if (_stats == null) return;
+            if (_deathNotice != null) _deathNotice.SetActive(_stats.IsDead);
             if (_hpFill != null) _hpFill.fillAmount = _stats.MaxHp > 0 ? (float)_stats.Hp / _stats.MaxHp : 0f;
             if (_kiFill != null) _kiFill.fillAmount = _stats.MaxKi > 0 ? (float)_stats.Ki / _stats.MaxKi : 0f;
             if (_hpText != null) _hpText.text = $"{NumberFormat.Full(_stats.Hp)}/{NumberFormat.Full(_stats.MaxHp)}";

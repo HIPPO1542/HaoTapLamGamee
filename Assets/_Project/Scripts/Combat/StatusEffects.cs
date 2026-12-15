@@ -20,6 +20,8 @@ namespace MaPhap.Combat
 
         public StatusEffectState State => _state;
         public bool IsBoss { get => _isBoss; set => _isBoss = value; }
+        /// <summary>Siêu Quái: không bị đóng băng hay choáng.</summary>
+        public bool ImmuneHardControl { get; set; }
         public bool CanAct => _state.CanAct(Time.time);
         public bool CanFly => _state.CanFly(Time.time);
         public float MoveSpeedMultiplier => _state.MoveSpeedMultiplier(Time.time);
@@ -40,7 +42,7 @@ namespace MaPhap.Combat
             SyncHealReduction();
         }
         public bool ApplyFreeze(float duration, int slowPercent, float slowDuration) =>
-            _state.ApplyFreeze(duration, slowPercent, slowDuration, Time.time);
+            !ImmuneHardControl && _state.ApplyFreeze(duration, slowPercent, slowDuration, Time.time);
         public void ApplySlow(int percent, float duration) => _state.ApplySlow(percent, duration, Time.time);
         public void ApplyBurn(float duration, float maxHpPercent, long bossCap, CharacterStats source = null)
         {
@@ -48,7 +50,7 @@ namespace MaPhap.Combat
             _state.ApplyBurn(duration, maxHpPercent, bossCap, Time.time);
         }
         public bool ApplyStun(float duration, float noFlyDuration) =>
-            _state.ApplyStun(duration, noFlyDuration, Time.time);
+            !ImmuneHardControl && _state.ApplyStun(duration, noFlyDuration, Time.time);
 
         private void Update()
         {

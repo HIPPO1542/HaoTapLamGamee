@@ -57,16 +57,20 @@ namespace MaPhap.Stats
 
         public CharacterStats(in StatSettings s, in UpgradeCostSettings costs, StatCaps[] capsByTier)
         {
+            _costs = costs;
+            _capsByTier = capsByTier != null && capsByTier.Length > 0 ? capsByTier : StatCaps.DefaultTiers;
+            ResetBase(s);
+        }
+
+        /// <summary>Đặt lại chỉ số gốc và hồi đầy HP/KI (quái xuất hiện lại với chỉ số mới).</summary>
+        public void ResetBase(in StatSettings s)
+        {
             BaseHp = Math.Max(1, s.BaseHp);
             BaseKi = Math.Max(0, s.BaseKi);
             BaseCongLuc = Math.Max(0, s.BaseCongLuc);
             BaseGiap = Math.Max(0, s.BaseGiap);
             BaseChiMang = Math.Max(0, s.BaseChiMang);
-
-            _costs = costs;
-            _capsByTier = capsByTier != null && capsByTier.Length > 0 ? capsByTier : StatCaps.DefaultTiers;
-            Hp = MaxHp;
-            Ki = MaxKi;
+            RestoreAll();
         }
 
         public long GetBase(StatType type) => type switch

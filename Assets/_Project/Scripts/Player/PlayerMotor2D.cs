@@ -1,5 +1,6 @@
 using MaPhap.Combat;
 using MaPhap.Input;
+using MaPhap.Stats;
 using UnityEngine;
 
 namespace MaPhap.Player
@@ -15,6 +16,7 @@ namespace MaPhap.Player
 
         private Rigidbody2D _body;
         private StatusEffects _status;
+        private CharacterStatsComponent _stats;
         private IPlayerInput _input;
         private readonly RaycastHit2D[] _hits = new RaycastHit2D[4];
         private ContactFilter2D _groundFilter;
@@ -25,6 +27,7 @@ namespace MaPhap.Player
         public bool FacingRight { get; private set; } = true;
         public IPlayerInput Input => _input;
 
+        private bool IsDead => _stats != null && _stats.Stats.IsDead;
         private MovementSettings Settings => _config != null ? _config.Settings : MovementSettings.Default;
 
         /// <summary>Thay nguồn input (dùng cho test, AI hoặc mạng).</summary>
@@ -42,6 +45,7 @@ namespace MaPhap.Player
             _body = GetComponent<Rigidbody2D>();
             _body.freezeRotation = true;
             _status = GetComponent<StatusEffects>();
+            _stats = GetComponent<CharacterStatsComponent>();
             if (_input == null) _input = _inputReader;
 
             // Chỉ coi là đất khi mặt tiếp xúc hướng lên (không tính tường).
@@ -54,6 +58,7 @@ namespace MaPhap.Player
         {
             if (_input == null) return;
             if (_input.ConsumeJump()) _jumpQueued = true;
+            if (IsDead) return;
 
             float x = _input.Move.x;
             if (x > 0.01f) FacingRight = true;
@@ -73,6 +78,12 @@ namespace MaPhap.Player
                 if (!_status.CanAct) _jumpQueued = false;
                 move *= _status.MoveSpeedMultiplier;
                 canFly = _status.CanFly;
+            }
+            if (IsDead) // gục: rơi xuống, không điều khiển được
+            {
+                move = Vector2.zero;
+                _jumpQueued = false;
+                canFly = false;
             }
             bool nextFlying = canFly && PlayerMovementLogic.NextFlying(IsFlying, IsGrounded, move);
             if (nextFlying != IsFlying) SetFlying(nextFlying);

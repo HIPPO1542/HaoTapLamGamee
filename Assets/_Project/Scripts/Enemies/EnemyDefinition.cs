@@ -1,0 +1,87 @@
+using UnityEngine;
+
+namespace MaPhap.Enemies
+{
+    /// <summary>Số liệu một loại quái. HP, Công Lực, Vàng, hồi sinh theo bảng quái trong tài liệu thế giới (15/12).</summary>
+    [CreateAssetMenu(menuName = "MaPhap/Enemy Definition", fileName = "Enemy")]
+    public class EnemyDefinition : ScriptableObject
+    {
+        [SerializeField] private string _displayName = "Quái";
+        [Tooltip("Hình quay mặt sang phải")]
+        [SerializeField] private Sprite _sprite;
+
+        [Header("Chỉ số (ngẫu nhiên trong khoảng mỗi lần xuất hiện)")]
+        [SerializeField] private long _hpMin = 100;
+        [SerializeField] private long _hpMax = 100;
+        [SerializeField] private long _congLucMin = 10;
+        [SerializeField] private long _congLucMax = 10;
+        [SerializeField] private long _giap;
+
+        [Header("Di chuyển (unit, unit/giây) - SỐ TẠM")]
+        [SerializeField] private float _patrolRadius = 2.5f;
+        [SerializeField] private float _patrolSpeed = 1.2f;
+        [SerializeField] private float _chaseSpeed = 2.8f;
+        [Tooltip("Mục tiêu rời chỗ ở của quái quá khoảng này thì quái bỏ đuổi")]
+        [SerializeField] private float _leash = 8f;
+
+        [Header("Đánh - SỐ TẠM")]
+        [SerializeField] private float _attackRange = 1.25f;
+        [SerializeField] private float _attackHeight = 1.2f;
+        [Tooltip("Giây giữa hai đòn")]
+        [SerializeField] private float _attackInterval = 2f;
+        [Tooltip("Vung bao lâu thì trúng, để người chơi kịp né")]
+        [SerializeField] private float _windup = 0.3f;
+
+        [Header("Hồi sinh")]
+        [SerializeField] private float _respawnDelay = 5f;
+        [Tooltip("% ra Siêu Quái khi hồi sinh")]
+        [SerializeField] private float _superChance = 2f;
+        [SerializeField] private int _superHpMultiplier = 5;
+
+        [Header("Vàng")]
+        [SerializeField] private float _goldChance = 75f;
+        [SerializeField] private long _goldMin;
+        [SerializeField] private long _goldMax;
+        [SerializeField] private Sprite _goldSprite;
+
+        public string DisplayName => _displayName;
+        public Sprite Sprite => _sprite;
+        public long HpMin => _hpMin;
+        public long HpMax => _hpMax;
+        public long CongLucMin => _congLucMin;
+        public long CongLucMax => _congLucMax;
+        public long Giap => _giap;
+        public float PatrolRadius => _patrolRadius;
+        public float PatrolSpeed => _patrolSpeed;
+        public float ChaseSpeed => _chaseSpeed;
+        public float Leash => _leash;
+        public float AttackRange => _attackRange;
+        public float AttackHeight => _attackHeight;
+        public float AttackInterval => _attackInterval;
+        public float Windup => _windup;
+        public float RespawnDelay => _respawnDelay;
+        public float SuperChance => _superChance;
+        public int SuperHpMultiplier => _superHpMultiplier;
+        public float GoldChance => _goldChance;
+        public long GoldMin => _goldMin;
+        public long GoldMax => _goldMax;
+        public Sprite GoldSprite => _goldSprite;
+
+        /// <summary>Tool Editor gán dữ liệu khi tạo asset.</summary>
+        public void Setup(string displayName, Sprite sprite, Sprite goldSprite, long hpMin, long hpMax,
+            long congLucMin, long congLucMax, long goldMin, long goldMax, float chaseSpeed, float attackRange)
+        {
+            _displayName = displayName;
+            _sprite = sprite;
+            _goldSprite = goldSprite;
+            _hpMin = hpMin;
+            _hpMax = hpMax;
+            _congLucMin = congLucMin;
+            _congLucMax = congLucMax;
+            _goldMin = goldMin;
+            _goldMax = goldMax;
+            _chaseSpeed = chaseSpeed;
+            _attackRange = attackRange;
+        }
+    }
+}

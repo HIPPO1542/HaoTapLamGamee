@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using MaPhap.Elements;
+using MaPhap.Player;
 using MaPhap.Skills;
 using MaPhap.Stats;
 using MaPhap.UI;
@@ -103,6 +104,13 @@ namespace MaPhap.Editor
             Stretch(mapText.rectTransform, 0);
             Button menuButton = Btn("MenuButton", r, "Menu", sp.Button);
             Place((RectTransform)menuButton.transform, new Vector2(1, 1), new Vector2(-10, -10), new Vector2(94, 38), new Vector2(1, 1));
+
+            Text goldText = Txt("Gold", r, "Vàng: 0", 16, Gold, TextAnchor.MiddleRight, FontStyle.Bold);
+            Place(goldText.rectTransform, new Vector2(1, 1), new Vector2(-14, -52), new Vector2(300, 24), new Vector2(1, 1));
+            Text deathText = Txt("DeathNotice", r, "Bạn đã kiệt sức, sẽ sống lại sau giây lát", 26, new Color(1f, 0.5f, 0.45f), TextAnchor.MiddleCenter, FontStyle.Bold);
+            Place(deathText.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0, 90), new Vector2(800, 50), new Vector2(0.5f, 0.5f));
+            deathText.gameObject.SetActive(false);
+            hud.BindWallet(player.GetComponent<PlayerWallet>(), goldText, deathText.gameObject);
 
             // ---------- Thanh kỹ năng (dưới giữa) ----------
             const int slotCount = 8, slotSize = 60, gap = 6, pad = 8;

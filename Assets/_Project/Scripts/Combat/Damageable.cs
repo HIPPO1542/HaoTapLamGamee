@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using MaPhap.Stats;
 using UnityEngine;
 
@@ -16,6 +17,8 @@ namespace MaPhap.Combat
         [Tooltip("Bật cho quái: mỗi 1 HP bị đánh mất cho người đánh 1 Tinh Lực + 1 Tinh Năng. Nhân vật để tắt.")]
         [SerializeField] private bool _givesTinh;
 
+        private static readonly List<Damageable> ActiveList = new List<Damageable>();
+
         private Coroutine _flash;
 
         public CharacterStats Stats => _stats.Stats;
@@ -23,6 +26,20 @@ namespace MaPhap.Combat
 
         /// <summary>(sát thương thực nhận, có chí mạng không)</summary>
         public event Action<long, bool> Damaged;
+        /// <summary>(người đánh, HP thực mất). Chỉ gọi khi biết người đánh, kể cả sát thương theo giây.</summary>
+        public event Action<CharacterStats, long> HitBy;
+
+        /// <summary>Tìm vật đang hoạt động mang bộ chỉ số này (quái cần vị trí của người vừa đánh mình).</summary>
+        public static Damageable Find(CharacterStats stats)
+        {
+            if (stats == null) return null;
+            foreach (Damageable d in ActiveList)
+                if (d._stats != null && ReferenceEquals(d._stats.Stats, stats)) return d;
+            return null;
+        }
+
+        private void OnEnable() => ActiveList.Add(this);
+        private void OnDisable() => ActiveList.Remove(this);
 
         public void Setup(CharacterStatsComponent stats, SpriteRenderer flashRenderer)
         {
@@ -52,6 +69,7 @@ namespace MaPhap.Combat
             long dealt = Stats.TakeDamage(rawDamage, giapIgnorePercent, counterPercent);
             if (dealt <= 0) return 0;
             if (_givesTinh && attacker != null) attacker.GainTinh(dealt);
+            if (attacker != null) HitBy?.Invoke(attacker, dealt);
             if (_flashRenderer != null && isActiveAndEnabled)
             {
                 if (_flash != null) StopCoroutine(_flash);

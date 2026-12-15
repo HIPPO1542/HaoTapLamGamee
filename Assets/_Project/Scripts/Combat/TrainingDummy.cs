@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace MaPhap.Combat
 {
-    /// <summary>Cọc tập (vật thử tạm thời): hết HP thì hồi đầy sau một lúc. Tạm cho TL/TN như quái để thử cộng điểm, tắt khi có quái thật (PLAN 1.6).</summary>
+    /// <summary>Cọc tập (vật thử tạm thời): hết HP thì hồi đầy sau một lúc. Không cho Tinh Lực/Tinh Năng.</summary>
     [RequireComponent(typeof(Damageable))]
     public class TrainingDummy : MonoBehaviour
     {
