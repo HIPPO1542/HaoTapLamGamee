@@ -19,6 +19,8 @@ namespace MaPhap.Editor
         private const string AuraMaterialPath = DataDir + "/EnemyAura.mat";
         private const float NpcHeight = 2.1f;
 
+        private static readonly Color MeadowFill = new Color32(84, 135, 112, 255); // chân hình đồi cỏ xa
+
         private static Transform _enemyRoot;
 
         private sealed class MapSpec
@@ -29,6 +31,7 @@ namespace MaPhap.Editor
             public Vector3 Start = new Vector3(0f, 1f, 0f);
             public bool SafeZone, Dummy;
             public string Sky = "L1_TroiXanh", Far = "L2_RungXa", Mid = "L3_RungGiua", Ground = "L6_DatRung";
+            public float FarY = 2.5f; // đáy lớp nền xa
             public int GroundRow = 9; // hàng pixel của mặt đi trong hình đất
             public Color SkyColor = new Color32(0x3E, 0x9B, 0xEA, 0xFF), FarFill = new Color32(0x08, 0x6E, 0x94, 0xFF);
             public Color SkyTint = Color.white, FarTint = Color.white, MidTint = Color.white, GroundTint = Color.white;
@@ -66,13 +69,14 @@ namespace MaPhap.Editor
                 Scene = "Map_Lang", DisplayName = "Làng Tiền Tiêu", MaxX = 40f, CameraMaxY = 10f, SafeZone = true,
                 Start = new Vector3(-7f, 0.8f, 0f), Mid = null, Scenery = LangScenery,
                 // Làng ba bậc, có suối chảy ngang và cầu gỗ.
-                Solids = new[] { new Solid(Line(-12, 0, 11, 0, 14, 1.6f, 21, 1.6f, 23, 0.2f, 23.6f, -1.2f, 27.2f, -1.2f, 27.8f, 0.2f, 28.5f, 0.2f, 31, 1.8f, 42, 1.8f)) },
-                Water = new[] { new Rect(22.5f, -2f, 6f, 1.75f) },
+                Far = "L2_DoiCo", FarY = -0.6f, FarFill = MeadowFill,
+                Solids = new[] { new Solid(Line(-12, 0, 10, 0, 12.6f, 1.6f, 20.6f, 1.6f, 22.4f, 0.2f, 23, -1.2f, 26.2f, -1.2f, 26.8f, 0.2f, 27.2f, 0.2f, 29.4f, 1.8f, 42, 1.8f)) },
+                Water = new[] { new Rect(22, -2f, 5.5f, 1.75f) },
             },
             new MapSpec
             {
                 Scene = "Map_CanhDong", DisplayName = "Cánh Đồng Cỏ Hoang", MaxX = 34f, CameraMaxY = 10f, Start = new Vector3(-7f, 0.8f, 0f),
-                Mid = null, FarTint = new Color(1f, 1f, 0.9f), Scenery = CanhDongScenery, Enemies = CanhDongEnemies,
+                Mid = null, Far = "L2_DoiCo", FarY = -0.6f, FarFill = MeadowFill, Scenery = CanhDongScenery, Enemies = CanhDongEnemies,
                 // Đồi thoải, ao nước, đồi lớn có hang đất khoét ở vách phải.
                 Solids = new[]
                 {
@@ -173,7 +177,7 @@ namespace MaPhap.Editor
             3200, 3200, 65, 65, 60, 90, 3.6f, 1.6f), "SoiDauDan"), EnemyRank.TinhAnh, 1.4f, 250f / 32f, 20f, 0.35f, 1.5f);
 
         private static EnemyDefinition BlackWolfKing() => Ranked(Animated(EnsureEnemy("Enemy_HacLangVuong", "Hắc Lang Vương", "Enemy_HacLang", PlaceholderEnemyArt.Wolf,
-            18000, 18000, 140, 140, 400, 600, 4f, 2.6f), "HacLang"), EnemyRank.Boss, 2.2f, 250f / 32f, 1800f, 0.6f, 2.4f);
+            18000, 18000, 140, 140, 400, 600, 4f, 2.6f), "HacLang"), EnemyRank.Boss, 1f, 250f / 32f, 1800f, 0.6f, 2.4f);
 
         /// <summary>Boss nhỏ của map ẩn. Tài liệu chưa có số: tên, HP, Công Lực, Vàng, 5 phút hồi sinh đều là SỐ TẠM.</summary>
         private static EnemyDefinition AncientBear() => Ranked(Animated(EnsureEnemy("Enemy_GauCoThu", "Gấu Cổ Thụ", "Enemy_GauCoThu", PlaceholderEnemyArt.Bear,
@@ -188,7 +192,7 @@ namespace MaPhap.Editor
         /// <summary>Chỉ đặt hạng lúc asset còn mới, để chỉnh sửa của Hào trong Inspector không bị ghi đè.</summary>
         private static EnemyDefinition Ranked(EnemyDefinition def, EnemyRank rank, float scale, float aggro, float respawn, float windup, float height)
         {
-            if (!Mathf.Approximately(def.BodyScale, 1f)) return def;
+            if (def.Rank != EnemyRank.Thuong || !Mathf.Approximately(def.BodyScale, 1f)) return def;
             def.SetupRank(rank, scale, aggro, respawn, windup, height);
             if (rank == EnemyRank.Thuong) def.SetSuperChance(2f);
             EditorUtility.SetDirty(def);
@@ -297,11 +301,11 @@ namespace MaPhap.Editor
         {
             Transform t = Group(map, "Canh");
             Scatter(t, -30, ("Cay_0", -8f), ("Cay_2", 12.2f), ("Cay_1", 17f));
-            House(t, "Nha_M1", 4.5f, 46, 20, 226);
+            House(t, "Nha_M1", 4.5f, 29, 27, 238);
             Scatter(t, -5, ("Hoa", -5.4f), ("Bui_Tron", -0.6f), ("Hoa", 10.6f), ("Bui_Thap", 14.6f));
-            Scatter(t, 3, ("CoCao", -6.6f));
-            NameTag(t, -6.6f, 1.6f, "Cây Linh Thảo");
-            CreateSprite("RuongDo", ChestSprite(false), t, 3).transform.position = new Vector3(9.6f, 1.4f + 0.38f, 0f);
+            Scatter(t, 3, ("LinhThao", -6.6f), ("LinhThao", -5.6f), ("HangRao", -4f), ("RuongDo", 9.6f));
+            Scatter(t, -6, ("Gieng", 13.6f));
+            NameTag(t, -6.1f, 1.6f, "Cây Linh Thảo");
             NameTag(t, 9.6f, 1.3f, "Rương Đồ Cá Nhân");
             Transform e = Group(map, "Exits");
             Decor("BienGo", e, 16f, -4);
@@ -313,41 +317,45 @@ namespace MaPhap.Editor
         private static void LangScenery(Transform map)
         {
             Transform t = Group(map, "Canh");
-            Scatter(t, -30, ("Cay_1", -8f), ("Cay_0", 1.2f), ("Cay_2", 14f), ("Cay_0", 21.4f), ("Cay_1", 30f), ("Cay_0", 39f));
-            House(t, "Nha_ThoRen", -3f, 44, 20, 204);
-            House(t, "Nha_Shop", 5.6f, 24, 50, 230);
-            House(t, "Nha_ThuongHoi", 17.3f, 10, 50, 120);
-            House(t, "Nha_DaoSu", 35f, 196, 20, 214);
-            Bridge(t, 22.6f, 28.2f, 0.25f);
-            Platform(t, "Buc_Dat_3", 22.4f, 3.6f, 13);
-            Ledge top = Platform(t, "Buc_Dat_4", 26.4f, 5.6f, 7);
+            Scatter(t, -30, ("Cay_1", -9f), ("Cay_0", -1.6f), ("Cay_2", 10.6f), ("Cay_0", 21.8f));
+            House(t, "Nha_ThoRen", -5.2f, 37, 2, 209);
+            House(t, "Nha_Shop", 2.3f, 14, 1, 211);
+            House(t, "Nha_ThuongHoi", 16.8f, 9, 1, 211);
+            Ledge deck = House(t, "Nha_DaoSu", 35f, 174, 60, 292);
+            Ledge top = new Ledge(deck.MinX + 65 * Px, deck.MinX + 170 * Px, deck.Y + 141 * Px); // chòi trên ngọn cây
+            LedgeCollider("Nha_DaoSu_Choi", t, top);
+            Bridge(t, 22f, 27.2f, 0.25f);
+            Platform(t, "Buc_Dat_3", 22.6f, 3.6f, 13);
+            Platform(t, "Buc_Dat_4", 26f, 5.6f, 7);
+            Platform(t, "Buc_Dat_3", 29.6f, 7.4f, 13);
             Chest(t, "Ruong_Lang", (top.MinX + top.MaxX) * 0.5f, top.Y, 50);
-            Npc(t, "NPC_ThoRen", "Thợ Rèn", 0.4f);
-            Npc(t, "NPC_Shop", "Shop", 8.6f);
-            Npc(t, "NPC_ThuongHoi", "Thương Hội", 20.2f);
-            Npc(t, "NPC_DaoSu", "Đạo Sư", 32.2f);
-            Scatter(t, -5, ("Hoa", -7f), ("Hoa", 12.6f), ("Bui_Tron", 14.6f), ("CoCao", 28.2f), ("Hoa", 38.6f));
-            Decor("TruGay", t, 10.6f, -4);
-            NameTag(t, 10.6f, 2.2f, "Trạm Dịch Chuyển (chưa mở)");
+            Npc(t, "NPC_ThoRen", "Thợ Rèn", -4.4f);
+            Npc(t, "NPC_Shop", "Shop", 3.4f);
+            Npc(t, "NPC_ThuongHoi", "Thương Hội", 15f);
+            Npc(t, "NPC_DaoSu", "Đạo Sư", 33.6f);
+            Scatter(t, -5, ("ThungGo", -1.4f), ("XeRau", 6.4f), ("DenLong", 12.8f), ("ThungGo", 19.6f), ("LauSay", 21.8f), ("LauSay", 27.4f), ("HoaDong", 28.8f), ("DenLong", 39.4f));
+            Decor("Tram_DichChuyen", t, 8.9f, -12);
+            NameTag(t, 8.9f, 3.1f, "Trạm Dịch Chuyển (chưa mở)");
             Transform e = Group(map, "Exits");
             SideExit("Exit_Nha", e, false, "Nhà", "Map_Nha", "Exit_Lang");
             SideExit("Exit_CongLang", e, true, "Cánh Đồng Cỏ Hoang", "Map_CanhDong", "Exit_Lang");
         }
 
         // ---------- 3. Cánh Đồng Cỏ Hoang ----------
-        private static readonly Ledge MeadowA = new Ledge(10.5f, 14.5f, 2.3f), MeadowB = new Ledge(15.3f, 20.3f, 4.8f), MeadowC = new Ledge(23.5f, 28.5f, 5.3f);
+        private static readonly Ledge MeadowA = new Ledge(10.5f, 14.5f, 2.3f), MeadowB = new Ledge(15.3f, 20.3f, 4.8f), MeadowC = new Ledge(22.2f, 28.9f, 2.8f + 91 * Px); // ban công cối xay
 
         private static void CanhDongScenery(Transform map)
         {
             Transform t = Group(map, "Canh");
-            Scatter(t, -30, ("Cay_0", -8f), ("Cay_2", 7.6f), ("Cay_1", 25.4f));
+            Scatter(t, -30, ("Cay_0", -8f), ("Cay_2", 7.6f));
+            House(t, "CoiXayGio", 25.55f, 223, 0, 216);
             Platform(t, "Buc_Dat_4", 12.5f, MeadowA.Y, 7);
             Platform(t, "Buc_Dat_5", 17.8f, MeadowB.Y, 9);
-            Platform(t, "Buc_Dat_5", 26f, MeadowC.Y, 9);
             Platform(t, "Buc_Dat_3", 31.4f, 1.6f, 13);
             Platform(t, "Buc_Dat_3", 7.4f, 4.3f, 13);
-            Scatter(t, -5, ("CoCao", -6.2f), ("Hoa", -2.6f), ("CoCao", 2.2f), ("Hoa", 5f), ("CoCao", 8.4f), ("CoCao", 16.6f), ("Hoa", 20f), ("CoCao", 23f),
-                ("Bui_Thap", 27.6f), ("Da_Nho", 30.2f), ("Bui_Tron", 33f));
+            Scatter(t, -6, ("CuonRom", -5.8f), ("BuNhin", 2.6f), ("XeHong", 29.9f), ("Da_Reu", 33.4f));
+            Scatter(t, -5, ("LuaMi", -4.4f), ("HoaDong", -2.4f), ("LuaMi", 1.9f), ("LuaMi", 3.4f), ("HoaDong", 5f), ("LauSay", 8.9f), ("LauSay", 16.3f), ("HoaDong", 19.6f),
+                ("CuonRom", 28.3f), ("ToOng", 17.6f));
             Chest(t, "Ruong_CanhDong", 25.5f, 0f, 50); // trong hang đất dưới đồi
             Transform e = Group(map, "Exits");
             Decor("BienGo", e, 1f, -4, true);

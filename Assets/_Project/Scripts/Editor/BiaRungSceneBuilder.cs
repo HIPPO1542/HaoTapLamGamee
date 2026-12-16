@@ -493,9 +493,8 @@ namespace MaPhap.Editor
             Sprite far = MapSprite(_map.Far, true);
             CreateParallaxLayer("L1_Troi", MapSprite(_map.Sky, true), parallaxRoot, cam, new Vector2(1f, 1f), -100,
                 CameraMinY - CameraSize, CameraSize * 2f, viewW, camStartX).GetComponent<SpriteRenderer>().color = _map.SkyTint;
-            const float farY = 2.5f;
             Transform farLayer = CreateParallaxLayer(_map.Far, far, parallaxRoot, cam, new Vector2(0.85f, 0.2f), -90,
-                farY, far.bounds.size.y, viewW, camStartX);
+                _map.FarY, far.bounds.size.y, viewW, camStartX);
             farLayer.GetComponent<SpriteRenderer>().color = _map.FarTint;
             // Phần dưới rừng xa: cùng màu chân rừng, để khe giữa các cây gần không lộ trời.
             Sprite white = EnsurePlaceholder("UI_White", PlaceholderArt.UiWhite(), false, UiArtDir);
