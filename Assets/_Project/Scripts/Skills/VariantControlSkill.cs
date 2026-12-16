@@ -52,6 +52,7 @@ namespace MaPhap.Skills
             }
             if (!TryBegin(out _)) return false;
             ShowPose(_castSprite);
+            CastFlare(v, true);
 
             if (radius > 0f)
             {

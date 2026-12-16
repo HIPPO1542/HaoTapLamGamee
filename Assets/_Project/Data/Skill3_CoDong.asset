@@ -17,7 +17,7 @@ MonoBehaviour:
   _kiCostMode: 0
   _kiCostByLevel: 06000000000000003c000000000000001202000000000000f00a000000000000841c000000000000e02e000000000000d084000000000000l
   _kiPercentOfMax: 0
-  _cooldown: 6
+  _cooldown: 2
   _damagePercent: 100
   _rangePixels: 48
   _hitHeight: 1.2

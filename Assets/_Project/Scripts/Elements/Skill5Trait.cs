@@ -39,7 +39,22 @@ namespace MaPhap.Elements
         [Tooltip("Thổ: % sát thương dội lại người đánh")] public int ReflectPercent;
         [Tooltip("Thổ: % KI tối đa hồi mỗi lần khiên đỡ đòn")] public int KiPercentPerBlock;
 
-        public string Describe() => Kind switch
+        public float TeamRadius;
+        public int TeamPercent;
+
+        public string Describe()
+        {
+            string share = Kind switch
+            {
+                SupportKind.KillingIntent => "tốc đánh",
+                SupportKind.InnerFire => "sát thương",
+                SupportKind.WaterArmor => "tốc chạy, xóa chậm",
+                _ => "giảm sát thương nhận",
+            };
+            return SoloDescription() + (TeamPercent > 0 ? $". Đồng đội trong {TeamRadius}px nhận {TeamPercent}% {share}." : "");
+        }
+
+        private string SoloDescription() => Kind switch
         {
             SupportKind.KillingIntent => $"{Duration:0.#} giây: chí mạng ×{CritMultiplier:0.#}, +{CritBonus}% chí mạng, +{AttackSpeedPercent}% tốc đánh ô 1–2, {GiapPercent}% Giáp",
             SupportKind.HealBarrier => $"kết giới {RadiusPixels:0} px: hồi ngay {HealPercent:0}% HP, thêm {HealPerSecondPercent:0}% mỗi giây trong {Duration:0.#} giây, xóa 1 hiệu ứng xấu",

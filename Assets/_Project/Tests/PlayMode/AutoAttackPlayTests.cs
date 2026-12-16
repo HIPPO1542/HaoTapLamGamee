@@ -134,7 +134,9 @@ namespace MaPhap.Tests
         {
             _rig.Element.Set(ElementType.Kim);
             yield return _rig.StandAt(_wolf.transform.position.x - 2f);
+            _rig.Input.MoveValue = Vector2.right;
             Assert.IsTrue(_rig.Skill<DashSkill>().TryCast());
+            _rig.Input.MoveValue = Vector2.zero;
             yield return new WaitForSeconds(0.8f);
             Assert.Greater(_rig.Body.position.x, _wolf.transform.position.x);
             Assert.AreEqual(1, _rig.Hits.Count, "Một lần chém, một lần sát thương");

@@ -24,10 +24,10 @@ namespace MaPhap.Tests
         }
 
         [Test]
-        public void Slot3_KiAndCooldown() => AssertFixedKi(Skill("Skill3_CoDong"), 3, 6f, 6, 60, 530, 2_800, 7_300, 12_000, 34_000);
+        public void Slot3_KiAndCooldown() => AssertFixedKi(Skill("Skill3_CoDong"), 3, 2f, 6, 60, 530, 2_800, 7_300, 12_000, 34_000);
 
         [Test]
-        public void Slot4_KiAndCooldown() => AssertFixedKi(Skill("Skill4_ChuyenBiet"), 4, 11f, 12, 130, 1_100, 5_500, 15_000, 25_000, 67_000);
+        public void Slot4_KiAndCooldown() => AssertFixedKi(Skill("Skill4_ChuyenBiet"), 4, 5f, 12, 130, 1_100, 5_500, 15_000, 25_000, 67_000);
 
         [TestCase(ElementType.Kim, "Loạn Vũ Kim Châm", 0f, 2f, 480f)]
         [TestCase(ElementType.Moc, "Vùng Bào Tử Sinh Mệnh", 96f, 5f, 200f)]
@@ -47,7 +47,7 @@ namespace MaPhap.Tests
         }
 
         [Test]
-        public void Slot5_KiAndCooldown() => AssertFixedKi(Skill("Skill5_HoTro"), 5, 16f, 15, 160, 1_300, 6_900, 18_000, 31_000, 84_000);
+        public void Slot5_KiAndCooldown() => AssertFixedKi(Skill("Skill5_HoTro"), 5, 10f, 15, 160, 1_300, 6_900, 18_000, 31_000, 84_000);
 
         [TestCase(ElementType.Kim, "Sát Ý Bộc Phát", 5f)]
         [TestCase(ElementType.Moc, "Kết Giới Mộc Linh", 4f)]

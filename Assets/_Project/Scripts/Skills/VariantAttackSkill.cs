@@ -49,6 +49,7 @@ namespace MaPhap.Skills
             }
             if (!TryBegin(out float cooldown)) return false;
             ShowPose(_castSprite);
+            CastFlare(v, false);
             switch (v.Type)
             {
                 case VariantType.Loi:

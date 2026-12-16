@@ -132,9 +132,9 @@ namespace MaPhap.Editor
             }
             // KI cố định theo cấp và hồi chiêu theo bảng Hào duyệt 15/12. Sát thương, tầm, thời lượng theo hệ nằm ở asset Element_*.
             SkillDefinition skill2 = EnsureSkill(Skill2Path, "Tầm xa một mục tiêu", 2, 3.5f, 5, 50, 440, 2_300, 6_100, 10_000, 28_000);
-            SkillDefinition skill3 = EnsureSkill(Skill3Path, "Cơ động", 3, 6f, 6, 60, 530, 2_800, 7_300, 12_000, 34_000);
-            SkillDefinition skill4 = EnsureSkill(Skill4Path, "Chuyên biệt", 4, 11f, 12, 130, 1_100, 5_500, 15_000, 25_000, 67_000);
-            SkillDefinition skill5 = EnsureSkill(Skill5Path, "Hỗ trợ", 5, 16f, 15, 160, 1_300, 6_900, 18_000, 31_000, 84_000);
+            SkillDefinition skill3 = EnsureSkill(Skill3Path, "Cơ động", 3, 2f, 6, 60, 530, 2_800, 7_300, 12_000, 34_000);
+            SkillDefinition skill4 = EnsureSkill(Skill4Path, "Chuyên biệt", 4, 5f, 12, 130, 1_100, 5_500, 15_000, 25_000, 67_000);
+            SkillDefinition skill5 = EnsureSkill(Skill5Path, "Hỗ trợ", 5, 10f, 15, 160, 1_300, 6_900, 18_000, 31_000, 84_000);
             // Ô 6–8 tốn % KI tối đa.
             SkillDefinition skill6 = EnsureSkill(Skill6Path, "Dị Biến tấn công", 6, 14f, KiCostMode.PercentOfMaxKi, new long[0], 16f);
             SkillDefinition skill7 = EnsureSkill(Skill7Path, "Dị Biến khống chế", 7, 19f, KiCostMode.PercentOfMaxKi, new long[0], 20f);

@@ -83,31 +83,31 @@ namespace MaPhap.Elements
         /// <summary>Chiêu ô 3 theo bảng Hào duyệt 15/12. Thời gian lướt là số tạm (bảng chưa ghi).</summary>
         public static Skill3Trait Skill3(ElementType t) => t switch
         {
-            ElementType.Kim => new Skill3Trait { Name = "Ảnh Kim Độn", Kind = DashKind.AfterImage, DistancePixels = 160f, Duration = 0.16f, DamagePercent = 120f, Delay = 0.3f },
-            ElementType.Moc => new Skill3Trait { Name = "Lướt Dây Leo", Kind = DashKind.Vine, DistancePixels = 192f, BackPixels = 96f, Duration = 0.28f },
-            ElementType.Thuy => new Skill3Trait { Name = "Thủy Lưu Bộ", Kind = DashKind.Water, DistancePixels = 144f, Duration = 0.22f, SlowImmuneAfter = 0.5f },
-            ElementType.Hoa => new Skill3Trait { Name = "Hỏa Diệm Xung", Kind = DashKind.FireTrail, DistancePixels = 128f, Duration = 0.2f, DamagePercent = 15f, TrailDuration = 2f, TrailInterval = 0.5f },
-            _ => new Skill3Trait { Name = "Địa Long Độn", Kind = DashKind.Burrow, DistancePixels = 160f, Duration = 0.3f, DamagePercent = 120f, KnockbackPixels = 24f },
+            ElementType.Kim => new Skill3Trait { Name = "Ảnh Kim Độn", Kind = DashKind.AfterImage, DistancePixels = 160f, Duration = 0.16f, DamagePercent = 120f, Delay = 0.3f, ShotRange = 192, ShotPercent = 135, UtilityPercent = 15, UtilitySeconds = 3 },
+            ElementType.Moc => new Skill3Trait { Name = "Lướt Dây Leo", Kind = DashKind.Vine, DistancePixels = 192f, BackPixels = 96f, Duration = 0.28f, ShotRange = 192, ShotPercent = 90, UtilityPercent = 4, UtilitySeconds = 0 },
+            ElementType.Thuy => new Skill3Trait { Name = "Thủy Lưu Bộ", Kind = DashKind.Water, DistancePixels = 144f, Duration = 0.22f, SlowImmuneAfter = 0.5f, ShotRange = 192, ShotPercent = 95, UtilityPercent = 35, UtilitySeconds = 2 },
+            ElementType.Hoa => new Skill3Trait { Name = "Hỏa Diệm Xung", Kind = DashKind.FireTrail, DistancePixels = 128f, Duration = 0.2f, DamagePercent = 15f, TrailDuration = 2f, TrailInterval = 0.5f, ShotRange = 192, ShotPercent = 165, UtilityPercent = 25, UtilitySeconds = 0 },
+            _ => new Skill3Trait { Name = "Địa Long Độn", Kind = DashKind.Burrow, DistancePixels = 160f, Duration = 0.3f, DamagePercent = 120f, KnockbackPixels = 24f, ShotRange = 192, ShotPercent = 105, UtilityPercent = 0, UtilitySeconds = 2 },
         };
 
-        /// <summary>Chiêu ô 4 theo bảng Hào duyệt 15/12. Tầm ngắm 192px của Hỏa là số tạm (bảng chưa ghi).</summary>
+        /// <summary>Chiêu ô 4 tầm trung.</summary>
         public static Skill4Trait Skill4(ElementType t) => t switch
         {
-            ElementType.Kim => new Skill4Trait { Name = "Loạn Vũ Kim Châm", Kind = AreaKind.NeedleStrip, StripPixels = new Vector2(64f, 48f), Duration = 2f, Interval = 0.25f, TickPercent = 60f, KiCostPercent = 100 },
-            ElementType.Moc => new Skill4Trait { Name = "Vùng Bào Tử Sinh Mệnh", Kind = AreaKind.SporeField, RadiusPixels = 96f, Duration = 5f, Interval = 0.5f, TickPercent = 20f, HealPercent = 1f, KiCostPercent = 120 },
-            ElementType.Thuy => new Skill4Trait { Name = "Hàn Băng Trận", Kind = AreaKind.FrostField, RadiusPixels = 112f, Duration = 4f, Interval = 0.5f, TickPercent = 25f, SlowPercent = 25, FreezeAfter = 2f, FreezeDuration = 1.5f, KiCostPercent = 100 },
+            ElementType.Kim => new Skill4Trait { Name = "Loạn Vũ Kim Châm", Kind = AreaKind.NeedleStrip, StripPixels = new Vector2(64f, 48f), Duration = 2f, Interval = 0.25f, TickPercent = 60f, KiCostPercent = 100, CastRangePixels = 192 },
+            ElementType.Moc => new Skill4Trait { Name = "Vùng Bào Tử Sinh Mệnh", Kind = AreaKind.SporeField, RadiusPixels = 96f, Duration = 5f, Interval = 0.5f, TickPercent = 20f, HealPercent = 1f, KiCostPercent = 120, CastRangePixels = 192 },
+            ElementType.Thuy => new Skill4Trait { Name = "Hàn Băng Trận", Kind = AreaKind.FrostField, RadiusPixels = 112f, Duration = 4f, Interval = 0.5f, TickPercent = 25f, SlowPercent = 25, FreezeAfter = 2f, FreezeDuration = 1.5f, KiCostPercent = 100, CastRangePixels = 192 },
             ElementType.Hoa => new Skill4Trait { Name = "Liệt Hỏa Bạo Oanh", Kind = AreaKind.Explosion, RadiusPixels = 128f, Duration = 1.5f, Interval = 0.5f, BurstPercent = 350f, TickPercent = 30f, CastRangePixels = 192f, KiCostPercent = 100 },
-            _ => new Skill4Trait { Name = "Địa Chấn Khiêu Khích", Kind = AreaKind.Quake, RadiusPixels = 112f, Duration = 3f, BurstPercent = 180f, PullPixels = 48f, TauntDuration = 3f, SelfReducePercent = 20, KiCostPercent = 100 },
+            _ => new Skill4Trait { Name = "Địa Chấn Khiêu Khích", Kind = AreaKind.Quake, RadiusPixels = 112f, Duration = 3f, BurstPercent = 180f, PullPixels = 48f, TauntDuration = 3f, SelfReducePercent = 20, KiCostPercent = 100, CastRangePixels = 192 },
         };
 
-        /// <summary>Chiêu ô 5 theo bảng Hào duyệt 15/12; hồi 1% KI mỗi lần khiên Thổ đỡ đòn theo tài liệu kỹ năng gốc.</summary>
+        /// <summary>Chiêu ô 5 hỗ trợ đội, hồi 1% KI mỗi lần khiên Thổ đỡ đòn theo tài liệu kỹ năng gốc.</summary>
         public static Skill5Trait Skill5(ElementType t) => t switch
         {
-            ElementType.Kim => new Skill5Trait { Name = "Sát Ý Bộc Phát", Kind = SupportKind.KillingIntent, Duration = 5f, CritMultiplier = 2.5f, CritBonus = 8, AttackSpeedPercent = 20, GiapPercent = -15 },
-            ElementType.Moc => new Skill5Trait { Name = "Kết Giới Mộc Linh", Kind = SupportKind.HealBarrier, Duration = 4f, RadiusPixels = 96f, HealPercent = 15f, HealPerSecondPercent = 2f },
-            ElementType.Thuy => new Skill5Trait { Name = "Thủy Giáp Hộ Thể", Kind = SupportKind.WaterArmor, Duration = 5f, ShieldPercent = 15f, ReducePercent = 20 },
-            ElementType.Hoa => new Skill5Trait { Name = "Cuồng Viêm Nội Tức", Kind = SupportKind.InnerFire, Duration = 6f, HpCostPercent = 10f, KiRestorePercent = 35f, DamagePercent = 20 },
-            _ => new Skill5Trait { Name = "Bất Hoại Kim Thân", Kind = SupportKind.GoldenBody, Duration = 6f, ShieldPercent = 20f, GiapPercent = 50, ReflectPercent = 15, KiPercentPerBlock = 1 },
+            ElementType.Kim => new Skill5Trait { Name = "Sát Ý Bộc Phát", Kind = SupportKind.KillingIntent, Duration = 5f, CritMultiplier = 2.5f, CritBonus = 8, AttackSpeedPercent = 20, GiapPercent = -15, TeamRadius = 192, TeamPercent = 12 },
+            ElementType.Moc => new Skill5Trait { Name = "Kết Giới Mộc Linh", Kind = SupportKind.HealBarrier, Duration = 4f, RadiusPixels = 96f, HealPercent = 15f, HealPerSecondPercent = 2f, TeamRadius = 192, TeamPercent = 0 },
+            ElementType.Thuy => new Skill5Trait { Name = "Thủy Giáp Hộ Thể", Kind = SupportKind.WaterArmor, Duration = 5f, ShieldPercent = 15f, ReducePercent = 20, TeamRadius = 192, TeamPercent = 15 },
+            ElementType.Hoa => new Skill5Trait { Name = "Cuồng Viêm Nội Tức", Kind = SupportKind.InnerFire, Duration = 6f, HpCostPercent = 10f, KiRestorePercent = 35f, DamagePercent = 20, TeamRadius = 192, TeamPercent = 10 },
+            _ => new Skill5Trait { Name = "Bất Hoại Kim Thân", Kind = SupportKind.GoldenBody, Duration = 6f, ShieldPercent = 20f, GiapPercent = 50, ReflectPercent = 15, KiPercentPerBlock = 1, TeamRadius = 192, TeamPercent = 12 },
         };
     }
 }

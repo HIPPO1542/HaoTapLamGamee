@@ -30,17 +30,22 @@ namespace MaPhap.Skills
             if (element == null || _motor == null || _motor.IsDashing || (_myStatus != null && !_myStatus.CanMove)) return false;
             Skill3Trait t = element.Skill3;
             if (t.DistancePixels <= 0f) return false;
-            if (DomainField.BlocksDash(transform.position, true))
-            {
-                Notice("Không lướt được trong Lĩnh Vực");
-                return false;
-            }
             if (!TryBegin(out _)) return false;
 
             float dir = _motor.FacingRight ? 1f : -1f;
             float range = t.DistancePixels / 32f * RangeMultiplier;
             Vector2 input = _motor.Input != null ? _motor.Input.Move : Vector2.zero;
             Vector2 from = _rigidbody.position;
+            if (input.sqrMagnitude < 0.01f)
+            {
+                float reach = t.ShotRange / 32f * RangeMultiplier;
+                Damageable foe = FindAim(from, dir, reach);
+                if (foe != null)
+                {
+                    Shoot(element, t, foe, from, reach);
+                    return true;
+                }
+            }
             Vector2 delta = new Vector2(dir * range, 0f);
             Damageable target = null;
             if (t.Kind == DashKind.Vine)
@@ -63,6 +68,35 @@ namespace MaPhap.Skills
         }
 
         /// <summary>Kim: các bóng vàng đứng lại dọc đường lướt, báo chỗ sắp bị chém.</summary>
+        private void Shoot(ElementDefinition element, Skill3Trait t, Damageable foe, Vector2 from, float reach)
+        {
+            Vector2 to = foe.transform.position;
+            ShowPulse(element, from, to);
+            var status = foe.GetComponent<StatusEffects>();
+            float damage = t.ShotPercent;
+            if (t.Kind == DashKind.FireTrail && status != null &&
+                (status.MoveSpeedMultiplier < 1f || !status.CanAct || status.GiapReducePercent > 0))
+                damage *= 1f + t.UtilityPercent / 100f;
+            HitTarget(element, _level, foe, damage, true, true);
+            SpawnImpact(element, to, 0.95f);
+            if (t.Kind == DashKind.Vine)
+            {
+                SkillTargets.InCircle(from, reach, true, _found);
+                Damageable lowest = null;
+                foreach (Damageable ally in _found)
+                    if (lowest == null || (double)ally.Stats.Hp / ally.Stats.MaxHp < (double)lowest.Stats.Hp / lowest.Stats.MaxHp)
+                        lowest = ally;
+                if (lowest != null) HealAlly(lowest, t.UtilityPercent);
+            }
+            if (!SkillTargets.IsFoe(foe)) return;
+            switch (t.Kind)
+            {
+                case DashKind.AfterImage: status?.ApplyGiapBreak(t.UtilityPercent, t.UtilitySeconds); break;
+                case DashKind.Water: status?.ApplySlow(t.UtilityPercent, t.UtilitySeconds); break;
+                case DashKind.Burrow: foe.GetComponent<ICrowdControl>()?.Taunt(GetComponent<Damageable>(), t.UtilitySeconds); break;
+            }
+        }
+
         private void LeaveImages(ElementDefinition element, Vector2 from, Vector2 end, float duration)
         {
             if (_body == null) return;

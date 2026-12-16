@@ -35,6 +35,11 @@ namespace MaPhap.Tests
                 Assert.IsTrue(actor.GetComponent<SupportSkill>().TryCast());
             yield return new WaitForSeconds(0.24f);
 
+            var middle = actors[2].GetComponent<MaPhap.Combat.CombatBuffs>();
+            Assert.AreEqual(1.12f, middle.AttackSpeedMultiplier, 0.001f);
+            Assert.AreEqual(1.15f, actors[1].GetComponent<MaPhap.Combat.CombatBuffs>().MoveSpeedMultiplier, 0.001f);
+            Assert.IsTrue(middle.Has("Đội · " + actors[4].GetComponent<PlayerElement>().Current.Skill5.Name));
+            Assert.IsTrue(middle.Has("Đội · " + actors[3].GetComponent<PlayerElement>().Current.Skill5.Name));
             foreach (var actor in actors)
             {
                 Assert.AreEqual(1, actor.GetComponents<HitSpark>().Length);

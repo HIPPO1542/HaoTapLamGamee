@@ -22,7 +22,8 @@ namespace MaPhap.Enemies
         private Rigidbody2D _body;
         private Damageable _damageable;
         private StatusEffects _status;
-        private Damageable _target;
+        private Damageable _target, _beforeTaunt;
+        private float _tauntUntil;
         private Vector2 _home;
         private float _velocityX;
         private float _patrolX, _patrolPauseUntil;
@@ -87,6 +88,8 @@ namespace MaPhap.Enemies
         {
             IsSuper = isSuper;
             _ledger.Clear();
+            _beforeTaunt = null;
+            _tauntUntil = 0f;
             _target = null;
             _hitAt = -1f;
             _velocityX = 0f;
@@ -139,12 +142,24 @@ namespace MaPhap.Enemies
             }
 
             _velocityX = 0f;
+            if (_tauntUntil > 0f && (now >= _tauntUntil || _target == null || _target.Stats.IsDead))
+            {
+                if (_beforeTaunt != null && !_beforeTaunt.Stats.IsDead &&
+                    Mathf.Abs(_beforeTaunt.transform.position.x - _home.x) <= _definition.Leash)
+                {
+                    _target = _beforeTaunt;
+                    _hitAt = -1f;
+                }
+                _beforeTaunt = null;
+                _tauntUntil = 0f;
+            }
             bool alive = _target != null && !_target.Stats.IsDead;
             State = EnemyRules.Next(State, alive, alive ? Mathf.Abs(_target.transform.position.x - _home.x) : 0f,
                 Mathf.Abs(transform.position.x - _home.x), _definition.Leash);
             if (State != EnemyState.Chase)
             {
-                _target = null;
+                _target = _beforeTaunt = null;
+                _tauntUntil = 0f;
                 _hitAt = -1f;
             }
 
@@ -174,10 +189,13 @@ namespace MaPhap.Enemies
             _pushVelocity = sign * room / (_pushSteps * Time.fixedDeltaTime);
         }
 
-        // Quái giữ mục tiêu tới khi người đó chết hoặc chạy xa, nên khỏi đếm giờ khiêu khích.
+        // Lưu mục tiêu trước lần khiêu khích đầu, kể cả khi nhiều Thổ thay nhau giữ quái.
         public void Taunt(Damageable by, float duration)
         {
-            if (by == null || by.Stats.IsDead || Stats.IsDead || State == EnemyState.Dead) return;
+            if (duration <= 0f || by == null || by.Stats.IsDead || Stats.IsDead || State == EnemyState.Dead) return;
+            if (_tauntUntil <= Time.time) _beforeTaunt = _target;
+            if (by != _target) _hitAt = -1f;
+            _tauntUntil = Time.time + duration;
             _target = by;
             State = EnemyState.Chase;
         }

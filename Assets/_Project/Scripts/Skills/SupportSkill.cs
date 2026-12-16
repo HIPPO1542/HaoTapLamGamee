@@ -45,6 +45,12 @@ namespace MaPhap.Skills
                 ReflectPercent = t.ReflectPercent,
                 KiPercentPerBlock = t.KiPercentPerBlock,
             };
+            // Hai vệt ngắn dựng hai bên nhân vật để phân biệt hỗ trợ với đòn bắn.
+            for (int side = -1; side <= 1; side += 2)
+            {
+                Vector2 foot = (Vector2)transform.position + new Vector2(side * 0.45f, -0.67f);
+                ShowPulse(element, foot, foot + new Vector2(-side * 0.14f, 1.3f));
+            }
             switch (t.Kind)
             {
                 case SupportKind.HealBarrier:
@@ -64,6 +70,7 @@ namespace MaPhap.Skills
                     break;
             }
             _buffs.Apply(buff);
+            Share(element, t);
             if (buff.Shield <= 0) ShowAura(element, t.Name);
             if (buff.Shield > 0 && element.Skill2Sprite != null)
             {
@@ -75,6 +82,29 @@ namespace MaPhap.Skills
                 _orbit.Show(me, element.Skill2Sprite); // Thổ: đá, Thủy: giọt nước
             }
             return true;
+        }
+
+        private void Share(ElementDefinition element, Skill5Trait t)
+        {
+            if (t.TeamPercent <= 0) return;
+            SkillTargets.InCircle(transform.position, t.TeamRadius / 32f * RangeMultiplier, true, _allies);
+            foreach (Damageable ally in _allies)
+            {
+                if (ally.transform == transform || !ally.TryGetComponent(out CombatBuffs buffs)) continue;
+                var buff = new CombatBuff { Name = "Đội · " + t.Name, Duration = t.Duration };
+                switch (t.Kind)
+                {
+                    case SupportKind.KillingIntent: buff.AttackSpeedPercent = t.TeamPercent; break;
+                    case SupportKind.GoldenBody: buff.DamageTakenPercent = -t.TeamPercent; break;
+                    case SupportKind.WaterArmor:
+                        ally.GetComponent<StatusEffects>()?.ClearSlow();
+                        buff.MoveSpeedPercent = t.TeamPercent;
+                        break;
+                    case SupportKind.InnerFire: buff.Bonus = new StatBonus(0, 0, 0, 0, 0, t.TeamPercent); break;
+                }
+                buffs.Apply(buff);
+                SpawnImpact(element, ally.transform.position + Vector3.up * 0.6f, 0.56f);
+            }
         }
 
         private void Barrier(ElementDefinition element, Skill5Trait t, float power)

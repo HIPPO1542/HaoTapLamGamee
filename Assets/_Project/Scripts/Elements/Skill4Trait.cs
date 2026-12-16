@@ -33,19 +33,19 @@ namespace MaPhap.Elements
         [Tooltip("Thủy: % chậm khi đứng trong vùng")] public int SlowPercent;
         [Tooltip("Thủy: đứng liên tục bao lâu thì đóng băng, giây")] public float FreezeAfter;
         [Tooltip("Thủy: đóng băng bao lâu, giây")] public float FreezeDuration;
-        [Tooltip("Hỏa: nổ ở mục tiêu trong tầm này, không có thì nổ quanh mình, pixel")] public float CastRangePixels;
+        [Tooltip("Tầm chọn tâm vùng, pixel")] public float CastRangePixels;
         [Tooltip("Thổ: kéo quái lại gần, pixel")] public float PullPixels;
         [Tooltip("Thổ: khiêu khích và giảm sát thương nhận bao lâu, giây")] public float TauntDuration;
         [Tooltip("Thổ: % giảm sát thương nhận")] public int SelfReducePercent;
         [Tooltip("% KI so với bảng chung (Mộc 120)")] public int KiCostPercent;
 
-        public string Describe() => Kind switch
+        public string Describe() => $"Tầm {CastRangePixels}px. " + (Kind switch
         {
             AreaKind.NeedleStrip => $"dải kim {StripPixels.x:0} × {StripPixels.y:0} px phía trước trong {Duration:0.#} giây, {Mathf.RoundToInt(Duration / Interval)} nhịp × {TickPercent:0}% Công Lực",
             AreaKind.SporeField => $"vùng {RadiusPixels:0} px trong {Duration:0.#} giây, mỗi {Interval:0.#} giây địch chịu {TickPercent:0}% Công Lực, phe mình hồi {HealPercent:0.#}% HP",
             AreaKind.FrostField => $"trận băng {RadiusPixels:0} px trong {Duration:0.#} giây, {TickPercent:0}% Công Lực mỗi {Interval:0.#} giây, chậm {SlowPercent}%, đứng {FreezeAfter:0.#} giây thì đóng băng",
             AreaKind.Explosion => $"nổ {RadiusPixels:0} px {BurstPercent:0}% Công Lực, cháy tiếp {Duration:0.#} giây {TickPercent:0}% mỗi {Interval:0.#} giây",
             _ => $"địa chấn {RadiusPixels:0} px {BurstPercent:0}% Công Lực, kéo quái {PullPixels:0} px, khiêu khích và giảm {SelfReducePercent}% sát thương nhận {TauntDuration:0.#} giây",
-        };
+        });
     }
 }

@@ -30,9 +30,9 @@ Khống chế cứng (đóng băng, choáng): cùng mục tiêu không dính l�
 |---|---|---|---|---|---|---|---|---|
 | 1 Cận chiến | 2 | 15 | 130 | 700 | 1.800 | 3.100 | 8.400 | 0,6s → 0,48s |
 | 2 Đơn mục tiêu | 5 | 50 | 440 | 2.300 | 6.100 | 10.000 | 28.000 | 3,5s → 2,8s |
-| 3 Cơ động | 6 | 60 | 530 | 2.800 | 7.300 | 12.000 | 34.000 | 6s → 4,8s |
-| 4 Chuyên biệt | 12 | 130 | 1.100 | 5.500 | 15.000 | 25.000 | 67.000 | 11s → 8,8s |
-| 5 Hỗ trợ | 15 | 160 | 1.300 | 6.900 | 18.000 | 31.000 | 84.000 | 16s → 12,8s |
+| 3 Cơ động | 6 | 60 | 530 | 2.800 | 7.300 | 12.000 | 34.000 | 2s → 1,6s |
+| 4 Chuyên biệt | 12 | 130 | 1.100 | 5.500 | 15.000 | 25.000 | 67.000 | 5s → 4s |
+| 5 Hỗ trợ | 15 | 160 | 1.300 | 6.900 | 18.000 | 31.000 | 84.000 | 10s → 8s |
 
 Ô 4 hệ Mộc tốn ×1,2. Ô 6–8 theo % KI tối đa (cấp 1): ô 6 16%, ô 7 20%, ô 8 35%; Lôi tốn thêm 20%. Hệ Kim giảm 15% KI ô 1–2 (làm khi có ô 2).
 
@@ -43,8 +43,25 @@ Hào duyệt bảng số liệu kỹ năng (thư viện: de-xuat/De_Xuat_So_Lieu
 Claude chọn, bảng chưa ghi: tốc độ đạn Mộc 700, Hỏa 600, Thổ 480 px/s; một lần bắn chỉ gieo hiệu ứng hệ một lần (kể cả 3 gai của Mộc); tầm cấp 6 = +15% (cộng dồn cấp 2 và 6).
 Ngắm ô 2 (sửa 15/12, trước đó đạn chỉ bay ngang nên đang bay là trượt qua đầu quái): bắn về phía con đang chọn, không có thì con gần nhất, chỉ khi nó ở phía trước và trong tầm; không có ai thì bắn thẳng. Gai thấp nhất của Mộc lướt sát đất. Mục tiêu tránh vẫn được.
 
-## Ô 3 (đã làm, `DashSkill`, `Skill3Trait` trong asset Element_*)
-Số theo bảng duyệt. Cách điều khiển do Claude chọn:
+## Phối hợp ngũ hành từ ô 3 đến ô 5 (16/12/2026)
+
+Các số dưới đây tính ở cấp 1. Tầm chọn mục tiêu chung là 192 px (6 đơn vị), tăng theo cấp. Ô 1 và 2 giữ bộ chiêu cũ. Ô 3 và 4 ưu tiên mục tiêu đang chọn ở phía trước, nếu không hợp lệ thì lấy địch gần nhất phía trước.
+
+| Hệ | Ô 3 đánh tại chỗ, hồi 2 giây | Ô 4 đặt tại mục tiêu, hồi 5 giây | Ô 5 hỗ trợ, hồi 10 giây |
+|---|---|---|---|
+| Thổ | 105% Công Lực, khiêu khích 2 giây | Gom địch quanh tâm, khiêu khích và tự giảm 20% sát thương nhận trong 3 giây | Tự tạo khiên, tăng Giáp và phản đòn. Đồng đội giảm 12% sát thương nhận |
+| Mộc | 90%, hồi 4% HP tối đa cho người có tỉ lệ HP thấp nhất trong tầm, kể cả mình | Vùng gây sát thương và hồi 1% HP mỗi 0,5 giây | Giải một hiệu ứng, hồi máu tức thì và theo thời gian trong vùng 96 px |
+| Thủy | 95%, chậm 35% trong 2 giây | Mưa làm chậm, đóng băng nếu ở lại | Tự tạo khiên. Đồng đội hết chậm và tăng 15% tốc chạy |
+| Kim | 135%, giảm 15% Giáp trong 3 giây | 8 nhịp × 60% trong 2 giây | Tự tăng chí mạng và tốc đánh. Đồng đội tăng 12% tốc đánh ô 1–2 |
+| Hỏa | 165%, nhân 1,25 nếu địch bị chậm, mất khả năng hành động hoặc giảm Giáp | Nổ 350%, thêm 3 nhịp × 30% | Dùng HP hồi KI và tăng công. Đồng đội tăng 10% sát thương |
+
+Buff chia cho đồng đội trong 192 px lúc tung chiêu, cùng thời hạn với buff cá nhân. Mộc dùng vùng hồi riêng. Buff đội cùng tên làm mới thời gian. Bản thử phân biệt phe bằng `Friendly`, chưa có mã tổ đội online.
+
+Thử ở cọc tập cách 160 px. Đứng yên bấm 3 rồi 4, trong lúc chờ dùng 2, sau 2 giây có thể bấm lại 3 nếu đủ KI. Giữ hướng và bấm 3 để thoát. Khi có đội, Thổ gom trước, Thủy giữ chân, Mộc đặt vùng dưới chân địch cho tuyến trước. Kim phá giáp rồi đánh nhiều nhịp. Hỏa chờ địch dính giảm Giáp hoặc chậm để bắn 3 rồi nổ 4. Khi solo, Hỏa vẫn có sát thương gốc và có thể tự tạo điều kiện qua hiệu ứng làm chậm của Không Gian.
+
+## Ô 3 tấn công và cơ động
+
+Giữ hướng hoặc không có địch hợp lệ sẽ chuyển sang lướt. Bắn và lướt dùng chung hồi chiêu và chi phí KI.
 - Lướt theo hướng đang quay mặt, xuyên qua quái, đụng tường thì dừng, dùng được khi đang bay.
 - Mộc: đang bấm hướng nào thì dây leo kéo về hướng đó (kể cả lên), không bấm gì thì kéo tới trước; giữ S/↓ thì bật lùi 96px.
 - Thổ: trong 160px phía trước có quái (ưu tiên con đang chọn) thì lao tới sát mặt nó; không có thì lao hết quãng.
@@ -52,8 +69,8 @@ Số theo bảng duyệt. Cách điều khiển do Claude chọn:
 - Chiêu nhiều nhịp: mỗi lần dùng chiêu, mỗi mục tiêu chỉ gieo hiệu ứng hệ một lần.
 
 ## Ô 4 (đã làm, `AreaSkill`, `Skill4Trait`)
-Số theo bảng duyệt. Claude chọn phần bảng chưa ghi:
-- Vùng của Mộc, Thủy, Thổ đặt tại chỗ đứng lúc ra chiêu và nằm lại đó. Hỏa nổ ở quái phía trước trong 192px (ưu tiên con đang chọn), không có thì nổ quanh mình.
+Vùng nằm lại tại vị trí địch khi ra chiêu. Khi không có địch hợp lệ, Kim đánh dải phía trước và bốn hệ còn lại đặt vùng tại mình.
+- Khi hết khiêu khích, quái quay lại mục tiêu cũ nếu còn sống và trong giới hạn đuổi. Nếu trước đó chưa đuổi ai thì tiếp tục đuổi người đánh nó.
 - Thủy đóng băng 1,5s, bước ra khỏi trận thì đếm lại từ đầu.
 - Tương khắc đã có: Thổ dùng ô 4–5 thì hết chậm; Thủy dùng ô 4–5 thì tắt thiêu đốt; người đang Chảy máu chỉ nhận nửa máu hồi từ Mộc.
 - Chờ PvP: Thủy làm vùng nổ của Hỏa nhỏ đi 30%, Mộc xuyên khiên Thổ, thiêu đốt làm yếu ô 5 hệ Kim.
@@ -77,12 +94,15 @@ Bản thử mở sẵn, phím R đổi Lôi → Phong → Ám Ảnh → Triệu 
 - Chờ PvP: Lôi yếu đi lên người có khiên Thổ, Ám Ảnh che tầm nhìn.
 
 ## Ô 8 Lĩnh Vực (đã làm, `DomainSkill`, `DomainField`, asset Data/Domains)
-Bản thử mở sẵn, phím T đổi Không Gian → Tâm Linh → Quang. Số theo bảng duyệt. Claude chọn phần bảng chưa ghi:
-- Vận 0,6 giây, vẫn đi lại được; bị khống chế lúc đang vận thì hỏng chiêu, mất KI và hồi chiêu. Vùng mở tại chỗ đứng lúc vận xong.
-- Hai vùng chạm nhau thì cái mở sau xóa cái cũ, chưa xét "ngang lực chiến".
-- Không Gian: cấm lướt và giảm đạn chỉ áp cho phe địch. Quái hiện chưa lướt, chưa bắn nên lúc này chỉ thấy được +15% hồi chiêu.
-- Tâm Linh: Siêu Quái không bị đảo hướng, vẫn bị giảm Giáp.
-- Quang: hiện đánh mọi quái; khi có PvP thì với người chơi chỉ đánh hệ Ám Ảnh.
+Dùng T để đổi loại trong bản thử, phím 8 để vận 0,6 giây. Bị ngắt chiêu vẫn mất KI và thời gian hồi. Vùng đứng yên 5 giây. Nếu hai vùng chồng nhau thì vùng mới thay vùng cũ. Chỉ phe địch bị tác động.
+
+| Loại | Bán kính | Địch thường | Boss (còn 10% hiệu lực) |
+|---|---|---|---|
+| Không Gian | 192 px | Giảm 30% sát thương gây ra trước Giáp, giảm 40% tốc chạy khi ở trong | Giảm 3% sát thương và 4% tốc chạy |
+| Tâm Linh | 224 px | Choáng 2 giây khi vào lần đầu | Choáng 0,2 giây |
+| Quang | 128 px | Mất 50% HP và KI hiện có khi vào lần đầu | Mất 5% HP và KI hiện có |
+
+Ở trong lúc mở cũng tính là lần vào đầu. Tâm Linh dùng quy tắc miễn và giảm thời gian khống chế liên tiếp. Quang trừ phần nguyên, chừa ít nhất 1 HP, không kích hoạt chí mạng hay phản sát thương. Ra vào lại cùng vùng không trừ thêm. Phép thử gồm địch thường và cọc gắn cờ `StatusEffects.IsBoss`. Siêu Quái là trạng thái riêng.
 
 ## Chưa làm
 Đột biến cấp 4 và cấp 7 của từng ô (chờ có hệ thống nâng cấp kỹ năng) và các phần ghi "Chờ PvP" ở trên.
@@ -100,7 +120,7 @@ Bản thử mở sẵn, phím T đổi Không Gian → Tâm Linh → Quang. Số
 - Mục tiêu: con Hào tự bấm, Tab hoặc nút "Đổi mục tiêu" được giữ tới khi nó chết hoặc đi xa, kể cả khi đánh trúng con khác. Chưa tự chọn con nào thì máy chọn con gần nhất.
 - Sát thương có phần lẻ thì làm tròn lên (`DamageCalculator.RoundUp`). Âm thanh đang tắt: bỏ chọn `Muted` trong `Data/SkillFeedback.asset` để bật lại.
 - Animation nhân vật: PNG 96x96 (chân ở hàng 8 từ dưới lên) trong `Art/Placeholder/M1/`, tốc độ trong `Data/M1Animation.asset`. Hào chọn mẫu A ngày 15/12. Hình do Codex vẽ, vẫn là bản nháp, chưa được duyệt vào `Art/Final/`.
-- Hiệu ứng chiêu phạm vi (Hào yêu cầu: dứt khoát, **không dùng vòng tròn**): ô 4 Thổ chông nhô lên từ đất; Hỏa cột lửa rồi cháy cả vùng; Thủy mây đen và mưa; Mộc dây leo quấn từng con quái; Kim mỗi loạt 5 thanh kiếm lao vào quái. Ô 7: Lôi sét đánh từ trời, Phong lưỡi gió hai phía, Triệu Hoán nanh mọc từ đất. Ô 8: trời tối, chớp trắng một lần, rồi vết nứt (Không Gian), con mắt (Tâm Linh) hoặc cột sáng (Quang); năng lượng mặt đất phủ đúng bán kính. Chỉ đổi hình, số liệu giữ nguyên.
+- Hiệu ứng chiêu phạm vi (Hào yêu cầu: dứt khoát, **không dùng vòng tròn**): ô 4 Thổ chông nhô lên từ đất; Hỏa cột lửa rồi cháy cả vùng; Thủy mây đen và mưa; Mộc dây leo quấn từng con quái; Kim mỗi loạt 3 thanh kiếm lao vào quái. Ô 7: Lôi sét đánh từ trời, Phong lưỡi gió hai phía, Triệu Hoán nanh mọc từ đất. Ô 8: nền tối nhẹ, xung sát đất tách hai phía, rồi vết nứt (Không Gian), con mắt (Tâm Linh) hoặc cột sáng (Quang); hai mốc ở biên báo tầm.
 - Code hình: `StagedFx` (nở, giữ, tan), `RainFx`, `SwordVolley`, `RisingMotes`, `DomainStage`. Hình mọc từ đất có pivot ở đáy.
 - File hình: `Art/Placeholder/Fx/` gồm `FX_Hit_*`, `FX_Shot_*` (đạn ô 2, kiêm icon), `FX_Area_*`, `FX_AreaLoop_*`, `FX_Support_*`, `FX_Drop_*`, `FX_Strike_*`, `FX_Control_*`, `FX_Domain_*`, `FX_DomainEdge_*`, `FX_Loop_*` (lốc, linh thú). Codex vẽ, bản nháp. Còn hình tạm cũ: dây ô 3 Mộc.
 - Nguồn mẫu: ý tưởng icon theo Game Icons (game-icons.net, CC BY 3.0, tác giả Lorc, Delapouite và cộng sự); dáng chạy tham khảo LPC; chuyển động tham khảo Sunny Land và Gothicvania Cemetery của ansimuz (CC0). Chưa chép hình nào của các gói này vào game.

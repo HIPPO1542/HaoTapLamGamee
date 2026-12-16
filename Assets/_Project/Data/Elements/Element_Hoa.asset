@@ -68,6 +68,10 @@ MonoBehaviour:
     TrailInterval: 0.5
     KnockbackPixels: 0
     SlowImmuneAfter: 0
+    ShotRange: 192
+    ShotPercent: 165
+    UtilityPercent: 25
+    UtilitySeconds: 0
   _skill3Icon: {fileID: 21300000, guid: 0180ea8490a726d4e9f25062dd698a92, type: 3}
   _skill3Fx: {fileID: 21300000, guid: 79fbb8c0383eb904ebe4bbd88b9b0ae1, type: 3}
   _skill4:
@@ -108,6 +112,8 @@ MonoBehaviour:
     DamagePercent: 20
     ReflectPercent: 0
     KiPercentPerBlock: 0
+    TeamRadius: 192
+    TeamPercent: 10
   _skill5Icon: {fileID: 21300000, guid: ae9e69cdcf2242245b28fd10ac56ecd6, type: 3}
   _skill5Fx: {fileID: 21300000, guid: 470c11aff9ee6d14a97fb38bbbf98ce2, type: 3}
   _hitFrames:

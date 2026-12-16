@@ -35,7 +35,7 @@ namespace MaPhap.Tests
             float expected = _rig.Element.Current.Skill3.DistancePixels / 32f;
             Assert.AreEqual(expected, _rig.Body.position.x - x0, 0.2f);
             Assert.AreEqual(6, ki - _rig.Me.Ki);
-            Assert.AreEqual(6f, _skill.CooldownRemaining, 0.8f);
+            Assert.AreEqual(2f, _skill.CooldownRemaining, 0.8f);
             Assert.IsFalse(_skill.TryCast(), "Đang hồi chiêu");
             Assert.IsTrue(_rig.Motor.IsGrounded, "Lướt xong vẫn đứng trên đất");
         }
@@ -62,7 +62,9 @@ namespace MaPhap.Tests
         {
             _rig.Element.Set(ElementType.Kim);
             yield return _rig.StandAt(2f);
+            _rig.Input.MoveValue = Vector2.right;
             Assert.IsTrue(_skill.TryCast());
+            _rig.Input.MoveValue = Vector2.zero;
             yield return new WaitForSeconds(0.25f);
             Assert.Greater(_rig.Body.position.x, 6f, "Lướt xuyên qua cọc tập");
             Assert.AreEqual(0, _rig.Hits.Count, "Tàn ảnh chém sau 0,3 giây");
@@ -113,7 +115,9 @@ namespace MaPhap.Tests
         {
             _rig.Element.Set(ElementType.Hoa);
             yield return _rig.StandAt(2f);
+            _rig.Input.MoveValue = Vector2.right;
             Assert.IsTrue(_skill.TryCast());
+            _rig.Input.MoveValue = Vector2.zero;
             yield return new WaitForSeconds(2.6f);
             Assert.AreEqual(4, _rig.Hits.Count, "2 giây, mỗi 0,5 giây một nhịp");
             Assert.AreEqual(_rig.Expected(15f), _rig.Hits[0].result.Dealt, 1);
@@ -129,7 +133,9 @@ namespace MaPhap.Tests
             wolf.GetComponent<Rigidbody2D>().linearVelocity = Vector2.zero;
             float wolfX = wolf.transform.position.x;
             yield return _rig.StandAt(wolfX - 4f);
+            _rig.Input.MoveValue = Vector2.right;
             Assert.IsTrue(_skill.TryCast());
+            _rig.Input.MoveValue = Vector2.zero;
             while (_rig.Motor.IsDashing) yield return new WaitForFixedUpdate();
             yield return null;
             Assert.AreEqual(wolfX - 0.6f, _rig.Body.position.x, 0.2f, "Trồi lên ngay trước mặt Sói");
@@ -139,6 +145,33 @@ namespace MaPhap.Tests
             wolf.Push(24f / 32f, 0.15f);
             yield return new WaitForSeconds(0.2f);
             Assert.Greater(wolf.transform.position.x, wolfX + 0.4f);
+        }
+
+        [UnityTest]
+        public IEnumerator ShootAtMediumRange_WithoutMoving([Values] ElementType type)
+        {
+            _rig.Element.Set(type);
+            yield return _rig.StandAt(-1f);
+            _rig.Me.PayHp(80);
+            long hp = _rig.Me.Hp;
+            Assert.IsTrue(_skill.TryCast());
+            Assert.AreEqual(1, _rig.Hits.Count);
+            Assert.AreSame(SkillTestRig.Dummy, _rig.Hits[0].target);
+            Assert.IsFalse(_rig.Motor.IsDashing);
+            var status = SkillTestRig.Dummy.GetComponent<StatusEffects>();
+            if (type == ElementType.Moc) Assert.Greater(_rig.Me.Hp, hp);
+            if (type == ElementType.Kim) Assert.AreEqual(15, status.GiapReducePercent);
+            if (type == ElementType.Thuy) Assert.AreEqual(0.65f, status.MoveSpeedMultiplier, 0.001f);
+        }
+
+        [UnityTest]
+        public IEnumerator Thuy_EnablesFireBurst()
+        {
+            yield return _rig.StandAt(-1f);
+            _rig.Element.Set(ElementType.Hoa);
+            SkillTestRig.Dummy.GetComponent<StatusEffects>().ApplySlow(35, 2f);
+            Assert.IsTrue(_skill.TryCast());
+            Assert.AreEqual(_rig.Expected(165f * 1.25f), _rig.Hits[0].result.Dealt, 1);
         }
 
         [UnityTest]

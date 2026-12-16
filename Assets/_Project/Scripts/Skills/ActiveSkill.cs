@@ -183,6 +183,32 @@ namespace MaPhap.Skills
             if (variant != null) FrameFx.Burst("Variant_Impact", variant.HitFrames, null, Color.white, at, scale, 21);
         }
 
+        // Hai nhịp ngắn: tia hội tụ cho đòn đánh, hai vệt dựng đứng cho khống chế.
+        protected void CastFlare(VariantDefinition variant, bool control)
+        {
+            Sprite sprite = variant.HitFrames != null && variant.HitFrames.Length > 0 ? variant.HitFrames[0] : variant.AttackFx;
+            if (sprite == null) return;
+            for (int side = -1; side <= 1; side += 2)
+            {
+                Vector2 at = transform.position;
+                at += control ? Vector2.right * side * 0.46f : Vector2.right * (_motor.FacingRight ? 0.5f : -0.5f);
+                var ray = FadeOut.Spawn("Variant_Flare", sprite, at, Color.white, 0.16f, 13);
+                ray.transform.localScale = new Vector3(1.12f / sprite.bounds.size.x, 0.19f / sprite.bounds.size.y, 1);
+                ray.transform.rotation = Quaternion.Euler(0, 0, control ? 90 : 30 * side);
+                if (control) ray.gameObject.AddComponent<Drift>().Velocity = Vector2.up * 4f;
+            }
+        }
+
+        protected static void ShowPulse(ElementDefinition element, Vector2 from, Vector2 to)
+        {
+            Vector2 delta = to - from;
+            if (delta.sqrMagnitude < 0.02f || element.DashFrames == null || element.DashFrames.Length == 0 || element.DashFrames[0] == null) return;
+            var trail = FadeOut.Spawn("Skill_Pulse", element.DashFrames[0], (from + to) / 2f, Color.white, 0.17f, 8);
+            trail.transform.rotation = Quaternion.Euler(0, 0, Mathf.Atan2(delta.y, delta.x) * Mathf.Rad2Deg);
+            trail.transform.localScale = new Vector3(delta.magnitude / trail.sprite.bounds.size.x, 0.52f, 1f);
+            FrameFx.Attach(trail, element.DashFrames, 24f, true);
+        }
+
         /// <summary>Kéo dài một hình từ điểm này tới điểm kia rồi mờ dần (tàn ảnh, dây leo, tia sét).</summary>
         protected static void SpawnLine(Sprite sprite, Vector2 from, Vector2 to, float duration)
         {

@@ -94,9 +94,45 @@ namespace MaPhap.Tests
             Assert.AreSame(_rig.MyBody, wolf.Target, "Quái nhắm vào mình");
             Assert.AreEqual(-20, _rig.Me.DamageTakenPercent);
             yield return new WaitForSeconds(0.25f);
-            Assert.Less(wolf.transform.position.x, wolfX - 1.2f, "Kéo 48 px");
+            Assert.AreEqual(wolfX, wolf.transform.position.x, 1f, "Không đẩy mục tiêu chính khỏi tâm vùng");
             yield return new WaitForSeconds(3f);
             Assert.AreEqual(0, _rig.Me.DamageTakenPercent, "Hết sau 3 giây");
+        }
+
+        [UnityTest]
+        public IEnumerator Tho_TauntsAwayFromAlly_ThenReturns()
+        {
+            var wolf = _rig.Enemies[0];
+            yield return _rig.StandAt(wolf.transform.position.x - 5f);
+            var ally = Object.Instantiate(_rig.Motor, _rig.Motor.transform.position + Vector3.right, Quaternion.identity);
+            ally.SetInput(new SkillTestRig.TestInput());
+            yield return null;
+            var body = ally.GetComponent<Damageable>();
+            wolf.GetComponent<Damageable>().ReceiveHit(1, false, 100, body.Stats);
+            Assert.AreSame(body, wolf.Target);
+            _rig.Element.Set(ElementType.Tho);
+            Assert.IsTrue(_rig.Skill<DashSkill>().TryCast());
+            Assert.AreSame(_rig.MyBody, wolf.Target);
+            yield return new WaitForSeconds(2.15f);
+            Assert.AreSame(body, wolf.Target);
+        }
+
+        [UnityTest]
+        public IEnumerator MediumRange_RotateThreeFourThree([Values] ElementType type)
+        {
+            yield return _rig.StandAt(-1f);
+            _rig.Element.Set(type);
+            var shot = _rig.Skill<DashSkill>();
+            Assert.IsTrue(shot.TryCast());
+            Assert.IsFalse(shot.TryCast());
+            _rig.Hits.Clear();
+            Assert.IsTrue(_skill.TryCast());
+            yield return new WaitForSeconds(0.65f);
+            Assert.IsTrue(_rig.Hits.Any(h => h.target == SkillTestRig.Dummy && h.result.Dealt > 0));
+            yield return new WaitForSeconds(1.5f);
+            Assert.IsTrue(shot.TryCast());
+            Assert.IsFalse(_rig.Motor.IsDashing);
+            Assert.AreEqual(-1f, _rig.Body.position.x, 0.1f);
         }
 
         [UnityTest]
