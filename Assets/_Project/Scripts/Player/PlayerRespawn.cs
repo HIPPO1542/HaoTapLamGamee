@@ -1,4 +1,5 @@
 using MaPhap.Stats;
+using MaPhap.World;
 using UnityEngine;
 
 namespace MaPhap.Player
@@ -6,18 +7,19 @@ namespace MaPhap.Player
     /// <summary>
     /// Luật chết (tổng quan v3, mục 05): chết hiện bia mộ và lựa chọn hồi sinh. "Về nhà" miễn phí,
     /// về điểm an toàn với HP/KI đầy, giữ Tinh Lực/Tinh Năng. Hồi sinh tại chỗ tốn Vàng để sau này.
-    /// "Nhà" tạm là điểm xuất phát cho tới khi có map Nhà/Làng.
+    /// Đang ở map khác thì chuyển về map Nhà.
     /// </summary>
     [RequireComponent(typeof(CharacterStatsComponent), typeof(Rigidbody2D))]
     public class PlayerRespawn : MonoBehaviour
     {
         [SerializeField] private SpriteRenderer _visual;
         [SerializeField] private SpriteRenderer _tombstone;
+        [Tooltip("Scene Nhà")]
+        [SerializeField] private string _homeScene = "Map_Nha";
 
         private CharacterStats _stats;
         private Rigidbody2D _body;
 
-        public Vector3 HomePosition { get; private set; }
         public bool TombstoneVisible => _tombstone != null && _tombstone.enabled;
 
         /// <summary>Tool Editor gán hình nhân vật và bia mộ.</summary>
@@ -31,7 +33,6 @@ namespace MaPhap.Player
         {
             _stats = GetComponent<CharacterStatsComponent>().Stats;
             _body = GetComponent<Rigidbody2D>();
-            HomePosition = transform.position;
             ShowTombstone(false);
         }
 
@@ -59,9 +60,15 @@ namespace MaPhap.Player
         public bool GoHome()
         {
             if (!_stats.IsDead) return false;
-            _body.linearVelocity = Vector2.zero;
-            _body.position = HomePosition;
-            transform.position = HomePosition;
+            if (gameObject.scene.name != _homeScene)
+            {
+                if (!MapTravel.Go(GetComponent<PlayerMotor2D>(), _homeScene, null, true)) return false;
+            }
+            else
+            {
+                _body.linearVelocity = Vector2.zero;
+                _body.position = transform.position = FindAnyObjectByType<MapInfo>().StartPosition;
+            }
             ShowTombstone(false);
             _stats.RestoreAll();
             return true;

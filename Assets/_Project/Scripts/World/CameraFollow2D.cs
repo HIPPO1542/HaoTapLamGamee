@@ -24,6 +24,9 @@ namespace MaPhap.World
             _limitsY = limitsY;
         }
 
+        /// <summary>Đổi người được theo (nhân vật mang từ map khác sang).</summary>
+        public void SetTarget(Transform target) => _target = target;
+
         private void Awake()
         {
             _camera = GetComponent<Camera>();

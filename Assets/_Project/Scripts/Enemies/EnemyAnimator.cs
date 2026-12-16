@@ -42,7 +42,7 @@ namespace MaPhap.Enemies
         private void LateUpdate()
         {
             EnemyDefinition d = _enemy.Definition;
-            if (_visual == null || d == null || d.IdleFrames.Length == 0) return;
+            if (_visual == null || d == null || d.IdleFrames.Length == 0 || _enemy.NotYetBack) return;
 
             EnemyAnim next = Pick(d);
             if (next != Current)

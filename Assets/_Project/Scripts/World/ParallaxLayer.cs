@@ -12,8 +12,10 @@ namespace MaPhap.World
         [SerializeField] private Transform _camera;
         [SerializeField] private Vector2 _factor = new Vector2(0.5f, 0.5f);
 
+        [Tooltip("Vị trí camera lúc lớp nền được đặt")]
+        [SerializeField] private Vector3 _cameraStart;
+
         private Vector3 _startPosition;
-        private Vector3 _cameraStart;
 
         public Vector2 Factor => _factor;
 
@@ -26,6 +28,7 @@ namespace MaPhap.World
         public void Setup(Transform cameraTransform, Vector2 factor)
         {
             _camera = cameraTransform;
+            _cameraStart = cameraTransform.position;
             _factor = factor;
         }
 
@@ -33,7 +36,6 @@ namespace MaPhap.World
         {
             if (_camera == null && Camera.main != null) _camera = Camera.main.transform;
             _startPosition = transform.position;
-            if (_camera != null) _cameraStart = _camera.position;
         }
 
         private void LateUpdate()

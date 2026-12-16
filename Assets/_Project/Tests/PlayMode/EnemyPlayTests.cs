@@ -185,13 +185,15 @@ namespace MaPhap.Tests
             long tl = _me.TinhLuc, tn = _me.TinhNang;
             Assert.Greater(tl, 0);
             hud.GoHomeButton.onClick.Invoke();
-            yield return new WaitForSeconds(0.3f);
+            for (float end = Time.time + 5f; (MapTravel.Busy || SceneManager.GetActiveScene().name != "Map_Nha") && Time.time < end;) yield return null;
+            Assert.AreEqual("Map_Nha", SceneManager.GetActiveScene().name);
+            Assert.AreEqual("Nhà", hud.MapName);
             Assert.AreEqual(_me.MaxHp, _me.Hp);
             Assert.AreEqual(_me.MaxKi, _me.Ki);
             Assert.AreEqual(tl, _me.TinhLuc);
             Assert.AreEqual(tn, _me.TinhNang);
             Assert.AreEqual(55, _skill.GetComponent<PlayerWallet>().Gold);
-            Assert.AreEqual(respawn.HomePosition.x, _body.position.x, 0.5f);
+            Assert.AreEqual(Object.FindAnyObjectByType<MapInfo>().StartPosition.x, _body.position.x, 0.5f);
             Assert.IsFalse(respawn.TombstoneVisible);
             Assert.IsFalse(hud.DeathPanelOpen);
         }

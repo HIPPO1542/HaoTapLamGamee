@@ -1,0 +1,64 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 29771fab8de5b054a864716d3b14740e, type: 3}
+  m_Name: Enemy_SoiNon
+  m_EditorClassIdentifier: MaPhap.Runtime::MaPhap.Enemies.EnemyDefinition
+  _displayName: "S\xF3i Non"
+  _sprite: {fileID: 21300000, guid: ef3ea8c9274008b479294b211309e137, type: 3}
+  _idleFrames:
+  - {fileID: 21300000, guid: d0d092a076866974282578d58a7d0447, type: 3}
+  - {fileID: 21300000, guid: 29618f51d51b1c140a69e9b48d13d268, type: 3}
+  - {fileID: 21300000, guid: 2bac9a8ac41446a4ea9e60150b8bcad8, type: 3}
+  - {fileID: 21300000, guid: b1b61b3c78d824047a0b51c01690b47e, type: 3}
+  _moveFrames:
+  - {fileID: 21300000, guid: 66bbd038edad36f42b4667026a39d5fc, type: 3}
+  - {fileID: 21300000, guid: b2e87468e72a87c47b4877a5181295dc, type: 3}
+  - {fileID: 21300000, guid: 0111e8142b1f71f4698f7f89a3b7f1ab, type: 3}
+  - {fileID: 21300000, guid: 743b0654eccbbf547b8245003772d560, type: 3}
+  - {fileID: 21300000, guid: b44cea54a50e9124ebca620709cae904, type: 3}
+  - {fileID: 21300000, guid: 4e706f79165918c40bd6b35f85fbd5b1, type: 3}
+  _attackFrames:
+  - {fileID: 21300000, guid: c8b4ee8124fafed40b3df3672aad2282, type: 3}
+  - {fileID: 21300000, guid: 146258784594c3a4ba6fd3cad329b732, type: 3}
+  - {fileID: 21300000, guid: 1c900d0c30a80184c80eccc58fe9b90d, type: 3}
+  - {fileID: 21300000, guid: dbcc18271195310409c1e612699bb4d2, type: 3}
+  - {fileID: 21300000, guid: d750f24f14066ef4b9028b2cf01a1c93, type: 3}
+  _hurtFrames:
+  - {fileID: 21300000, guid: 88556ea48968261498c99615bc1e3aeb, type: 3}
+  - {fileID: 21300000, guid: 0ab694706c9c1d4409d04266f263a8a0, type: 3}
+  _dieFrames:
+  - {fileID: 21300000, guid: 19c7257a4ac4c9d4cae89b3491a56207, type: 3}
+  - {fileID: 21300000, guid: cc316c07811446642adb5015324a5593, type: 3}
+  - {fileID: 21300000, guid: c086ee358ed1c5245bfd177293e1d992, type: 3}
+  _rank: 0
+  _bodyScale: 0.78
+  _aggroRange: 0
+  _hpMin: 380
+  _hpMax: 480
+  _congLucMin: 16
+  _congLucMax: 20
+  _giap: 0
+  _patrolRadius: 2.5
+  _patrolSpeed: 1.2
+  _chaseSpeed: 3
+  _leash: 13
+  _attackRange: 1.1
+  _attackHeight: 1.2
+  _attackInterval: 2
+  _windup: 0.3
+  _respawnDelay: 5
+  _superChance: 2
+  _superHpMultiplier: 5
+  _goldChance: 75
+  _goldMin: 15
+  _goldMax: 20
+  _goldSprite: {fileID: 21300000, guid: df43dee981e29ec4c8b22f18663098b7, type: 3}

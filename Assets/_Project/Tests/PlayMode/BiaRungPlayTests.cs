@@ -102,6 +102,8 @@ namespace MaPhap.Tests
         [UnityTest]
         public IEnumerator M1_DoubleJumpFlies_MovesFreely_LandsOnGround()
         {
+            _motor.transform.position = new Vector3(19f, 1f, 0f); // bay trái 1,5 giây vẫn chưa tới mép map
+            yield return new WaitForSeconds(0.3f);
             yield return DoubleJump();
             _input.MoveValue = Vector2.up;
             yield return new WaitForSeconds(1f);

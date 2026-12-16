@@ -43,6 +43,7 @@ namespace MaPhap.UI
 
         [SerializeField] private PlayerWallet _wallet;
         [SerializeField] private Text _goldText;
+        [SerializeField] private Text _mapText;
 
         [Header("Bảng hồi sinh (hiện khi chết)")]
         [SerializeField] private PlayerRespawn _respawn;
@@ -177,6 +178,9 @@ namespace MaPhap.UI
         }
 
         public string BuffText => _buffText != null ? _buffText.text : "";
+        public string MapName => _mapText != null ? _mapText.text : "";
+        public void BindMapName(Text text) => _mapText = text;
+        public void SetMapName(string mapName) { if (_mapText != null) _mapText.text = mapName; }
         public string GoldText => _goldText != null ? _goldText.text : "";
         public bool DeathPanelOpen => _deathPanel != null && _deathPanel.activeSelf;
         public Button GoHomeButton => _goHomeButton;

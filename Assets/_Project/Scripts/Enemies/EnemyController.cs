@@ -37,6 +37,10 @@ namespace MaPhap.Enemies
         private float _pushVelocity;
         private float _confineX, _confineRadius, _confineUntil;
         private bool _facingRight = true;
+        private float _lift;
+
+        // Boss hồi sinh lâu: rời map rồi quay lại vẫn phải chờ đủ giờ.
+        private string MemoryKey => _definition.Rank == EnemyRank.Boss ? gameObject.scene.name + "/" + _definition.name : null;
 
         public EnemyDefinition Definition => _definition;
         public EnemyState State { get; private set; } = EnemyState.Patrol;
@@ -48,6 +52,8 @@ namespace MaPhap.Enemies
         public float AttackStartedAt { get; private set; } = -100f;
         private bool Animated => _definition.IdleFrames.Length > 0;
         public Vector2 Home => _home;
+        /// <summary>Vào map khi Boss chưa tới giờ hồi sinh: không có xác, không diễn cảnh chết.</summary>
+        public bool NotYetBack { get; private set; }
         public EnemyNameplate Nameplate => _nameplate;
         public CharacterStats Stats => _damageable.Stats;
 
@@ -78,6 +84,12 @@ namespace MaPhap.Enemies
             _home = transform.position;
             if (_visual != null && _definition.Sprite != null) _visual.sprite = _definition.Sprite;
             Spawn(false);
+            if (MemoryKey == null || MapMemory.GetRespawn(MemoryKey) <= Time.time) return;
+            State = EnemyState.Dead;
+            NotYetBack = true;
+            _respawnAt = MapMemory.GetRespawn(MemoryKey);
+            SetVisible(false);
+            if (_visual != null) _visual.enabled = false;
         }
 
         private void OnEnable()
@@ -111,13 +123,18 @@ namespace MaPhap.Enemies
             _confineUntil = 0f;
             Stats.ResetBase(EnemyRules.RollStats(_definition, isSuper, _rng));
             _status.ImmuneHardControl = isSuper;
+            _status.IsBoss = _definition.Rank == EnemyRank.Boss;
             _body.position = _home;
             transform.position = _home;
             _patrolX = _home.x;
             _patrolPauseUntil = Time.time + 1f;
             State = EnemyState.Patrol;
+            NotYetBack = false;
             SetVisible(true);
-            if (_visual != null) _visual.transform.localScale = Vector3.one * (isSuper ? 1.25f : 1f);
+            // Phóng to quanh tâm thì nhấc lên để chân vẫn chạm đất.
+            float grow = isSuper ? 1.25f : 1f;
+            if (_visual != null) _visual.transform.localScale = Vector3.one * (grow * _definition.BodyScale);
+            _lift = _definition.Sprite != null ? (grow - 1f) * _definition.BodyScale * _definition.Sprite.bounds.extents.y : 0f;
             var focus = GetComponent<FocusTarget>();
             if (focus != null) focus.DisplayName = isSuper ? "Siêu Quái " + _definition.DisplayName : _definition.DisplayName;
             if (_nameplate != null)
@@ -167,6 +184,7 @@ namespace MaPhap.Enemies
                 _beforeTaunt = null;
                 _tauntUntil = 0f;
             }
+            if (State == EnemyState.Patrol && _definition.AggroRange > 0f) LookForTarget(now);
             bool alive = _target != null && !_target.Stats.IsDead;
             State = EnemyRules.Next(State, alive, alive ? Mathf.Abs(_target.transform.position.x - _home.x) : 0f,
                 Mathf.Abs(transform.position.x - _home.x), _definition.Leash);
@@ -187,8 +205,19 @@ namespace MaPhap.Enemies
                 _visual.flipX = !_facingRight;
                 // Nhích người tới trước khi ra đòn.
                 float lunge = now < _lungeUntil ? (_facingRight ? 0.2f : -0.2f) : 0f;
-                _visual.transform.localPosition = new Vector3(lunge, 0f, 0f);
+                _visual.transform.localPosition = new Vector3(lunge, _lift, 0f);
             }
+        }
+
+        /// <summary>Tinh Anh và Boss chủ động tấn công người vào tầm.</summary>
+        private void LookForTarget(float now)
+        {
+            Damageable who = Damageable.NearestFriendly(transform.position, _definition.AggroRange);
+            if (who == null || Mathf.Abs(who.transform.position.x - _home.x) > _definition.Leash) return;
+            if (Mathf.Abs(who.transform.position.y - transform.position.y) > _definition.AttackHeight + 1.5f) return; // ở tầng khác
+            _target = who;
+            State = EnemyState.Chase;
+            _nextAttack = Mathf.Max(_nextAttack, now + 0.6f);
         }
 
         public void Push(float deltaX, float duration)
@@ -307,6 +336,7 @@ namespace MaPhap.Enemies
             _hitAt = -1f;
             _velocityX = 0f;
             _respawnAt = now + _definition.RespawnDelay;
+            if (MemoryKey != null) MapMemory.SetRespawn(MemoryKey, _respawnAt);
             long gold = EnemyRules.RollGold(_definition, _rng);
             if (gold > 0)
             {

@@ -1,0 +1,64 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 29771fab8de5b054a864716d3b14740e, type: 3}
+  m_Name: Enemy_SoiDauDan
+  m_EditorClassIdentifier: MaPhap.Runtime::MaPhap.Enemies.EnemyDefinition
+  _displayName: "S\xF3i \u0110\u1EA7u \u0110\xE0n"
+  _sprite: {fileID: 21300000, guid: d1deeaff64509b64f962fa36a441fdee, type: 3}
+  _idleFrames:
+  - {fileID: 21300000, guid: a3ce80657ba36f84eafeacda8934cbdb, type: 3}
+  - {fileID: 21300000, guid: 7d296b1fabf18fe4cb5f44d359177c50, type: 3}
+  - {fileID: 21300000, guid: f7b88676cd00a5b4f98e16de243c0e01, type: 3}
+  - {fileID: 21300000, guid: 6fa7616cb0ae92f438d1f1caa1c32dd3, type: 3}
+  _moveFrames:
+  - {fileID: 21300000, guid: bb806b2c6024963418118f3cd5553728, type: 3}
+  - {fileID: 21300000, guid: 21180bd458385df48ac37838bfe6a69c, type: 3}
+  - {fileID: 21300000, guid: 1faccd1d1cddd764399403c3b6cb0c14, type: 3}
+  - {fileID: 21300000, guid: 487f8380b64125542a7d042dcd84da1a, type: 3}
+  - {fileID: 21300000, guid: a09d322a54a6c334390bf2c36da5fc86, type: 3}
+  - {fileID: 21300000, guid: ece34e9f11db5694bb2a690d99eb4937, type: 3}
+  _attackFrames:
+  - {fileID: 21300000, guid: 85603433a0af2174eb7d826d9f33069d, type: 3}
+  - {fileID: 21300000, guid: bbf3fec66dc198a4ea45ec3f783e0471, type: 3}
+  - {fileID: 21300000, guid: c2f83fad8e1b7ee4da8724cbd41c7e5b, type: 3}
+  - {fileID: 21300000, guid: 040a92ee8a6d4674ea4d3c3ec13deffa, type: 3}
+  - {fileID: 21300000, guid: 2d16d5fab505ab94588bddf26542a4ef, type: 3}
+  _hurtFrames:
+  - {fileID: 21300000, guid: 619a87548fe27454c8f30ed12034ccdd, type: 3}
+  - {fileID: 21300000, guid: d18ad1922073c3a4c8c54e134fbce633, type: 3}
+  _dieFrames:
+  - {fileID: 21300000, guid: 504aebe08862b3f41b6b76d31dbd2a07, type: 3}
+  - {fileID: 21300000, guid: 5ea75513e90877f40b933b2ebbb04b91, type: 3}
+  - {fileID: 21300000, guid: 940671b1e0ea2e34bb278dfaf2a4ac0c, type: 3}
+  _rank: 1
+  _bodyScale: 1.4
+  _aggroRange: 7.8125
+  _hpMin: 3200
+  _hpMax: 3200
+  _congLucMin: 65
+  _congLucMax: 65
+  _giap: 0
+  _patrolRadius: 2.5
+  _patrolSpeed: 1.2
+  _chaseSpeed: 3.6
+  _leash: 13
+  _attackRange: 1.6
+  _attackHeight: 1.5
+  _attackInterval: 2
+  _windup: 0.35
+  _respawnDelay: 20
+  _superChance: 0
+  _superHpMultiplier: 5
+  _goldChance: 75
+  _goldMin: 60
+  _goldMax: 90
+  _goldSprite: {fileID: 21300000, guid: df43dee981e29ec4c8b22f18663098b7, type: 3}

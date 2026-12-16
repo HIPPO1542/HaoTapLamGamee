@@ -112,6 +112,7 @@ namespace MaPhap.Editor
             Place(mapPanel, new Vector2(1, 1), new Vector2(-112, -10), new Vector2(200, 38), new Vector2(1, 1));
             Text mapText = Txt("Text", mapPanel, mapName, 16, Gold, TextAnchor.MiddleCenter, FontStyle.Bold);
             Stretch(mapText.rectTransform, 0);
+            hud.BindMapName(mapText);
             Button menuButton = Btn("MenuButton", r, "Menu", sp.Button);
             Place((RectTransform)menuButton.transform, new Vector2(1, 1), new Vector2(-10, -10), new Vector2(94, 38), new Vector2(1, 1));
 

@@ -27,6 +27,12 @@ namespace MaPhap.Skills
             return true;
         }
 
+        public override void CancelRunning()
+        {
+            base.CancelRunning();
+            _casting = false;
+        }
+
         private IEnumerator Cast(DomainDefinition d, int level)
         {
             DomainTrait t = d.Trait;

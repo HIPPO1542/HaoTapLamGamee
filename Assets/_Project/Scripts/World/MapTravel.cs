@@ -1,0 +1,145 @@
+using System.Collections;
+using System.Collections.Generic;
+using MaPhap.Player;
+using MaPhap.Skills;
+using MaPhap.Stats;
+using MaPhap.UI;
+using Unity.Scripting.LifecycleManagement;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.UI;
+
+namespace MaPhap.World
+{
+    /// <summary>
+    /// Sang map khác: mang theo nhân vật, HUD và linh thú nên chỉ số, hồi chiêu, Vàng giữ nguyên.
+    /// Scene nào cũng có sẵn nhân vật để bấm Play trực tiếp; khi đến bằng lối đi thì bản có sẵn đó bị bỏ.
+    /// </summary>
+    [NoAutoStaticsCleanup]
+    public class MapTravel : MonoBehaviour
+    {
+        private const float FadeTime = 0.16f;
+
+        private static MapTravel _running;
+
+        public static bool Busy => _running != null;
+
+        private readonly List<GameObject> _carried = new List<GameObject>();
+        private PlayerMotor2D _player;
+        private Rigidbody2D _body;
+        private string _exit;
+        private Image _curtain;
+
+        /// <summary>Đi tới <paramref name="exit"/> của <paramref name="scene"/>. Không ghi lối thì đến điểm xuất phát của map.</summary>
+        public static bool Go(PlayerMotor2D player, string scene, string exit = null, bool evenIfDead = false)
+        {
+            if (Busy || player == null || !Application.CanStreamedLevelBeLoaded(scene)) return false;
+            if (player.IsDashing || !evenIfDead && player.GetComponent<CharacterStatsComponent>().Stats.IsDead) return false;
+            var go = new GameObject("MapTravel");
+            DontDestroyOnLoad(go);
+            _running = go.AddComponent<MapTravel>();
+            _running._player = player;
+            _running._body = player.GetComponent<Rigidbody2D>();
+            _running._exit = exit;
+            _running.StartCoroutine(_running.Run(scene));
+            return true;
+        }
+
+        private IEnumerator Run(string scene)
+        {
+            BuildCurtain();
+            _body.simulated = false; // đứng yên và không trúng đòn trong lúc chuyển
+            foreach (ActiveSkill s in _player.GetComponents<ActiveSkill>()) s.CancelRunning();
+            var auto = _player.GetComponent<PlayerAutoAttack>();
+            if (auto != null) auto.Stop();
+            yield return Fade(0f, 1f);
+
+            Carry(_player.gameObject);
+            var focus = _player.GetComponent<PlayerFocus>();
+            if (focus != null && focus.Marker != null) Carry(focus.Marker.gameObject);
+            foreach (HudController hud in FindObjectsByType<HudController>()) Carry(hud.gameObject);
+            foreach (SpiritPet pet in FindObjectsByType<SpiritPet>()) Carry(pet.gameObject);
+
+            SceneManager.sceneLoaded += OnLoaded;
+            yield return SceneManager.LoadSceneAsync(scene, LoadSceneMode.Single);
+            SceneManager.sceneLoaded -= OnLoaded;
+            _body.simulated = true;
+            yield return Fade(1f, 0f);
+            Destroy(gameObject);
+        }
+
+        private void OnDestroy()
+        {
+            SceneManager.sceneLoaded -= OnLoaded;
+            if (_running == this) _running = null;
+        }
+
+        private void Carry(GameObject go)
+        {
+            DontDestroyOnLoad(go);
+            _carried.Add(go);
+        }
+
+        /// <summary>Chạy sau Awake, trước Start của scene mới.</summary>
+        private void OnLoaded(Scene scene, LoadSceneMode mode)
+        {
+            foreach (GameObject root in scene.GetRootGameObjects())
+                if (root.GetComponent<PlayerMotor2D>() != null || root.GetComponent<HudController>() != null || root.name == PlayerFocus.MarkerName)
+                {
+                    root.SetActive(false);
+                    Destroy(root);
+                }
+            foreach (GameObject go in _carried)
+                if (go != null) SceneManager.MoveGameObjectToScene(go, scene); // về lại scene thường, không treo mãi giữa các map
+
+            var map = FindAnyObjectByType<MapInfo>();
+            MapExit exit = null;
+            foreach (MapExit e in FindObjectsByType<MapExit>())
+                if (e.name == _exit) exit = e;
+            Vector3 at = exit != null ? exit.ArrivePosition : map.StartPosition;
+            // Đang bay qua mép thì giữ nguyên độ cao.
+            if (exit != null && exit.Kind == MapExitKind.Side && _player.IsFlying)
+                at.y = Mathf.Clamp(_player.transform.position.y, at.y, map.HeightRange.y);
+            if (exit != null && exit.Kind == MapExitKind.Top) _player.SetFlying(true);
+            _player.transform.position = at;
+            _body.position = at;
+            _body.linearVelocity = Vector2.zero;
+
+            foreach (GameObject go in _carried)
+            {
+                if (go == null) continue;
+                var hud = go.GetComponent<HudController>();
+                if (hud != null) hud.SetMapName(map.DisplayName);
+                if (go.GetComponent<SpiritPet>() != null) go.transform.position = at + new Vector3(-0.8f, 1.1f, 0f);
+            }
+            var follow = FindAnyObjectByType<CameraFollow2D>();
+            if (follow != null) follow.SetTarget(_player.transform);
+        }
+
+        private void BuildCurtain()
+        {
+            var canvas = gameObject.AddComponent<Canvas>();
+            canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+            canvas.sortingOrder = 100;
+            var image = new GameObject("Curtain", typeof(RectTransform));
+            image.transform.SetParent(transform, false);
+            var rect = (RectTransform)image.transform;
+            rect.anchorMin = Vector2.zero;
+            rect.anchorMax = Vector2.one;
+            rect.offsetMin = rect.offsetMax = Vector2.zero;
+            _curtain = image.AddComponent<Image>();
+            _curtain.raycastTarget = false;
+            _curtain.color = Color.clear;
+        }
+
+        private IEnumerator Fade(float from, float to)
+        {
+            for (float t = 0f; t < FadeTime; t += Mathf.Min(Time.unscaledDeltaTime, 0.05f))
+            {
+                _curtain.color = new Color(0f, 0f, 0f, Mathf.Lerp(from, to, t / FadeTime));
+                yield return null;
+            }
+            _curtain.color = new Color(0f, 0f, 0f, to);
+        }
+    }
+}

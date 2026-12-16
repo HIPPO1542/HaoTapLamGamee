@@ -20,6 +20,7 @@ namespace MaPhap.Player
         [Tooltip("Xa hơn khoảng này thì bỏ chọn (unit)")]
         [SerializeField] private float _loseRange = 12f;
         [SerializeField] private float _clickPadding = 0.3f;
+        public const string MarkerName = "FocusMarker";
         private const float SwitchMargin = 1f;
         [Tooltip("Dấu tam giác nhỏ trên đầu mục tiêu (hình tạm, thay được)")]
         [SerializeField] private SpriteRenderer _marker;

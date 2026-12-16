@@ -39,6 +39,9 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 6235f3f0538899845bbf9e3178cbd903, type: 3}
   - {fileID: 21300000, guid: 8970b7f66a00b504784a2c9a819098a5, type: 3}
   - {fileID: 21300000, guid: a76c067f4d8a62e428ebd5a421d0ea9d, type: 3}
+  _rank: 0
+  _bodyScale: 1
+  _aggroRange: 0
   _hpMin: 900
   _hpMax: 1100
   _congLucMin: 35

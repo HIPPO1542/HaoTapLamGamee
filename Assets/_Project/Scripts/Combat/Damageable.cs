@@ -49,6 +49,21 @@ namespace MaPhap.Combat
             return null;
         }
 
+        /// <summary>Người phe mình còn sống gần nhất (quái chủ động tìm mục tiêu).</summary>
+        public static Damageable NearestFriendly(Vector2 from, float range)
+        {
+            Damageable best = null;
+            foreach (Damageable d in ActiveList)
+            {
+                if (!d._friendly || d.Stats.IsDead) continue;
+                float distance = Vector2.Distance(from, d.transform.position);
+                if (distance > range) continue;
+                best = d;
+                range = distance;
+            }
+            return best;
+        }
+
         private void OnEnable() => ActiveList.Add(this);
         private void OnDisable() => ActiveList.Remove(this);
 

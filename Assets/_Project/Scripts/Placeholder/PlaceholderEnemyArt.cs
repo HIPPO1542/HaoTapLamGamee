@@ -46,6 +46,42 @@ namespace MaPhap.Placeholder
             return c;
         }
 
+        /// <summary>Bọ Cạp Đất: giáp nâu cát, hai càng to, đuôi cong. 52x34.</summary>
+        public static PixelCanvas Scorpion()
+        {
+            var c = new PixelCanvas(52, 34);
+            Color32 shell = C("#B98145"), dark = C("#7C5230"), light = C("#E5BC7C"), sting = C("#FFB52E");
+            for (int i = 0; i < 4; i++) c.FillRect(14 + i * 6, 1, 2, 8, dark);
+            c.FillEllipse(8, 13, 5, 4, dark);
+            c.FillEllipse(5, 19, 4, 4, shell);
+            c.FillEllipse(7, 25, 4, 4, shell);
+            c.FillEllipse(13, 29, 4, 3, shell);
+            c.FillRect(17, 26, 4, 3, sting);
+            c.FillEllipse(22, 11, 13, 6, shell);
+            c.FillEllipse(22, 14, 9, 2, light);
+            c.FillEllipse(35, 11, 6, 5, shell);
+            c.FillEllipse(44, 8, 6, 5, shell);
+            c.FillEllipse(44, 17, 5, 4, dark);
+            c.FillRect(47, 8, 5, 1, dark);
+            c.FillRect(36, 13, 2, 2, C("#FFE14D"));
+            c.Outline(C("#2A1A10"));
+            return c;
+        }
+
+        /// <summary>Rương Vàng đóng/mở. 36x28.</summary>
+        public static PixelCanvas Chest(bool open)
+        {
+            var c = new PixelCanvas(36, 28);
+            Color32 wood = C("#8A5228"), dark = C("#5B3317"), gold = C("#F5C542");
+            c.FillRect(3, 2, 30, 12, wood);
+            c.FillRect(3, 2, 30, 2, dark);
+            c.FillRect(3, open ? 18 : 14, 30, 7, open ? dark : wood);
+            if (open) c.FillRect(5, 13, 26, 4, gold);
+            foreach (int x in new[] { 3, 16, 30 }) c.FillRect(x, 2, 3, open ? 12 : 19, gold);
+            c.Outline(C("#2A1A10"));
+            return c;
+        }
+
         /// <summary>Gấu Rừng Độc Giáp: gấu nâu có mảng giáp gai xanh độc trên lưng. 64x48.</summary>
         public static PixelCanvas Bear()
         {

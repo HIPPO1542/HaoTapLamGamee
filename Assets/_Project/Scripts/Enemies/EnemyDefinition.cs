@@ -2,6 +2,8 @@ using UnityEngine;
 
 namespace MaPhap.Enemies
 {
+    public enum EnemyRank { Thuong, TinhAnh, Boss }
+
     /// <summary>Số liệu một loại quái. HP, Công Lực, Vàng, hồi sinh theo bảng quái trong tài liệu thế giới (15/12).</summary>
     [CreateAssetMenu(menuName = "MaPhap/Enemy Definition", fileName = "Enemy")]
     public class EnemyDefinition : ScriptableObject
@@ -16,6 +18,13 @@ namespace MaPhap.Enemies
         [SerializeField] private Sprite[] _attackFrames = new Sprite[0];
         [SerializeField] private Sprite[] _hurtFrames = new Sprite[0];
         [SerializeField] private Sprite[] _dieFrames = new Sprite[0];
+
+        [Header("Hạng")]
+        [SerializeField] private EnemyRank _rank;
+        [Tooltip("Cỡ thân so với hình (Tinh Anh 1,4)")]
+        [SerializeField] private float _bodyScale = 1f;
+        [Tooltip("Tự đánh người vào trong khoảng này (unit). 0 = bị động")]
+        [SerializeField] private float _aggroRange;
 
         [Header("Chỉ số (ngẫu nhiên trong khoảng mỗi lần xuất hiện)")]
         [SerializeField] private long _hpMin = 100;
@@ -58,6 +67,9 @@ namespace MaPhap.Enemies
         public Sprite[] AttackFrames => _attackFrames;
         public Sprite[] HurtFrames => _hurtFrames;
         public Sprite[] DieFrames => _dieFrames;
+        public EnemyRank Rank => _rank;
+        public float BodyScale => _bodyScale;
+        public float AggroRange => _aggroRange;
         public long HpMin => _hpMin;
         public long HpMax => _hpMax;
         public long CongLucMin => _congLucMin;
@@ -87,6 +99,21 @@ namespace MaPhap.Enemies
             _attackFrames = attack;
             _hurtFrames = hurt;
             _dieFrames = die;
+        }
+
+        public void SetSprite(Sprite sprite) => _sprite = sprite;
+        public void SetSuperChance(float percent) => _superChance = percent;
+
+        /// <summary>Tool Editor gán hạng khi tạo asset. Tinh Anh và Boss không ra Siêu Quái.</summary>
+        public void SetupRank(EnemyRank rank, float bodyScale, float aggroRange, float respawnDelay, float windup, float attackHeight)
+        {
+            _rank = rank;
+            _bodyScale = bodyScale;
+            _aggroRange = aggroRange;
+            _respawnDelay = respawnDelay;
+            _windup = windup;
+            _attackHeight = attackHeight;
+            _superChance = 0f;
         }
 
         /// <summary>Tool Editor gán dữ liệu khi tạo asset.</summary>

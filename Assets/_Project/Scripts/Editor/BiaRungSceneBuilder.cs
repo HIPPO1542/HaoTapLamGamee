@@ -25,7 +25,7 @@ namespace MaPhap.Editor
     /// Menu: MaPhap > Dựng lại scene Bìa rừng.
     /// Hình tạm chỉ được ghi khi file PNG chưa có, nên asset thật đã thay vào sẽ không bị ghi đè.
     /// </summary>
-    public static class BiaRungSceneBuilder
+    public static partial class BiaRungSceneBuilder
     {
         public const string ScenePath = "Assets/_Project/Scenes/Map_BiaRung.unity";
         private const string ArtDir = "Assets/_Project/Art/Placeholder/BiaRung";
@@ -50,20 +50,21 @@ namespace MaPhap.Editor
         private const string ElementDataDir = DataDir + "/Elements";
         private const string ElementArtDir = "Assets/_Project/Art/Placeholder/Elements";
 
-        // Biên map (unit thế giới). 1 unit = 32px.
-        public const float MapMinX = -10f;
-        public const float MapMaxX = 70f;
+        // Biên map đang dựng (unit thế giới). 1 unit = 32px.
+        private static MapSpec _map;
+        private static float MapMinX => _map.MinX;
+        private static float MapMaxX => _map.MaxX;
+        private static float CameraMaxY => _map.CameraMaxY;
         private const float CameraSize = 6f;
         private const float AssumedAspect = 16f / 9f;
         private const float CameraMinY = 4f;
-        private const float CameraMaxY = 20f;
 
-        [MenuItem("MaPhap/Dựng lại scene Bìa rừng")]
+        [MenuItem("MaPhap/Dựng lại các map Cụm 1")]
         public static void BuildFromMenu()
         {
             if (File.Exists(ScenePath) &&
-                !EditorUtility.DisplayDialog("Dựng lại scene Bìa rừng",
-                    "Scene Map_BiaRung đã có. Dựng lại sẽ ghi đè các chỉnh sửa trong scene (hình PNG và dữ liệu giữ nguyên). Tiếp tục?",
+                !EditorUtility.DisplayDialog("Dựng lại các map Cụm 1",
+                    "Dựng lại sẽ ghi đè các chỉnh sửa trong 7 scene (hình PNG và dữ liệu giữ nguyên). Tiếp tục?",
                     "Dựng lại", "Hủy"))
                 return;
             Build();
@@ -74,6 +75,16 @@ namespace MaPhap.Editor
         /// <summary>Gọi từ dòng lệnh: -executeMethod MaPhap.Editor.BiaRungSceneBuilder.Build</summary>
         public static void Build()
         {
+            foreach (MapSpec spec in Cum1Maps())
+            {
+                _map = spec;
+                BuildMap();
+            }
+        }
+
+        private static void BuildMap()
+        {
+            string scenePath = $"Assets/_Project/Scenes/{_map.Scene}.unity";
             EnsureFolder(ArtDir);
             EnsureFolder(UiArtDir);
             EnsureFolder(DataDir);
@@ -144,7 +155,7 @@ namespace MaPhap.Editor
             cam.orthographic = true;
             cam.orthographicSize = CameraSize;
             cam.clearFlags = CameraClearFlags.SolidColor;
-            cam.backgroundColor = new Color32(0x3E, 0x9B, 0xEA, 0xFF);
+            cam.backgroundColor = _map.SkyColor;
             camGo.AddComponent<AudioListener>();
             float viewW = CameraSize * 2f * AssumedAspect;
             float camStartX = MapMinX + viewW * 0.5f;
@@ -155,9 +166,11 @@ namespace MaPhap.Editor
             light.lightType = Light2D.LightType.Global;
             light.intensity = 1f;
 
-            var map = new GameObject("Map_BiaRung").transform;
+            var map = new GameObject(_map.Scene).transform;
+            map.gameObject.AddComponent<MapInfo>().Setup(_map.DisplayName, _map.SafeZone, _map.Start, new Vector2(0.8f, CameraMaxY + CameraSize - 1.5f));
 
-            BuildScenery(map, cam.transform, viewW, camStartX);
+            BuildBackdrop(map, cam.transform, viewW, camStartX);
+            _map.Scenery(map);
 
             var bounds = new GameObject("MapBounds").transform;
             bounds.SetParent(map);
@@ -171,7 +184,7 @@ namespace MaPhap.Editor
 
             // Nhân vật M1
             var player = new GameObject("M1");
-            player.transform.position = new Vector3(0f, 1f, 0f);
+            player.transform.position = _map.Start;
             var body = player.AddComponent<Rigidbody2D>();
             body.interpolation = RigidbodyInterpolation2D.Interpolate;
             body.collisionDetectionMode = CollisionDetectionMode2D.Continuous;
@@ -254,7 +267,7 @@ namespace MaPhap.Editor
             Wire(player.AddComponent<DomainSkill>(), skill8);
 
             // Chọn mục tiêu: tam giác nhỏ trên đầu quái (hình tạm)
-            var marker = CreateSprite("FocusMarker", EnsurePlaceholder("FocusMarker", PlaceholderEnemyArt.FocusMarker(), false, EnemyArtDir), null, 22);
+            var marker = CreateSprite(PlayerFocus.MarkerName, EnsurePlaceholder("FocusMarker", PlaceholderEnemyArt.FocusMarker(), false, EnemyArtDir), null, 22);
             marker.enabled = false;
             player.AddComponent<PlayerFocus>().Setup(marker);
             player.AddComponent<PlayerAutoAttack>();
@@ -265,6 +278,8 @@ namespace MaPhap.Editor
             player.AddComponent<FlightFx>().Setup(visual, LoadFrames("FlyBurst"), LoadFrames("FlyPuff"), LoadFrames("FlyStreak"));
             player.AddComponent<SkillFeedback>().Setup(EnsureFeedback(), visual, EnsurePlaceholder("UI_White", PlaceholderArt.UiWhite(), false, UiArtDir));
 
+            if (_map.Dummy)
+            {
             // Cọc tập (vật thử tạm thời để đánh thử Chiêu 1)
             var dummy = new GameObject("CocTap");
             dummy.transform.position = new Vector3(4f, 0.75f, 0f);
@@ -281,27 +296,11 @@ namespace MaPhap.Editor
             dummy.AddComponent<StatusEffects>();
             dummy.AddComponent<TrainingDummy>();
             dummy.AddComponent<FocusTarget>().Setup("Cọc tập", dummyVisual, dummyCol, 1.05f);
+            }
 
-            // Quái (đặt xa cọc tập): Sói gần, Gấu ở sâu trong rừng.
             Sprite white = EnsurePlaceholder("UI_White", PlaceholderArt.UiWhite(), false, UiArtDir);
-            EnemyDefinition wolf = EnsureEnemy("Enemy_SoiXam", "Sói Xám Mắt Đỏ", "Enemy_SoiXam", PlaceholderEnemyArt.Wolf,
-                350, 600, 15, 25, 15, 25, 3.2f, 1.2f);
-            EnemyDefinition bear = EnsureEnemy("Enemy_GauRung", "Gấu Rừng Độc Giáp", "Enemy_GauRung", PlaceholderEnemyArt.Bear,
-                900, 1100, 35, 42, 20, 30, 2.2f, 1.5f);
-            var enemyRoot = new GameObject("Enemies").transform;
-            LoadEnemyFrames(wolf, "SoiXam");
-            LoadEnemyFrames(bear, "GauRung");
-            // Càng đi sâu càng khó. Bìa rừng và quanh cây cổ thụ: Sói thưa.
-            foreach (float x in new[] { 14f, 19f, 26f, 32f }) CreateEnemy(wolf, x, enemyRoot, white);
-            // Trước cửa hang: bầy Sói đứng gần nhau.
-            foreach (float x in new[] { 40.5f, 45f, 49.5f }) CreateEnemy(wolf, x, enemyRoot, white);
-            // Khu tàn tích: Gấu dưới đất và trên hai tầng.
-            foreach (float x in new[] { 57f, 63f }) CreateEnemy(bear, x, enemyRoot, white);
-            CreateEnemy(bear, 57.2f, enemyRoot, white, RuinFloor);
-            CreateEnemy(bear, 62.1f, enemyRoot, white, RuinRoof);
-            // Cây cổ thụ: nhánh phải, và ngọn cây (ngõ cụt, Siêu Quái hay ra).
-            CreateEnemy(bear, 34.5f, enemyRoot, white, TreeRight);
-            CreateEnemy(bear, 30.4f, enemyRoot, white, TreeTop, TreeTopSuperChance);
+            _enemyRoot = new GameObject("Enemies").transform;
+            _map.Enemies?.Invoke(white);
 
             // HUD + Menu (uGUI, bố cục kiểu MMORPG chibi)
             var hudSprites = new HudSprites
@@ -319,15 +318,15 @@ namespace MaPhap.Editor
             hudSprites.MenuIcons = new Sprite[8];
             for (int i = 0; i < hudSprites.MenuIcons.Length; i++)
                 hudSprites.MenuIcons[i] = EnsurePlaceholder($"UI_MenuIcon_{i}", PlaceholderArt.MenuIcon(i), false, UiArtDir);
-            HudBuilder.Build(statsComp, strike, playerElement, "Bìa rừng", hudSprites);
+            HudBuilder.Build(statsComp, strike, playerElement, _map.DisplayName, hudSprites);
 
             var follow = camGo.AddComponent<CameraFollow2D>();
             follow.Setup(player.transform, new Vector2(MapMinX, MapMaxX), new Vector2(CameraMinY, CameraMaxY));
 
-            EditorSceneManager.SaveScene(scene, ScenePath);
-            AddToBuildSettings(ScenePath);
+            EditorSceneManager.SaveScene(scene, scenePath);
+            AddToBuildSettings(scenePath);
             AssetDatabase.SaveAssets();
-            Debug.Log($"[MaPhap] Đã dựng scene {ScenePath}");
+            Debug.Log($"[MaPhap] Đã dựng scene {scenePath}");
         }
 
         /// <summary>Asset kỹ năng ô 2–5: KI cố định theo cấp. Asset đã có thì giữ nguyên.</summary>
@@ -354,8 +353,13 @@ namespace MaPhap.Editor
             EnsureFolder(EnemyArtDir);
             string path = $"{EnemyDataDir}/{assetName}.asset";
             var def = AssetDatabase.LoadAssetAtPath<EnemyDefinition>(path);
-            if (def != null) return def;
-            Sprite sprite = EnsurePlaceholder(artName, art(), false, EnemyArtDir);
+            EnsurePlaceholder(artName, art(), false, EnemyArtDir);
+            Sprite sprite = ImportPixelSprite($"{EnemyArtDir}/{artName}.png", new Vector2(0.5f, 0.5f)); // PNG chép tay vào chưa có cỡ 32 pixel/unit
+            if (def != null)
+            {
+                if (def.Sprite == null) def.SetSprite(sprite);
+                return def;
+            }
             Sprite gold = EnsurePlaceholder("Item_Vang", PlaceholderEnemyArt.GoldPile(), false, EnemyArtDir);
             def = ScriptableObject.CreateInstance<EnemyDefinition>();
             def.Setup(displayName, sprite, gold, hpMin, hpMax, congLucMin, congLucMax, goldMin, goldMax, chaseSpeed, attackRange);
@@ -386,7 +390,7 @@ namespace MaPhap.Editor
 
         private static void CreateEnemy(EnemyDefinition def, float x, Transform parent, Sprite white, Ledge ledge = default, float superChance = 0f)
         {
-            Vector2 size = def.Sprite.bounds.size;
+            Vector2 size = def.Sprite.bounds.size * def.BodyScale;
             var go = new GameObject(def.DisplayName);
             go.transform.SetParent(parent);
             go.transform.position = new Vector3(x, ledge.Y + size.y * 0.5f, 0f); // chân chạm đất y = 0 hoặc mặt bục
@@ -428,6 +432,9 @@ namespace MaPhap.Editor
             if (ledge.MaxX > ledge.MinX) controller.SetWalkRange(ledge.MinX + size.x * 0.4f, ledge.MaxX - size.x * 0.4f);
             controller.SetSuperChance(superChance);
             go.AddComponent<EnemyAnimator>().Setup(visual);
+            if (def.Rank == EnemyRank.Thuong) return;
+            go.AddComponent<EnemyAura>().Setup(visual, EnsureAuraMaterial(),
+                def.Rank == EnemyRank.Boss ? new Color(0.72f, 0.45f, 1f) : new Color(1f, 0.78f, 0.3f));
         }
 
         private static Transform CreateParallaxLayer(string name, Sprite sprite, Transform parent, Transform cam,
@@ -466,41 +473,54 @@ namespace MaPhap.Editor
         private static readonly Ledge RuinRoof = new Ledge(RuinX + 190 * Px, RuinX + 330 * Px, (RuinBase - 11) * Px);
         private const float TreeTopSuperChance = 10f; // %, bãi thường 2%
 
-        /// <summary>Cảnh Bìa rừng: nền, đất, cây cổ thụ, cửa hang, tàn tích, bục, cây bụi và lối ra.</summary>
-        private static void BuildScenery(Transform map, Transform cam, float viewW, float camStartX)
+        /// <summary>Trời, hai lớp nền xa và mặt đất. Hình và màu lấy theo map.</summary>
+        private static void BuildBackdrop(Transform map, Transform cam, float viewW, float camStartX)
         {
             var parallaxRoot = new GameObject("Parallax").transform;
             parallaxRoot.SetParent(map);
-            Sprite far = MapSprite("L2_RungXa", true), mid = MapSprite("L3_RungGiua", true);
-            CreateParallaxLayer("L1_TroiXanh", MapSprite("L1_TroiXanh", true), parallaxRoot, cam, new Vector2(1f, 1f), -100,
-                CameraMinY - CameraSize, CameraSize * 2f, viewW, camStartX);
+            Sprite far = MapSprite(_map.Far, true);
+            CreateParallaxLayer("L1_Troi", MapSprite(_map.Sky, true), parallaxRoot, cam, new Vector2(1f, 1f), -100,
+                CameraMinY - CameraSize, CameraSize * 2f, viewW, camStartX).GetComponent<SpriteRenderer>().color = _map.SkyTint;
             const float farY = 2.5f;
-            Transform farLayer = CreateParallaxLayer("L2_RungXa", far, parallaxRoot, cam, new Vector2(0.85f, 0.2f), -90,
+            Transform farLayer = CreateParallaxLayer(_map.Far, far, parallaxRoot, cam, new Vector2(0.85f, 0.2f), -90,
                 farY, far.bounds.size.y, viewW, camStartX);
+            farLayer.GetComponent<SpriteRenderer>().color = _map.FarTint;
             // Phần dưới rừng xa: cùng màu chân rừng, để khe giữa các cây gần không lộ trời.
             Sprite white = EnsurePlaceholder("UI_White", PlaceholderArt.UiWhite(), false, UiArtDir);
             var fill = CreateSprite("Fill", white, farLayer, -91);
-            fill.color = new Color32(0x08, 0x6E, 0x94, 0xFF);
+            fill.color = _map.FarFill * _map.FarTint;
             float farW = farLayer.GetComponent<SpriteRenderer>().size.x;
             fill.transform.localScale = new Vector3(farW / white.bounds.size.x, 6f / white.bounds.size.y, 1f);
             fill.transform.localPosition = new Vector3(0f, -far.bounds.size.y * 0.5f - 3f + Px, 0f);
-            CreateParallaxLayer("L3_RungGiua", mid, parallaxRoot, cam, new Vector2(0.6f, 0.1f), -80,
-                -1.2f, mid.bounds.size.y, viewW, camStartX);
+            if (_map.Mid != null)
+            {
+                Sprite mid = MapSprite(_map.Mid, true);
+                CreateParallaxLayer(_map.Mid, mid, parallaxRoot, cam, new Vector2(0.6f, 0.1f), -80,
+                    -1.2f, mid.bounds.size.y, viewW, camStartX).GetComponent<SpriteRenderer>().color = _map.MidTint;
+            }
 
             // L6: đứng yên trong thế giới, KHÔNG có ParallaxLayer.
             var ground = new GameObject("L6_Ground").transform;
             ground.SetParent(map);
             float mapW = MapMaxX - MapMinX, mapMid = (MapMinX + MapMaxX) * 0.5f;
-            Sprite soil = MapSprite("L6_DatRung", true);
+            Sprite soil = MapSprite(_map.Ground, true);
             var soilGo = CreateSprite("Ground", soil, ground, 0);
             soilGo.drawMode = SpriteDrawMode.Tiled;
             soilGo.tileMode = SpriteTileMode.Continuous;
             soilGo.size = new Vector2(mapW + 24f, soil.bounds.size.y);
-            soilGo.transform.position = new Vector3(mapMid, 9 * Px - soil.bounds.size.y * 0.5f, 0f);
+            soilGo.color = _map.GroundTint;
+            soilGo.transform.position = new Vector3(mapMid, _map.GroundRow * Px - soil.bounds.size.y * 0.5f, 0f);
             var box = soilGo.gameObject.AddComponent<BoxCollider2D>();
             box.size = new Vector2(mapW, 3f);
             box.offset = new Vector2(0f, -1.5f - soilGo.transform.position.y);
 
+        }
+
+        /// <summary>Cảnh Bìa rừng: cây cổ thụ, cửa hang, tàn tích, bục, cây bụi và lối ra.</summary>
+        private static void BiaRungScenery(Transform map)
+        {
+            var ground = new GameObject("Platforms").transform;
+            ground.SetParent(map);
             PlatformAt("Platform_1", "Buc_Dat_4", ground, 8f, 2.3f, 7);
             PlatformAt("Platform_2", "Buc_Dat_3", ground, 13f, 4.3f, 13);
             PlatformAt("Platform_3", "Buc_Dat_5", ground, 22f, 2.5f, 9);
@@ -531,15 +551,16 @@ namespace MaPhap.Editor
             exits.SetParent(map);
             Decor("BienGo", exits, -8.7f, -4, true);
             Decor("BienGo", exits, 67.8f, -4);
-            CreateExit("Exit_CanhDong", exits, new Vector2(-8.7f, 1f), "Cánh Đồng Cỏ Hoang (chưa mở)", 1.4f);
-            CreateExit("Exit_DuongMon", exits, new Vector2(67.8f, 1f), "Đường Mòn Đá Cuội (chưa mở)", 1.4f);
-            CreateExit("Exit_HangSoi", exits, new Vector2(CaveX + 186 * Px, 1f), "Hang Sói Hoang (chưa mở)", 2.4f);
-            CreateExit("Exit_MapAn", exits, new Vector2(TreeX + 232 * Px, 0.8f), "Có ánh sáng lạ trong gốc cây...", 1.6f, 1.2f);
+            SideExit("Exit_CanhDong", exits, false, "Cánh Đồng Cỏ Hoang", "Map_CanhDong", "Exit_BiaRung");
+            SideExit("Exit_DuongMon", exits, true, "Đường Mòn Đá Cuội", "Map_DuongMon", "Exit_BiaRung");
+            DoorExit("Exit_HangSoi", exits, new Vector2(CaveX + 186 * Px, 0.8f), "Hang Sói Hoang", 2.6f, "Map_HangSoi", "Exit_BiaRung");
+            DoorExit("Exit_MapAn", exits, new Vector2(TreeX + 232 * Px, 0.8f), "Có ánh sáng lạ trong gốc cây...", 1.6f, "Map_TanTich", "Exit_GocCay", 1.2f);
         }
 
         private static Sprite MapSprite(string name, bool repeat = false)
         {
-            string path = $"{ArtDir}/{name}.png";
+            string path = $"{Cum1ArtDir}/{name}.png";
+            if (!File.Exists(path)) path = $"{ArtDir}/{name}.png";
             Sprite sprite = ImportPixelSprite(path, new Vector2(0.5f, 0.5f));
             var importer = (TextureImporter)AssetImporter.GetAtPath(path);
             TextureWrapMode wrap = repeat ? TextureWrapMode.Repeat : TextureWrapMode.Clamp;
@@ -589,13 +610,32 @@ namespace MaPhap.Editor
             effector.surfaceArc = 160f;
         }
 
-        private static void CreateExit(string name, Transform parent, Vector2 position, string label, float labelY, float range = 2.5f)
+        /// <summary>Mép trái/phải của map: đi tới là sang map kế.</summary>
+        private static void SideExit(string name, Transform parent, bool right, string label, string scene, string exit)
+        {
+            float inward = right ? -1f : 1f;
+            CreateExit(name, parent, new Vector2((right ? MapMaxX : MapMinX) + 0.3f * inward, 0.8f), label, new Vector2(inward * 2.6f, 1.6f), 5f,
+                MapExitKind.Side, scene, exit, new Vector2(inward * 1.7f, 0f));
+        }
+
+        /// <summary>Mép trên của map: bay tới là sang map kế.</summary>
+        private static void TopExit(string name, Transform parent, float arriveX, string label, string scene, string exit)
+        {
+            float y = CameraMaxY + CameraSize - 1.1f;
+            CreateExit(name, parent, new Vector2(arriveX, y), label, Vector2.zero, 4f, MapExitKind.Top, scene, exit, new Vector2(0f, -2f));
+        }
+
+        private static void DoorExit(string name, Transform parent, Vector2 position, string label, float labelY, string scene, string exit, float range = 1.8f) =>
+            CreateExit(name, parent, position, label + "\n[S] hoặc bấm vào để đi", new Vector2(0f, labelY), range, MapExitKind.Door, scene, exit, Vector2.zero);
+
+        private static void CreateExit(string name, Transform parent, Vector2 position, string label, Vector2 labelAt, float range,
+            MapExitKind kind, string scene, string exit, Vector2 arrive)
         {
             var go = new GameObject(name);
             go.transform.SetParent(parent);
             go.transform.position = position;
-            TextMesh text = WorldLabel.Create(go.transform, label, new Vector3(0f, labelY, 0f), new Color(1f, 0.95f, 0.7f), 21);
-            go.AddComponent<MapExit>().Setup(label, range, text);
+            TextMesh text = WorldLabel.Create(go.transform, label, labelAt, new Color(1f, 0.95f, 0.7f), 21);
+            go.AddComponent<MapExit>().Setup(label, range, text, kind, scene, exit, arrive);
         }
 
         private static void CreateWall(string name, Transform parent, float x)

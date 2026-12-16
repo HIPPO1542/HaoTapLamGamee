@@ -272,6 +272,15 @@ namespace MaPhap.Skills
             return true;
         }
 
+        /// <summary>Bỏ phần chiêu còn đang chạy (sang map khác: mục tiêu và hiệu ứng cũ không còn).</summary>
+        public virtual void CancelRunning()
+        {
+            StopAllCoroutines();
+            if (_poseRoutine != null) _body.sprite = _idleSprite;
+            _poseRoutine = null;
+            if (_body != null) _body.color = Color.white;
+        }
+
         protected void ShowPose(Sprite pose)
         {
             if (_body == null || pose == null) return;

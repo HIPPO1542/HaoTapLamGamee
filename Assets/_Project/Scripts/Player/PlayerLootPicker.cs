@@ -45,8 +45,7 @@ namespace MaPhap.Player
                 best = p;
                 bestDistance = d;
             }
-            if (best == null) return 0;
-            long amount = best.TryPick(_stats.Stats);
+            long amount = best != null ? best.TryPick(_stats.Stats) : TreasureChest.OpenNear(transform.position);
             _wallet.Add(amount);
             return amount;
         }
