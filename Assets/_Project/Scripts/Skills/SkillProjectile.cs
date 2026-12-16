@@ -81,7 +81,7 @@ namespace MaPhap.Skills
                     Damageable d = hit.collider.GetComponentInParent<Damageable>();
                     if (d != null)
                     {
-                        if (!SkillTargets.IsFoe(d)) continue;
+                        if (!SkillTargets.Allows(_cast.Locked, d) || !SkillTargets.IsFoe(d)) continue;
                         End(from + step.normalized * hit.distance, d);
                         return;
                     }
@@ -113,7 +113,13 @@ namespace MaPhap.Skills
 
         private void End(Vector2 point, Damageable target)
         {
-            if (target == null && _trait.ExplodePixels > 0f) target = SkillTargets.Nearest(point, _trait.ExplodePixels / 32f);
+            if (target == null && _trait.ExplodePixels > 0f)
+            {
+                float radius = _trait.ExplodePixels / 32f;
+                if (ReferenceEquals(_cast.Locked, null)) target = SkillTargets.Nearest(point, radius);
+                else if (SkillTargets.IsFoe(_cast.Locked) && Vector2.Distance(point, _cast.Locked.transform.position) <= radius)
+                    target = _cast.Locked;
+            }
             if (target != null) _owner.OnProjectileHit(_cast, target, 0);
             SpawnImpact(point);
             Destroy(gameObject);

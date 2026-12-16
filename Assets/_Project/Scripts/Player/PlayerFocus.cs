@@ -36,6 +36,7 @@ namespace MaPhap.Player
         private FocusTarget _clicked;
 
         public FocusTarget Current { get; private set; }
+        public Damageable Chosen => _source == Source.Chosen && Current != null ? Current.Damageable : null;
         public SpriteRenderer Marker => _marker;
 
         /// <summary>Tool Editor gán dấu tam giác.</summary>
@@ -84,7 +85,12 @@ namespace MaPhap.Player
                 return;
             }
             if (_auto != null) _auto.Stop();
-            if (Focus(hit)) _clicked = hit;
+            if (hit == null)
+            {
+                _source = Source.Nearest;
+                _clicked = null; // Giữ khung thông tin, bỏ khóa và quay lại tự chọn.
+            }
+            else if (Focus(hit)) _clicked = hit;
         }
 
         private void LateUpdate()
@@ -106,7 +112,7 @@ namespace MaPhap.Player
             if (_marker == null) return;
             _marker.enabled = Current != null;
             bool auto = _auto != null && _auto.Active;
-            _marker.color = auto ? new Color(1f, 0.4f, 0.35f) : Color.white; // đỏ = đang tự đánh
+            _marker.color = auto ? new Color(1f, 0.4f, 0.35f) : Chosen != null ? new Color(0.38f, 1f, 1f) : Color.white; // đỏ = đang tự đánh
             if (Current != null)
                 _marker.transform.position = Current.MarkerPosition + new Vector3(0f, Mathf.Sin(Time.time * 6f) * 0.05f, 0f);
         }

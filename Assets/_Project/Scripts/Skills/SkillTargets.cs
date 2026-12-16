@@ -11,6 +11,17 @@ namespace MaPhap.Skills
     {
         private static readonly List<Collider2D> Overlaps = new List<Collider2D>();
 
+        // Unity coi đối tượng đã hủy là null. Không cho phép chiêu đang bay đổi sang mục tiêu khác.
+        public static bool Allows(Damageable locked, Damageable candidate) =>
+            ReferenceEquals(locked, null) || (locked != null && candidate == locked);
+
+        public static void Restrict(List<Damageable> targets, Damageable locked)
+        {
+            if (ReferenceEquals(locked, null)) return;
+            for (int i = targets.Count - 1; i >= 0; i--)
+                if (!Allows(locked, targets[i])) targets.RemoveAt(i);
+        }
+
         public static bool IsFoe(Damageable d) => d != null && !d.Friendly && !d.Stats.IsDead;
         public static bool IsAlly(Damageable d) => d != null && d.Friendly && !d.Stats.IsDead;
 

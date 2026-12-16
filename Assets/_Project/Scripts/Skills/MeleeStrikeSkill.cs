@@ -123,7 +123,7 @@ namespace MaPhap.Skills
             foreach (Collider2D col in _overlaps)
             {
                 Damageable target = col.GetComponentInParent<Damageable>();
-                if (!SkillTargets.IsFoe(target) || !_hitThisStrike.Add(target)) continue;
+                if (!SkillTargets.Allows(CastTarget, target) || !SkillTargets.IsFoe(target) || !_hitThisStrike.Add(target)) continue;
                 total += HitTarget(me, element, procBonus, trait, target, percent, true, ref procs);
                 hits++;
                 _directHits.Add(target);
@@ -132,7 +132,7 @@ namespace MaPhap.Skills
             }
 
             // Hỏa: lan thêm phía sau mỗi mục tiêu trúng trực tiếp.
-            if (trait.SplashPixels > 0f && trait.SplashPercent > 0f)
+            if (ReferenceEquals(CastTarget, null) && trait.SplashPixels > 0f && trait.SplashPercent > 0f)
             {
                 float w = trait.SplashPixels / 32f;
                 foreach (Damageable main in _directHits)

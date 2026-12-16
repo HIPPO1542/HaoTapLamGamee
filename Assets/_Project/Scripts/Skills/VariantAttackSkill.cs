@@ -47,7 +47,9 @@ namespace MaPhap.Skills
                     return false;
                 }
             }
+            if (v.Type == VariantType.Phong && !LockInRange(range)) return false;
             if (!TryBegin(out float cooldown)) return false;
+            dir = _motor.FacingRight ? 1f : -1f;
             ShowPose(_castSprite);
             CastFlare(v, false);
             switch (v.Type)
@@ -72,6 +74,7 @@ namespace MaPhap.Skills
         private IEnumerator Lightning(VariantDefinition v, int level, Damageable target)
         {
             VariantAttack a = v.Attack;
+            bool single = !ReferenceEquals(CastTarget, null);
             var struck = new HashSet<Damageable>();
             Vector2 from = (Vector2)target.transform.position + new Vector2(0f, 6f); // tia đầu giáng từ trên trời
             float percent = a.HitPercent;
@@ -83,6 +86,7 @@ namespace MaPhap.Skills
                 SpawnImpact(v, at, 0.78f);
                 struck.Add(target);
                 HitTarget(null, level, target, percent, false, i == 0);
+                if (single) yield break;
                 percent *= 1f - a.BounceFalloffPercent / 100f;
                 from = at;
                 yield return new WaitForSeconds(BounceDelay);

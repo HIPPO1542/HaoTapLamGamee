@@ -10,6 +10,8 @@ namespace MaPhap.Skills
     {
         private readonly List<Damageable> _found = new List<Damageable>();
         private UnityEngine.Object _owner;
+        private Damageable _locked;
+        public bool Allows(Damageable actor) => SkillTargets.Allows(_locked, actor);
         private Vector2 _size;
         private bool _circle;
         private float _duration, _interval, _elapsed;
@@ -36,6 +38,7 @@ namespace MaPhap.Skills
             go.transform.position = center;
             var z = go.AddComponent<SkillZone>();
             z._owner = owner;
+            if (owner is ActiveSkill skill) z._locked = skill.CastTarget;
             z._size = size;
             z._circle = circle;
             z._duration = duration;
@@ -71,6 +74,7 @@ namespace MaPhap.Skills
         {
             if (_circle) SkillTargets.InCircle(Center, Radius, allies, _found);
             else SkillTargets.InBox(Center, _size, allies, _found);
+            if (!allies) SkillTargets.Restrict(_found, _locked);
             return _found;
         }
 

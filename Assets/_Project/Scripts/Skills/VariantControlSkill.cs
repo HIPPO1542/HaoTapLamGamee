@@ -58,6 +58,7 @@ namespace MaPhap.Skills
             {
                 ShowZone(v, center, radius, c.ControlDuration);
                 SkillTargets.InCircle(center, radius, false, _found);
+                SkillTargets.Restrict(_found, CastTarget);
             }
             else
             {

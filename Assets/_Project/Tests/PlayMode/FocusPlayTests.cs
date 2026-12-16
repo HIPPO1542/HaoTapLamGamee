@@ -89,8 +89,66 @@ namespace MaPhap.Tests
             long hp = _wolves[0].Damageable.Stats.Hp;
             Assert.IsTrue(_focus.GetComponent<MeleeStrikeSkill>().TryStrike());
             yield return null;
-            Assert.Less(_wolves[0].Damageable.Stats.Hp, hp, "Con đứng gần vẫn trúng đòn");
+            Assert.AreEqual(hp, _wolves[0].Damageable.Stats.Hp, "Không đánh nhầm con đứng gần");
             Assert.AreSame(_wolves[1], _focus.Current, "Nhưng mục tiêu người chơi tự chọn được giữ");
+        }
+
+        [UnityTest]
+        public IEnumerator Shot_IgnoresBlockerEvenAfterChangingFocus()
+        {
+            yield return StandAt(12f);
+            _focus.GetComponent<MaPhap.Elements.PlayerElement>().Set(MaPhap.Elements.ElementType.Kim);
+            _focus.Focus(_wolves[1]);
+            long hp = _wolves[0].Damageable.Stats.Hp, targetHp = _wolves[1].Damageable.Stats.Hp;
+            Assert.IsTrue(_focus.GetComponent<RangedStrikeSkill>().TryCast());
+            _focus.Focus(_wolves[0]);
+            yield return new WaitForSeconds(0.8f);
+            Assert.AreEqual(hp, _wolves[0].Damageable.Stats.Hp);
+            Assert.Less(_wolves[1].Damageable.Stats.Hp, targetHp);
+        }
+
+        [UnityTest]
+        public IEnumerator LockedRain_OnlySlowsAndHitsTheChosenWolf()
+        {
+            yield return StandAt(12f);
+            _wolves[1].transform.position = _wolves[0].transform.position + Vector3.right;
+            Physics2D.SyncTransforms();
+            _focus.GetComponent<MaPhap.Elements.PlayerElement>().Set(MaPhap.Elements.ElementType.Thuy);
+            _focus.Focus(_wolves[1]);
+            long hp = _wolves[0].Damageable.Stats.Hp;
+            Assert.IsTrue(_focus.GetComponent<AreaSkill>().TryCast());
+            _focus.ClickAt(new Vector2(15f, 7f));
+            Assert.IsNull(_focus.Chosen);
+            yield return new WaitForSeconds(0.7f);
+            Assert.AreEqual(hp, _wolves[0].Damageable.Stats.Hp);
+            Assert.AreEqual(1f, _wolves[0].GetComponent<StatusEffects>().MoveSpeedMultiplier);
+            Assert.Less(_wolves[1].GetComponent<StatusEffects>().MoveSpeedMultiplier, 1f);
+        }
+
+        [UnityTest]
+        public IEnumerator LockedArea_OutOfRangeNeverFallsBack()
+        {
+            yield return StandAt(11f);
+            _focus.Focus(_wolves[1]);
+            var area = _focus.GetComponent<AreaSkill>();
+            long ki = _focus.GetComponent<Damageable>().Stats.Ki;
+            Assert.IsFalse(area.TryCast());
+            Assert.AreEqual(ki, _focus.GetComponent<Damageable>().Stats.Ki);
+            Assert.AreEqual(0f, area.CooldownRemaining);
+        }
+
+        [UnityTest]
+        public IEnumerator LockedDomain_CutsOnlyChosenDamageAndSpeed()
+        {
+            yield return StandAt(16f);
+            _focus.Focus(_wolves[1]);
+            _focus.GetComponent<MaPhap.Elements.PlayerDomain>().Select((int)MaPhap.Elements.DomainType.KhongGian);
+            Assert.IsTrue(_focus.GetComponent<DomainSkill>().TryCast());
+            yield return new WaitForSeconds(0.85f);
+            Assert.AreEqual(1f, DomainField.DamageFactor(_wolves[0].Damageable.Stats));
+            Assert.AreEqual(0.7f, DomainField.DamageFactor(_wolves[1].Damageable.Stats), 0.001f);
+            Assert.AreEqual(1f, DomainField.SpeedFactor(_wolves[0].Damageable));
+            Assert.AreEqual(0.6f, DomainField.SpeedFactor(_wolves[1].Damageable), 0.001f);
         }
 
         [UnityTest]

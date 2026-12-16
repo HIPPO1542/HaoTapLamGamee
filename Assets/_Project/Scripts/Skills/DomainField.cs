@@ -86,7 +86,7 @@ namespace MaPhap.Skills
             if (actor == null) return 1f;
             foreach (DomainField f in Active)
             {
-                if (actor.Friendly == f._friendly || !f._zone.Contains(actor.transform.position)) continue;
+                if (!f._zone.Allows(actor) || actor.Friendly == f._friendly || !f._zone.Contains(actor.transform.position)) continue;
                 float scale = actor.TryGetComponent(out StatusEffects status) && status.IsBoss ? f._trait.BossEffectPercent / 100f : 1f;
                 return 1f - (damage ? f._trait.DamageCutPercent : f._trait.SlowPercent) * scale / 100f;
             }

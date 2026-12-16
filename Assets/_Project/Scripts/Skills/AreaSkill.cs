@@ -21,7 +21,7 @@ namespace MaPhap.Skills
         public override bool TryCast()
         {
             ElementDefinition element = CurrentElement;
-            if (element == null || element.Skill4.Duration <= 0f || !TryBegin(out _)) return false;
+            if (element == null || element.Skill4.Duration <= 0f || !LockInRange(element.Skill4.CastRangePixels / 32f * RangeMultiplier) || !TryBegin(out _)) return false;
             Skill4Trait t = element.Skill4;
             int level = _level;
             float dir = _motor.FacingRight ? 1f : -1f, radius = t.RadiusPixels / 32f * RangeMultiplier;
@@ -38,13 +38,14 @@ namespace MaPhap.Skills
                     Vector2 stripCenter = aim != null ? center : me + Vector2.right * dir * (0.3f + strip.x * 0.5f);
                     SkillZone.Box(this, "Skill4_Needles", stripCenter, strip, t.Duration, t.Interval,
                         z => Damage(z, element, level, t.TickPercent));
-                    SwordVolley.Spawn(me, dir, stripCenter, strip, t.Duration, element.AreaFrames, element.HitFrames);
+                    SwordVolley.Spawn(me, dir, stripCenter, strip, t.Duration, element.AreaFrames, element.HitFrames, CastTarget);
                     break;
                 case AreaKind.SporeField:
                     var wraps = new Dictionary<Damageable, StagedFx>();
                     float wither = Time.time + t.Duration;
                     Spread(element.AreaFrames, center, radius, 2f, 0.75f, 4, 18f, 3, 4, t.Duration);
                     SkillTargets.InCircle(center, radius, false, _found);
+                    SkillTargets.Restrict(_found, CastTarget);
                     Wrap(wraps, _found, element.AreaFrames, wither);
                     SkillZone.Circle(this, "Skill4_Spores", center, radius, t.Duration, t.Interval, z =>
                     {

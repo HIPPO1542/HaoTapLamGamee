@@ -35,6 +35,17 @@ namespace MaPhap.Skills
         protected System.Random _rng = new System.Random();
         protected StatusEffects _myStatus;
         protected PlayerFocus _focus;
+        protected Damageable Chosen => _focus != null ? _focus.Chosen : null;
+        internal Damageable CastTarget { get; private set; }
+
+        protected bool LockInRange(float range)
+        {
+            Damageable locked = Chosen;
+            if (locked == null) return true;
+            if (SkillTargets.IsFoe(locked) && Vector2.Distance(transform.position, locked.transform.position) <= range) return true;
+            Notice("Mục tiêu ngoài tầm");
+            return false;
+        }
         protected CombatBuffs _buffs;
         private Sprite _idleSprite;
         private PlayerAnimator _animator;
@@ -155,6 +166,8 @@ namespace MaPhap.Skills
         /// <summary>Mục tiêu ở phía trước và trong tầm: ưu tiên con đang chọn, không thì con gần nhất.</summary>
         protected Damageable FindAim(Vector2 from, float dir, float range)
         {
+            if (Chosen != null)
+                return SkillTargets.IsFoe(Chosen) && Vector2.Distance(transform.position, Chosen.transform.position) <= range ? Chosen : null;
             Damageable focused = _focus != null && _focus.Current != null ? _focus.Current.Damageable : null;
             Damageable best = null;
             float bestDistance = float.MaxValue;
@@ -252,6 +265,9 @@ namespace MaPhap.Skills
             cooldown = _skill.GetCooldown(_level) / attackSpeed;
             _cooldown.Trigger(Time.time, cooldown);
             if (_motor != null) _motor.KeepHovering();
+            CastTarget = Chosen;
+            if (CastTarget != null && _motor != null && _skill.Slot != 5 && _skill.Slot != 3 && _skill.Slot != 8)
+                _motor.Face(CastTarget.transform.position.x >= transform.position.x);
             Used?.Invoke(this);
             return true;
         }

@@ -23,11 +23,13 @@ namespace MaPhap.Skills
         private Vector2 _origin, _center, _size;
         private float _dir, _until, _next;
         private int _count;
+        private Damageable _locked;
 
-        public static SwordVolley Spawn(Vector2 origin, float dir, Vector2 center, Vector2 size, float duration, Sprite[] swords, Sprite[] hit)
+        public static SwordVolley Spawn(Vector2 origin, float dir, Vector2 center, Vector2 size, float duration, Sprite[] swords, Sprite[] hit, Damageable locked)
         {
             if (swords == null || swords.Length == 0) return null;
             var v = new GameObject("Skill4_Swords").AddComponent<SwordVolley>();
+            v._locked = locked;
             v._origin = origin;
             v._dir = dir;
             v._center = center;
@@ -68,6 +70,7 @@ namespace MaPhap.Skills
         {
             Vector2 from = _origin + new Vector2(-_dir * (1.9f - lane * 0.3f), 0.65f + lane * 0.58f);
             SkillTargets.InBox(_center, _size, false, _found);
+            SkillTargets.Restrict(_found, _locked);
             Vector2 to = _found.Count > 0
                 ? (Vector2)_found[_count % _found.Count].transform.position + Random.insideUnitCircle * 0.3f
                 : new Vector2(_center.x + _dir * _size.x * 0.5f, from.y - 0.2f);

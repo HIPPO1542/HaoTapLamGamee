@@ -85,7 +85,7 @@ namespace MaPhap.Skills
         {
             Damageable focused = _focus != null && _focus.Current != null ? _focus.Current.Damageable : null;
             if (SkillTargets.IsFoe(focused) && Vector2.Distance(home, focused.transform.position) <= SeekRange) return focused;
-            return SkillTargets.Nearest(home, SeekRange);
+            return _focus != null && _focus.Chosen != null ? null : SkillTargets.Nearest(home, SeekRange);
         }
     }
 }

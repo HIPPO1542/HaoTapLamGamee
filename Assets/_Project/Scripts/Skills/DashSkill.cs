@@ -30,11 +30,12 @@ namespace MaPhap.Skills
             if (element == null || _motor == null || _motor.IsDashing || (_myStatus != null && !_myStatus.CanMove)) return false;
             Skill3Trait t = element.Skill3;
             if (t.DistancePixels <= 0f) return false;
+            Vector2 input = _motor.Input != null ? _motor.Input.Move : Vector2.zero;
+            if (input.sqrMagnitude < 0.01f && !LockInRange(t.ShotRange / 32f * RangeMultiplier)) return false;
             if (!TryBegin(out _)) return false;
 
             float dir = _motor.FacingRight ? 1f : -1f;
             float range = t.DistancePixels / 32f * RangeMultiplier;
-            Vector2 input = _motor.Input != null ? _motor.Input.Move : Vector2.zero;
             Vector2 from = _rigidbody.position;
             if (input.sqrMagnitude < 0.01f)
             {
@@ -42,6 +43,7 @@ namespace MaPhap.Skills
                 Damageable foe = FindAim(from, dir, reach);
                 if (foe != null)
                 {
+                    _motor.Face(foe.transform.position.x >= from.x);
                     Shoot(element, t, foe, from, reach);
                     return true;
                 }
@@ -167,6 +169,7 @@ namespace MaPhap.Skills
                     yield return new WaitForSeconds(t.Delay);
                     StartCoroutine(SlashPath(element, from, end));
                     SkillTargets.InBox(middle, path, false, _found);
+                    SkillTargets.Restrict(_found, CastTarget);
                     foreach (Damageable d in _found.ToArray())
                     {
                         SpawnImpact(element, d.transform.position, 1.8f);
@@ -192,6 +195,7 @@ namespace MaPhap.Skills
                     {
                         // Lao hụt mục tiêu (hoặc không có ai để ngắm): húc con đứng ngay trước mặt lúc trồi lên.
                         SkillTargets.InBox(end + new Vector2(dir * 0.75f, 0f), new Vector2(1.5f, 1.4f), false, _found);
+                        SkillTargets.Restrict(_found, CastTarget);
                         target = _found.Count > 0 ? _found[0] : null;
                     }
                     if (target == null) break;

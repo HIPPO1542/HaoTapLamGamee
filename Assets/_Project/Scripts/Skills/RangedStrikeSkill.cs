@@ -23,13 +23,13 @@ namespace MaPhap.Skills
         public override bool TryCast()
         {
             ElementDefinition element = CurrentElement;
-            if (element == null || element.Skill2.Count <= 0 || !TryBegin(out _)) return false;
+            if (element == null || element.Skill2.Count <= 0 || !LockInRange(element.Skill2.RangePixels / 32f * RangeMultiplier) || !TryBegin(out _)) return false;
             Skill2Trait t = element.Skill2;
             bool right = _motor == null || _motor.FacingRight;
             float dir = right ? 1f : -1f;
             float range = t.RangePixels / 32f * SkillLevelRules.RangeMultiplier(_level);
             Vector2 body = (Vector2)transform.position + new Vector2(0f, 0.05f);
-            var cast = new Cast(element, _level);
+            var cast = new Cast(element, _level, CastTarget);
             // Ngắm vào quái đang chọn (hoặc con gần nhất) ở phía trước, kể cả khi mình đang bay. Không có ai thì bắn thẳng.
             Damageable aim = FindAim(body, dir, range);
             Vector2 toAim = aim != null ? (Vector2)aim.transform.position - body : new Vector2(dir * range, 0f);
@@ -46,7 +46,7 @@ namespace MaPhap.Skills
             {
                 for (int i = 0; i < t.Count; i++)
                 {
-                    float angle = t.Count > 1 ? Mathf.Lerp(t.SpreadDegrees * 0.5f, -t.SpreadDegrees * 0.5f, i / (t.Count - 1f)) : 0f;
+                    float angle = CastTarget == null && t.Count > 1 ? Mathf.Lerp(t.SpreadDegrees * 0.5f, -t.SpreadDegrees * 0.5f, i / (t.Count - 1f)) : 0f;
                     Vector2 d = Quaternion.Euler(0f, 0f, angle) * aimDir;
                     SkillProjectile.Launch(this, cast, t, element, origin, d * range);
                 }
@@ -91,9 +91,11 @@ namespace MaPhap.Skills
             public readonly ElementDefinition Element;
             public readonly int Level;
             public bool ProcRolled;
+            public readonly Damageable Locked;
 
-            public Cast(ElementDefinition element, int level)
+            public Cast(ElementDefinition element, int level, Damageable locked)
             {
+                Locked = locked;
                 Element = element;
                 Level = level;
             }
