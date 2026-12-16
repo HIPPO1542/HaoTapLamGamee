@@ -19,7 +19,9 @@ MonoBehaviour:
     JumpVelocity: 12
     GravityScale: 3
     MaxFallSpeed: 20
-    FlySpeed: 6
-    FlyAcceleration: 30
+    FlySpeed: 8
+    FlyAcceleration: 36
+    FlyBrake: 24
+    TakeoffVelocity: 7
     HoverTime: 1
     FlyKiPercentPerSecond: 1

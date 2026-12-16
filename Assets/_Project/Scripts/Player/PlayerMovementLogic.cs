@@ -33,7 +33,8 @@ namespace MaPhap.Player
             if (flying)
             {
                 Vector2 target = move * s.FlySpeed;
-                return Vector2.MoveTowards(velocity, target, s.FlyAcceleration * dt);
+                float rate = move.sqrMagnitude > 0.0001f ? s.FlyAcceleration : s.FlyBrake;
+                return Vector2.MoveTowards(velocity, target, rate * dt);
             }
 
             float accel = grounded ? s.GroundAcceleration : s.AirAcceleration;

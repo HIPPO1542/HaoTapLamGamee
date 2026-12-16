@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace MaPhap.Player
 {
-    public enum PlayerAnim { Idle = 0, Run, Air, Fly, Punch, Kick, Finisher, Cast, Hurt }
+    public enum PlayerAnim { Idle = 0, Run, Air, Fly, Punch, Kick, Finisher, Cast, Hurt, Hover, Rise }
 
     /// <summary>Bộ khung hình của một nhân vật. Thay nhân vật = thay asset này, code không biết tới file hình.</summary>
     [CreateAssetMenu(menuName = "MaPhap/Bộ animation nhân vật", fileName = "PlayerAnimation")]

@@ -10,6 +10,13 @@ namespace MaPhap.Enemies
         [Tooltip("Hình quay mặt sang phải")]
         [SerializeField] private Sprite _sprite;
 
+        [Header("Hoạt ảnh (quay mặt sang phải). Trống = dùng một hình")]
+        [SerializeField] private Sprite[] _idleFrames = new Sprite[0];
+        [SerializeField] private Sprite[] _moveFrames = new Sprite[0];
+        [SerializeField] private Sprite[] _attackFrames = new Sprite[0];
+        [SerializeField] private Sprite[] _hurtFrames = new Sprite[0];
+        [SerializeField] private Sprite[] _dieFrames = new Sprite[0];
+
         [Header("Chỉ số (ngẫu nhiên trong khoảng mỗi lần xuất hiện)")]
         [SerializeField] private long _hpMin = 100;
         [SerializeField] private long _hpMax = 100;
@@ -46,6 +53,11 @@ namespace MaPhap.Enemies
 
         public string DisplayName => _displayName;
         public Sprite Sprite => _sprite;
+        public Sprite[] IdleFrames => _idleFrames;
+        public Sprite[] MoveFrames => _moveFrames;
+        public Sprite[] AttackFrames => _attackFrames;
+        public Sprite[] HurtFrames => _hurtFrames;
+        public Sprite[] DieFrames => _dieFrames;
         public long HpMin => _hpMin;
         public long HpMax => _hpMax;
         public long CongLucMin => _congLucMin;
@@ -66,6 +78,16 @@ namespace MaPhap.Enemies
         public long GoldMin => _goldMin;
         public long GoldMax => _goldMax;
         public Sprite GoldSprite => _goldSprite;
+
+        /// <summary>Tool Editor gán khung hình.</summary>
+        public void SetupFrames(Sprite[] idle, Sprite[] move, Sprite[] attack, Sprite[] hurt, Sprite[] die)
+        {
+            _idleFrames = idle;
+            _moveFrames = move;
+            _attackFrames = attack;
+            _hurtFrames = hurt;
+            _dieFrames = die;
+        }
 
         /// <summary>Tool Editor gán dữ liệu khi tạo asset.</summary>
         public void Setup(string displayName, Sprite sprite, Sprite goldSprite, long hpMin, long hpMax,

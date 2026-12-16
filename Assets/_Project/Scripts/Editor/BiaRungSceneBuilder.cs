@@ -262,6 +262,7 @@ namespace MaPhap.Editor
             PlayerAnimationSet.Clip idle = animationSet.Get(PlayerAnim.Idle);
             if (idle != null) visual.sprite = idle.Frames[0];
             player.AddComponent<PlayerAnimator>().Setup(visual, animationSet);
+            player.AddComponent<FlightFx>().Setup(visual, LoadFrames("FlyBurst"), LoadFrames("FlyPuff"), LoadFrames("FlyStreak"));
             player.AddComponent<SkillFeedback>().Setup(EnsureFeedback(), visual, EnsurePlaceholder("UI_White", PlaceholderArt.UiWhite(), false, UiArtDir));
 
             // Cọc tập (vật thử tạm thời để đánh thử Chiêu 1)
@@ -288,10 +289,18 @@ namespace MaPhap.Editor
             EnemyDefinition bear = EnsureEnemy("Enemy_GauRung", "Gấu Rừng Độc Giáp", "Enemy_GauRung", PlaceholderEnemyArt.Bear,
                 900, 1100, 35, 42, 20, 30, 2.2f, 1.5f);
             var enemyRoot = new GameObject("Enemies").transform;
-            foreach (float x in new[] { 14f, 19f, 26f, 32f, 46f, 57f }) CreateEnemy(wolf, x, enemyRoot, white);
-            // Gấu ở tầng cao: mặt tàn tích, nóc tàn tích, ngọn cây cổ thụ (ngõ cụt, Siêu Quái hay ra).
-            CreateEnemy(bear, 57f, enemyRoot, white, RuinFloor);
+            LoadEnemyFrames(wolf, "SoiXam");
+            LoadEnemyFrames(bear, "GauRung");
+            // Càng đi sâu càng khó. Bìa rừng và quanh cây cổ thụ: Sói thưa.
+            foreach (float x in new[] { 14f, 19f, 26f, 32f }) CreateEnemy(wolf, x, enemyRoot, white);
+            // Trước cửa hang: bầy Sói đứng gần nhau.
+            foreach (float x in new[] { 40.5f, 45f, 49.5f }) CreateEnemy(wolf, x, enemyRoot, white);
+            // Khu tàn tích: Gấu dưới đất và trên hai tầng.
+            foreach (float x in new[] { 57f, 63f }) CreateEnemy(bear, x, enemyRoot, white);
+            CreateEnemy(bear, 57.2f, enemyRoot, white, RuinFloor);
             CreateEnemy(bear, 62.1f, enemyRoot, white, RuinRoof);
+            // Cây cổ thụ: nhánh phải, và ngọn cây (ngõ cụt, Siêu Quái hay ra).
+            CreateEnemy(bear, 34.5f, enemyRoot, white, TreeRight);
             CreateEnemy(bear, 30.4f, enemyRoot, white, TreeTop, TreeTopSuperChance);
 
             // HUD + Menu (uGUI, bố cục kiểu MMORPG chibi)
@@ -354,6 +363,27 @@ namespace MaPhap.Editor
             return def;
         }
 
+        /// <summary>Khung hình quái: {quái}_{động tác}_{số}.png. Chân cách mép dưới khung 4 pixel.</summary>
+        private static void LoadEnemyFrames(EnemyDefinition def, string name)
+        {
+            const float feet = 4f;
+            float half = def.Sprite.rect.height * 0.5f;
+            Sprite[] Load(string anim)
+            {
+                var frames = new List<Sprite>();
+                for (int i = 0; File.Exists($"{EnemyArtDir}/{name}_{anim}_{i}.png"); i++)
+                {
+                    string path = $"{EnemyArtDir}/{name}_{anim}_{i}.png";
+                    // Điểm neo trùng tâm quái: chân khung hình nằm đúng chân quái.
+                    float height = ImportPixelSprite(path, new Vector2(0.5f, 0.5f)).rect.height;
+                    frames.Add(ImportPixelSprite(path, new Vector2(0.5f, (feet + half) / height)));
+                }
+                return frames.ToArray();
+            }
+            def.SetupFrames(Load("Idle"), Load("Move"), Load("Attack"), Load("Hurt"), Load("Die"));
+            EditorUtility.SetDirty(def);
+        }
+
         private static void CreateEnemy(EnemyDefinition def, float x, Transform parent, Sprite white, Ledge ledge = default, float superChance = 0f)
         {
             Vector2 size = def.Sprite.bounds.size;
@@ -375,7 +405,7 @@ namespace MaPhap.Editor
             damageable.GivesTinh = true;
             go.AddComponent<StatusEffects>();
 
-            go.AddComponent<FocusTarget>().Setup(def.DisplayName, visual, col, size.y * 0.5f + 0.95f); // trên bảng tên
+            go.AddComponent<FocusTarget>().Setup(def.DisplayName, visual, col, size.y * 0.5f + 0.95f, def.Sprite); // trên bảng tên
 
             const float barWidth = 1.2f;
             var plateGo = new GameObject("Nameplate");
@@ -397,6 +427,7 @@ namespace MaPhap.Editor
             controller.Setup(def, visual, col, plate);
             if (ledge.MaxX > ledge.MinX) controller.SetWalkRange(ledge.MinX + size.x * 0.4f, ledge.MaxX - size.x * 0.4f);
             controller.SetSuperChance(superChance);
+            go.AddComponent<EnemyAnimator>().Setup(visual);
         }
 
         private static Transform CreateParallaxLayer(string name, Sprite sprite, Transform parent, Transform cam,
@@ -757,7 +788,7 @@ namespace MaPhap.Editor
             const float frame = 96f, feet = 8f;
             EnsureFolder(dir);
             var set = LoadOrCreate<PlayerAnimationSet>("Assets/_Project/Data/M1Animation.asset");
-            var fps = new[] { 7f, 14f, 10f, 8f, 26f, 26f, 22f, 16f, 9f };
+            var fps = new[] { 7f, 14f, 10f, 8f, 26f, 26f, 22f, 16f, 9f, 6f, 10f };
             var clips = new List<PlayerAnimationSet.Clip>();
             foreach (PlayerAnim anim in (PlayerAnim[])Enum.GetValues(typeof(PlayerAnim)))
             {

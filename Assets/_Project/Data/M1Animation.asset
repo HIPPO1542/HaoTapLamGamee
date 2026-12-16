@@ -85,3 +85,16 @@ MonoBehaviour:
     - {fileID: 21300000, guid: e2f4bf2a054103e4297f798aa76c10fb, type: 3}
     - {fileID: 21300000, guid: 82efd1ceb81dc9847a1a52baed91a606, type: 3}
     - {fileID: 21300000, guid: e91c3881c6f5f664b90086df2cf14982, type: 3}
+  - Anim: 9
+    Fps: 6
+    Frames:
+    - {fileID: 21300000, guid: d83597620df405443b5ba15fba9af9af, type: 3}
+    - {fileID: 21300000, guid: 0cc3dcd04abf1fa4d8a75bac3a111986, type: 3}
+    - {fileID: 21300000, guid: 9e31388f7eeec7b42a4655e15ae9a040, type: 3}
+    - {fileID: 21300000, guid: 8205925997689d746b3bd08df03ddab2, type: 3}
+  - Anim: 10
+    Fps: 10
+    Frames:
+    - {fileID: 21300000, guid: 66bdc995ff52830439457cfa5823fe60, type: 3}
+    - {fileID: 21300000, guid: 31c4b1691190e5944b8943d6b0a1ce6d, type: 3}
+    - {fileID: 21300000, guid: 37405297b2cab474fade286bf7c28969, type: 3}

@@ -33,6 +33,8 @@ namespace MaPhap.Player
         public bool IsFlying { get; private set; }
         public bool FacingRight { get; private set; } = true;
         public IPlayerInput Input => _input;
+        /// <summary>Vừa cất cánh (cho hình hiệu ứng).</summary>
+        public event System.Action TookOff;
         /// <summary>Hướng tự đi (tự đánh). Người chơi bấm phím di chuyển thì phím được ưu tiên.</summary>
         public Vector2 AutoMove { get; set; }
 
@@ -145,6 +147,7 @@ namespace MaPhap.Player
                 nextFlying = false;
                 CombatText.Show(transform.position + new Vector3(0f, 0.9f, 0f), "Hết KI, không bay được", CombatText.Notice);
             }
+            bool takeoff = nextFlying && !IsFlying;
             if (nextFlying != IsFlying) SetFlying(nextFlying);
             MovementSettings settings = Settings;
             if (_buffs != null)
@@ -154,6 +157,12 @@ namespace MaPhap.Player
             }
             _body.linearVelocity = PlayerMovementLogic.Step(_body.linearVelocity, move, IsGrounded, IsFlying,
                 _jumpQueued, settings, Time.fixedDeltaTime);
+            if (takeoff)
+            {
+                Vector2 v = _body.linearVelocity;
+                _body.linearVelocity = new Vector2(v.x, Mathf.Max(v.y, settings.TakeoffVelocity));
+                TookOff?.Invoke();
+            }
             _jumpQueued = false;
         }
 

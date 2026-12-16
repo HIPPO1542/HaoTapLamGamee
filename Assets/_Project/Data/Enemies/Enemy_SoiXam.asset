@@ -14,6 +14,31 @@ MonoBehaviour:
   m_EditorClassIdentifier: MaPhap.Runtime::MaPhap.Enemies.EnemyDefinition
   _displayName: "S\xF3i X\xE1m M\u1EAFt \u0110\u1ECF"
   _sprite: {fileID: 21300000, guid: e8165534a9745f54ca0c3ef06d899ac8, type: 3}
+  _idleFrames:
+  - {fileID: 21300000, guid: 955b2e83ee9f8bf4ca25a54e8e041dcf, type: 3}
+  - {fileID: 21300000, guid: bfddca6f13d322c4992dc8accde836e9, type: 3}
+  - {fileID: 21300000, guid: 21101f14c0f866148b2bc91f066e9820, type: 3}
+  - {fileID: 21300000, guid: 6091d86ab80223f489d9989649fe8268, type: 3}
+  _moveFrames:
+  - {fileID: 21300000, guid: 632ed6b3d0ad4a24c9238012ff703b04, type: 3}
+  - {fileID: 21300000, guid: c9a5de74e780bde489b838658c4f194c, type: 3}
+  - {fileID: 21300000, guid: 9d32102abe0ca884bbf086d773f50525, type: 3}
+  - {fileID: 21300000, guid: 877a4a4c6b29e564faaec56054741f7e, type: 3}
+  - {fileID: 21300000, guid: 18a2200cc1382a146982dd821349a694, type: 3}
+  - {fileID: 21300000, guid: d55f23ab846400e408d9a4e318e289b8, type: 3}
+  _attackFrames:
+  - {fileID: 21300000, guid: 6bb53bfc72cc9ca4bb4f09c8b8490540, type: 3}
+  - {fileID: 21300000, guid: 4fe2b650f504c244d946fb9ede631b34, type: 3}
+  - {fileID: 21300000, guid: 36d2a66beecb3004ebc5abdcb49cd57d, type: 3}
+  - {fileID: 21300000, guid: d631ee631447e5544be45effb8e56885, type: 3}
+  - {fileID: 21300000, guid: 0f8931964dbeb454cab121994e9bc5f2, type: 3}
+  _hurtFrames:
+  - {fileID: 21300000, guid: 11e01deeb1d760f44b561b533b3124bf, type: 3}
+  - {fileID: 21300000, guid: 2727b99c452367f4c9a6cf32b1562dec, type: 3}
+  _dieFrames:
+  - {fileID: 21300000, guid: 19b434d9ab5cfea48afafc654fa23209, type: 3}
+  - {fileID: 21300000, guid: 146af9bcb9ba0b0428c0c9be4f08156c, type: 3}
+  - {fileID: 21300000, guid: 1ce4194e9e06f1e4b85aaf380773e4c2, type: 3}
   _hpMin: 350
   _hpMax: 600
   _congLucMin: 15

@@ -15,6 +15,8 @@ namespace MaPhap.Player
         [Tooltip("Tốc độ rơi tối đa")] public float MaxFallSpeed;
         [Tooltip("Tốc độ bay tối đa")] public float FlySpeed;
         [Tooltip("Gia tốc khi bay")] public float FlyAcceleration;
+        [Tooltip("Giảm tốc khi thả phím lúc đang bay: nhỏ thì lướt thêm một đoạn")] public float FlyBrake;
+        [Tooltip("Vận tốc bật lên ngay khi cất cánh")] public float TakeoffVelocity;
         [Tooltip("Đang bay mà không bấm gì và không ra chiêu quá chừng này giây thì rơi xuống")] public float HoverTime;
         [Tooltip("Bay tốn bao nhiêu % KI tối đa mỗi giây (ít nhất 1 KI), trả trước từng giây")] public float FlyKiPercentPerSecond;
 
@@ -26,8 +28,10 @@ namespace MaPhap.Player
             JumpVelocity = 12f,
             GravityScale = 3f,
             MaxFallSpeed = 20f,
-            FlySpeed = 6f,
-            FlyAcceleration = 30f,
+            FlySpeed = 8f,
+            FlyAcceleration = 36f,
+            FlyBrake = 24f,
+            TakeoffVelocity = 7f,
             HoverTime = 1f,
             FlyKiPercentPerSecond = 1f,
         };

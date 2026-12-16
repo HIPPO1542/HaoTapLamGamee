@@ -52,8 +52,17 @@ namespace MaPhap.Tests
             Assert.AreNotEqual(first, Frame, "Chân phải đổi khung khi chạy");
             _rig.Input.MoveValue = Vector2.zero;
             _rig.Motor.SetFlying(true);
-            yield return null;
-            Assert.AreEqual(PlayerAnim.Fly, _anim.Current);
+            _rig.Input.MoveValue = Vector2.up;
+            yield return new WaitForSeconds(0.3f);
+            Assert.AreEqual(PlayerAnim.Rise, _anim.Current, "Lên thẳng");
+            _rig.Input.MoveValue = Vector2.right;
+            yield return new WaitForSeconds(0.5f);
+            Assert.AreEqual(PlayerAnim.Fly, _anim.Current, "Lao ngang");
+            Assert.AreNotEqual(0f, _rig.Motor.GetComponent<FlightFx>().Tilt, "Nghiêng người");
+            _rig.Input.MoveValue = Vector2.zero;
+            yield return new WaitForSeconds(0.6f);
+            Assert.AreEqual(PlayerAnim.Hover, _anim.Current, "Thả phím thì lơ lửng");
+            Assert.AreEqual(0f, _rig.Motor.GetComponent<FlightFx>().Tilt, 0.01f);
         }
 
         [UnityTest]

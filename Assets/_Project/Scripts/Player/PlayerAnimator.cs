@@ -11,7 +11,7 @@ namespace MaPhap.Player
     [RequireComponent(typeof(PlayerMotor2D))]
     public class PlayerAnimator : MonoBehaviour
     {
-        private const float RunThreshold = 0.2f, LandDuration = 0.1f;
+        private const float RunThreshold = 0.2f, LandDuration = 0.1f, HoverSpeed = 1.5f;
 
         [SerializeField] private SpriteRenderer _visual;
         [SerializeField] private PlayerAnimationSet _set;
@@ -27,6 +27,8 @@ namespace MaPhap.Player
         private bool _acting, _wasGrounded = true;
 
         public PlayerAnim Current => _state;
+        /// <summary>Đang diễn động tác chiêu hoặc trúng đòn.</summary>
+        public bool Acting => _acting;
 
         /// <summary>Có bộ khung hình thì tư thế tạm một hình của chiêu không dùng nữa.</summary>
         public bool Ready => _set != null && _set.Get(PlayerAnim.Idle) != null;
@@ -113,10 +115,18 @@ namespace MaPhap.Player
         private PlayerAnim Locomotion()
         {
             if (_motor.IsDashing && _set.Get(PlayerAnim.Fly) != null) return PlayerAnim.Fly;
-            if (_motor.IsFlying) return PlayerAnim.Fly;
+            if (_motor.IsFlying) return Flight(_body.linearVelocity);
             if (!_motor.IsGrounded) return PlayerAnim.Air;
             if (Mathf.Abs(_body.linearVelocity.x) > RunThreshold) return PlayerAnim.Run;
             return Time.time < _landUntil ? PlayerAnim.Air : PlayerAnim.Idle;
+        }
+
+        /// <summary>Dáng bay theo hướng: gần đứng yên thì lơ lửng, lên thẳng thì vươn người, còn lại thì lao đi.</summary>
+        private PlayerAnim Flight(Vector2 v)
+        {
+            PlayerAnim pose = v.sqrMagnitude < HoverSpeed * HoverSpeed ? PlayerAnim.Hover
+                : v.y > Mathf.Abs(v.x) * 1.3f ? PlayerAnim.Rise : PlayerAnim.Fly;
+            return _set.Get(pose) != null ? pose : PlayerAnim.Fly;
         }
 
         private void Apply()

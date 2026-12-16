@@ -50,12 +50,9 @@ namespace MaPhap.Tests
         public IEnumerator BearsOnLedges_StayOnThem()
         {
             EnemyController[] bears = _rig.Enemies.Where(e => e.Definition.DisplayName == "Gấu Rừng Độc Giáp").ToArray();
-            Assert.AreEqual(3, bears.Length);
-            foreach (EnemyController bear in bears)
-            {
-                Assert.Greater(bear.Home.y, 4f, "Gấu ở tầng cao");
-                bear.Push(30f, 0.2f);
-            }
+            bears = bears.Where(b => b.Home.y > 4f).ToArray();
+            Assert.AreEqual(4, bears.Length, "Gấu ở tầng cao");
+            foreach (EnemyController bear in bears) bear.Push(30f, 0.2f);
             yield return new WaitForSeconds(0.6f);
             foreach (EnemyController bear in bears)
             {

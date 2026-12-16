@@ -64,8 +64,8 @@ namespace MaPhap.Tests
         public IEnumerator Scene_HasWolvesAndBears_AwayFromDummy()
         {
             var all = Object.FindObjectsByType<EnemyController>();
-            Assert.AreEqual(6, all.Count(e => e.Definition.DisplayName == "Sói Xám Mắt Đỏ"));
-            Assert.AreEqual(3, all.Count(e => e.Definition.DisplayName == "Gấu Rừng Độc Giáp"));
+            Assert.AreEqual(7, all.Count(e => e.Definition.DisplayName == "Sói Xám Mắt Đỏ"));
+            Assert.AreEqual(6, all.Count(e => e.Definition.DisplayName == "Gấu Rừng Độc Giáp"));
             foreach (EnemyController e in all)
             {
                 Assert.Greater(e.Home.x, 10f);
@@ -88,7 +88,9 @@ namespace MaPhap.Tests
             Assert.GreaterOrEqual(_me.TinhLuc, lost);
             Assert.AreEqual(EnemyState.Chase, _wolf.State);
             Assert.Less(_wolf.Nameplate.FillRatio, 1f);
-            yield return new WaitForSeconds(1.5f);
+            bool bite = false;
+            for (float t = Time.time + 1.5f; Time.time < t; bite |= _wolf.GetComponent<EnemyAnimator>().Current == EnemyAnim.Attack) yield return null;
+            Assert.IsTrue(bite, "Đánh trả phải có hoạt ảnh");
             Assert.Less(_me.Hp, _me.MaxHp, "Bị đánh thì Sói đánh trả");
         }
 
@@ -117,6 +119,7 @@ namespace MaPhap.Tests
             yield return null;
             Assert.AreEqual(EnemyState.Dead, _wolf.State);
             Assert.IsFalse(_wolf.GetComponent<Collider2D>().enabled);
+            Assert.AreEqual(EnemyAnim.Die, _wolf.GetComponent<EnemyAnimator>().Current);
             Assert.AreEqual(1, GoldPickup.Active.Count);
             GoldPickup pile = GoldPickup.Active[0];
             Assert.AreEqual(20, pile.Amount, "Giữa khoảng 15–25");
@@ -128,11 +131,13 @@ namespace MaPhap.Tests
 
             yield return new WaitForSeconds(4.5f);
             Assert.AreEqual(EnemyState.Dead, _wolf.State);
+            Assert.IsFalse(_wolf.GetComponent<Damageable>().Visual.enabled, "Nằm xuống rồi biến mất");
             yield return new WaitForSeconds(0.8f);
             Assert.AreEqual(EnemyState.Patrol, _wolf.State);
             Assert.IsFalse(_wolf.IsSuper);
             Assert.AreEqual(_wolf.Stats.MaxHp, _wolf.Stats.Hp);
             Assert.IsTrue(_wolf.GetComponent<Collider2D>().enabled);
+            Assert.IsTrue(_wolf.GetComponent<Damageable>().Visual.enabled);
             Assert.AreEqual(_me.MaxHp, _me.Hp, "Hồi sinh xong lại hiền");
         }
 

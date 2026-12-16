@@ -42,6 +42,11 @@ namespace MaPhap.Enemies
         public EnemyState State { get; private set; } = EnemyState.Patrol;
         public bool IsSuper { get; private set; }
         public Damageable Target => _target;
+        /// <summary>Đang vung đòn, chưa trúng.</summary>
+        public bool WindingUp => _hitAt >= 0f;
+        /// <summary>Thời điểm bắt đầu vung đòn gần nhất.</summary>
+        public float AttackStartedAt { get; private set; } = -100f;
+        private bool Animated => _definition.IdleFrames.Length > 0;
         public Vector2 Home => _home;
         public EnemyNameplate Nameplate => _nameplate;
         public CharacterStats Stats => _damageable.Stats;
@@ -180,7 +185,7 @@ namespace MaPhap.Enemies
             if (_visual != null)
             {
                 _visual.flipX = !_facingRight;
-                // Hình tạm chưa có hoạt ảnh đánh: nhích người tới trước khi ra đòn.
+                // Nhích người tới trước khi ra đòn.
                 float lunge = now < _lungeUntil ? (_facingRight ? 0.2f : -0.2f) : 0f;
                 _visual.transform.localPosition = new Vector3(lunge, 0f, 0f);
             }
@@ -276,6 +281,7 @@ namespace MaPhap.Enemies
             if (InReach(d, 1f) && now >= _nextAttack)
             {
                 _hitAt = now + _definition.Windup;
+                AttackStartedAt = now;
                 _nextAttack = now + _definition.AttackInterval / Mathf.Max(0.1f, _status.AttackSpeedMultiplier);
                 return;
             }
@@ -312,7 +318,8 @@ namespace MaPhap.Enemies
 
         private void SetVisible(bool visible)
         {
-            if (_visual != null) _visual.enabled = visible;
+            // Có hoạt ảnh chết thì EnemyAnimator diễn xong mới ẩn hình.
+            if (_visual != null && (visible || !Animated)) _visual.enabled = visible;
             if (_collider != null) _collider.enabled = visible;
             if (_nameplate != null) _nameplate.gameObject.SetActive(visible);
         }
