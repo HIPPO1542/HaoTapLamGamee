@@ -33,7 +33,8 @@ namespace MaPhap.Skills
             go.transform.position = start;
             var sr = go.AddComponent<SpriteRenderer>();
             sr.sprite = element.Skill2Sprite;
-            sr.sortingOrder = 20;
+            sr.sortingOrder = 18;
+            sr.transform.localScale = Vector3.one * (trait.Count > 1 ? 0.68f : 0.83f);
             var p = go.AddComponent<SkillProjectile>();
             p._renderer = sr;
             p._owner = owner;
@@ -102,10 +103,12 @@ namespace MaPhap.Skills
                 Face(step);
             }
             transform.position = to;
-            if (Time.time >= _nextTrail)
+            if (_trait.Count == 1 && Time.time >= _nextTrail)
             {
-                _nextTrail = Time.time + 0.03f;
-                FadeOut.Spawn("Skill2_Trail", _renderer.sprite, to, new Color(1f, 1f, 1f, 0.35f), 0.18f, 19).transform.rotation = transform.rotation;
+                _nextTrail = Time.time + 0.07f;
+                var echo = FadeOut.Spawn("Skill2_Trail", _renderer.sprite, to, new Color(1f, 1f, 1f, 0.32f), 0.1f, 8);
+                echo.transform.rotation = transform.rotation;
+                echo.transform.localScale = Vector3.one * 0.55f;
             }
             if (t >= 1f) End(to, null);
         }
@@ -120,7 +123,7 @@ namespace MaPhap.Skills
 
         private void SpawnImpact(Vector2 point)
         {
-            FrameFx.Burst("Skill2_Impact", _impactFrames, _impactSprite, Color.white, point, _trait.ExplodePixels > 0f ? 2f : 1.3f, 21);
+            FrameFx.Burst("Skill2_Impact", _impactFrames, _impactSprite, Color.white, point, _trait.ExplodePixels > 0f ? 1.15f : 0.73f, 19);
         }
     }
 }

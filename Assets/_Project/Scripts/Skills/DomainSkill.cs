@@ -34,9 +34,9 @@ namespace MaPhap.Skills
             DomainTrait t = d.Trait;
             _casting = true;
             ShowPose(_castSprite);
-            // Trời sập tối và năng lượng trồi dưới chân: báo đang vận chiêu.
+            // Nền tối nhẹ và năng lượng trồi dưới chân: báo đang vận chiêu.
             DomainStage stage = DomainStage.Begin(d.White, d.Color, t.CastTime);
-            StagedFx charge = StagedFx.Spawn("Skill8_Charge", d.EdgeFrames, SkillGround.Below(transform.position), 0.9f, 12, 9f,
+            StagedFx charge = StagedFx.Spawn("Skill8_Charge", d.EdgeFrames, SkillGround.Below(transform.position), 0.72f, 4, 9f,
                 0, d.EdgeFrames.Length - 1, t.CastTime, 0f, false, transform);
             float end = Time.time + t.CastTime;
             while (Time.time < end && CanAct && !_stats.Stats.IsDead) yield return null;

@@ -64,7 +64,7 @@ namespace MaPhap.Skills
                     break;
             }
             _buffs.Apply(buff);
-            ShowAura(element, t.Name);
+            if (buff.Shield <= 0) ShowAura(element, t.Name);
             if (buff.Shield > 0 && element.Skill2Sprite != null)
             {
                 if (_orbit == null)
@@ -90,7 +90,7 @@ namespace MaPhap.Skills
             // Cây hồi máu mọc dọc phạm vi kết giới.
             for (int i = -1; i <= 1; i++)
                 StagedFx.Spawn("Skill5_Tree", element.SupportFrames, SkillGround.Below(me + new Vector2(i * radius * 0.7f, 0f)),
-                    i == 0 ? 1.2f : 0.9f, 4, i == 0 ? 10f : 9f, 2, 4, t.Duration, Mathf.Abs(i) * 0.08f);
+                    i == 0 ? 0.85f : 0.68f, 4, i == 0 ? 10f : 9f, 2, 4, t.Duration, Mathf.Abs(i) * 0.08f);
             SkillZone.Circle(this, "Skill5_Barrier", me, radius, t.Duration, 1f, z =>
             {
                 foreach (Damageable d in z.Find(true)) HealAlly(d, t.HealPerSecondPercent * power);
@@ -107,7 +107,7 @@ namespace MaPhap.Skills
                 _aura = go.AddComponent<RisingMotes>();
             }
             _aura.Show(element.Skill2Sprite);
-            SpawnImpact(element, transform.position, 2.4f);
+            SpawnImpact(element, transform.position, 1.1f);
             _auraBuff = buffName;
         }
     }

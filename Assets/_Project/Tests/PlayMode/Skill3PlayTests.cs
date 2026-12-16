@@ -41,6 +41,23 @@ namespace MaPhap.Tests
         }
 
         [UnityTest]
+        public IEnumerator Dash_ShowsElementFromFirstFrame_ThenCleansUp([Values] ElementType type)
+        {
+            _rig.Element.Set(type);
+            yield return _rig.StandAt(-8f);
+            Assert.IsTrue(_skill.TryCast());
+            var wake = GameObject.Find("Skill3_Wake").GetComponent<SpriteRenderer>();
+            Assert.AreSame(_rig.Element.Current.DashFrames[0], wake.sprite);
+            Assert.AreEqual(3, _rig.Element.Current.DashFrames.Length);
+            Assert.Greater(wake.bounds.size.x, 0.5f);
+            yield return new WaitForSeconds(0.07f);
+            Assert.IsTrue(wake != null && wake.enabled && wake.color.a > 0);
+            Assert.LessOrEqual(wake.bounds.size.x, 3.61f);
+            yield return new WaitForSeconds(0.6f);
+            Assert.IsTrue(wake == null);
+        }
+
+        [UnityTest]
         public IEnumerator Kim_PassesThrough_ThenAfterImageHitsOnce()
         {
             _rig.Element.Set(ElementType.Kim);

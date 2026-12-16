@@ -18,12 +18,13 @@ namespace MaPhap.Skills
         private float _fps, _hold, _delay, _time, _outro;
         private int _loopFrom, _loopTo;
         private bool _ending;
+        private float _sustain = 1f;
 
         /// <param name="loopFrom">Khung đầu đoạn giữ.</param>
         /// <param name="loopTo">Khung cuối đoạn giữ. Các khung sau đó là lúc tan.</param>
         /// <param name="hold">Tổng thời gian từ lúc hiện tới lúc bắt đầu tan. 0 là phát một lượt.</param>
         public static StagedFx Spawn(string name, Sprite[] frames, Vector2 at, float scale, int order, float fps,
-            int loopFrom = 0, int loopTo = -1, float hold = 0f, float delay = 0f, bool flip = false, Transform parent = null)
+            int loopFrom = 0, int loopTo = -1, float hold = 0f, float delay = 0f, bool flip = false, Transform parent = null, float widthScale = 1f)
         {
             if (frames == null || frames.Length == 0 || frames[0] == null) return null;
             var go = new GameObject(name);
@@ -36,7 +37,11 @@ namespace MaPhap.Skills
             var fx = go.AddComponent<StagedFx>();
             fx._frames = frames;
             fx._renderer = sr;
+            // Giữ nhịp xuất hiện rõ rồi hạ độ đậm khi vùng còn tác dụng.
+            if (hold > 0f) fx._sustain = order < 0 ? 0.44f : 0.62f;
+            if (order <= 4) sr.color = new Color(1, 1, 1, 0.8f);
             fx._scale = go.transform.localScale * scale;
+            fx._scale.x *= widthScale;
             fx._fps = fps;
             fx._loopFrom = Mathf.Clamp(loopFrom, 0, frames.Length - 1);
             fx._loopTo = Mathf.Min(loopTo, frames.Length - 1);
@@ -100,8 +105,10 @@ namespace MaPhap.Skills
                 return;
             }
             _renderer.sprite = _frames[i];
+            if (loops)
+                _renderer.color = new Color(1, 1, 1, Mathf.Lerp(_renderer.sortingOrder <= 4 ? 0.8f : 1f, _sustain, (t - PopTime) / 0.2f));
             // Bật quá cỡ một nhịp rồi về đúng cỡ: nhìn có lực.
-            float k = _ending ? 1f : t < PopTime ? Mathf.Lerp(0.55f, 1.18f, t / PopTime) : Mathf.Lerp(1.18f, 1f, (t - PopTime) / PopTime);
+            float k = _ending ? 1f : t < PopTime ? Mathf.Lerp(0.55f, 1.05f, t / PopTime) : Mathf.Lerp(1.05f, 1f, (t - PopTime) / PopTime);
             transform.localScale = new Vector3(_scale.x * Mathf.Min(1f, k + 0.1f), _scale.y * k, 1f);
         }
     }

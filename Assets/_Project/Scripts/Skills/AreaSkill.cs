@@ -39,7 +39,7 @@ namespace MaPhap.Skills
                 case AreaKind.SporeField:
                     var wraps = new Dictionary<Damageable, StagedFx>();
                     float wither = Time.time + t.Duration;
-                    Spread(element.AreaFrames, me, radius, 1.7f, 0.95f, 4, 18f, 3, 4, t.Duration);
+                    Spread(element.AreaFrames, me, radius, 2f, 0.75f, 4, 18f, 3, 4, t.Duration);
                     SkillTargets.InCircle(me, radius, false, _found);
                     Wrap(wraps, _found, element.AreaFrames, wither);
                     SkillZone.Circle(this, "Skill4_Spores", me, radius, t.Duration, t.Interval, z =>
@@ -75,8 +75,8 @@ namespace MaPhap.Skills
                     Damageable aim = FindAim(me, dir, t.CastRangePixels / 32f * RangeMultiplier);
                     Vector2 center = aim != null ? (Vector2)aim.transform.position : me;
                     // Cột lửa giữa vùng phụt trước, hai bên phụt theo, rồi cả mặt đất cháy tới hết giờ.
-                    Spread(element.AreaFrames, center, radius, 1.5f, 1f, 18, 20f);
-                    Spread(element.AreaLoop, center, radius, 1.15f, 1f, 13, 10f, 0, element.AreaLoop.Length - 1, t.Duration);
+                    Spread(element.AreaFrames, center, radius, 2f, 0.85f, 3, 23f);
+                    Spread(element.AreaLoop, center, radius, 1.6f, 0.72f, 3, 10f, 0, element.AreaLoop.Length - 1, t.Duration);
                     SkillZone fire = SkillZone.Circle(this, "Skill4_Fire", center, radius, t.Duration, t.Interval,
                         z => Damage(z, element, level, t.TickPercent));
                     Damage(fire, element, level, t.BurstPercent);
@@ -85,7 +85,7 @@ namespace MaPhap.Skills
                     _myStatus?.ClearSlow(); // hệ Thổ dùng ô 4–5 thì hết chậm (tương khắc)
                     SkillZone quake = SkillZone.Circle(this, "Skill4_Quake", me, radius, 0.5f, 0.5f, null);
                     // Chông đá đâm lên từ chân ra hai bên.
-                    Spread(element.AreaFrames, me, radius, 1.05f, 1f, 18, 20f, 2, 3, 0.5f);
+                    Spread(element.AreaFrames, me, radius, 1.45f, 0.85f, 3, 20f, 2, 3, 0.5f);
                     foreach (Damageable d in Damage(quake, element, level, t.BurstPercent))
                     {
                         if (!(d.GetComponent<ICrowdControl>() is ICrowdControl cc)) continue;
@@ -113,12 +113,13 @@ namespace MaPhap.Skills
             int loopFrom = 0, int loopTo = -1, float hold = 0f)
         {
             int half = Mathf.Max(1, Mathf.FloorToInt(radius / step));
+            step = Mathf.Max(0f, radius - 0.4f) / half;
             for (int i = -half; i <= half; i++)
             {
                 int far = Mathf.Abs(i);
                 Vector2 at = SkillGround.Below(new Vector2(center.x + i * step, center.y));
                 float size = scale * (far == 0 ? 1.15f : far % 2 == 0 ? 1f : 0.8f), delay = far * 0.04f;
-                StagedFx.Spawn("Skill4_Fx", frames, at, size, order + far % 2, fps, loopFrom, loopTo, Mathf.Max(0f, hold - delay), delay, i < 0);
+                StagedFx.Spawn("Skill4_Fx", frames, at, size, Mathf.Min(4, order + far % 2), fps, loopFrom, loopTo, Mathf.Max(0f, hold - delay), delay, i < 0);
             }
         }
 
@@ -135,7 +136,7 @@ namespace MaPhap.Skills
             if (left <= 0.1f) return;
             foreach (Damageable d in inside)
                 if (!d.Stats.IsDead && !wraps.ContainsKey(d))
-                    wraps[d] = StagedFx.Spawn("Skill4_Wrap", frames, SkillGround.Below(d.transform.position), 1.5f, 19, 20f, 3, 4, left, 0f, false, d.transform);
+                    wraps[d] = StagedFx.Spawn("Skill4_Wrap", frames, SkillGround.Below(d.transform.position), 0.82f, 4, 20f, 3, 4, left, 0f, false, d.transform);
         }
 
     }

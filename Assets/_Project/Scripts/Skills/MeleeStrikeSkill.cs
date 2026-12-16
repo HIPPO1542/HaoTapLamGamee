@@ -200,7 +200,7 @@ namespace MaPhap.Skills
             Vector3 pos = transform.position + new Vector3(dir * _skill.RangeUnits * 0.75f, kick ? -0.3f : 0.05f, 0f);
             // Hình riêng của hệ đã có màu sẵn; hình chung (trắng) thì tô màu hệ.
             Sprite[] frames = _element != null && _element.Current != null ? _element.Current.HitFrames : null;
-            FrameFx.Burst("Strike_Energy", frames, sprite, sprite == _energySprite ? CurrentEnergyColor : Color.white, pos, finisher ? 1.6f : 1f, 20);
+            FrameFx.Burst("Strike_Energy", frames, sprite, sprite == _energySprite ? CurrentEnergyColor : Color.white, pos, finisher ? 1.08f : kick ? 0.8f : 0.68f, 18);
         }
     }
 }

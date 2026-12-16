@@ -7,7 +7,7 @@ namespace MaPhap.Skills
     public class ShieldOrbit : MonoBehaviour
     {
         private const int Pieces = 6;
-        private const float SideX = 0.72f, StepY = 0.46f, PieceSize = 0.46f;
+        private const float SideX = 0.61f, StepY = 0.35f, PieceSize = 0.32f;
 
         private readonly SpriteRenderer[] _pieces = new SpriteRenderer[Pieces];
         private CharacterStats _stats;
@@ -47,7 +47,7 @@ namespace MaPhap.Skills
                 int row = i / 2;
                 float lean = row == 1 ? 0.14f : 0f, bob = Mathf.Sin(Time.time * 9f + row) * 0.03f;
                 p.transform.localPosition = new Vector3((i % 2 == 0 ? 1f : -1f) * (SideX + lean), (row - 1) * StepY + bob, 0f);
-                p.sortingOrder = 13;
+                p.sortingOrder = 9;
             }
         }
     }

@@ -60,7 +60,7 @@ namespace MaPhap.Skills
             }
             else
             {
-                SpawnLine(v.ControlFx, center, target.transform.position, c.ControlDuration * 0.5f);
+                SpawnLine(v.ControlFx, center, target.transform.position, Mathf.Min(0.32f, c.ControlDuration * 0.5f));
                 _found.Clear();
                 _found.Add(target);
             }
@@ -68,7 +68,7 @@ namespace MaPhap.Skills
             foreach (Damageable d in _found.ToArray())
             {
                 HitTarget(null, _level, d, c.HitPercent, false, d == target);
-                SpawnImpact(v, d.transform.position, 1.1f);
+                SpawnImpact(v, d.transform.position, 0.66f);
                 if (d.Stats.IsDead) continue;
                 var status = d.GetComponent<StatusEffects>();
                 var body = d.GetComponent<ICrowdControl>();
@@ -102,22 +102,23 @@ namespace MaPhap.Skills
             switch (v.Type)
             {
                 case VariantType.Loi:
-                    for (int i = 0; i < 5; i++)
+                    for (int i = 0; i < 3; i++)
                     {
-                        float x = center.x + (i == 0 ? 0f : (i % 2 == 0 ? 1f : -1f) * radius * (i < 3 ? 0.45f : 0.9f));
-                        StagedFx.Spawn("Skill7_Bolt", frames, SkillGround.Below(new Vector2(x, center.y)), i == 0 ? 1.15f : 0.85f, 20, 18f, 0, -1, 0f, i * 0.05f, i % 2 == 0);
+                        float x = center.x + (i == 0 ? 0f : (i % 2 == 0 ? 1f : -1f) * radius * 0.88f);
+                        StagedFx.Spawn("Skill7_Bolt", frames, SkillGround.Below(new Vector2(x, center.y)), i == 0 ? 0.86f : 0.65f, 4, 24f, delay: i * 0.05f,
+                            flip: i % 2 == 0, widthScale: i == 0 ? 0.54f : 0.4f);
                     }
                     break;
                 case VariantType.Phong:
                     for (int side = -1; side <= 1; side += 2)
-                        StagedFx.Spawn("Skill7_Wind", frames, SkillGround.Below(center) + new Vector2(side * 0.8f, 0f), 1.15f, 20, 13f, 0, -1, 0f, 0f, side < 0)
+                        StagedFx.Spawn("Skill7_Wind", frames, SkillGround.Below(center) + new Vector2(side * 0.8f, 0f), 0.82f, 4, 13f, 0, -1, 0f, 0f, side < 0)
                             ?.Moving(new Vector2(side * radius / 0.38f, 0f));
                     break;
                 case VariantType.TrieuHoan:
                     for (int i = 0; i < 4; i++)
                     {
                         float at = i < 2 ? 1f : 0.45f, side = i % 2 == 0 ? 1f : -1f;
-                        StagedFx.Spawn("Skill7_Fang", frames, SkillGround.Below(center + new Vector2(side * radius * at, 0f)), i < 2 ? 1.1f : 0.8f, i < 2 ? 19 : 4,
+                        StagedFx.Spawn("Skill7_Fang", frames, SkillGround.Below(center + new Vector2(side * radius * at, 0f)), i < 2 ? 0.9f : 0.48f, 4,
                             18f, 2, 4, duration, i < 2 ? 0f : 0.07f, side > 0f);
                     }
                     break;

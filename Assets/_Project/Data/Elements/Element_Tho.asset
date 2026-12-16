@@ -132,3 +132,7 @@ MonoBehaviour:
   _supportFrames: []
   _drop: {fileID: 0}
   _dataVersion: 8
+  _dashFrames:
+  - {fileID: 21300000, guid: ef2ca914ac3fb6b4c9e14e467bca4f5f, type: 3}
+  - {fileID: 21300000, guid: 8d43cc5ec9a8e464da3e3cd6fbe2fcae, type: 3}
+  - {fileID: 21300000, guid: 3b1850c6ac4a9334b9c7059b8e59011d, type: 3}

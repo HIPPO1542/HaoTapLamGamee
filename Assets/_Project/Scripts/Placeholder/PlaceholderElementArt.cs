@@ -29,6 +29,88 @@ namespace MaPhap.Placeholder
             _ => C("#C08A48"),
         };
 
+        // Một dải điểm ảnh cho mỗi nhịp lướt. Đầu dải luôn ở bên phải.
+        public static PixelCanvas Dash(ElementType type, int frame)
+        {
+            var p = new PixelCanvas(96, 32);
+            var light = C("#FFFCBD");
+            Color32 tone = EnergyColor(type);
+            int phase = frame * 6;
+            switch (type)
+            {
+                case ElementType.Moc:
+                    for (int x = 2; x < 94; x++)
+                    {
+                        int y = 15 + Mathf.RoundToInt(4 * Mathf.Sin((x + phase) * 0.18f));
+                        p.FillRect(x, y - 2, 1, 5, C("#247444"));
+                        p.FillRect(x, y, 1, 2, tone);
+                        p.Set(x, y + 2, light);
+                        if ((x + phase) % 15 != 5) continue;
+                        int sign = y > 15 ? 1 : -1;
+                        for (int j = 0; j < 9; j++)
+                        {
+                            int width = Mathf.Min(j, 8 - j) / 2;
+                            p.FillRect(x + j - width, y + sign * (2 + j), 2 * width + 1, 1, tone);
+                            p.Set(x + j, y + sign * (2 + j), light);
+                        }
+                    }
+                    p.Outline(C("#134A39"));
+                    break;
+                case ElementType.Thuy:
+                    // Vòm sóng rỗng, viền bọt trắng và các giọt nước tách khỏi sóng.
+                    for (int x = 2; x < 94; x++)
+                    {
+                        float u = x / 94f;
+                        int y = 7 + Mathf.RoundToInt(2 * Mathf.Sin((x + phase) * 0.2f) + 14 * Mathf.Pow(u, 5));
+                        int depth = 1 + (int)(u * 5);
+                        p.FillRect(x, y - depth, 1, depth + 1, C("#1563CE"));
+                        p.FillRect(x, y - depth / 2, 1, depth / 2 + 2, C("#26DEFA"));
+                        if (x > 42 || x % 11 < 6) p.FillRect(x, y + 2, 1, 2, C("#E4FFFF"));
+                    }
+                    for (int j = 0; j < 7; j++)
+                    {
+                        int x = 10 + (j * 23 + phase) % 74;
+                        int y = 13 + (j * 7 + phase) % 15;
+                        p.FillEllipse(x, y, 3, 2, tone);
+                        p.FillRect(x, y, 2, 1, Color.white);
+                    }
+                    p.Outline(C("#12387D"));
+                    break;
+                case ElementType.Hoa:
+                    for (int i = 0; i < 9; i++)
+                    {
+                        int x = 10 + i * 9;
+                        int h = 5 + (i * 7 + phase) % 16;
+                        for (int j = 0; j < h; j++)
+                            p.FillRect(x - j / 2, 6 + j, 1 + 10 * (h - j) / h, 1, j < h / 3 ? light : tone);
+                    }
+                    p.Outline(C("#A32D23"));
+                    break;
+                case ElementType.Tho:
+                    for (int i = 0; i < 8; i++)
+                    {
+                        int x = 3 + i * 11, y = 5 + (i * 7 + phase) % 13, w = 4 + i % 4;
+                        p.FillRect(x, y, w + 1, w, C("#845035"));
+                        p.FillRect(x + 1, y + 2, w, w - 2, tone);
+                        p.FillRect(x + 2, y + w, w - 1, 1, light);
+                        p.FillRect(x + 4, 4, 10, 2, tone);
+                    }
+                    p.Outline(C("#4C3031"));
+                    break;
+                case ElementType.Kim:
+                    for (int i = 0; i < 3; i++)
+                    {
+                        int x = 4 + (phase + i * 11) % 24, y = 8 + i * 8;
+                        p.FillRect(x, y, 90 - x, 2, tone);
+                        p.FillRect(x + 18, y + 1, 70 - x, 1, light);
+                        p.FillRect(84 - i * 9 + frame, y - 3, 2, 8, light);
+                    }
+                    p.Outline(C("#B36A1C"));
+                    break;
+            }
+            return p;
+        }
+
         public static string DisplayName(ElementType t) => t switch
         {
             ElementType.Kim => "Kim",

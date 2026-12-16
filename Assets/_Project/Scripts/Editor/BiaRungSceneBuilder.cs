@@ -542,6 +542,13 @@ namespace MaPhap.Editor
                     def.SetupSkill5(ElementPresets.Skill5(t), ElementIcon(5, t), EnsurePlaceholder("FX_ZoneCircle", PlaceholderSkillIcons.ZoneCircle(), false, ElementArtDir));
                     EditorUtility.SetDirty(def);
                 }
+                if (def.DashFrames == null || def.DashFrames.Length == 0)
+                {
+                    var frames = new Sprite[3];
+                    for (int i = 0; i < frames.Length; i++)
+                        frames[i] = EnsurePlaceholder($"FX_Dash_{t}_{i}", PlaceholderElementArt.Dash(t, i), false, ElementArtDir);
+                    def.SetupDashFrames(frames);
+                }
                 def.SetupFrames(LoadFrames($"Hit_{t}"), LoadFrames($"Shot_{t}"), LoadFrames($"Area_{t}", t != ElementType.Kim),
                     LoadFrames($"AreaLoop_{t}", t == ElementType.Hoa), LoadFrames($"Support_{t}", true), LoadFrames($"Drop_{t}").FirstOrDefault());
                 EditorUtility.SetDirty(def);

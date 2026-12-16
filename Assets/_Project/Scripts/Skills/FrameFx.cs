@@ -34,7 +34,7 @@ namespace MaPhap.Skills
             sr.sortingOrder = order;
             if (animated)
             {
-                Attach(sr, frames, 20f, false);
+                Attach(sr, frames, 28f, false);
                 return go;
             }
             sr.sprite = fallback;

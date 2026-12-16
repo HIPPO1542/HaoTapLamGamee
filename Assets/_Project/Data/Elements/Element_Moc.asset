@@ -138,3 +138,7 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 5ed2cf276655e00478cf31491f4f3ebe, type: 3}
   _drop: {fileID: 0}
   _dataVersion: 8
+  _dashFrames:
+  - {fileID: 21300000, guid: ff12ee082335a1f46996d37eb1336137, type: 3}
+  - {fileID: 21300000, guid: 3c9588055001e5d4eb01831b2abb3aa6, type: 3}
+  - {fileID: 21300000, guid: 78ff76ef108eb9f4a8678398273510b8, type: 3}

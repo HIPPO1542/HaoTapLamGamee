@@ -67,25 +67,35 @@ namespace MaPhap.Skills
         {
             if (_body == null) return;
             Color c = element.EnergyColor;
-            c.a = 0.8f;
-            for (int i = 0; i < 4; i++)
-                FadeOut.Spawn("Skill3_Image", _body.sprite, Vector2.Lerp(from, end, i / 4f), c, duration, 9).flipX = _body.flipX;
+            c.a = 0.44f;
+            for (int i = 0; i < 2; i++)
+                FadeOut.Spawn("Skill3_Image", _body.sprite, Vector2.Lerp(from, end, i / 2f), c, duration, 9).flipX = _body.flipX;
         }
 
         /// <summary>Kim: từng bóng kiếm chém chéo lần lượt dọc đường lướt (chỉ là hình, sát thương tính một lần).</summary>
         private IEnumerator SlashPath(ElementDefinition element, Vector2 from, Vector2 end)
         {
-            SpawnLine(element.Skill2Sprite, from, end, 0.3f);
+
             if (_feedback != null) _feedback.Play(Sfx.Slash, 1f);
             float flip = end.x >= from.x ? 0f : 180f;
-            const int cuts = 4;
+            const int cuts = 3;
             for (int i = 0; i < cuts && element.Skill3Fx != null; i++)
             {
-                SpriteRenderer sword = FadeOut.Spawn("Skill3_Slash", element.Skill3Fx, Vector2.Lerp(from, end, (i + 0.5f) / cuts), Color.white, 0.28f, 22);
+                SpriteRenderer sword = FadeOut.Spawn("Skill3_Slash", element.Skill3Fx, Vector2.Lerp(from, end, (i + 0.5f) / cuts), Color.white, 0.16f, 19);
                 sword.transform.rotation = Quaternion.Euler(0f, 0f, flip + (i % 2 == 0 ? 38f : -38f));
                 sword.transform.localScale = Vector3.one * 0.75f;
                 yield return new WaitForSeconds(0.035f);
             }
+        }
+
+        private static void FitWake(SpriteRenderer wake, Vector2 start, Vector2 end, Vector2 direction)
+        {
+            Vector2 axis = direction.normalized;
+            float length = Mathf.Clamp(Vector2.Distance(start, end) + 0.9f, 0.9f, 3.6f);
+            wake.transform.position = end - axis * (length * 0.5f) + Vector2.down * 0.25f;
+            wake.transform.rotation = Quaternion.Euler(0f, 0f, Mathf.Atan2(axis.y, axis.x) * Mathf.Rad2Deg);
+            wake.flipY = axis.x < 0f;
+            wake.transform.localScale = new Vector3(length / wake.sprite.bounds.size.x, 1f, 1f);
         }
 
         private IEnumerator Dash(ElementDefinition element, Skill3Trait t, int level, Vector2 from, Vector2 delta, float dir, Damageable target)
@@ -94,29 +104,30 @@ namespace MaPhap.Skills
             float duration = t.Duration * Mathf.Max(0.3f, delta.magnitude / (t.DistancePixels / 32f * SkillLevelRules.RangeMultiplier(level)));
             if (t.Kind == DashKind.Water && _myStatus != null) _myStatus.BlockSlow(duration + t.SlowImmuneAfter);
             _motor.StartDash(delta, duration);
-            Color ghost = Color.Lerp(Color.white, element.EnergyColor, 0.7f);
-            ghost.a = 0.6f;
+            // Duy nhất một dải phía sau người, dù lướt lên, lùi hay bị tường chặn.
+            SpriteRenderer wake = null;
+            var frames = element.DashFrames;
+            if (frames != null && frames.Length > 0 && frames[0] != null)
+            {
+                wake = FadeOut.Spawn("Skill3_Wake", frames[0], from, Color.white, duration + 0.19f, 8);
+                FrameFx.Attach(wake, frames, 19f, true);
+            }
             bool burrow = t.Kind == DashKind.Burrow;
-            int step = 0;
+
             while (_motor.IsDashing)
             {
-                if (_body != null)
-                {
-                    if (step++ % 3 == 0) FadeOut.Spawn("Dash_Ghost", _body.sprite, _body.transform.position, ghost, 0.3f, 9).flipX = _body.flipX;
-                    if (burrow) _body.color = new Color(1f, 1f, 1f, 0.25f); // hình tạm cho lúc lặn đất
-                }
+                if (wake != null) FitWake(wake, from, _rigidbody.position, delta);
+                if (burrow && _body != null) _body.color = new Color(1f, 1f, 1f, 0.25f);
                 yield return new WaitForFixedUpdate();
             }
             if (burrow && _body != null) _body.color = Color.white;
 
             Vector2 end = _rigidbody.position;
+            if (wake != null) FitWake(wake, from, end, delta);
             Vector2 middle = (from + end) * 0.5f;
             var path = new Vector2(Mathf.Abs(end.x - from.x) + 0.6f, Mathf.Abs(end.y - from.y) + 1.4f);
             switch (t.Kind)
             {
-                case DashKind.Vine:
-                    SpawnLine(element.Skill3Fx, from, end, 0.35f);
-                    break;
                 case DashKind.AfterImage:
                     LeaveImages(element, from, end, t.Delay + 0.1f);
                     yield return new WaitForSeconds(t.Delay);
@@ -138,7 +149,7 @@ namespace MaPhap.Skills
                     });
                     int patches = Mathf.Max(1, Mathf.RoundToInt(path.x / 1.2f));
                     for (int i = 0; i < patches; i++)
-                        StagedFx.Spawn("Skill3_Fire", element.AreaLoop, SkillGround.Below(Vector2.Lerp(from, end, (i + 0.5f) / patches)), 0.8f, 8 + i % 2 * 5, 11f,
+                        StagedFx.Spawn("Skill3_Fire", element.AreaLoop, SkillGround.Below(Vector2.Lerp(from, end, (i + 0.5f) / patches)), 0.62f, 4, 11f,
                             0, element.AreaLoop.Length - 1, t.TrailDuration, i * 0.03f, i % 2 == 0);
                     break;
                 case DashKind.Burrow:

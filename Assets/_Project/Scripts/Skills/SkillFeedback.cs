@@ -24,6 +24,7 @@ namespace MaPhap.Skills
             new List<(ActiveSkill, Action<Damageable, SkillHitResult>)>();
         private readonly Dictionary<ActiveSkill, float> _usedAt = new Dictionary<ActiveSkill, float>();
         private AudioSource[] _voices;
+        private HitSpark _sparks;
         private int _voice;
         private ActiveSkill[] _skills;
         private MeleeStrikeSkill _melee;
@@ -47,6 +48,7 @@ namespace MaPhap.Skills
 
         private void Awake()
         {
+            if (!TryGetComponent(out _sparks)) _sparks = gameObject.AddComponent<HitSpark>();
             _skills = GetComponents<ActiveSkill>();
             _melee = GetComponent<MeleeStrikeSkill>();
             _motor = GetComponent<PlayerMotor2D>();
@@ -123,8 +125,8 @@ namespace MaPhap.Skills
             int slot = skill.Definition.Slot;
             if (slot <= 1) return; // ô 1 phản hồi ở OnStruck, lúc đó mới biết là đấm, đá hay đòn kết
             Play(CastSound(slot), 1f);
-            // Năng lượng tụ quanh người lúc ra chiêu.
-            HitSpark.Spawn(_pixel, (Vector2)transform.position + new Vector2(0f, 0.1f), 0f, ColorOf(slot), slot >= 4 ? 16 : 8, slot >= 4 ? 5f : 3.5f);
+            if (slot == 3 || slot == 4 || slot == 8) return; // Các chiêu có dấu hiệu riêng.
+            _sparks.Emit(_pixel, (Vector2)transform.position + new Vector2(0f, 0.1f), 0f, ColorOf(slot), 3, 3f);
             if (slot == 2) Lunge(-_config.CastRecoil);
         }
 
@@ -145,7 +147,7 @@ namespace MaPhap.Skills
             float dx = target.transform.position.x - transform.position.x;
             float dir = Mathf.Abs(dx) > 0.1f ? Mathf.Sign(dx) : Facing;
             Vector2 point = (Vector2)target.transform.position + new Vector2(-dir * 0.2f, 0.1f);
-            HitSpark.Spawn(_pixel, point, dir, ColorOf(slot), heavy ? _config.HeavySparks : _config.LightSparks, heavy ? 8f : 5f);
+            _sparks.Emit(_pixel, point, dir, ColorOf(slot), heavy ? _config.HeavySparks : Mathf.Min(2, _config.LightSparks), heavy ? 5f : 3.5f);
             HitFlinch.Play(target, dir, heavy ? _config.HeavyFlinch : _config.LightFlinch);
             if (Time.time < _nextHitSound) return; // trúng nhiều con một lúc thì chỉ kêu một tiếng
             _nextHitSound = Time.time + SoundGap;
@@ -156,7 +158,7 @@ namespace MaPhap.Skills
         {
             bool broken = _me.Stats.Shield <= 0;
             Play(broken ? Sfx.ShieldBreak : Sfx.ShieldBlock, 0.9f);
-            HitSpark.Spawn(_pixel, (Vector2)transform.position + new Vector2(0f, 0.1f), 0f, ColorOf(5), broken ? 22 : 8, broken ? 7f : 5f, broken ? 0.16f : 0.11f);
+            _sparks.Emit(_pixel, (Vector2)transform.position + new Vector2(0f, 0.1f), 0f, ColorOf(5), broken ? 5 : 2, broken ? 5f : 3f, broken ? 0.16f : 0.11f);
             if (broken) CombatText.Show(transform.position + new Vector3(0f, 1.6f, 0f), "Vỡ khiên", CombatText.Notice);
         }
 

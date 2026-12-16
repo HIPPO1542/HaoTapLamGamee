@@ -73,6 +73,10 @@ namespace MaPhap.Elements
         public Sprite Skill2Sprite => _skill2Sprite;
         public Skill3Trait Skill3 => _skill3;
         public Sprite Skill3Icon => _skill3Icon;
+        [SerializeField] private Sprite[] _dashFrames;
+        public Sprite[] DashFrames => _dashFrames;
+        public void SetupDashFrames(Sprite[] frames) => _dashFrames = frames;
+
         public Sprite Skill3Fx => _skill3Fx;
         public Skill4Trait Skill4 => _skill4;
         public Sprite Skill4Icon => _skill4Icon;

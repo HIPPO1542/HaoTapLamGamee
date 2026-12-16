@@ -29,6 +29,8 @@ namespace MaPhap.Tests
             yield return null;
             yield return null;
             Assert.Greater(Leftovers(), 0, "Ra chiêu phải thấy hình ngay");
+            if (type == ElementType.Thuy)
+                Assert.AreEqual(16, Object.FindAnyObjectByType<RainFx>().transform.childCount);
             yield return new WaitForSeconds(0.12f);
             foreach (StagedFx fx in Object.FindObjectsByType<StagedFx>().Where(f => f.name == "Skill4_Fx"))
                 Assert.AreEqual(0f, fx.transform.position.y, 0.05f, "Mọc từ mặt đất");
@@ -46,6 +48,9 @@ namespace MaPhap.Tests
             DomainTrait t = _rig.Motor.GetComponent<PlayerDomain>().Current.Trait;
             yield return new WaitForSeconds(t.CastTime + 0.3f);
             Assert.IsTrue(Object.FindObjectsByType<StagedFx>().Any(f => f.name == "Skill8_Core"));
+            var stage = Object.FindAnyObjectByType<DomainStage>();
+            Assert.IsNull(stage.transform.Find("Flash"));
+            Assert.AreEqual(2, stage.GetComponentsInChildren<StagedFx>().Count(f => f.name == "Skill8_Edge"));
             yield return new WaitForSeconds(t.Duration + 0.8f);
             Assert.AreEqual(0, Leftovers());
         }

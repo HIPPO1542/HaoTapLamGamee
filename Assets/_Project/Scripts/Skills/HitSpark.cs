@@ -2,59 +2,72 @@ using UnityEngine;
 
 namespace MaPhap.Skills
 {
-    /// <summary>Chùm mảnh sáng văng ra từ chỗ trúng đòn rồi rơi và mờ dần (hình tạm).</summary>
+    /// <summary>Mỗi người dùng lại tối đa 12 tia. Các tia giữ tọa độ thế giới khi người đánh di chuyển.</summary>
+    [DisallowMultipleComponent]
     public class HitSpark : MonoBehaviour
     {
-        private const float Duration = 0.4f, Gravity = 14f;
+        private const int Capacity = 12;
+        private const float Lifetime = 0.2f;
+        private struct Particle
+        {
+            public SpriteRenderer View;
+            public Vector2 Position, Speed;
+            public float Remaining;
+        }
 
-        private SpriteRenderer[] _bits;
-        private Vector2[] _velocity;
-        private float _time;
+        private readonly Particle[] _bits = new Particle[Capacity];
+        private int _cursor;
 
-        /// <param name="dir">1 văng sang phải, -1 sang trái, 0 văng đều mọi phía.</param>
-        public static void Spawn(Sprite pixel, Vector2 at, float dir, Color color, int count, float speed, float size = 0.11f)
+        public void Emit(Sprite pixel, Vector2 at, float dir, Color color, int count, float speed, float size = 0.09f)
         {
             if (pixel == null || count <= 0) return;
-            var go = new GameObject("Hit_Spark");
-            go.transform.position = at;
-            var s = go.AddComponent<HitSpark>();
-            s._bits = new SpriteRenderer[count];
-            s._velocity = new Vector2[count];
+            enabled = true;
+            count = Mathf.Min(count, 5);
             for (int i = 0; i < count; i++)
             {
-                var bit = new GameObject("Bit");
-                bit.transform.SetParent(go.transform, false);
-                float scale = size * Random.Range(0.6f, 1.3f);
-                bit.transform.localScale = new Vector3(scale / pixel.bounds.size.x, scale / pixel.bounds.size.y, 1f);
-                var sr = bit.AddComponent<SpriteRenderer>();
-                sr.sprite = pixel;
-                sr.color = Color.Lerp(color, Color.white, Random.value * 0.6f);
-                sr.sortingOrder = 23;
-                s._bits[i] = sr;
-                float angle = dir == 0f ? Random.Range(0f, 360f) : Random.Range(-35f, 75f);
-                Vector2 v = Quaternion.Euler(0f, 0f, angle) * Vector2.right * (speed * Random.Range(0.45f, 1.1f));
-                if (dir < 0f) v.x = -v.x;
-                s._velocity[i] = v;
+                ref Particle bit = ref _bits[_cursor];
+                _cursor = (_cursor + 1) % Capacity;
+                if (bit.View == null)
+                {
+                    bit.View = new GameObject("Hit_Spark").AddComponent<SpriteRenderer>();
+                    bit.View.transform.SetParent(transform, false);
+                    bit.View.sortingOrder = 21;
+                }
+                float angle = dir == 0f ? i * 360f / count : -30f + (i + 0.5f) * 110f / count;
+                bit.Position = at;
+                bit.Speed = Quaternion.Euler(0, 0, angle) * Vector2.right * (speed * (i % 2 == 0 ? 0.85f : 0.55f));
+                if (dir < 0) bit.Speed.x = -bit.Speed.x;
+                bit.Remaining = Lifetime;
+                bit.View.transform.position = at;
+                bit.View.transform.localScale = new Vector3(size / pixel.bounds.size.x, size / pixel.bounds.size.y, 1);
+                bit.View.sprite = pixel;
+                bit.View.color = i % 2 == 0 ? color : Color.Lerp(color, Color.white, 0.65f);
+                bit.View.enabled = true;
             }
         }
 
-        private void Update()
+        private void LateUpdate()
         {
-            _time += Time.deltaTime;
-            if (_time >= Duration)
+            bool alive = false;
+            for (int i = 0; i < Capacity; i++)
             {
-                Destroy(gameObject);
-                return;
+                ref Particle bit = ref _bits[i];
+                if (bit.Remaining <= 0) continue;
+                bit.Remaining -= Time.deltaTime;
+                if (bit.Remaining <= 0)
+                {
+                    bit.View.enabled = false;
+                    continue;
+                }
+                alive = true;
+                bit.Speed.y -= 12f * Time.deltaTime;
+                bit.Position += bit.Speed * Time.deltaTime;
+                bit.View.transform.position = bit.Position;
+                Color color = bit.View.color;
+                color.a = Mathf.Min(1, 1.6f * bit.Remaining / Lifetime);
+                bit.View.color = color;
             }
-            float alpha = Mathf.Clamp01(2f * (1f - _time / Duration));
-            for (int i = 0; i < _bits.Length; i++)
-            {
-                _velocity[i].y -= Gravity * Time.deltaTime;
-                _bits[i].transform.localPosition += (Vector3)(_velocity[i] * Time.deltaTime);
-                Color c = _bits[i].color;
-                c.a = alpha;
-                _bits[i].color = c;
-            }
+            enabled = alive;
         }
     }
 }
