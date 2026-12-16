@@ -47,6 +47,7 @@ Assets/_Project/
 - Không gọi hình tạm là asset hoàn thành. Asset vào `Art/Final/` chỉ khi Hào duyệt.
 - Pixel art: Filter Mode = Point, Compression = None, Pixels Per Unit = **32** (1 unit = 32px; M1 cao 48px = 1,5 unit).
 - 7 scene Cụm 1 được dựng bằng menu **MaPhap > Dựng lại các map Cụm 1** (`Scripts/Editor/BiaRungSceneBuilder.cs`, bố cục từng map ở `Cum1Maps.cs`). PNG hình tạm chỉ được ghi khi file chưa có, nên thay asset thật = ghi đè PNG cùng tên trong `Art/Placeholder/BiaRung/` hoặc `Cum1/` hoặc gán sprite khác.
+- Địa hình (dốc, vách, hố, hầm) khai báo bằng `Solids` trong `Cum1Maps.cs`; hình `Cum1/Dat_*.png`, `VachSau_*.png`, `Nuoc_*.png` được tô lại từ PNG đất mỗi lần dựng map (`TerrainBaker.cs`), đừng sửa tay. Test chiêu và quái chạy trong `Tests/Scenes/Map_PhongThu.unity` (đất phẳng), không phụ thuộc bố cục map thật.
 
 ## 4. Quy tắc code C#
 - Namespace: `MaPhap.<Thư mục>` (ví dụ `MaPhap.Player`).

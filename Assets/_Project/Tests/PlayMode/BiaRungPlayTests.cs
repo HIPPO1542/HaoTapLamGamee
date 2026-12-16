@@ -31,7 +31,7 @@ namespace MaPhap.Tests
         [UnitySetUp]
         public IEnumerator LoadScene()
         {
-            yield return SceneManager.LoadSceneAsync("Map_BiaRung", LoadSceneMode.Single);
+            yield return TestArena.Load();
             _motor = Object.FindAnyObjectByType<PlayerMotor2D>();
             Assert.IsNotNull(_motor, "Không thấy M1 trong scene");
             _input = new FakeInput();

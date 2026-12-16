@@ -75,6 +75,8 @@ namespace MaPhap.Editor
         /// <summary>Gọi từ dòng lệnh: -executeMethod MaPhap.Editor.BiaRungSceneBuilder.Build</summary>
         public static void Build()
         {
+            _map = TestArena();
+            BuildMap();
             foreach (MapSpec spec in Cum1Maps())
             {
                 _map = spec;
@@ -84,7 +86,8 @@ namespace MaPhap.Editor
 
         private static void BuildMap()
         {
-            string scenePath = $"Assets/_Project/Scenes/{_map.Scene}.unity";
+            string scenePath = $"{_map.Folder}/{_map.Scene}.unity";
+            EnsureFolder(_map.Folder);
             EnsureFolder(ArtDir);
             EnsureFolder(UiArtDir);
             EnsureFolder(DataDir);
@@ -282,7 +285,7 @@ namespace MaPhap.Editor
             {
             // Cọc tập (vật thử tạm thời để đánh thử Chiêu 1)
             var dummy = new GameObject("CocTap");
-            dummy.transform.position = new Vector3(4f, 0.75f, 0f);
+            dummy.transform.position = new Vector3(4f, GroundAt(4f) + 0.75f, 0f);
             var dummyVisual = CreateSprite("Visual", dummySprite, dummy.transform, 5);
             var dummyCol = dummy.AddComponent<BoxCollider2D>();
             dummyCol.isTrigger = true;
@@ -324,7 +327,7 @@ namespace MaPhap.Editor
             follow.Setup(player.transform, new Vector2(MapMinX, MapMaxX), new Vector2(CameraMinY, CameraMaxY));
 
             EditorSceneManager.SaveScene(scene, scenePath);
-            AddToBuildSettings(scenePath);
+            if (_map.InBuild) AddToBuildSettings(scenePath);
             AssetDatabase.SaveAssets();
             Debug.Log($"[MaPhap] Đã dựng scene {scenePath}");
         }
@@ -391,6 +394,14 @@ namespace MaPhap.Editor
         private static void CreateEnemy(EnemyDefinition def, float x, Transform parent, Sprite white, Ledge ledge = default, float superChance = 0f)
         {
             Vector2 size = def.Sprite.bounds.size * def.BodyScale;
+            bool onTerrain = _map.Solids != null && ledge.MaxX <= ledge.MinX;
+            if (onTerrain) // ledge.Y = tìm mặt đất từ độ cao này trở xuống
+            {
+                float y = GroundAt(x, ledge.Y);
+                Vector2 range = WalkableAround(x, y);
+                if (range.y - range.x < size.x) throw new InvalidOperationException($"{_map.Scene}: {def.DisplayName} ở x = {x} không có chỗ đi");
+                ledge = new Ledge(range.x, range.y, y);
+            }
             var go = new GameObject(def.DisplayName);
             go.transform.SetParent(parent);
             go.transform.position = new Vector3(x, ledge.Y + size.y * 0.5f, 0f); // chân chạm đất y = 0 hoặc mặt bục
@@ -430,6 +441,7 @@ namespace MaPhap.Editor
             var controller = go.AddComponent<EnemyController>();
             controller.Setup(def, visual, col, plate);
             if (ledge.MaxX > ledge.MinX) controller.SetWalkRange(ledge.MinX + size.x * 0.4f, ledge.MaxX - size.x * 0.4f);
+            controller.SetFollowGround(onTerrain);
             controller.SetSuperChance(superChance);
             go.AddComponent<EnemyAnimator>().Setup(visual);
             if (def.Rank == EnemyRank.Thuong) return;
@@ -499,6 +511,11 @@ namespace MaPhap.Editor
                     -1.2f, mid.bounds.size.y, viewW, camStartX).GetComponent<SpriteRenderer>().color = _map.MidTint;
             }
 
+            if (_map.Solids != null)
+            {
+                BuildTerrain(map);
+                return;
+            }
             // L6: đứng yên trong thế giới, KHÔNG có ParallaxLayer.
             var ground = new GameObject("L6_Ground").transform;
             ground.SetParent(map);
@@ -516,8 +533,8 @@ namespace MaPhap.Editor
 
         }
 
-        /// <summary>Cảnh Bìa rừng: cây cổ thụ, cửa hang, tàn tích, bục, cây bụi và lối ra.</summary>
-        private static void BiaRungScenery(Transform map)
+        /// <summary>Phòng thử cho test tự động: đất phẳng dài, bục, cây cổ thụ. Người chơi không vào map này.</summary>
+        private static void TestArenaScenery(Transform map)
         {
             var ground = new GameObject("Platforms").transform;
             ground.SetParent(map);
@@ -546,15 +563,6 @@ namespace MaPhap.Editor
                 ("Hoa", 15.6f), ("Bui_Tron", 17.2f), ("Da_Lon", 21f), ("CoCao", 23.2f), ("DuongXi", 38f), ("Hoa", 39.6f),
                 ("Da_Nho", 48.8f), ("DauCot", 52.4f), ("Bui_Thap", 59.6f), ("TruGay", 66f), ("CoCao", 64.9f), ("Hoa", 69f),
             }) Decor(name, scenery, x, -5);
-
-            var exits = new GameObject("Exits").transform;
-            exits.SetParent(map);
-            Decor("BienGo", exits, -8.7f, -4, true);
-            Decor("BienGo", exits, 67.8f, -4);
-            SideExit("Exit_CanhDong", exits, false, "Cánh Đồng Cỏ Hoang", "Map_CanhDong", "Exit_BiaRung");
-            SideExit("Exit_DuongMon", exits, true, "Đường Mòn Đá Cuội", "Map_DuongMon", "Exit_BiaRung");
-            DoorExit("Exit_HangSoi", exits, new Vector2(CaveX + 186 * Px, 0.8f), "Hang Sói Hoang", 2.6f, "Map_HangSoi", "Exit_BiaRung");
-            DoorExit("Exit_MapAn", exits, new Vector2(TreeX + 232 * Px, 0.8f), "Có ánh sáng lạ trong gốc cây...", 1.6f, "Map_TanTich", "Exit_GocCay", 1.2f);
         }
 
         private static Sprite MapSprite(string name, bool repeat = false)
@@ -570,21 +578,23 @@ namespace MaPhap.Editor
             return AssetDatabase.LoadAssetAtPath<Sprite>(path);
         }
 
-        /// <summary>Vật trang trí đứng trên đất, chân chìm nhẹ vào cỏ.</summary>
-        private static SpriteRenderer Decor(string name, Transform parent, float x, int order, bool flip = false)
+        /// <summary>Vật trang trí đứng trên đất, chân chìm nhẹ vào cỏ. from: tìm mặt đất từ độ cao này trở xuống.</summary>
+        private static SpriteRenderer Decor(string name, Transform parent, float x, int order, bool flip = false, float from = float.NaN)
         {
             Sprite sprite = MapSprite(name);
             var sr = CreateSprite(name, sprite, parent, order);
             sr.flipX = flip;
-            sr.transform.position = new Vector3(x, sprite.bounds.extents.y - 3 * Px, 0f);
+            float y = GroundAt(x, from), root = sprite.bounds.extents.x * 0.35f;
+            if (order <= -30) y = Mathf.Min(y, Mathf.Min(GroundAt(x - root, from), GroundAt(x + root, from))); // cây to trên dốc: gốc không hở
+            sr.transform.position = new Vector3(x, y + sprite.bounds.extents.y - 3 * Px, 0f);
             return sr;
         }
 
-        private static void BigDecor(string name, Transform parent, float leftX, int baseRow, int order)
+        private static void BigDecor(string name, Transform parent, float leftX, int baseRow, int order, float groundY = 0f)
         {
             Sprite sprite = MapSprite(name);
             Vector2 size = sprite.bounds.size;
-            CreateSprite(name, sprite, parent, order).transform.position = new Vector3(leftX + size.x * 0.5f, baseRow * Px - size.y * 0.5f, 0f);
+            CreateSprite(name, sprite, parent, order).transform.position = new Vector3(leftX + size.x * 0.5f, groundY + baseRow * Px - size.y * 0.5f, 0f);
         }
 
         private static void PlatformAt(string name, string spriteName, Transform parent, float x, float topY, int walkRow)
@@ -614,7 +624,8 @@ namespace MaPhap.Editor
         private static void SideExit(string name, Transform parent, bool right, string label, string scene, string exit)
         {
             float inward = right ? -1f : 1f;
-            CreateExit(name, parent, new Vector2((right ? MapMaxX : MapMinX) + 0.3f * inward, 0.8f), label, new Vector2(inward * 2.6f, 1.6f), 5f,
+            float x = (right ? MapMaxX : MapMinX) + 0.3f * inward;
+            CreateExit(name, parent, new Vector2(x, GroundAt(x + inward * 1.7f) + 0.8f), label, new Vector2(inward * 2.6f, 1.6f), 5f,
                 MapExitKind.Side, scene, exit, new Vector2(inward * 1.7f, 0f));
         }
 

@@ -19,7 +19,7 @@ namespace MaPhap.Tests
         [UnitySetUp]
         public IEnumerator LoadScene()
         {
-            yield return SceneManager.LoadSceneAsync("Map_BiaRung", LoadSceneMode.Single);
+            yield return TestArena.Load();
             yield return null;
             _hud = Object.FindAnyObjectByType<HudController>();
             Assert.IsNotNull(_hud, "Scene phải có HUD");

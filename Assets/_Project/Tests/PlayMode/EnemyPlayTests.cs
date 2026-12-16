@@ -41,7 +41,7 @@ namespace MaPhap.Tests
         [UnitySetUp]
         public IEnumerator LoadScene()
         {
-            yield return SceneManager.LoadSceneAsync("Map_BiaRung", LoadSceneMode.Single);
+            yield return TestArena.Load();
             _skill = Object.FindAnyObjectByType<MeleeStrikeSkill>();
             _body = _skill.GetComponent<Rigidbody2D>();
             _me = _skill.GetComponent<CharacterStatsComponent>().Stats;

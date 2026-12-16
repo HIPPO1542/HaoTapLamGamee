@@ -28,6 +28,10 @@ namespace MaPhap.Player
         private int _dashSteps;
         private bool _dashEnding;
         private Vector2 _dashVelocity;
+        private const float StepDown = 0.3f;
+        private Vector2 _groundNormal = Vector2.up;
+        private float _groundGap;
+        private bool _followGround;
 
         public bool IsGrounded { get; private set; }
         public bool IsFlying { get; private set; }
@@ -39,6 +43,11 @@ namespace MaPhap.Player
         public Vector2 AutoMove { get; set; }
 
         private Vector2 MoveInput => _input != null && _input.Move.sqrMagnitude > 0.0001f ? _input.Move : AutoMove;
+
+        public Vector2 Velocity => _body.linearVelocity;
+
+        /// <summary>Tự đánh gặp vách thì nhảy lên.</summary>
+        public void QueueJump() => _jumpQueued = true;
 
         /// <summary>Quay mặt.</summary>
         public void Face(bool right)
@@ -111,6 +120,7 @@ namespace MaPhap.Player
                     _dashEnding = true;
                     _jumpQueued = false;
                     KeepHovering();
+                    _followGround = false;
                     _body.gravityScale = 0f;
                     _body.linearVelocity = _dashVelocity;
                     return;
@@ -157,6 +167,7 @@ namespace MaPhap.Player
             }
             _body.linearVelocity = PlayerMovementLogic.Step(_body.linearVelocity, move, IsGrounded, IsFlying,
                 _jumpQueued, settings, Time.fixedDeltaTime);
+            FollowSlope(IsGrounded && !IsFlying && !_jumpQueued, settings);
             if (takeoff)
             {
                 Vector2 v = _body.linearVelocity;
@@ -164,6 +175,18 @@ namespace MaPhap.Player
                 TookOff?.Invoke();
             }
             _jumpQueued = false;
+        }
+
+        /// <summary>Đi trên dốc: bước theo mặt dốc, đứng yên không trượt, xuống dốc không bị nảy.</summary>
+        private void FollowSlope(bool walking, in MovementSettings settings)
+        {
+            _followGround = walking;
+            bool sloped = walking && (_groundNormal.y < 0.999f || _groundGap > _groundCheckDistance);
+            _body.gravityScale = IsFlying || sloped ? 0f : settings.GravityScale;
+            if (!sloped) return;
+            float vx = _body.linearVelocity.x;
+            float down = Mathf.Min(Mathf.Max(0f, _groundGap - 0.02f) / Time.fixedDeltaTime, 6f);
+            _body.linearVelocity = new Vector2(vx, -_groundNormal.x / _groundNormal.y * vx - down);
         }
 
         /// <summary>Trả trước KI cho từng giây bay. False nếu không đủ KI.</summary>
@@ -181,16 +204,20 @@ namespace MaPhap.Player
 
         private bool CheckGrounded()
         {
-            if (_body.linearVelocity.y > 0.1f) return false; // đang đi lên: chưa đứng trên gì cả
-            int count = _body.Cast(Vector2.down, _groundFilter, _hits, _groundCheckDistance);
+            if (!_followGround && _body.linearVelocity.y > 0.1f) return false; // đang đi lên: chưa đứng trên gì cả
+            int count = _body.Cast(Vector2.down, _groundFilter, _hits, _followGround ? StepDown : _groundCheckDistance);
+            bool found = false;
             for (int i = 0; i < count; i++)
             {
                 Collider2D ground = _hits[i].collider;
                 // Bục một chiều: chỉ tính khi chân đã ở trên mặt bục, không tính lúc đang bay xuyên qua.
                 if (ground.usedByEffector && _collider != null && _collider.bounds.min.y < ground.bounds.max.y - 0.1f) continue;
-                return true;
+                if (found && _hits[i].distance >= _groundGap) continue;
+                found = true;
+                _groundGap = _hits[i].distance;
+                _groundNormal = _hits[i].normal;
             }
-            return false;
+            return found;
         }
     }
 }

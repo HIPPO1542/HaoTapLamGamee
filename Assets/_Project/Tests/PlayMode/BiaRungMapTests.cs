@@ -17,14 +17,14 @@ namespace MaPhap.Tests
         public IEnumerator SetUp()
         {
             _rig = new SkillTestRig();
-            yield return _rig.Load();
+            yield return _rig.Load("Map_BiaRung");
         }
 
         [UnityTest]
         public IEnumerator EveryLedge_CanBeStoodOn()
         {
             PlatformEffector2D[] ledges = Object.FindObjectsByType<PlatformEffector2D>();
-            Assert.AreEqual(9, ledges.Length);
+            Assert.AreEqual(8, ledges.Length);
             foreach (PlatformEffector2D ledge in ledges)
             {
                 Bounds b = ledge.GetComponent<BoxCollider2D>().bounds;
@@ -39,10 +39,13 @@ namespace MaPhap.Tests
         public IEnumerator Jump_FromPlatformToLeftBranch()
         {
             float top = GameObject.Find("Nhanh_Trai").GetComponent<BoxCollider2D>().bounds.max.y;
-            yield return _rig.StandAt(24.2f, 3.25f);
+            yield return _rig.StandAt(-0.8f, 3.95f);
             yield return new WaitForSeconds(0.2f);
+            _rig.Input.MoveValue = Vector2.right;
             _rig.Input.Jump = true;
-            yield return new WaitForSeconds(1.2f);
+            yield return new WaitForSeconds(0.85f);
+            _rig.Input.MoveValue = Vector2.zero;
+            yield return new WaitForSeconds(0.5f);
             Assert.AreEqual(top + 0.75f, _rig.Body.position.y, 0.1f);
         }
 

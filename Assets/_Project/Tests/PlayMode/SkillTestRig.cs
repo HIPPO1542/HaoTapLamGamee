@@ -49,10 +49,11 @@ namespace MaPhap.Tests
         public EnemyController[] Enemies;
         public readonly List<(Damageable target, SkillHitResult result)> Hits = new List<(Damageable, SkillHitResult)>();
 
-        public IEnumerator Load()
+        /// <param name="map">Trống = phòng thử phẳng.</param>
+        public IEnumerator Load(string map = null)
         {
             Hits.Clear();
-            yield return SceneManager.LoadSceneAsync("Map_BiaRung", LoadSceneMode.Single);
+            yield return map == null ? TestArena.Load() : SceneManager.LoadSceneAsync(map, LoadSceneMode.Single);
             Motor = Object.FindAnyObjectByType<PlayerMotor2D>();
             Body = Motor.GetComponent<Rigidbody2D>();
             Element = Motor.GetComponent<PlayerElement>();

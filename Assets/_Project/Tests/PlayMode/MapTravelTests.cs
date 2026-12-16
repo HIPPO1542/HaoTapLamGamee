@@ -25,7 +25,7 @@ namespace MaPhap.Tests
         {
             MapMemory.Clear();
             _rig = new SkillTestRig();
-            yield return _rig.Load();
+            yield return _rig.Load("Map_BiaRung");
             yield return null;
         }
 
@@ -53,7 +53,7 @@ namespace MaPhap.Tests
             long hp = _rig.Me.Hp, ki = _rig.Me.Ki;
             PlayerMotor2D me = _rig.Motor;
 
-            yield return _rig.StandAt(67f);
+            yield return _rig.StandAt(37f, 2.6f);
             _rig.Input.MoveValue = Vector2.right;
             yield return Arrive("Map_DuongMon");
             yield return new WaitForSeconds(0.5f);
@@ -74,20 +74,20 @@ namespace MaPhap.Tests
             _rig.Input.MoveValue = Vector2.left;
             yield return Arrive("Map_BiaRung");
             _rig.Input.MoveValue = Vector2.zero;
-            Assert.Greater(me.transform.position.x, 60f, "Quay lại đúng mép phải");
+            Assert.Greater(me.transform.position.x, 35f, "Quay lại đúng mép phải");
         }
 
         [UnityTest]
         public IEnumerator FlyToTopOfMeadow_EntersMountain_StillFlying()
         {
             yield return Travel("Map_CanhDong", "Exit_BiaRung");
-            _rig.Body.position = new Vector2(36f, 23f);
+            _rig.Body.position = new Vector2(22f, 13.4f);
             _rig.Motor.SetFlying(true);
             _rig.Input.MoveValue = Vector2.up;
             yield return Arrive("Map_DuongMon");
             _rig.Input.MoveValue = Vector2.zero;
             Assert.IsTrue(_rig.Motor.IsFlying);
-            Assert.Greater(_rig.Body.position.y, 18f);
+            Assert.Greater(_rig.Body.position.y, 13f);
         }
 
         [UnityTest]
@@ -116,7 +116,7 @@ namespace MaPhap.Tests
                     all.Add(map + "/" + e.name);
                     if (string.IsNullOrEmpty(e.TargetScene)) continue;
                     links.Add((map, e.name, e.TargetScene, e.TargetExit));
-                    Assert.IsTrue(Physics2D.OverlapPointAll(e.ArrivePosition).All(c => c.isTrigger), $"{map}/{e.name} đến nơi bị kẹt");
+                    Assert.IsTrue(Physics2D.OverlapPointAll(e.ArrivePosition).All(c => c.isTrigger || c.GetComponent<PlayerMotor2D>() != null), $"{map}/{e.name} đến nơi bị kẹt");
                     Assert.LessOrEqual(e.ArrivePosition.y, info.HeightRange.y);
                 }
                 if (info.SafeZone) Assert.AreEqual(0, Object.FindObjectsByType<EnemyController>().Length, map);
@@ -150,12 +150,71 @@ namespace MaPhap.Tests
         }
 
         [UnityTest]
+        public IEnumerator Slope_WalkUpAndDown_StaysOnGround_AndDoesNotSlideWhenStanding()
+        {
+            yield return Travel("Map_CanhDong", null);
+            foreach (EnemyController e in Object.FindObjectsByType<EnemyController>()) e.gameObject.SetActive(false);
+            yield return _rig.StandAt(17f);
+            yield return new WaitForSeconds(0.3f);
+            foreach ((Vector2 dir, float until, float y) in new[] { (Vector2.right, 24f, 3.55f), (Vector2.left, 17f, 0.75f) })
+            {
+                _rig.Input.MoveValue = dir;
+                int air = 0;
+                float end = Time.time + 4f;
+                while ((until - _rig.Body.position.x) * dir.x > 0f && Time.time < end)
+                {
+                    yield return new WaitForFixedUpdate();
+                    if (!_rig.Motor.IsGrounded) air++;
+                }
+                Assert.Less(Time.time, end, "Đi bộ qua được dốc");
+                Assert.LessOrEqual(air, 1, "Không bị nảy khỏi dốc");
+                Assert.AreEqual(y, _rig.Body.position.y, 0.12f);
+            }
+            _rig.Input.MoveValue = Vector2.zero;
+            yield return _rig.StandAt(20f, 2.3f);
+            yield return new WaitForSeconds(0.4f);
+            Vector2 still = _rig.Body.position;
+            yield return new WaitForSeconds(1f);
+            Assert.AreEqual(0f, Vector2.Distance(still, _rig.Body.position), 0.03f, "Đứng yên trên dốc không trượt");
+        }
+
+        [UnityTest]
+        public IEnumerator EveryMap_IsShort_EnemiesStandOnGround_AndArrivalsLand()
+        {
+            foreach (string map in Maps)
+            {
+                yield return Travel(map, null);
+                float width = GameObject.Find("Wall_Right").transform.position.x - GameObject.Find("Wall_Left").transform.position.x - 1f;
+                Assert.LessOrEqual(width, 50.1f, map);
+                yield return new WaitForSeconds(3f); // quái đi tuần một lúc
+                foreach (EnemyController e in Object.FindObjectsByType<EnemyController>())
+                {
+                    float feet = e.transform.position.y - e.Definition.Sprite.bounds.extents.y * e.Definition.BodyScale;
+                    bool stands = Physics2D.RaycastAll(new Vector2(e.transform.position.x, feet + 0.5f), Vector2.down, 1f)
+                        .Any(h => !h.collider.isTrigger && h.rigidbody == null && Mathf.Abs(h.point.y - feet) < 0.15f);
+                    Assert.IsTrue(stands, $"{map}/{e.name} tại {e.transform.position} không chạm đất");
+                }
+                foreach (EnemyController e in Object.FindObjectsByType<EnemyController>()) e.gameObject.SetActive(false);
+                foreach (MapExit exit in Object.FindObjectsByType<MapExit>())
+                {
+                    if (exit.Kind == MapExitKind.Top) continue;
+                    _rig.Motor.SetFlying(false);
+                    yield return _rig.StandAt(exit.ArrivePosition.x, exit.ArrivePosition.y);
+                    yield return new WaitForSeconds(0.4f);
+                    if (Here != map) break;
+                    Assert.IsTrue(_rig.Motor.IsGrounded, $"{map}/{exit.name} đến nơi không đứng được");
+                    Assert.AreEqual(exit.ArrivePosition.y, _rig.Body.position.y, 0.35f, $"{map}/{exit.name}");
+                }
+            }
+        }
+
+        [UnityTest]
         public IEnumerator Chest_GivesGoldOnce_EvenAfterLeavingTheMap()
         {
             yield return Travel("Map_CanhDong", "Exit_BiaRung");
             var chest = Object.FindAnyObjectByType<TreasureChest>();
             long gold = chest.Gold;
-            yield return _rig.StandAt(chest.transform.position.x);
+            yield return _rig.StandAt(chest.transform.position.x, chest.transform.position.y + 0.5f);
             Assert.AreEqual(gold, _rig.Motor.GetComponent<PlayerLootPicker>().TryPickNearest());
             Assert.AreEqual(0, _rig.Motor.GetComponent<PlayerLootPicker>().TryPickNearest());
             yield return Travel("Map_BiaRung", "Exit_CanhDong");
@@ -172,7 +231,7 @@ namespace MaPhap.Tests
             Assert.AreEqual(18000, boss.Stats.MaxHp);
             Assert.IsTrue(boss.GetComponent<StatusEffects>().IsBoss);
             Assert.AreEqual(EnemyState.Patrol, boss.State);
-            yield return _rig.StandAt(boss.transform.position.x + 5f);
+            yield return _rig.StandAt(boss.transform.position.x + 5f, 0.75f);
             yield return null;
             yield return null;
             Assert.AreEqual(EnemyState.Chase, boss.State, "Vào tầm là tự đánh");

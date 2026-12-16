@@ -25,7 +25,7 @@ namespace MaPhap.Tests
         [UnitySetUp]
         public IEnumerator LoadScene()
         {
-            yield return SceneManager.LoadSceneAsync("Map_BiaRung", LoadSceneMode.Single);
+            yield return TestArena.Load();
             _focus = Object.FindAnyObjectByType<PlayerFocus>();
             _body = _focus.GetComponent<Rigidbody2D>();
             _frame = Object.FindAnyObjectByType<TargetFrameView>();

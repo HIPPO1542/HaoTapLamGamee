@@ -21,6 +21,9 @@ namespace MaPhap.Enemies
         [Tooltip("Tỉ lệ ra Siêu Quái riêng của chỗ này. Đơn vị %, 0 = theo loại quái.")]
         [SerializeField] private float _superChance;
 
+        [Tooltip("Đứng trên địa hình có dốc: chân bám theo mặt đất")]
+        [SerializeField] private bool _followGround;
+
         private readonly DamageLedger _ledger = new DamageLedger();
         private System.Random _rng;
         private Rigidbody2D _body;
@@ -38,6 +41,8 @@ namespace MaPhap.Enemies
         private float _confineX, _confineRadius, _confineUntil;
         private bool _facingRight = true;
         private float _lift;
+        private float _tilt, _tiltTo;
+        private static readonly RaycastHit2D[] GroundHits = new RaycastHit2D[8];
 
         // Boss hồi sinh lâu: rời map rồi quay lại vẫn phải chờ đủ giờ.
         private string MemoryKey => _definition.Rank == EnemyRank.Boss ? gameObject.scene.name + "/" + _definition.name : null;
@@ -68,6 +73,8 @@ namespace MaPhap.Enemies
 
         /// <summary>Quái đứng trên bục cao: không đi, không bị đẩy ra ngoài mép bục.</summary>
         public void SetWalkRange(float minX, float maxX) => _walkRange = new Vector2(minX, maxX);
+
+        public void SetFollowGround(bool follow) => _followGround = follow;
 
         public void SetSuperChance(float chance) => _superChance = chance;
 
@@ -206,6 +213,11 @@ namespace MaPhap.Enemies
                 // Nhích người tới trước khi ra đòn.
                 float lunge = now < _lungeUntil ? (_facingRight ? 0.2f : -0.2f) : 0f;
                 _visual.transform.localPosition = new Vector3(lunge, _lift, 0f);
+                if (_followGround)
+                {
+                    _tilt = Mathf.MoveTowards(_tilt, _tiltTo, 160f * Time.deltaTime);
+                    _visual.transform.localRotation = Quaternion.Euler(0f, 0f, _tilt);
+                }
             }
         }
 
@@ -267,7 +279,23 @@ namespace MaPhap.Enemies
                 float next = Mathf.Clamp(_body.position.x + vx * Time.fixedDeltaTime, _walkRange.x, _walkRange.y);
                 vx = (next - _body.position.x) / Time.fixedDeltaTime;
             }
-            _body.linearVelocity = new Vector2(vx, 0f);
+            _body.linearVelocity = new Vector2(vx, _followGround ? ClimbSpeed(vx) : 0f);
+        }
+
+        /// <summary>Vận tốc lên xuống để chân chạm mặt đất ở bước kế tiếp. Người nghiêng theo dốc.</summary>
+        private float ClimbSpeed(float vx)
+        {
+            float feet = _definition.Sprite.bounds.extents.y * _definition.BodyScale;
+            var from = new Vector2(_body.position.x + vx * Time.fixedDeltaTime, _body.position.y - feet + 0.6f);
+            int n = Physics2D.Raycast(from, Vector2.down, new ContactFilter2D { useTriggers = false }, GroundHits, 3f);
+            for (int i = 0; i < n; i++) // đã xếp gần trước
+            {
+                RaycastHit2D hit = GroundHits[i];
+                if (hit.collider.usedByEffector || hit.distance <= 0f || hit.rigidbody != null && hit.rigidbody.bodyType != RigidbodyType2D.Static) continue;
+                _tiltTo = Mathf.Clamp(-Mathf.Atan2(hit.normal.x, hit.normal.y) * Mathf.Rad2Deg, -38f, 38f);
+                return Mathf.Clamp((hit.point.y + feet - _body.position.y) / Time.fixedDeltaTime, -12f, 12f);
+            }
+            return 0f;
         }
 
         public void Confine(float centerX, float radius, float duration)

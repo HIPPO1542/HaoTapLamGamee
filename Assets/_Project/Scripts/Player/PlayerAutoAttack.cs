@@ -17,6 +17,9 @@ namespace MaPhap.Player
         [Tooltip("Vào sâu trong tầm đánh thêm bao nhiêu rồi mới dừng (unit)")]
         [SerializeField] private float _reachMargin = 0.2f;
 
+        [Tooltip("Bị vách chặn bấy nhiêu giây thì nhảy lên")]
+        [SerializeField] private float _jumpWhenBlocked = 0.15f;
+
         private PlayerMotor2D _motor;
         private PlayerFocus _focus;
         private MeleeStrikeSkill _strike;
@@ -24,6 +27,7 @@ namespace MaPhap.Player
         private float _lastProgress;
         private float _walkDir = 1f;
         private bool _dropping;
+        private float _blockedFor;
 
         public FocusTarget Target { get; private set; }
         public bool Active => Target != null;
@@ -79,6 +83,13 @@ namespace MaPhap.Player
             bool dropping = to.y < -0.9f && _motor.IsGrounded;
             if (!dropping || !_dropping) _walkDir = right ? 1f : -1f;
             _dropping = dropping;
+            bool blocked = _motor.IsGrounded && Mathf.Abs(_motor.AutoMove.x) > 0.5f && Mathf.Abs(_motor.Velocity.x) < 0.3f;
+            _blockedFor = blocked ? _blockedFor + Time.deltaTime : 0f;
+            if (_blockedFor > _jumpWhenBlocked)
+            {
+                _blockedFor = 0f;
+                _motor.QueueJump();
+            }
             _motor.AutoMove = _motor.IsFlying ? Vector2.ClampMagnitude(to * 2f, 1f) : new Vector2(_walkDir, 0f);
         }
     }
