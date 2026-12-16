@@ -360,10 +360,9 @@ namespace MaPhap.Editor
         private static void CanhDongEnemies(Sprite white)
         {
             EnemyDefinition scorpion = Scorpion(), young = YoungWolf();
-            Place(scorpion, white, -1.5f, 3.4f, 7.6f, 17.4f, 31.4f);
+            Place(scorpion, white, -1.5f, 7.6f, 17.4f, 31.4f);
             PlaceBelow(scorpion, white, 1f, 27f);
-            Place(young, white, 23.4f, 27f);
-            PlaceOn(young, white, MeadowA);
+            Place(young, white, 24.4f);
             PlaceOn(young, white, MeadowB);
             PlaceOn(young, white, MeadowC);
         }
@@ -401,8 +400,8 @@ namespace MaPhap.Editor
         {
             EnemyDefinition wolf = Wolf(), bear = Bear();
             // Càng đi sâu càng khó: Sói thưa dưới cây, bầy Sói trước cửa hang, Gấu ở thềm tàn tích.
-            Place(wolf, white, 7.5f, 12f, 16.5f, 20f, 23.5f);
-            Place(bear, white, 31f, 36.5f);
+            Place(wolf, white, 9f, 16.5f, 22.5f);
+            Place(bear, white, 34f);
             PlaceOn(bear, white, RuinAt(ForestRuin, RuinFloor, ForestTerrace));
             PlaceOn(bear, white, RuinAt(ForestRuin, RuinRoof, ForestTerrace));
             PlaceOn(bear, white, OnTree(TreeRight));
@@ -436,10 +435,10 @@ namespace MaPhap.Editor
         {
             EnemyDefinition wolf = MountainWolf(), bear = MountainBear();
             Place(wolf, white, -3.2f);
-            PlaceBelow(wolf, white, 2f, 5.5f, 12.2f, 17.5f);
-            PlaceBelow(bear, white, 2f, 22.5f, 28.6f);
+            PlaceBelow(wolf, white, 2f, 6.5f, 17.5f);
+            PlaceBelow(bear, white, 2f, 23.5f);
             Place(wolf, white, 5.6f);
-            Place(bear, white, 10.5f, 15f, 20.6f);
+            Place(bear, white, 10.5f, 20.6f);
             PlaceOn(wolf, white, Around(EastHigh));
         }
 
@@ -463,7 +462,7 @@ namespace MaPhap.Editor
         private static void HangSoiEnemies(Sprite white)
         {
             EnemyDefinition wolf = MountainWolf(), alpha = AlphaWolf();
-            Place(wolf, white, -4.4f, 0.4f, 14.4f);
+            Place(wolf, white, -1.5f);
             Place(alpha, white, 4f, 11f); // con đầu canh lối ẩn, đủ xa miệng hang để vừa vào không bị đánh
             PlaceOn(alpha, white, Around(HallLow));
             PlaceOn(alpha, white, Around(HallMid));
@@ -499,9 +498,8 @@ namespace MaPhap.Editor
         private static void TanTichEnemies(Sprite white)
         {
             EnemyDefinition bear = MountainBear(), wolf = MountainWolf();
-            Place(wolf, white, -3f, 1.4f);
-            PlaceBelow(wolf, white, 1f, 22.5f);
-            PlaceBelow(bear, white, 1f, 25.6f);
+            Place(wolf, white, -0.6f);
+            PlaceBelow(bear, white, 1f, 24.5f);
             Place(bear, white, 25f);
             PlaceOn(bear, white, RuinAt(GateLeft, RuinFloor));
             PlaceOn(bear, white, RuinAt(GateLeft, RuinRoof));

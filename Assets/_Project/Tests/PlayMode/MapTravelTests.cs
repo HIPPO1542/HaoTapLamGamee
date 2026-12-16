@@ -120,7 +120,7 @@ namespace MaPhap.Tests
                     Assert.LessOrEqual(e.ArrivePosition.y, info.HeightRange.y);
                 }
                 if (info.SafeZone) Assert.AreEqual(0, Object.FindObjectsByType<EnemyController>().Length, map);
-                else Assert.Greater(Object.FindObjectsByType<EnemyController>().Length, 6, map);
+                else Assert.Greater(Object.FindObjectsByType<EnemyController>().Length, 5, map);
             }
             foreach (var l in links)
             {
