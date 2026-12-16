@@ -89,7 +89,7 @@ namespace MaPhap.Editor
             new MapSpec
             {
                 Scene = "Map_DuongMon", DisplayName = "Đường Mòn Đá Cuội", MaxX = 32f, CameraMaxY = 13f, Start = new Vector3(-8f, 0.8f, 0f),
-                FarTint = new Color(0.82f, 0.88f, 1f), MidTint = new Color(0.8f, 0.86f, 0.95f), GroundTint = new Color(0.86f, 0.86f, 0.92f),
+                Far = "L2_NuiXa", FarY = -0.2f, FarFill = new Color32(40, 78, 62, 255), Mid = "L3_NuiGiua", MidTint = new Color(0.85f, 0.9f, 0.95f), Ground = "L6_DatSoi",
                 Scenery = DuongMonScenery, Enemies = DuongMonEnemies,
                 // Núi bậc thang leo tới đỉnh, dưới chân có hầm xuyên núi và vũng nước ngầm.
                 Solids = new[]
@@ -104,8 +104,8 @@ namespace MaPhap.Editor
             new MapSpec
             {
                 Scene = "Map_HangSoi", DisplayName = "Hang Sói Hoang", MaxX = 30f, CameraMaxY = 9.5f, Start = new Vector3(-8f, 8.8f, 0f),
-                SkyColor = new Color32(0x14, 0x12, 0x22, 0xFF), SkyTint = new Color(0.1f, 0.1f, 0.18f), FarTint = new Color(0.2f, 0.2f, 0.36f),
-                MidTint = new Color(0.22f, 0.2f, 0.36f), GroundTint = new Color(0.62f, 0.58f, 0.82f),
+                SkyColor = new Color32(0x14, 0x12, 0x22, 0xFF), Sky = "L1_Hang", Far = "L2_CotHang", FarY = -0.6f, FarTint = new Color(0.55f, 0.55f, 0.75f),
+                FarFill = new Color32(0x14, 0x12, 0x22, 0xFF), Mid = null, Ground = "L6_DatHang", GroundRow = 17,
                 Scenery = HangSoiScenery, Enemies = HangSoiEnemies, SurfaceFrom = 11f,
                 // Vào từ miệng hang trên cao, xuống dần tới sảnh Boss ở đáy. Trần hang thấp dần, có thạch nhũ.
                 Solids = new[]
@@ -114,7 +114,6 @@ namespace MaPhap.Editor
                     new Solid(Line(-12, 17, 32, 17), Line(-12, 12.5f, -4, 12, 0.2f, 11.6f, 0.8f, 10.2f, 1.4f, 11.5f, 5, 9.8f, 9, 9, 13, 8.6f, 13.6f, 7.2f, 14.2f, 8.5f,
                         19, 9.4f, 24.4f, 8.8f, 25, 7.5f, 25.6f, 8.7f, 32, 8)),
                 },
-                Back = new[] { new Solid(Line(-12, 17, 32, 17)) },
             },
             new MapSpec
             {
@@ -181,7 +180,7 @@ namespace MaPhap.Editor
 
         /// <summary>Boss nhỏ của map ẩn. Tài liệu chưa có số: tên, HP, Công Lực, Vàng, 5 phút hồi sinh đều là SỐ TẠM.</summary>
         private static EnemyDefinition AncientBear() => Ranked(Animated(EnsureEnemy("Enemy_GauCoThu", "Gấu Cổ Thụ", "Enemy_GauCoThu", PlaceholderEnemyArt.Bear,
-            8000, 8000, 90, 90, 150, 250, 2.6f, 2.4f), "GauCoThu"), EnemyRank.Boss, 1.6f, 250f / 32f, 300f, 0.55f, 2.2f);
+            8000, 8000, 90, 90, 150, 250, 2.6f, 2.4f), "GauCoThu"), EnemyRank.Boss, 1f, 250f / 32f, 300f, 0.55f, 2.2f);
 
         private static EnemyDefinition Animated(EnemyDefinition def, string frames)
         {
@@ -419,23 +418,26 @@ namespace MaPhap.Editor
 
         // ---------- 5. Đường Mòn Đá Cuội ----------
         private static Ledge Around(Vector2 p) => new Ledge(p.x - 2.5f, p.x + 2.5f, p.y);
-        private static readonly Vector2 HillStep = new Vector2(0.2f, 2.5f), EastLow = new Vector2(29.2f, 2.6f), EastHigh = new Vector2(29.2f, 5.4f);
+        private static readonly Vector2 HillStep = new Vector2(0.2f, 2.5f), EastLow = new Vector2(27.6f, 2.8f), EastHigh = new Vector2(29.2f, 5.4f);
 
         private static void DuongMonScenery(Transform map)
         {
             Transform t = Group(map, "Canh");
-            Scatter(t, -30, ("Cay_Thong", -8.4f), ("Cay_Thong", 5f), ("Cay_Thong", 14.8f), ("Cay_Thong", 30.4f));
-            ScatterBelow(t, -41, 2f, ("Cay_Thong", 0.6f));
-            Scatter(t, -8, ("Da_Nui", -3.2f), ("Da_Reu", 11f));
-            foreach (Vector2 p in new[] { HillStep, EastLow, EastHigh }) Platform(t, "Buc_Da_5", p.x, p.y, 10);
-            Scatter(t, -5, ("Da_Nho", -6f), ("CoCao", 3.8f), ("Da_Lon", 9f), ("DuongXi", 16f), ("Da_Nho", 20f));
-            ScatterBelow(t, -5, 2f, ("Da_Nho", 4.6f), ("Da_Lon", 17f), ("Xuong", 21f), ("DuongXi", 25.6f), ("Da_Lon", 30.6f));
+            Scatter(t, -30, ("Cay_Thong", -8.4f), ("Cay_ThongCong", 5.4f), ("Cay_Thong", 14.8f), ("Cay_Kho", 19.4f));
+            ScatterBelow(t, -41, 2f, ("Cay_Thong", 0.8f));
+            Scatter(t, -8, ("Da_Nhon", -3.4f), ("Da_Chong", 10.8f));
+            Platform(t, "Buc_Nui_5", HillStep.x, HillStep.y, 4);
+            Platform(t, "Buc_Nui_3", EastLow.x, EastLow.y, 3);
+            Platform(t, "Buc_Nui_5", EastHigh.x, EastHigh.y, 4);
+            Scatter(t, -5, ("ThapDa", -6f), ("CoCao", 3.8f), ("DuongXi", 16f), ("ThapDa", 20.4f));
+            ScatterBelow(t, -5, 2f, ("Da_Nho", 4.6f), ("Da_Chong", 17f), ("Xuong", 21f), ("DuongXi", 25.2f));
+            ScatterBelow(t, -12, 2f, ("Cong_PhongAn", 30.1f));
             Chest(t, "Ruong_DinhNui", 22f, 10.2f, 150);
             Transform e = Group(map, "Exits");
             SideExit("Exit_BiaRung", e, false, "Bìa Rừng", "Map_BiaRung", "Exit_DuongMon");
             SideExit("Exit_Cum2", e, true, "Phong ấn: Thị Trấn Thác Bạc\n(chưa mở)", "", "");
             TopExit("Exit_Troi", e, 10.5f, "Bay lên: Cánh Đồng Cỏ Hoang", "Map_CanhDong", "Exit_Troi");
-            Decor("Da_Nui", e, 25f, -6).name = "KheNut";
+            Decor("Da_Nhon", e, 25f, -6).name = "KheNut";
             DoorExit("Exit_KheNut", e, new Vector2(25f, 8.8f), "Khe nứt: Hang Sói Hoang", 1.6f, "Map_HangSoi", "Exit_KheNut");
         }
 
@@ -451,15 +453,23 @@ namespace MaPhap.Editor
         }
 
         // ---------- 6. Hang Sói Hoang ----------
-        private static readonly Color CaveTint = new Color(0.62f, 0.58f, 0.82f);
-        private static readonly Vector2 HallLow = new Vector2(16.6f, 3f), HallMid = new Vector2(21.6f, 4.8f), HallHigh = new Vector2(27.2f, 5.6f);
+        private static readonly Vector2 HallLow = new Vector2(15.6f, 3f), HallMid = new Vector2(21.4f, 4.8f), HallHigh = new Vector2(27.2f, 5.6f);
+
+        /// <summary>Thạch nhũ treo từ trần: mép trên của hình nằm ở độ cao y.</summary>
+        private static void Hanging(Transform parent, string sprite, float x, float y)
+        {
+            SpriteRenderer sr = CreateSprite(sprite, MapSprite(sprite), parent, -39); // sau lớp đất trần
+            sr.transform.position = new Vector3(x, y - sr.sprite.bounds.extents.y, 0f);
+        }
 
         private static void HangSoiScenery(Transform map)
         {
             Transform t = Group(map, "Canh");
-            foreach (Vector2 p in new[] { HallLow, HallMid, HallHigh }) Platform(t, "Buc_Da_5", p.x, p.y, 10, CaveTint);
-            foreach (float x in new[] { -7.5f, 4.6f, 14.6f, 25.4f }) Decor("Da_Nui", t, x, -8, x > 10f).color = CaveTint;
-            foreach (float x in new[] { -5.6f, 0.6f, 11.6f, 18f, 23f }) Decor("Xuong", t, x, -5).color = new Color(0.85f, 0.82f, 0.95f);
+            foreach (Vector2 p in new[] { HallLow, HallMid, HallHigh }) Platform(t, "Buc_Hang_5", p.x, p.y, 6);
+            House(t, "Be_Boss", 22f, 61, 60, 316); // ngai đá của Boss
+            foreach ((float x, float y) in new[] { (-6.6f, 12.9f), (4f, 11.2f), (10.6f, 9.6f), (21.6f, 9.9f) }) Hanging(t, "ThachNhu", x, y);
+            Scatter(t, -8, ("PhaLe_Lon", -7.6f), ("Da_VetCao", 4.6f), ("MangDa", 14f), ("PhaLe_Lon", 29f));
+            Scatter(t, -5, ("Xuong", -4.2f), ("Nam", -1.8f), ("PhaLe_Nho", 1.2f), ("OSoi", 11.2f), ("Nam", 2.9f), ("PhaLe_Nho", 13.4f));
             Chest(t, "Ruong_TranHang", 28.4f, HallHigh.y, 100);
             Transform e = Group(map, "Exits");
             SideExit("Exit_BiaRung", e, false, "Ra Bìa Rừng", "Map_BiaRung", "Exit_HangSoi");
