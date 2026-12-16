@@ -20,16 +20,11 @@ MonoBehaviour:
     RadiusPixels: 224
     Duration: 5
     CastTime: 0.6
-    BlocksDash: 0
-    ProjectileReducePercent: 0
-    CooldownSpeedPercent: 0
-    ReverseDuration: 1.5
-    GiapReducePercent: 20
-    KiDrainPercent: 2
-    BossEffectPercent: 50
-    HealPercent: 0
-    CleanseEvery: 0
-    TrueDamagePercent: 0
+    DamageCutPercent: 0
+    SlowPercent: 0
+    StunSeconds: 2
+    DrainCurrentPercent: 0
+    BossEffectPercent: 10
   _icon: {fileID: 21300000, guid: 2bc8ae9ffb204e842a20711d8f71eac4, type: 3}
   _fx: {fileID: 21300000, guid: 470c11aff9ee6d14a97fb38bbbf98ce2, type: 3}
   _coreFrames:

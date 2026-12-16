@@ -60,56 +60,61 @@ namespace MaPhap.Tests
         }
 
         [UnityTest]
-        public IEnumerator KhongGian_SpeedsCooldowns_BlocksFoeDashAndProjectiles()
+        public IEnumerator KhongGian_WeakensOnlyInside([Values] bool boss)
         {
+            yield return _rig.StandAt(1f);
+            var dummy = SkillTestRig.Dummy;
+            var status = dummy.GetComponent<StatusEffects>();
+            status.IsBoss = boss;
             yield return Open(DomainType.KhongGian);
-            Vector2 at = Zone.Center;
-            Assert.IsTrue(DomainField.BlocksDash(at, false), "Địch không lướt được");
-            Assert.IsFalse(DomainField.BlocksDash(at, true), "Mình vẫn lướt được");
-            Assert.AreEqual(35, DomainField.ProjectileReducePercent(at, false));
-            Assert.AreEqual(0, DomainField.ProjectileReducePercent(at + new Vector2(7f, 0f), false), "Ngoài vùng");
-            float before = _skill.CooldownRemaining, t0 = Time.time;
-            yield return new WaitForSeconds(2f);
-            Assert.AreEqual((Time.time - t0) * 1.15f, before - _skill.CooldownRemaining, 0.05f, "+15% tốc độ hồi chiêu");
+            Assert.AreEqual(boss ? 0.96f : 0.6f, status.MoveSpeedMultiplier, 0.001f);
+            Assert.AreEqual(1f, _rig.MyStatus.MoveSpeedMultiplier);
+            Assert.AreEqual(boss ? 97 : 70, _rig.MyBody.ReceiveHit(100, false, 100, dummy.Stats));
+            var original = dummy.transform.position;
+            dummy.transform.position = Zone.Center + Vector2.right * 7f;
+            Assert.AreEqual(1f, status.MoveSpeedMultiplier);
+            dummy.transform.position = original;
+            yield return new WaitForSeconds(5.1f);
+            Assert.AreEqual(1f, status.MoveSpeedMultiplier);
         }
 
         [UnityTest]
-        public IEnumerator TamLinh_ReversesMovement_AndCutsGiap()
+        public IEnumerator TamLinh_StopsOnceOnEntry([Values] bool boss)
         {
-            EnemyController wolf = _rig.Enemies[0];
-            wolf.Stats.ResetBase(new MaPhap.Stats.StatSettings { BaseHp = 100_000, BaseKi = 1_000 });
-            yield return _rig.StandAt(wolf.transform.position.x - 4f);
+            yield return _rig.StandAt(1f);
+            var status = SkillTestRig.Dummy.GetComponent<StatusEffects>();
+            status.IsBoss = boss;
             yield return Open(DomainType.TamLinh);
-            var status = wolf.GetComponent<StatusEffects>();
-            Assert.AreEqual(20, status.GiapReducePercent);
-            wolf.Taunt(_rig.MyBody, 1f);
-            float x = wolf.transform.position.x;
-            yield return new WaitForSeconds(0.8f);
-            Assert.Greater(wolf.transform.position.x, x + 0.5f, "Đuổi mà lại đi ngược ra xa");
-            float far = wolf.transform.position.x;
-            yield return new WaitForSeconds(1.6f);
-            Assert.Less(wolf.transform.position.x, far, "Hết 1,5 giây thì đi đúng hướng lại");
-            Assert.Less(wolf.Stats.Ki, 1_000, "Mất KI mỗi giây");
-            yield return new WaitForSeconds(3.2f);
-            Assert.AreEqual(0, status.GiapReducePercent);
+            Assert.IsFalse(status.CanAct);
+            yield return new WaitForSeconds(0.35f);
+            Assert.AreEqual(boss, status.CanAct);
+            yield return new WaitForSeconds(1.8f);
+            Assert.IsTrue(status.CanAct);
         }
 
         [UnityTest]
-        public IEnumerator Quang_HealsCleansesAndDealsTrueDamage()
+        public IEnumerator Quang_DrainsCurrentOnceEvenAfterReentry([Values] bool boss)
         {
-            yield return _rig.StandAt(2f);
-            _rig.Me.TakeDamage(100, 100);
-            long hp = _rig.Me.Hp;
-            _rig.MyStatus.ApplySlow(50, 30f);
+            yield return _rig.StandAt(-3f);
+            var dummy = SkillTestRig.Dummy;
+            dummy.GetComponent<StatusEffects>().IsBoss = boss;
+            dummy.Stats.ResetBase(new MaPhap.Stats.StatSettings { BaseHp = 2000, BaseKi = 1000 });
+            dummy.Stats.PayHp(1000);
+            dummy.Stats.DrainKi(500);
             yield return Open(DomainType.Quang);
-            yield return new WaitForSeconds(1.2f);
-            Assert.IsTrue(_rig.MyStatus.State.IsSlowed(Time.time));
-            yield return new WaitForSeconds(1f);
-            Assert.IsFalse(_rig.MyStatus.State.IsSlowed(Time.time), "Mỗi 2 giây xóa 1 hiệu ứng xấu");
-            yield return new WaitForSeconds(3.2f);
-            Assert.AreEqual(5, _rig.Hits.Count);
-            Assert.AreEqual(_rig.Expected(80f), _rig.Hits[0].result.Dealt, 1);
-            Assert.AreEqual(hp + 5 * (_rig.Me.MaxHp * 3 / 100), _rig.Me.Hp, 2);
+            Assert.AreEqual(1000, dummy.Stats.Hp);
+            for (int i = 0; i < 2; i++)
+            {
+                dummy.transform.position = Zone.Center + Vector2.right;
+                Physics2D.SyncTransforms();
+                yield return null;
+                yield return null;
+                Assert.AreEqual(boss ? 950 : 500, dummy.Stats.Hp);
+                Assert.AreEqual(boss ? 475 : 250, dummy.Stats.Ki);
+                dummy.transform.position = Zone.Center + Vector2.right * 7f;
+                Physics2D.SyncTransforms();
+                yield return null;
+            }
         }
 
         [UnityTest]

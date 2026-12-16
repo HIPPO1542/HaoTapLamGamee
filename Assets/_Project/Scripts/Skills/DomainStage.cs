@@ -10,7 +10,7 @@ namespace MaPhap.Skills
     {
         // Nền trời, núi, đồi nằm dưới -80; đất ở 0; người và quái từ 5 trở lên.
         private const int DarkOrder = -10, CoreOrder = -5;
-        private const float Shade = 0.22f, FadeTime = 0.25f;
+        private const float Shade = 0.14f, FadeTime = 0.25f;
 
         private Transform _camera;
         private SpriteRenderer _dark;
@@ -51,11 +51,20 @@ namespace MaPhap.Skills
             if (core != null && core.Length > 0)
             {
                 float lift = coreOnGround ? 0f : 1.1f; // hình neo ở đáy
-                _core = StagedFx.Spawn("Skill8_Core", core, ground + new Vector2(0f, lift), 0.7f, CoreOrder, 12f,
+                _core = StagedFx.Spawn("Skill8_Core", core, ground + new Vector2(0f, lift), 0.59f, CoreOrder, 16f,
                     Mathf.Max(0, core.Length - 2), core.Length - 1, duration);
                 if (_core != null) _core.transform.SetParent(transform, true);
             }
             if (edge == null || edge.Length == 0 || edge[0] == null) return;
+            // Xung mở vùng chạy sát đất từ giữa ra hai biên.
+            for (int side = -1; side <= 1; side += 2)
+            {
+                var ray = FadeOut.Spawn("Skill8_Wave", edge[0], ground, Color.white, 0.32f, 4);
+                ray.transform.localScale = new Vector3(0.8f, 0.42f, 1);
+                ray.flipX = side < 0;
+                ray.gameObject.AddComponent<Drift>().Velocity = Vector2.right * (side * radius / 0.32f);
+                FrameFx.Attach(ray, edge, 22f, true);
+            }
             // Hai mốc biên cho người chơi biết vị trí an toàn, giữa sân để trống.
             for (int side = -1; side <= 1; side += 2)
             {

@@ -69,6 +69,8 @@ namespace MaPhap.Combat
         /// <param name="counterPercent">% khắc hệ, nhân sau khi trừ Giáp.</param>
         public long ReceiveHit(long rawDamage, bool critical, int giapIgnorePercent = 0, CharacterStats attacker = null, int counterPercent = 0)
         {
+            float factor = Skills.DomainField.DamageFactor(attacker);
+            if (factor < 1f) rawDamage = (long)Math.Round(rawDamage * (double)factor);
             var status = GetComponent<StatusEffects>();
             if (status != null)
             {

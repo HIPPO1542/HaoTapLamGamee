@@ -21,7 +21,6 @@ namespace MaPhap.Skills
         private Sprite[] _impactFrames;
         private Vector2 _start, _delta;
         private float _arcHeight, _duration, _time;
-        private int _weakenPercent;
         private SpriteRenderer _renderer;
         private float _nextTrail;
 
@@ -68,7 +67,6 @@ namespace MaPhap.Skills
                 return;
             }
             Vector2 from = transform.position;
-            _weakenPercent = Mathf.Max(_weakenPercent, DomainField.ProjectileReducePercent(from, true));
             _time += Time.deltaTime;
             float t = Mathf.Min(1f, _time / _duration);
             Vector2 to = PositionAt(t);
@@ -116,7 +114,7 @@ namespace MaPhap.Skills
         private void End(Vector2 point, Damageable target)
         {
             if (target == null && _trait.ExplodePixels > 0f) target = SkillTargets.Nearest(point, _trait.ExplodePixels / 32f);
-            if (target != null) _owner.OnProjectileHit(_cast, target, _weakenPercent);
+            if (target != null) _owner.OnProjectileHit(_cast, target, 0);
             SpawnImpact(point);
             Destroy(gameObject);
         }

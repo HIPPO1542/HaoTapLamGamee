@@ -25,7 +25,7 @@ namespace MaPhap.Combat
         public bool CanAct => _state.CanAct(Time.time);
         public bool CanMove => _state.CanMove(Time.time);
         public bool CanFly => _state.CanFly(Time.time);
-        public float MoveSpeedMultiplier => _state.MoveSpeedMultiplier(Time.time);
+        public float MoveSpeedMultiplier => _state.MoveSpeedMultiplier(Time.time) * Skills.DomainField.SpeedFactor(_damageable);
         public float AttackSpeedMultiplier => _state.AttackSpeedMultiplier(Time.time);
         public float CritTakenMultiplier => _state.CritTakenMultiplier(Time.time);
         public int GiapReducePercent => _state.GiapReducePercent(Time.time);
@@ -54,6 +54,9 @@ namespace MaPhap.Combat
             _burnSource = source;
             _state.ApplyBurn(duration, maxHpPercent, bossCap, Time.time);
         }
+        public bool ApplyDomainStun(float duration) =>
+            (IsBoss || !ImmuneHardControl) && _state.ApplyStun(duration, 0f, Time.time);
+
         public bool ApplyStun(float duration, float noFlyDuration) =>
             !ImmuneHardControl && _state.ApplyStun(duration, noFlyDuration, Time.time);
 

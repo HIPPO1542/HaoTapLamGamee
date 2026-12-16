@@ -16,42 +16,81 @@ namespace MaPhap.Skills
         private SkillZone _zone;
         private DomainTrait _trait;
         private bool _friendly;
-        private CombatBuffs _ownerBuffs;
+        private DomainStage _stage;
+        private Sprite[] _frames;
+        private Color _color;
 
-        public static DomainField Open(SkillZone zone, in DomainTrait trait, bool friendly, CombatBuffs ownerBuffs)
+        public static DomainField Open(SkillZone zone, in DomainTrait trait, bool friendly, DomainStage stage,
+            Sprite[] frames = null, Color color = default)
         {
             foreach (DomainField old in Active.ToArray())
-                if (Vector2.Distance(old._zone.Center, zone.Center) < old._zone.Radius + zone.Radius) old.Close();
+                if (Vector2.Distance(old._zone.Center, zone.Center) < old._zone.Radius + zone.Radius)
+                {
+                    old.enabled = false;
+                    Destroy(old.gameObject);
+                }
             var field = zone.gameObject.AddComponent<DomainField>();
             field._zone = zone;
             field._trait = trait;
             field._friendly = friendly;
-            field._ownerBuffs = ownerBuffs;
+            field._stage = stage;
+            field._frames = frames;
+            field._color = color;
             Active.Add(field);
+            field.CheckEntries();
             return field;
         }
 
-        private void Close()
+        private void OnDisable()
         {
-            Active.Remove(this); // Destroy chỉ chạy cuối khung hình
-            if (_ownerBuffs != null) _ownerBuffs.Remove(_trait.Name);
-            _ownerBuffs = null;
-            Destroy(gameObject);
+            Active.Remove(this);
+            if (_stage != null) _stage.Close();
         }
 
-        private void OnDestroy() => Active.Remove(this);
+        // Dùng vị trí tâm cho cả ra/vào và giảm sát thương, không tính phần rìa collider.
+        private void Update() => CheckEntries();
 
-        /// <summary>Chỗ này có Lĩnh Vực Không Gian của phe kia không cho lướt?</summary>
-        public static bool BlocksDash(Vector2 at, bool friendly) =>
-            Active.Exists(f => f._friendly != friendly && f._trait.BlocksDash && f._zone.Contains(at));
-
-        /// <summary>% giảm sát thương của viên đạn phe <paramref name="friendly"/> đang bay qua chỗ này.</summary>
-        public static int ProjectileReducePercent(Vector2 at, bool friendly)
+        private void CheckEntries()
         {
-            int best = 0;
+            if (_trait.StunSeconds <= 0 && _trait.DrainCurrentPercent <= 0) return;
+            foreach (Damageable foe in _zone.Find(!_friendly))
+            {
+                if (!_zone.Contains(foe.transform.position) || !_zone.Rolled.Add(foe)) continue;
+                foe.TryGetComponent(out StatusEffects status);
+                int scale = status != null && status.IsBoss ? _trait.BossEffectPercent : 100;
+                if (_trait.StunSeconds > 0 && status != null)
+                {
+                    float duration = _trait.StunSeconds * scale / 100f;
+                    if (!status.ApplyDomainStun(duration)) continue;
+                    CombatText.Show(foe.transform.position + Vector3.up, $"Choáng {duration:0.#}s", CombatText.Notice);
+                }
+                if (_trait.DrainCurrentPercent > 0)
+                {
+                    int percent = _trait.DrainCurrentPercent * scale / 100;
+                    var stats = foe.Stats;
+                    stats.PayHp((long)(stats.Hp * (decimal)percent / 100));
+                    stats.DrainKi((long)(stats.Ki * (decimal)percent / 100));
+                    CombatText.Show(foe.transform.position + Vector3.up, $"-{percent}% HP/KI", CombatText.Notice);
+                }
+                if (_frames != null && _frames.Length > 0)
+                    FrameFx.Burst("Skill8_Seal", _frames, null, _color, foe.transform.position, 0.5f, 12);
+            }
+        }
+
+        public static float SpeedFactor(Damageable actor) => Factor(actor, false);
+        public static float DamageFactor(MaPhap.Stats.CharacterStats source) =>
+            Active.Count == 0 || source == null ? 1f : Factor(Damageable.Find(source), true);
+
+        private static float Factor(Damageable actor, bool damage)
+        {
+            if (actor == null) return 1f;
             foreach (DomainField f in Active)
-                if (f._friendly != friendly && f._zone.Contains(at)) best = Mathf.Max(best, f._trait.ProjectileReducePercent);
-            return best;
+            {
+                if (actor.Friendly == f._friendly || !f._zone.Contains(actor.transform.position)) continue;
+                float scale = actor.TryGetComponent(out StatusEffects status) && status.IsBoss ? f._trait.BossEffectPercent / 100f : 1f;
+                return 1f - (damage ? f._trait.DamageCutPercent : f._trait.SlowPercent) * scale / 100f;
+            }
+            return 1f;
         }
     }
 }
