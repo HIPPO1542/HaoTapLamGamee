@@ -4,7 +4,7 @@ using UnityEngine;
 namespace MaPhap.Player
 {
     /// <summary>
-    /// Hình khi bay: nghiêng người theo hướng, nhấp nhô khi lơ lửng, luồng gió lúc cất cánh và đáp, cụm gió và vệt gió phía sau.
+    /// Hình khi nhảy và bay: nhún người lúc chạm đất, nghiêng người theo hướng, nhấp nhô khi lơ lửng, luồng gió lúc cất cánh và đáp, cụm gió và vệt gió phía sau.
     /// Chỉ là hiển thị, không đụng vận tốc hay vị trí thật.
     /// </summary>
     [RequireComponent(typeof(PlayerMotor2D))]
@@ -15,6 +15,8 @@ namespace MaPhap.Player
         private const float BobHeight = 0.07f, BobRate = 3.2f;
         private const float PuffSpeed = 3f, PuffEvery = 0.11f, StreakSpeed = 6f, HardLanding = 9f;
         private const float Feet = 0.72f;
+        private const float StretchPerSpeed = 0.006f, MaxStretch = 0.07f, SquashPerSpeed = 0.011f, MaxSquash = 0.14f;
+        private const float SpringRate = 26f, SpringDamping = 0.55f;
 
         [SerializeField] private SpriteRenderer _visual;
         [SerializeField] private Sprite[] _burst;
@@ -26,6 +28,7 @@ namespace MaPhap.Player
         private Rigidbody2D _body;
         private SpriteRenderer _wind;
         private float _tilt, _bob, _nextPuff, _fallSpeed;
+        private float _squash, _squashVelocity;
         private bool _wasGrounded = true;
 
         public float Tilt => _tilt;
@@ -88,8 +91,10 @@ namespace MaPhap.Player
                 bool hover = flying && _animator != null && _animator.Current == PlayerAnim.Hover;
                 _bob = Mathf.MoveTowards(_bob, hover ? 1f : 0f, 4f * Time.deltaTime);
                 Vector3 p = _visual.transform.localPosition;
-                p.y = Mathf.Sin(Time.time * BobRate) * BobHeight * _bob;
+                Squash(v, flying);
+                p.y = Mathf.Sin(Time.time * BobRate) * BobHeight * _bob + _squash * Feet; // co giãn mà chân vẫn chạm đất
                 _visual.transform.localPosition = p;
+                _visual.transform.localScale = new Vector3(1f - _squash * 0.7f, 1f + _squash, 1f);
             }
 
             float speed = v.magnitude;
@@ -106,6 +111,17 @@ namespace MaPhap.Player
                 StagedFx.Spawn("LandDust", _burst, FootPoint + new Vector2(0f, 0.45f), 0.75f, 9, 22f);
             _wasGrounded = _motor.IsGrounded;
             _fallSpeed = _motor.IsGrounded ? 0f : Mathf.Max(0f, -v.y);
+        }
+
+        /// <summary>Đang lên xuống nhanh thì người vươn ra, chạm đất thì nhún xuống rồi bật lại.</summary>
+        private void Squash(Vector2 v, bool flying)
+        {
+            if (_motor.IsGrounded && !_wasGrounded)
+                _squash = -Mathf.Min(MaxSquash, _fallSpeed * SquashPerSpeed);
+            float want = _motor.IsGrounded || flying ? 0f : Mathf.Min(MaxStretch, Mathf.Abs(v.y) * StretchPerSpeed);
+            float dt = Mathf.Min(Time.deltaTime, 0.033f);
+            _squashVelocity += ((want - _squash) * SpringRate * SpringRate - 2f * SpringDamping * SpringRate * _squashVelocity) * dt;
+            _squash = Mathf.Clamp(_squash + _squashVelocity * dt, -MaxSquash, MaxSquash);
         }
 
         private void UpdateStreak(bool show, Vector2 v)

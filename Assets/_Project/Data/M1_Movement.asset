@@ -14,7 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: MaPhap.Runtime::MaPhap.Player.PlayerMovementConfig
   _settings:
     WalkSpeed: 5
-    GroundAcceleration: 60
+    GroundAcceleration: 38
+    GroundBrake: 48
+    TurnBoost: 2
     AirAcceleration: 30
     JumpVelocity: 12
     GravityScale: 3

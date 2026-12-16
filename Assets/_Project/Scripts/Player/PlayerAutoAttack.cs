@@ -28,6 +28,7 @@ namespace MaPhap.Player
         private float _walkDir = 1f;
         private bool _dropping;
         private float _blockedFor;
+        private bool _inReach;
 
         public FocusTarget Target { get; private set; }
         public bool Active => Target != null;
@@ -47,6 +48,7 @@ namespace MaPhap.Player
             if (target == null || !target.Alive || _stats.Stats.IsDead) return;
             Target = target;
             _dropping = false;
+            _inReach = false;
             _lastProgress = Time.time;
         }
 
@@ -69,7 +71,9 @@ namespace MaPhap.Player
 
             Vector2 to = Target.transform.position - transform.position;
             bool right = Mathf.Abs(to.x) > 0.15f ? to.x > 0f : _motor.FacingRight;
-            if (_strike.Reaches(Target.Bounds, right, _reachMargin))
+            // Đã tới nơi thì quái nhích ra một chút vẫn đứng đánh, không chạy rồi dừng liên tục.
+            _inReach = _strike.Reaches(Target.Bounds, right, _inReach ? 0f : _reachMargin);
+            if (_inReach)
             {
                 _motor.AutoMove = Vector2.zero;
                 _motor.Face(right);

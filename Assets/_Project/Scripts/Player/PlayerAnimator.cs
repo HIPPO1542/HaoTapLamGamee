@@ -12,6 +12,7 @@ namespace MaPhap.Player
     public class PlayerAnimator : MonoBehaviour
     {
         private const float RunThreshold = 0.2f, LandDuration = 0.1f, HoverSpeed = 1.5f;
+        private const float AirGrace = 0.07f, RunSpeed = 5f; // hụt chân một chút khi qua mép đất thì vẫn chạy; tốc độ ứng với nhịp chạy gốc
 
         [SerializeField] private SpriteRenderer _visual;
         [SerializeField] private PlayerAnimationSet _set;
@@ -23,7 +24,7 @@ namespace MaPhap.Player
         private ActiveSkill[] _skills;
         private MeleeStrikeSkill _melee;
         private PlayerAnim _state;
-        private float _stateTime, _landUntil;
+        private float _stateTime, _landUntil, _groundedAt;
         private bool _acting, _wasGrounded = true;
 
         public PlayerAnim Current => _state;
@@ -94,6 +95,7 @@ namespace MaPhap.Player
 
             if (_motor.IsGrounded && !_wasGrounded) _landUntil = Time.time + LandDuration;
             _wasGrounded = _motor.IsGrounded;
+            if (_motor.IsGrounded) _groundedAt = Time.time;
 
             if (_acting)
             {
@@ -108,6 +110,9 @@ namespace MaPhap.Player
                     _state = next;
                     _stateTime = 0f;
                 }
+                // Guồng chân theo tốc độ thật để chân không trượt lúc lấy đà, bị chậm hay được tăng tốc.
+                if (_state == PlayerAnim.Run && !frozen)
+                    _stateTime += Time.deltaTime * (Mathf.Clamp(Mathf.Abs(_body.linearVelocity.x) / RunSpeed, 0.5f, 1.4f) - 1f);
             }
             Apply();
         }
@@ -116,7 +121,8 @@ namespace MaPhap.Player
         {
             if (_motor.IsDashing && _set.Get(PlayerAnim.Fly) != null) return PlayerAnim.Fly;
             if (_motor.IsFlying) return Flight(_body.linearVelocity);
-            if (!_motor.IsGrounded) return PlayerAnim.Air;
+            bool slipped = _state == PlayerAnim.Run && _body.linearVelocity.y < 0.1f && Time.time - _groundedAt < AirGrace;
+            if (!_motor.IsGrounded && !slipped) return PlayerAnim.Air;
             if (Mathf.Abs(_body.linearVelocity.x) > RunThreshold) return PlayerAnim.Run;
             return Time.time < _landUntil ? PlayerAnim.Air : PlayerAnim.Idle;
         }

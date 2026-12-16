@@ -15,7 +15,9 @@ namespace MaPhap.World
         [SerializeField] private Vector2 _limitsY = new Vector2(4f, 20f);
 
         private Camera _camera;
-        private Vector3 _velocity;
+        private Vector2 _velocity;
+        private Vector3 _lastDesired;
+        private bool _following;
 
         public void Setup(Transform target, Vector2 boundsX, Vector2 limitsY)
         {
@@ -25,7 +27,11 @@ namespace MaPhap.World
         }
 
         /// <summary>Đổi người được theo (nhân vật mang từ map khác sang).</summary>
-        public void SetTarget(Transform target) => _target = target;
+        public void SetTarget(Transform target)
+        {
+            _target = target;
+            _following = false;
+        }
 
         private void Awake()
         {
@@ -40,7 +46,13 @@ namespace MaPhap.World
         private void LateUpdate()
         {
             if (_target == null) return;
-            transform.position = Vector3.SmoothDamp(transform.position, Desired(), ref _velocity, _smoothTime);
+            Vector3 want = Desired(), p = transform.position;
+            if (!_following) _lastDesired = want;
+            _following = true;
+            p.x = SmoothFollow.Step(p.x, ref _velocity.x, _lastDesired.x, want.x, _smoothTime, Time.deltaTime);
+            p.y = SmoothFollow.Step(p.y, ref _velocity.y, _lastDesired.y, want.y, _smoothTime, Time.deltaTime);
+            _lastDesired = want;
+            transform.position = p;
         }
 
         private Vector3 Desired()

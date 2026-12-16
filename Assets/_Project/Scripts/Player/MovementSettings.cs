@@ -9,6 +9,8 @@ namespace MaPhap.Player
     {
         [Tooltip("Tốc độ đi tối đa (unit/giây)")] public float WalkSpeed;
         [Tooltip("Gia tốc khi đứng trên đất")] public float GroundAcceleration;
+        [Tooltip("Giảm tốc khi thả phím lúc đứng trên đất. 0 = bằng gia tốc")] public float GroundBrake;
+        [Tooltip("Quay đầu thì gia tốc nhân lên bấy nhiêu. Dưới 1 = không nhân")] public float TurnBoost;
         [Tooltip("Gia tốc ngang khi đang ở trên không (nhảy/rơi)")] public float AirAcceleration;
         [Tooltip("Vận tốc ban đầu khi nhảy")] public float JumpVelocity;
         [Tooltip("Hệ số trọng lực của Rigidbody2D khi không bay")] public float GravityScale;
@@ -23,7 +25,9 @@ namespace MaPhap.Player
         public static MovementSettings Default => new MovementSettings
         {
             WalkSpeed = 5f,
-            GroundAcceleration = 60f,
+            GroundAcceleration = 38f,
+            GroundBrake = 48f,
+            TurnBoost = 2f,
             AirAcceleration = 30f,
             JumpVelocity = 12f,
             GravityScale = 3f,

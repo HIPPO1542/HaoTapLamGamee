@@ -32,7 +32,9 @@ namespace MaPhap.Enemies
         private Damageable _target, _beforeTaunt;
         private float _tauntUntil;
         private Vector2 _home;
-        private float _velocityX;
+        private float _velocityX, _speedX; // muốn đi, đang đi
+        private bool _closingIn;
+        private const float Accel = 16f, Brake = 22f, LungeTime = 0.22f, LungeReach = 0.24f;
         private float _patrolX, _patrolPauseUntil;
         private float _nextAttack, _hitAt = -1f, _lungeUntil;
         private float _respawnAt;
@@ -125,7 +127,8 @@ namespace MaPhap.Enemies
             _tauntUntil = 0f;
             _target = null;
             _hitAt = -1f;
-            _velocityX = 0f;
+            _velocityX = _speedX = 0f;
+            _closingIn = false;
             _pushSteps = 0;
             _confineUntil = 0f;
             Stats.ResetBase(EnemyRules.RollStats(_definition, isSuper, _rng));
@@ -210,8 +213,8 @@ namespace MaPhap.Enemies
             if (_visual != null)
             {
                 _visual.flipX = !_facingRight;
-                // Nhích người tới trước khi ra đòn.
-                float lunge = now < _lungeUntil ? (_facingRight ? 0.2f : -0.2f) : 0f;
+                // Nhào người tới khi ra đòn rồi thu về.
+                float lunge = now < _lungeUntil ? Mathf.Sin((_lungeUntil - now) / LungeTime * Mathf.PI) * (_facingRight ? LungeReach : -LungeReach) : 0f;
                 _visual.transform.localPosition = new Vector3(lunge, _lift, 0f);
                 if (_followGround)
                 {
@@ -266,8 +269,14 @@ namespace MaPhap.Enemies
                 {
                     _pushSteps--;
                     vx = _pushVelocity;
+                    _speedX = 0f;
                 }
-                else vx = _velocityX * _status.MoveSpeedMultiplier * _status.MoveDirection;
+                else
+                {
+                    // Bị khống chế thì đứng lại ngay, còn lại lấy đà và hãm dần.
+                    _speedX = _status.CanAct ? EnemyRules.NextSpeed(_speedX, _velocityX, Accel, Brake, Time.fixedDeltaTime) : 0f;
+                    vx = _speedX * _status.MoveSpeedMultiplier * _status.MoveDirection;
+                }
                 if (Time.time < _confineUntil)
                 {
                     float next = Mathf.Clamp(_body.position.x + vx * Time.fixedDeltaTime, _confineX - _confineRadius, _confineX + _confineRadius);
@@ -313,6 +322,7 @@ namespace MaPhap.Enemies
             {
                 _patrolPauseUntil = now + 0.8f + (float)_rng.NextDouble() * 1.7f;
                 _patrolX = _home.x + ((float)_rng.NextDouble() * 2f - 1f) * _definition.PatrolRadius;
+                if (_walkRange.y > _walkRange.x) _patrolX = Mathf.Clamp(_patrolX, _walkRange.x, _walkRange.y); // khỏi đứng ủn ở mép bục
                 return;
             }
             MoveTo(_patrolX, _definition.PatrolSpeed);
@@ -325,7 +335,7 @@ namespace MaPhap.Enemies
             {
                 if (now < _hitAt) return;
                 _hitAt = -1f;
-                _lungeUntil = now + 0.15f;
+                _lungeUntil = now + LungeTime;
                 // Rời tầm trong lúc quái vung thì né được đòn.
                 if (InReach(d, 1.15f))
                 {
@@ -334,7 +344,7 @@ namespace MaPhap.Enemies
                 }
                 return;
             }
-            if (Mathf.Abs(d.x) > 0.05f) _facingRight = d.x > 0f;
+            if (Mathf.Abs(d.x) > 0.25f) _facingRight = d.x > 0f; // người ở ngay trên đầu thì không lật qua lật lại
             if (InReach(d, 1f) && now >= _nextAttack)
             {
                 _hitAt = now + _definition.Windup;
@@ -342,7 +352,9 @@ namespace MaPhap.Enemies
                 _nextAttack = now + _definition.AttackInterval / Mathf.Max(0.1f, _status.AttackSpeedMultiplier);
                 return;
             }
-            if (Mathf.Abs(d.x) > _definition.AttackRange * 0.8f)
+            // Vào sát rồi mới dừng, người đi ra gần hết tầm mới đuổi tiếp: không đi một bước dừng một bước.
+            _closingIn = Mathf.Abs(d.x) > _definition.AttackRange * (_closingIn ? 0.75f : 0.95f);
+            if (_closingIn)
                 MoveTo(_target.transform.position.x, _definition.ChaseSpeed);
         }
 
@@ -354,7 +366,7 @@ namespace MaPhap.Enemies
             float dx = x - transform.position.x;
             if (Mathf.Abs(dx) <= 0.05f) return;
             _facingRight = dx > 0f;
-            _velocityX = Mathf.Sign(dx) * speed;
+            _velocityX = Mathf.Sign(dx) * EnemyRules.ArriveSpeed(Mathf.Abs(dx), speed, Brake, Time.fixedDeltaTime);
         }
 
         private void Die(float now)

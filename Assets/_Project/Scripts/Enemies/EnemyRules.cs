@@ -1,5 +1,7 @@
 using System;
 using MaPhap.Stats;
+using UnityEngine;
+using Random = System.Random;
 
 namespace MaPhap.Enemies
 {
@@ -14,6 +16,18 @@ namespace MaPhap.Enemies
     /// <summary>Luật quái (C# thuần để test, sau này server dùng lại).</summary>
     public static class EnemyRules
     {
+        /// <summary>Tốc độ ngang ở bước kế tiếp: lấy đà, hãm lại, quay đầu thì gắt gấp đôi.</summary>
+        public static float NextSpeed(float now, float want, float accel, float brake, float dt)
+        {
+            float rate = Mathf.Abs(want) < Mathf.Abs(now) || want * now < 0f ? brake : accel;
+            if (want * now < 0f) rate *= 2f;
+            return Mathf.MoveTowards(now, want, rate * dt);
+        }
+
+        /// <summary>Tốc độ để dừng êm đúng chỗ, không vượt qua rồi giật lùi.</summary>
+        public static float ArriveSpeed(float distance, float speed, float brake, float dt) =>
+            Mathf.Min(speed, Mathf.Sqrt(2f * brake * Mathf.Max(0f, distance)), Mathf.Max(0f, distance) / dt);
+
         /// <summary>
         /// Trạng thái kế tiếp. Quái thường bị động: chỉ khi bị đánh mới vào Chase (EnemyController đặt),
         /// mục tiêu chết hoặc đi xa thì bỏ đuổi, về chỗ cũ.

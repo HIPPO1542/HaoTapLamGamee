@@ -37,8 +37,11 @@ namespace MaPhap.Player
                 return Vector2.MoveTowards(velocity, target, rate * dt);
             }
 
-            float accel = grounded ? s.GroundAcceleration : s.AirAcceleration;
-            float vx = Mathf.MoveTowards(velocity.x, move.x * s.WalkSpeed, accel * dt);
+            float want = move.x * s.WalkSpeed;
+            float accel = !grounded ? s.AirAcceleration
+                : Mathf.Abs(want) < 0.01f && s.GroundBrake > 0f ? s.GroundBrake : s.GroundAcceleration;
+            if (want * velocity.x < 0f) accel *= Mathf.Max(1f, s.TurnBoost); // quay đầu dứt khoát, không trôi ngược
+            float vx = Mathf.MoveTowards(velocity.x, want, accel * dt);
             float vy = velocity.y;
 
             if (jumpPressed && grounded)
