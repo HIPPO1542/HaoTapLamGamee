@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: cf35dc106ede87344950a0d16ea987a9
+guid: 2ad4509df2c084042a465a9b58e47bdb
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -3898889898820878086
-    second: L1_Sun_0
+      213: 3012380582673002751
+    second: Da_Lon_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -49,7 +49,7 @@ TextureImporter:
   spriteMode: 1
   spriteExtrude: 1
   spriteMeshType: 0
-  alignment: 0
+  alignment: 9
   spritePivot: {x: 0.5, y: 0.5}
   spritePixelsToUnits: 32
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
@@ -115,13 +115,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: L1_Sun_0
+      name: Da_Lon_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 48
-        height: 48
+        width: 62
+        height: 43
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -130,8 +130,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: af04c625b4c54e9c0800000000000000
-      internalID: -3898889898820878086
+      spriteID: ff0328efd202ec920800000000000000
+      internalID: 3012380582673002751
       vertices: []
       indices: 
       edges: []
@@ -150,7 +150,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      L1_Sun_0: -3898889898820878086
+      Da_Lon_0: 3012380582673002751
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

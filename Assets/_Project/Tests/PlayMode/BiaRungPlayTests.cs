@@ -220,7 +220,7 @@ namespace MaPhap.Tests
             Vector3 groundPos = ground.position;
             Assert.IsNull(ground.GetComponentInParent<ParallaxLayer>(), "Mặt đất không được có parallax");
 
-            Transform hills = GameObject.Find("L3_Hills").transform;
+            Transform hills = GameObject.Find("L3_RungGiua").transform;
             Vector3 hills0 = hills.position;
             Camera cam = Camera.main;
             float cam0 = cam.transform.position.x;

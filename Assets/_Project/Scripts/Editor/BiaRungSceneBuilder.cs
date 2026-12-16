@@ -78,12 +78,6 @@ namespace MaPhap.Editor
             EnsureFolder(UiArtDir);
             EnsureFolder(DataDir);
 
-            Sprite sky = EnsurePlaceholder("L1_Sky", PlaceholderArt.Sky(), true);
-            Sprite sun = EnsurePlaceholder("L1_Sun", PlaceholderArt.Sun(), false);
-            Sprite mountains = EnsurePlaceholder("L2_Mountains", PlaceholderArt.Mountains(), true);
-            Sprite hills = EnsurePlaceholder("L3_Hills", PlaceholderArt.Hills(), true);
-            Sprite ground = EnsurePlaceholder("L6_Ground", PlaceholderArt.Ground(), true);
-            Sprite platform = EnsurePlaceholder("L6_Platform", PlaceholderArt.Platform(), true);
             Sprite m1 = EnsurePlaceholder("M1_Idle", PlaceholderArt.CharacterM1(), false);
             Sprite m1Punch = EnsurePlaceholder("M1_Punch", PlaceholderArt.CharacterM1Punch(), false);
             Sprite m1Kick = EnsurePlaceholder("M1_Kick", PlaceholderArt.CharacterM1Kick(), false);
@@ -163,26 +157,7 @@ namespace MaPhap.Editor
 
             var map = new GameObject("Map_BiaRung").transform;
 
-            // Parallax: L1 trời, L2 núi/lâu đài xa, L3 đồi/rừng gần.
-            var parallaxRoot = new GameObject("Parallax").transform;
-            parallaxRoot.SetParent(map);
-            Transform skyLayer = CreateParallaxLayer("L1_Sky", sky, parallaxRoot, cam.transform, new Vector2(1f, 1f), -100,
-                CameraMinY - CameraSize, CameraSize * 2f, viewW, camStartX);
-            var sunGo = CreateSprite("Sun", sun, skyLayer, -99);
-            sunGo.transform.position = new Vector3(camStartX + 6f, CameraMinY + 3.5f, 0f);
-            CreateParallaxLayer("L2_Mountains", mountains, parallaxRoot, cam.transform, new Vector2(0.85f, 0.2f), -90,
-                0.5f, mountains.rect.height / PlaceholderArt.PixelsPerUnit, viewW, camStartX);
-            CreateParallaxLayer("L3_Hills", hills, parallaxRoot, cam.transform, new Vector2(0.6f, 0.1f), -80,
-                -0.5f, hills.rect.height / PlaceholderArt.PixelsPerUnit, viewW, camStartX);
-
-            // L6 mặt đất: giữ tọa độ thế giới, KHÔNG có ParallaxLayer.
-            var groundRoot = new GameObject("L6_Ground").transform;
-            groundRoot.SetParent(map);
-            float mapW = MapMaxX - MapMinX;
-            CreateSolid("Ground", ground, groundRoot, new Vector2((MapMinX + MapMaxX) * 0.5f, -1.5f), new Vector2(mapW, 3f), false);
-            CreateSolid("Platform_1", platform, groundRoot, new Vector2(8f, 1.8f), new Vector2(4f, 1f), true);
-            CreateSolid("Platform_2", platform, groundRoot, new Vector2(13f, 3.8f), new Vector2(3f, 1f), true);
-            CreateSolid("Platform_3", platform, groundRoot, new Vector2(22f, 2.0f), new Vector2(5f, 1f), true);
+            BuildScenery(map, cam.transform, viewW, camStartX);
 
             var bounds = new GameObject("MapBounds").transform;
             bounds.SetParent(map);
@@ -192,7 +167,7 @@ namespace MaPhap.Editor
             var ceiling = new GameObject("Ceiling");
             ceiling.transform.SetParent(bounds);
             ceiling.transform.position = new Vector3((MapMinX + MapMaxX) * 0.5f, CameraMaxY + CameraSize + 0.5f, 0f);
-            ceiling.AddComponent<BoxCollider2D>().size = new Vector2(mapW + 2f, 1f);
+            ceiling.AddComponent<BoxCollider2D>().size = new Vector2(MapMaxX - MapMinX + 2f, 1f);
 
             // Nhân vật M1
             var player = new GameObject("M1");
@@ -313,8 +288,11 @@ namespace MaPhap.Editor
             EnemyDefinition bear = EnsureEnemy("Enemy_GauRung", "Gấu Rừng Độc Giáp", "Enemy_GauRung", PlaceholderEnemyArt.Bear,
                 900, 1100, 35, 42, 20, 30, 2.2f, 1.5f);
             var enemyRoot = new GameObject("Enemies").transform;
-            foreach (float x in new[] { 14f, 19f, 26f, 32f }) CreateEnemy(wolf, x, enemyRoot, white);
-            foreach (float x in new[] { 42f, 50f, 59f }) CreateEnemy(bear, x, enemyRoot, white);
+            foreach (float x in new[] { 14f, 19f, 26f, 32f, 46f, 57f }) CreateEnemy(wolf, x, enemyRoot, white);
+            // Gấu ở tầng cao: mặt tàn tích, nóc tàn tích, ngọn cây cổ thụ (ngõ cụt, Siêu Quái hay ra).
+            CreateEnemy(bear, 57f, enemyRoot, white, RuinFloor);
+            CreateEnemy(bear, 62.1f, enemyRoot, white, RuinRoof);
+            CreateEnemy(bear, 30.4f, enemyRoot, white, TreeTop, TreeTopSuperChance);
 
             // HUD + Menu (uGUI, bố cục kiểu MMORPG chibi)
             var hudSprites = new HudSprites
@@ -376,12 +354,12 @@ namespace MaPhap.Editor
             return def;
         }
 
-        private static void CreateEnemy(EnemyDefinition def, float x, Transform parent, Sprite white)
+        private static void CreateEnemy(EnemyDefinition def, float x, Transform parent, Sprite white, Ledge ledge = default, float superChance = 0f)
         {
             Vector2 size = def.Sprite.bounds.size;
             var go = new GameObject(def.DisplayName);
             go.transform.SetParent(parent);
-            go.transform.position = new Vector3(x, size.y * 0.5f, 0f); // chân chạm đất y = 0
+            go.transform.position = new Vector3(x, ledge.Y + size.y * 0.5f, 0f); // chân chạm đất y = 0 hoặc mặt bục
             var visual = CreateSprite("Visual", def.Sprite, go.transform, 6);
             var rb = go.AddComponent<Rigidbody2D>();
             rb.bodyType = RigidbodyType2D.Kinematic;
@@ -415,7 +393,10 @@ namespace MaPhap.Editor
             plate.Setup(label, back, fill, barWidth);
             plate.SetFill(1f);
 
-            go.AddComponent<EnemyController>().Setup(def, visual, col, plate);
+            var controller = go.AddComponent<EnemyController>();
+            controller.Setup(def, visual, col, plate);
+            if (ledge.MaxX > ledge.MinX) controller.SetWalkRange(ledge.MinX + size.x * 0.4f, ledge.MaxX - size.x * 0.4f);
+            controller.SetSuperChance(superChance);
         }
 
         private static Transform CreateParallaxLayer(string name, Sprite sprite, Transform parent, Transform cam,
@@ -436,26 +417,154 @@ namespace MaPhap.Editor
             return go.transform;
         }
 
-        private static void CreateSolid(string name, Sprite sprite, Transform parent, Vector2 center, Vector2 size, bool oneWay)
+        /// <summary>Mặt đứng được: từ MinX tới MaxX, cao Y (unit thế giới).</summary>
+        private readonly struct Ledge
         {
-            var sr = CreateSprite(name, sprite, parent, 0);
-            sr.transform.position = center;
-            sr.drawMode = SpriteDrawMode.Tiled;
-            sr.tileMode = SpriteTileMode.Continuous;
-            sr.size = size;
-            var box = sr.gameObject.AddComponent<BoxCollider2D>();
-            box.size = size;
-            if (oneWay)
+            public readonly float MinX, MaxX, Y;
+            public Ledge(float minX, float maxX, float y) { MinX = minX; MaxX = maxX; Y = y; }
+        }
+
+        // Mép trái của vật lớn và hàng pixel của mặt đi được đo trên PNG. Thay PNG khác bố cục thì sửa các số này.
+        private const float Px = 1f / PlaceholderArt.PixelsPerUnit;
+        private const float TreeX = 23.5f, RuinX = 54f, CaveX = 39.5f;
+        private const int TreeBase = 438, RuinBase = 248, CaveBase = 156;
+        private static readonly Ledge TreeLeft = new Ledge(TreeX + 14 * Px, TreeX + 152 * Px, (TreeBase - 298) * Px);
+        private static readonly Ledge TreeRight = new Ledge(TreeX + 215 * Px, TreeX + 442 * Px, (TreeBase - 224) * Px);
+        private static readonly Ledge TreeTop = new Ledge(TreeX + 135 * Px, TreeX + 305 * Px, (TreeBase - 45) * Px);
+        private static readonly Ledge RuinFloor = new Ledge(RuinX + 8 * Px, RuinX + 344 * Px, (RuinBase - 105) * Px);
+        private static readonly Ledge RuinRoof = new Ledge(RuinX + 190 * Px, RuinX + 330 * Px, (RuinBase - 11) * Px);
+        private const float TreeTopSuperChance = 10f; // %, bãi thường 2%
+
+        /// <summary>Cảnh Bìa rừng: nền, đất, cây cổ thụ, cửa hang, tàn tích, bục, cây bụi và lối ra.</summary>
+        private static void BuildScenery(Transform map, Transform cam, float viewW, float camStartX)
+        {
+            var parallaxRoot = new GameObject("Parallax").transform;
+            parallaxRoot.SetParent(map);
+            Sprite far = MapSprite("L2_RungXa", true), mid = MapSprite("L3_RungGiua", true);
+            CreateParallaxLayer("L1_TroiXanh", MapSprite("L1_TroiXanh", true), parallaxRoot, cam, new Vector2(1f, 1f), -100,
+                CameraMinY - CameraSize, CameraSize * 2f, viewW, camStartX);
+            const float farY = 2.5f;
+            Transform farLayer = CreateParallaxLayer("L2_RungXa", far, parallaxRoot, cam, new Vector2(0.85f, 0.2f), -90,
+                farY, far.bounds.size.y, viewW, camStartX);
+            // Phần dưới rừng xa: cùng màu chân rừng, để khe giữa các cây gần không lộ trời.
+            Sprite white = EnsurePlaceholder("UI_White", PlaceholderArt.UiWhite(), false, UiArtDir);
+            var fill = CreateSprite("Fill", white, farLayer, -91);
+            fill.color = new Color32(0x08, 0x6E, 0x94, 0xFF);
+            float farW = farLayer.GetComponent<SpriteRenderer>().size.x;
+            fill.transform.localScale = new Vector3(farW / white.bounds.size.x, 6f / white.bounds.size.y, 1f);
+            fill.transform.localPosition = new Vector3(0f, -far.bounds.size.y * 0.5f - 3f + Px, 0f);
+            CreateParallaxLayer("L3_RungGiua", mid, parallaxRoot, cam, new Vector2(0.6f, 0.1f), -80,
+                -1.2f, mid.bounds.size.y, viewW, camStartX);
+
+            // L6: đứng yên trong thế giới, KHÔNG có ParallaxLayer.
+            var ground = new GameObject("L6_Ground").transform;
+            ground.SetParent(map);
+            float mapW = MapMaxX - MapMinX, mapMid = (MapMinX + MapMaxX) * 0.5f;
+            Sprite soil = MapSprite("L6_DatRung", true);
+            var soilGo = CreateSprite("Ground", soil, ground, 0);
+            soilGo.drawMode = SpriteDrawMode.Tiled;
+            soilGo.tileMode = SpriteTileMode.Continuous;
+            soilGo.size = new Vector2(mapW + 24f, soil.bounds.size.y);
+            soilGo.transform.position = new Vector3(mapMid, 9 * Px - soil.bounds.size.y * 0.5f, 0f);
+            var box = soilGo.gameObject.AddComponent<BoxCollider2D>();
+            box.size = new Vector2(mapW, 3f);
+            box.offset = new Vector2(0f, -1.5f - soilGo.transform.position.y);
+
+            PlatformAt("Platform_1", "Buc_Dat_4", ground, 8f, 2.3f, 7);
+            PlatformAt("Platform_2", "Buc_Dat_3", ground, 13f, 4.3f, 13);
+            PlatformAt("Platform_3", "Buc_Dat_5", ground, 22f, 2.5f, 9);
+            PlatformAt("Platform_4", "Buc_Da_5", ground, 51.2f, 2.4f, 10);
+
+            var scenery = new GameObject("L5_Canh").transform;
+            scenery.SetParent(map);
+            Decor("Cay_0", scenery, -6.5f, -30); Decor("Cay_2", scenery, 1.5f, -31, true); Decor("Cay_1", scenery, 10.5f, -30);
+            Decor("Cay_0", scenery, 18.5f, -31, true); Decor("Cay_2", scenery, 39.2f, -31); Decor("Cay_1", scenery, 53.5f, -31, true);
+            Decor("Cay_0", scenery, 66.8f, -30);
+            BigDecor("CuaHang", scenery, CaveX, CaveBase, -20);
+            BigDecor("CayCoThu", scenery, TreeX, TreeBase, -10);
+            BigDecor("TanTich", scenery, RuinX, RuinBase, -15);
+            LedgeCollider("Nhanh_Trai", scenery, TreeLeft);
+            LedgeCollider("Nhanh_Phai", scenery, TreeRight);
+            LedgeCollider("Ngon_Cay", scenery, TreeTop);
+            LedgeCollider("TanTich_San", scenery, RuinFloor);
+            LedgeCollider("TanTich_Noc", scenery, RuinRoof);
+
+            foreach ((string name, float x) in new[]
             {
-                // Chỉ lớp cỏ trên mặt là đứng được; để cả khối thì bục thấp cấn đầu người đứng bên dưới.
-                const float top = 0.3f;
-                box.size = new Vector2(size.x, top);
-                box.offset = new Vector2(0f, (size.y - top) * 0.5f);
-                box.usedByEffector = true;
-                var effector = sr.gameObject.AddComponent<PlatformEffector2D>();
-                effector.useOneWay = true;
-                effector.surfaceArc = 160f;
-            }
+                ("Bui_Tron", -4.2f), ("Hoa", -2.4f), ("DuongXi", 2.2f), ("Da_Nho", 5.8f), ("Bui_Thap", 9.6f), ("CoCao", 12.2f),
+                ("Hoa", 15.6f), ("Bui_Tron", 17.2f), ("Da_Lon", 21f), ("CoCao", 23.2f), ("DuongXi", 38f), ("Hoa", 39.6f),
+                ("Da_Nho", 48.8f), ("DauCot", 52.4f), ("Bui_Thap", 59.6f), ("TruGay", 66f), ("CoCao", 64.9f), ("Hoa", 69f),
+            }) Decor(name, scenery, x, -5);
+
+            var exits = new GameObject("Exits").transform;
+            exits.SetParent(map);
+            Decor("BienGo", exits, -8.7f, -4, true);
+            Decor("BienGo", exits, 67.8f, -4);
+            CreateExit("Exit_CanhDong", exits, new Vector2(-8.7f, 1f), "Cánh Đồng Cỏ Hoang (chưa mở)", 1.4f);
+            CreateExit("Exit_DuongMon", exits, new Vector2(67.8f, 1f), "Đường Mòn Đá Cuội (chưa mở)", 1.4f);
+            CreateExit("Exit_HangSoi", exits, new Vector2(CaveX + 186 * Px, 1f), "Hang Sói Hoang (chưa mở)", 2.4f);
+            CreateExit("Exit_MapAn", exits, new Vector2(TreeX + 232 * Px, 0.8f), "Có ánh sáng lạ trong gốc cây...", 1.6f, 1.2f);
+        }
+
+        private static Sprite MapSprite(string name, bool repeat = false)
+        {
+            string path = $"{ArtDir}/{name}.png";
+            Sprite sprite = ImportPixelSprite(path, new Vector2(0.5f, 0.5f));
+            var importer = (TextureImporter)AssetImporter.GetAtPath(path);
+            TextureWrapMode wrap = repeat ? TextureWrapMode.Repeat : TextureWrapMode.Clamp;
+            if (importer.wrapMode == wrap) return sprite;
+            importer.wrapMode = wrap;
+            importer.SaveAndReimport();
+            return AssetDatabase.LoadAssetAtPath<Sprite>(path);
+        }
+
+        /// <summary>Vật trang trí đứng trên đất, chân chìm nhẹ vào cỏ.</summary>
+        private static SpriteRenderer Decor(string name, Transform parent, float x, int order, bool flip = false)
+        {
+            Sprite sprite = MapSprite(name);
+            var sr = CreateSprite(name, sprite, parent, order);
+            sr.flipX = flip;
+            sr.transform.position = new Vector3(x, sprite.bounds.extents.y - 3 * Px, 0f);
+            return sr;
+        }
+
+        private static void BigDecor(string name, Transform parent, float leftX, int baseRow, int order)
+        {
+            Sprite sprite = MapSprite(name);
+            Vector2 size = sprite.bounds.size;
+            CreateSprite(name, sprite, parent, order).transform.position = new Vector3(leftX + size.x * 0.5f, baseRow * Px - size.y * 0.5f, 0f);
+        }
+
+        private static void PlatformAt(string name, string spriteName, Transform parent, float x, float topY, int walkRow)
+        {
+            Sprite sprite = MapSprite(spriteName);
+            Vector2 size = sprite.bounds.size;
+            CreateSprite(name, sprite, parent, 0).transform.position = new Vector3(x, topY + walkRow * Px - size.y * 0.5f, 0f);
+            LedgeCollider(name + "_Mat", parent, new Ledge(x - size.x * 0.5f, x + size.x * 0.5f, topY));
+        }
+
+        /// <summary>Mặt đứng một chiều: nhảy từ dưới lên được, không cấn đầu người đứng bên dưới.</summary>
+        private static void LedgeCollider(string name, Transform parent, Ledge ledge)
+        {
+            const float thick = 0.3f;
+            var go = new GameObject(name);
+            go.transform.SetParent(parent);
+            go.transform.position = new Vector3((ledge.MinX + ledge.MaxX) * 0.5f, ledge.Y - thick * 0.5f, 0f);
+            var col = go.AddComponent<BoxCollider2D>();
+            col.size = new Vector2(ledge.MaxX - ledge.MinX, thick);
+            col.usedByEffector = true;
+            var effector = go.AddComponent<PlatformEffector2D>();
+            effector.useOneWay = true;
+            effector.surfaceArc = 160f;
+        }
+
+        private static void CreateExit(string name, Transform parent, Vector2 position, string label, float labelY, float range = 2.5f)
+        {
+            var go = new GameObject(name);
+            go.transform.SetParent(parent);
+            go.transform.position = position;
+            TextMesh text = WorldLabel.Create(go.transform, label, new Vector3(0f, labelY, 0f), new Color(1f, 0.95f, 0.7f), 21);
+            go.AddComponent<MapExit>().Setup(label, range, text);
         }
 
         private static void CreateWall(string name, Transform parent, float x)

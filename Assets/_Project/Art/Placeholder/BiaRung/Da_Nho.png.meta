@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: e78a12410b1886e41976a6463aac14d8
+guid: 4df387bdec8d8714d85fc20c172027ba
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -7585293940838432002
-    second: L2_Mountains_0
+      213: 7710281044134599333
+    second: Da_Nho_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -40,16 +40,16 @@ TextureImporter:
     filterMode: 0
     aniso: 1
     mipBias: 0
-    wrapU: 0
-    wrapV: 0
-    wrapW: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
   spriteMode: 1
   spriteExtrude: 1
   spriteMeshType: 0
-  alignment: 0
+  alignment: 9
   spritePivot: {x: 0.5, y: 0.5}
   spritePixelsToUnits: 32
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
@@ -115,13 +115,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: L2_Mountains_0
+      name: Da_Nho_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 256
-        height: 148
+        width: 44
+        height: 20
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -130,8 +130,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: ef20763795f9bb690800000000000000
-      internalID: -7585293940838432002
+      spriteID: 5aa121242cb600b60800000000000000
+      internalID: 7710281044134599333
       vertices: []
       indices: 
       edges: []
@@ -150,7 +150,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      L2_Mountains_0: -7585293940838432002
+      Da_Nho_0: 7710281044134599333
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

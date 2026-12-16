@@ -45,7 +45,7 @@ namespace MaPhap.Tests
         public CharacterStats Me;
         public Damageable MyBody;
         public StatusEffects MyStatus;
-        /// <summary>Quái theo thứ tự từ trái sang phải, đã tắt AI đi tuần bằng cách đứng yên tại chỗ ở.</summary>
+        /// <summary>Quái dưới đất trước, rồi tới tầng cao, mỗi nhóm từ trái sang phải; đã tắt AI đi tuần bằng cách đứng yên tại chỗ ở.</summary>
         public EnemyController[] Enemies;
         public readonly List<(Damageable target, SkillHitResult result)> Hits = new List<(Damageable, SkillHitResult)>();
 
@@ -66,7 +66,7 @@ namespace MaPhap.Tests
                 s.SetRandom(new HalfRandom());
                 s.Hit += (t, r) => Hits.Add((t, r));
             }
-            Enemies = Object.FindObjectsByType<EnemyController>().OrderBy(e => e.Home.x).ToArray();
+            Enemies = Object.FindObjectsByType<EnemyController>().OrderBy(e => e.Home.y > 3f).ThenBy(e => e.Home.x).ToArray();
             yield return new WaitForSeconds(0.8f);
         }
 

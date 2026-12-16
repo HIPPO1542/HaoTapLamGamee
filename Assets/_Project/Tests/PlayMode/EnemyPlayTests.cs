@@ -64,7 +64,7 @@ namespace MaPhap.Tests
         public IEnumerator Scene_HasWolvesAndBears_AwayFromDummy()
         {
             var all = Object.FindObjectsByType<EnemyController>();
-            Assert.AreEqual(4, all.Count(e => e.Definition.DisplayName == "Sói Xám Mắt Đỏ"));
+            Assert.AreEqual(6, all.Count(e => e.Definition.DisplayName == "Sói Xám Mắt Đỏ"));
             Assert.AreEqual(3, all.Count(e => e.Definition.DisplayName == "Gấu Rừng Độc Giáp"));
             foreach (EnemyController e in all)
             {

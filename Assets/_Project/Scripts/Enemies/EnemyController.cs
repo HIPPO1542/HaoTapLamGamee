@@ -16,6 +16,10 @@ namespace MaPhap.Enemies
         [SerializeField] private SpriteRenderer _visual;
         [SerializeField] private Collider2D _collider;
         [SerializeField] private EnemyNameplate _nameplate;
+        [Tooltip("Biên trái/phải của bục quái đứng. Bằng nhau = không giới hạn (đứng dưới đất).")]
+        [SerializeField] private Vector2 _walkRange;
+        [Tooltip("Tỉ lệ ra Siêu Quái riêng của chỗ này. Đơn vị %, 0 = theo loại quái.")]
+        [SerializeField] private float _superChance;
 
         private readonly DamageLedger _ledger = new DamageLedger();
         private System.Random _rng;
@@ -50,6 +54,11 @@ namespace MaPhap.Enemies
             _collider = col;
             _nameplate = nameplate;
         }
+
+        /// <summary>Quái đứng trên bục cao: không đi, không bị đẩy ra ngoài mép bục.</summary>
+        public void SetWalkRange(float minX, float maxX) => _walkRange = new Vector2(minX, maxX);
+
+        public void SetSuperChance(float chance) => _superChance = chance;
 
         /// <summary>Cố định nguồn ngẫu nhiên (test).</summary>
         public void SetRandom(System.Random rng) => _rng = rng;
@@ -131,7 +140,7 @@ namespace MaPhap.Enemies
             float now = Time.time;
             if (State == EnemyState.Dead)
             {
-                if (now >= _respawnAt) Spawn(EnemyRules.Chance(_definition.SuperChance, _rng));
+                if (now >= _respawnAt) Spawn(EnemyRules.Chance(_superChance > 0f ? _superChance : _definition.SuperChance, _rng));
                 return;
             }
             // Kiểm ở đây thay vì sự kiện Died để đòn kết liễu đã được ghi vào sổ sát thương.
@@ -218,6 +227,11 @@ namespace MaPhap.Enemies
                     float next = Mathf.Clamp(_body.position.x + vx * Time.fixedDeltaTime, _confineX - _confineRadius, _confineX + _confineRadius);
                     vx = (next - _body.position.x) / Time.fixedDeltaTime;
                 }
+            }
+            if (_walkRange.y > _walkRange.x)
+            {
+                float next = Mathf.Clamp(_body.position.x + vx * Time.fixedDeltaTime, _walkRange.x, _walkRange.y);
+                vx = (next - _body.position.x) / Time.fixedDeltaTime;
             }
             _body.linearVelocity = new Vector2(vx, 0f);
         }
