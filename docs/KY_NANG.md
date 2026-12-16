@@ -43,29 +43,29 @@ Hào duyệt bảng số liệu kỹ năng (thư viện: de-xuat/De_Xuat_So_Lieu
 Claude chọn, bảng chưa ghi: tốc độ đạn Mộc 700, Hỏa 600, Thổ 480 px/s; một lần bắn chỉ gieo hiệu ứng hệ một lần (kể cả 3 gai của Mộc); tầm cấp 6 = +15% (cộng dồn cấp 2 và 6).
 Ngắm ô 2 khi không khóa (sửa 15/12, trước đó đạn chỉ bay ngang nên đang bay là trượt qua đầu quái): bắn về phía con đang chọn, không có thì con gần nhất, chỉ khi nó ở phía trước và trong tầm; không có ai thì bắn thẳng. Gai thấp nhất của Mộc lướt sát đất. Mục tiêu tránh vẫn được.
 
-## Khóa một quái khi dùng chiêu
+## Chốt mục tiêu khi dùng chiêu
 
-- Nhấp quái, dùng Tab hoặc nút Đổi mục tiêu để khóa. Nhấp lại cùng mục tiêu để tự đánh. Nhấp chỗ trống trên bản đồ để bỏ khóa. Dấu chọn tự động vẫn có thể hiện sau khi bỏ khóa.
-- Khóa chỉ một mục tiêu cho sát thương và hiệu ứng xấu, gồm cả lan, sét nảy, lướt, vùng và lĩnh vực. Đạn có thể vượt qua quái khác. Chiêu đã phóng hoặc vùng đã mở giữ lựa chọn lúc ra chiêu. Linh thú theo lựa chọn hiện tại của chủ. Hồi phục và hỗ trợ đồng đội vẫn hoạt động.
-- Cự ly, va chạm địa hình và thời gian hiệu lực vẫn áp dụng. Vùng nằm lại nơi đặt. Quái có thể chạy ra khỏi vùng. Đòn hụt không chuyển sang mục tiêu khác.
-- Khi game tự nhận diện mục tiêu gần nhất và người chơi chưa chủ động khóa, các chiêu lan vẫn đánh được nhiều quái.
-- Thử với hai sói đứng gần nhau. Khóa con phía sau, dùng ô 2 rồi ô 4 Thủy. Chỉ con sau mất HP và bị chậm. Bỏ khóa, chờ hồi chiêu rồi dùng lại ô 4 để đánh cả hai.
+- Nhấp quái, dùng Tab hoặc nút Đổi mục tiêu để khóa. Nhấp lại cùng mục tiêu để tự đánh. Nhấp chỗ trống để bỏ khóa. Dấu tự chọn có thể vẫn hiện.
+- Chiêu đơn đánh đúng mục tiêu đã khóa. Đạn đang đi không đổi đích khi đổi khóa. Chiêu đa mục tiêu lấy quái đã khóa làm tâm nếu trong tầm, rồi chọn thêm các quái gần đó theo tầm riêng của chiêu. Đòn lan sau cú đấm Hỏa và các đòn lướt vẫn dựa trên đường đánh.
+- Nhịp tiếp theo bám danh sách lúc thi triển. Quái rời chỗ vẫn trúng, quái vào sau không bị đánh. Hồi máu cũng theo danh sách đồng đội ban đầu. Không cộng dồn số nhịp của mục tiêu vắng mặt vào mục tiêu chính.
+- Lĩnh vực ô 8 giữ quy tắc vùng cũ. Khi có khóa thủ công lúc vận, chỉ quái đã khóa chịu hiệu ứng của lĩnh vực. Không khóa thì xét địch đi vào vùng như trước.
+- Thử với ba sói. Khóa con thứ nhất, đặt con thứ hai gần nó và con thứ ba ở xa. Bấm ô 4 Thủy rồi đổi vị trí hai con sau. Chỉ hai con đầu nhận mưa và chậm. Thử tương tự với đồng đội khi Mộc dùng ô 4 và ô 5.
 
 ## Phối hợp ngũ hành từ ô 3 đến ô 5 (16/12/2026)
 
 Các số dưới đây tính ở cấp 1. Tầm chọn mục tiêu chung là 192 px (6 đơn vị), tăng theo cấp. Ô 1 và 2 giữ bộ chiêu cũ. Khi không khóa, ô 3 và 4 ưu tiên mục tiêu tự chọn ở phía trước, rồi tới địch gần nhất phía trước. Khi khóa, nhân vật có thể quay lại để đánh mục tiêu phía sau.
 
-| Hệ | Ô 3 đánh tại chỗ, hồi 2 giây | Ô 4 đặt tại mục tiêu, hồi 5 giây | Ô 5 hỗ trợ, hồi 10 giây |
+| Hệ | Ô 3 đánh tại chỗ, hồi 2 giây | Ô 4 chọn nhóm quanh mục tiêu, hồi 5 giây | Ô 5 hỗ trợ, hồi 10 giây |
 |---|---|---|---|
 | Thổ | 105% Công Lực, khiêu khích 2 giây | Gom địch quanh tâm, khiêu khích và tự giảm 20% sát thương nhận trong 3 giây | Tự tạo khiên, tăng Giáp và phản đòn. Đồng đội giảm 12% sát thương nhận |
-| Mộc | 90%, hồi 4% HP tối đa cho người có tỉ lệ HP thấp nhất trong tầm, kể cả mình | Vùng gây sát thương và hồi 1% HP mỗi 0,5 giây | Giải một hiệu ứng, hồi máu tức thì và theo thời gian trong vùng 96 px |
+| Mộc | 90%, hồi 4% HP tối đa cho người có tỉ lệ HP thấp nhất trong tầm, kể cả mình | Quấn địch và hồi 1% HP mỗi 0,5 giây cho đồng đội đã chọn | Giải một hiệu ứng, hồi máu tức thì và theo thời gian cho đồng đội trong 96 px lúc dùng |
 | Thủy | 95%, chậm 35% trong 2 giây | Mưa làm chậm, đóng băng nếu ở lại | Tự tạo khiên. Đồng đội hết chậm và tăng 15% tốc chạy |
 | Kim | 135%, giảm 15% Giáp trong 3 giây | 8 nhịp × 60% trong 2 giây | Tự tăng chí mạng và tốc đánh. Đồng đội tăng 12% tốc đánh ô 1–2 |
 | Hỏa | 165%, nhân 1,25 nếu địch bị chậm, mất khả năng hành động hoặc giảm Giáp | Nổ 350%, thêm 3 nhịp × 30% | Dùng HP hồi KI và tăng công. Đồng đội tăng 10% sát thương |
 
-Buff chia cho đồng đội trong 192 px lúc tung chiêu, cùng thời hạn với buff cá nhân. Mộc dùng vùng hồi riêng. Buff đội cùng tên làm mới thời gian. Bản thử phân biệt phe bằng `Friendly`, chưa có mã tổ đội online.
+Buff chia cho đồng đội trong 192 px lúc tung chiêu, cùng thời hạn với buff cá nhân. Mộc chốt danh sách nhận hồi máu riêng. Buff đội cùng tên làm mới thời gian. Bản thử phân biệt phe bằng `Friendly`, chưa có mã tổ đội online.
 
-Thử ở cọc tập cách 160 px. Đứng yên bấm 3 rồi 4, trong lúc chờ dùng 2, sau 2 giây có thể bấm lại 3 nếu đủ KI. Giữ hướng và bấm 3 để thoát. Khi có đội, Thổ gom trước, Thủy giữ chân, Mộc đặt vùng dưới chân địch cho tuyến trước. Kim phá giáp rồi đánh nhiều nhịp. Hỏa chờ địch dính giảm Giáp hoặc chậm để bắn 3 rồi nổ 4. Khi solo, Hỏa vẫn có sát thương gốc và có thể tự tạo điều kiện qua hiệu ứng làm chậm của Không Gian.
+Thử ở cọc tập cách 160 px. Đứng yên bấm 3 rồi 4, trong lúc chờ dùng 2, sau 2 giây có thể bấm lại 3 nếu đủ KI. Giữ hướng và bấm 3 để thoát. Khi có đội, Thổ gom trước, Thủy giữ chân, Mộc canh lúc tuyến trước áp sát để vừa quấn địch vừa hồi máu. Kim phá giáp rồi đánh nhiều nhịp. Hỏa chờ địch dính giảm Giáp hoặc chậm để bắn 3 rồi nổ 4. Khi solo, Hỏa vẫn có sát thương gốc và có thể tự tạo điều kiện qua hiệu ứng làm chậm của Không Gian.
 
 ## Ô 3 tấn công và cơ động
 
@@ -77,9 +77,9 @@ Giữ hướng hoặc không có địch hợp lệ sẽ chuyển sang lướt. 
 - Chiêu nhiều nhịp: mỗi lần dùng chiêu, mỗi mục tiêu chỉ gieo hiệu ứng hệ một lần.
 
 ## Ô 4 (đã làm, `AreaSkill`, `Skill4Trait`)
-Vùng nằm lại tại vị trí địch khi ra chiêu. Khi không có địch hợp lệ, Kim đánh dải phía trước và bốn hệ còn lại đặt vùng tại mình.
+Tầm chọn chỉ xét một lần. Kim chọn dải hướng về mục tiêu, các hệ còn lại chọn theo bán kính. Kiếm đuổi mục tiêu, dây leo và lửa bám vào quái. Mưa ghép nhiều cụm mây, giọt nước và tia băng là hiệu ứng hình ảnh.
 - Khi hết khiêu khích, quái quay lại mục tiêu cũ nếu còn sống và trong giới hạn đuổi. Nếu trước đó chưa đuổi ai thì tiếp tục đuổi người đánh nó.
-- Thủy đóng băng 1,5s, bước ra khỏi trận thì đếm lại từ đầu.
+- Thủy gây chậm theo nhịp và thử đóng băng 1,5 giây sau mỗi 2 giây, theo quy tắc miễn khống chế.
 - Tương khắc đã có: Thổ dùng ô 4–5 thì hết chậm; Thủy dùng ô 4–5 thì tắt thiêu đốt; người đang Chảy máu chỉ nhận nửa máu hồi từ Mộc.
 - Chờ PvP: Thủy làm vùng nổ của Hỏa nhỏ đi 30%, Mộc xuyên khiên Thổ, thiêu đốt làm yếu ô 5 hệ Kim.
 
@@ -89,14 +89,14 @@ Số theo bảng duyệt. Claude chọn phần bảng chưa ghi:
 - +20% tốc đánh của Kim chỉ áp cho ô 1–2. Nếu áp cho mọi ô thì mở Lĩnh Vực trong lúc có buff sẽ bớt được 8 giây hồi chiêu.
 - Khiên đỡ phần sát thương còn lại sau Giáp, khắc hệ và giảm sát thương; hết giờ thì mất.
 - Dội sát thương bỏ qua Giáp và không dội qua lại.
-- Kết Giới Mộc Linh nằm tại chỗ. Xóa hiệu ứng xấu theo thứ tự: khống chế, thiêu đốt, chảy máu, trúng độc, chậm.
+- Kết Giới Mộc Linh chốt đồng đội khi tung chiêu và tiếp tục hồi máu cho họ khi di chuyển. Xóa hiệu ứng xấu theo thứ tự: khống chế, thiêu đốt, chảy máu, trúng độc, chậm.
 - Hỏa trả máu không tự giết mình.
 
 ## Ô 6–7 Dị Biến (đã làm, `VariantAttackSkill`, `VariantControlSkill`, asset Data/Variants)
 Bản thử mở sẵn, phím R đổi Lôi → Phong → Ám Ảnh → Triệu Hoán. Số theo bảng duyệt. Claude chọn phần bảng chưa ghi:
 - Chiêu Dị Biến không thuộc ngũ hành: không có khắc hệ, không gieo hiệu ứng hệ.
 - Chiêu cần mục tiêu (Lôi ô 6–7, Ám Ảnh ô 6–7) mà phía trước không có ai thì không ra chiêu và không mất KI. Lồng Giam cần linh thú đang còn.
-- Lốc của Phong hút và gây sát thương trong bán kính 64px.
+- Lốc Phong cuốn nhóm địch trong 64 px khi bắt đầu. Tia sét Lôi chốt cả chuỗi nảy trước nhịp đầu.
 - Linh thú tự đánh con chủ đang chọn, không có thì con gần chủ nhất (trong 224px); quái chưa đánh thẳng linh thú, nó chỉ mất máu phần chịu thay chủ.
 - Tê liệt, trói: cùng loại không dính lại trong 6 giây; bị khống chế kiểu khác nối tiếp trong 6 giây thì chỉ còn nửa thời gian. Siêu Quái miễn tê liệt, trói, giam (vẫn bị ngắt đòn và bị đẩy); Boss không bị đẩy.
 - Chờ PvP: Lôi yếu đi lên người có khiên Thổ, Ám Ảnh che tầm nhìn.
@@ -128,7 +128,7 @@ Dùng T để đổi loại trong bản thử, phím 8 để vận 0,6 giây. B�
 - Mục tiêu: con Hào tự bấm, Tab hoặc nút "Đổi mục tiêu" được giữ tới khi nó chết hoặc đi xa, kể cả khi đánh trúng con khác. Chưa tự chọn con nào thì máy chọn con gần nhất.
 - Sát thương có phần lẻ thì làm tròn lên (`DamageCalculator.RoundUp`). Âm thanh đang tắt: bỏ chọn `Muted` trong `Data/SkillFeedback.asset` để bật lại.
 - Animation nhân vật: PNG 96x96 (chân ở hàng 8 từ dưới lên) trong `Art/Placeholder/M1/`, tốc độ trong `Data/M1Animation.asset`. Hào chọn mẫu A ngày 15/12. Hình do Codex vẽ, vẫn là bản nháp, chưa được duyệt vào `Art/Final/`.
-- Hiệu ứng chiêu phạm vi (Hào yêu cầu: dứt khoát, **không dùng vòng tròn**): ô 4 Thổ chông nhô lên từ đất; Hỏa cột lửa rồi cháy cả vùng; Thủy mây nhiều lớp, mưa xiên và nước bắn khi chạm đất hoặc bục; Mộc dây leo quấn từng con quái; Kim mỗi loạt 3 thanh kiếm lao vào quái. Ô 7: Lôi sét đánh từ trời, Phong lưỡi gió hai phía, Triệu Hoán nanh mọc từ đất. Ô 8: nền tối nhẹ, khe nứt trên nền sao (Không Gian), trăng khuyết và tháp (Tâm Linh) hoặc mặt trời có cánh (Quang); hai mốc ở biên báo tầm.
+- Hiệu ứng chiêu phạm vi (Hào yêu cầu: dứt khoát, **không dùng vòng tròn**): ô 4 Thổ chông nhô lên từ đất; Hỏa cột lửa rồi cháy trên từng mục tiêu; Thủy mây ghép nhiều lớp, mưa xiên và nước bắn khi chạm đất hoặc bục; Mộc dây leo quấn từng con quái; Kim mỗi loạt 3 thanh kiếm lao vào quái. Ô 7: Lôi sét đánh từ trời, Phong lưỡi gió hai phía, Triệu Hoán nanh mọc từ đất. Ô 8: nền tối nhẹ, khe nứt trên nền sao (Không Gian), trăng khuyết và tháp (Tâm Linh) hoặc mặt trời có cánh (Quang); hai mốc ở biên báo tầm.
 - Code hình: `StagedFx` (nở, giữ, tan), `RainFx`, `SwordVolley`, `RisingMotes`, `DomainStage`. Hình mọc từ đất có pivot ở đáy.
 - File hình: `Art/Placeholder/Fx/` gồm `FX_Hit_*`, `FX_Shot_*` (đạn ô 2, kiêm icon), `FX_Area_*`, `FX_AreaLoop_*`, `FX_Support_*`, `FX_Drop_*`, `FX_Strike_*`, `FX_Control_*`, `FX_Domain_*`, `FX_DomainEdge_*`, `FX_Loop_*` (lốc, linh thú). Codex vẽ, bản nháp. Còn hình tạm cũ: dây ô 3 Mộc.
 - Nguồn mẫu: ý tưởng icon theo Game Icons (game-icons.net, CC BY 3.0, tác giả Lorc, Delapouite và cộng sự); dáng chạy tham khảo LPC; chuyển động tham khảo Sunny Land và Gothicvania Cemetery của ansimuz (CC0). Chưa chép hình nào của các gói này vào game.

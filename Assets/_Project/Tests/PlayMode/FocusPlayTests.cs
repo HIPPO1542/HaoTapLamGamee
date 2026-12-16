@@ -108,7 +108,7 @@ namespace MaPhap.Tests
         }
 
         [UnityTest]
-        public IEnumerator LockedRain_OnlySlowsAndHitsTheChosenWolf()
+        public IEnumerator LockedRain_HitsInitialNeighboursEvenAfterMoving()
         {
             yield return StandAt(12f);
             _wolves[1].transform.position = _wolves[0].transform.position + Vector3.right;
@@ -119,9 +119,11 @@ namespace MaPhap.Tests
             Assert.IsTrue(_focus.GetComponent<AreaSkill>().TryCast());
             _focus.ClickAt(new Vector2(15f, 7f));
             Assert.IsNull(_focus.Chosen);
+            _wolves[0].transform.position += Vector3.left * 6f;
+            Physics2D.SyncTransforms();
             yield return new WaitForSeconds(0.7f);
-            Assert.AreEqual(hp, _wolves[0].Damageable.Stats.Hp);
-            Assert.AreEqual(1f, _wolves[0].GetComponent<StatusEffects>().MoveSpeedMultiplier);
+            Assert.Less(_wolves[0].Damageable.Stats.Hp, hp);
+            Assert.Less(_wolves[0].GetComponent<StatusEffects>().MoveSpeedMultiplier, 1f);
             Assert.Less(_wolves[1].GetComponent<StatusEffects>().MoveSpeedMultiplier, 1f);
         }
 

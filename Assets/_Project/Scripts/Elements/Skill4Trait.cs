@@ -5,7 +5,7 @@ namespace MaPhap.Elements
 {
     public enum AreaKind
     {
-        /// <summary>Kim: dải kim châm phía trước.</summary>
+        /// <summary>Kim: chốt địch trong dải kim châm phía trước.</summary>
         NeedleStrip = 0,
         /// <summary>Mộc: vùng bào tử, đốt máu địch và hồi máu phe mình.</summary>
         SporeField = 1,
@@ -41,9 +41,9 @@ namespace MaPhap.Elements
 
         public string Describe() => $"Tầm {CastRangePixels}px. " + (Kind switch
         {
-            AreaKind.NeedleStrip => $"dải kim {StripPixels.x:0} × {StripPixels.y:0} px phía trước trong {Duration:0.#} giây, {Mathf.RoundToInt(Duration / Interval)} nhịp × {TickPercent:0}% Công Lực",
-            AreaKind.SporeField => $"vùng {RadiusPixels:0} px trong {Duration:0.#} giây, mỗi {Interval:0.#} giây địch chịu {TickPercent:0}% Công Lực, phe mình hồi {HealPercent:0.#}% HP",
-            AreaKind.FrostField => $"trận băng {RadiusPixels:0} px trong {Duration:0.#} giây, {TickPercent:0}% Công Lực mỗi {Interval:0.#} giây, chậm {SlowPercent}%, đứng {FreezeAfter:0.#} giây thì đóng băng",
+            AreaKind.NeedleStrip => $"kiếm đuổi địch đã trúng trong dải {StripPixels.x:0} × {StripPixels.y:0} px suốt {Duration:0.#} giây, {Mathf.RoundToInt(Duration / Interval)} nhịp × {TickPercent:0}% Công Lực",
+            AreaKind.SporeField => $"chọn địch và đồng đội trong {RadiusPixels:0} px, hiệu lực {Duration:0.#} giây, mỗi {Interval:0.#} giây địch chịu {TickPercent:0}% Công Lực, phe mình hồi {HealPercent:0.#}% HP",
+            AreaKind.FrostField => $"chọn địch trong {RadiusPixels:0} px, mưa bám theo {Duration:0.#} giây, {TickPercent:0}% Công Lực mỗi {Interval:0.#} giây, chậm {SlowPercent}%, sau {FreezeAfter:0.#} giây thì đóng băng",
             AreaKind.Explosion => $"nổ {RadiusPixels:0} px {BurstPercent:0}% Công Lực, cháy tiếp {Duration:0.#} giây {TickPercent:0}% mỗi {Interval:0.#} giây",
             _ => $"địa chấn {RadiusPixels:0} px {BurstPercent:0}% Công Lực, kéo quái {PullPixels:0} px, khiêu khích và giảm {SelfReducePercent}% sát thương nhận {TauntDuration:0.#} giây",
         });

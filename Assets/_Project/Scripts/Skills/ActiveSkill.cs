@@ -280,6 +280,43 @@ namespace MaPhap.Skills
             _poseRoutine = StartCoroutine(PoseRoutine(pose));
         }
 
+        // Danh sách thuộc riêng lần ra chiêu. Không dò lại vị trí hoặc lấy thêm người giữa các nhịp.
+        protected IEnumerator RepeatOn(List<Damageable> targets, bool allies, float duration, float interval,
+            Action<Damageable, int> apply)
+        {
+            if (interval <= 0f) yield break;
+            float start = Time.time;
+            int count = Mathf.RoundToInt(duration / interval);
+            for (int tick = 1; tick <= count; tick++)
+            {
+                while (Time.time - start < tick * interval - 0.001f)
+                {
+                    if (targets.Count == 0) yield break;
+                    yield return null;
+                    targets.RemoveAll(allies ? LostAlly : LostFoe);
+                }
+                foreach (Damageable target in targets)
+                    if (allies ? !LostAlly(target) : !LostFoe(target)) apply(target, tick);
+            }
+        }
+
+        private static bool LostAlly(Damageable target) => !SkillTargets.IsAlly(target) || !target.isActiveAndEnabled;
+        private static bool LostFoe(Damageable target) => !SkillTargets.IsFoe(target) || !target.isActiveAndEnabled;
+
+        protected void HealOverTime(List<Damageable> allies, ElementDefinition element, float duration, float interval, float percent)
+        {
+            StartCoroutine(RepeatOn(allies, true, duration, interval, (ally, tick) =>
+            {
+                HealAlly(ally, percent);
+                if (element.Skill2Sprite == null) return;
+                var leaf = FadeOut.Spawn("Heal_Leaf", element.Skill2Sprite,
+                    ally.transform.position + Vector3.right * (tick % 2 == 0 ? 0.36f : -0.36f), Color.white, 0.42f, 12);
+                leaf.transform.localScale = Vector3.one * 0.58f;
+                leaf.transform.rotation = Quaternion.Euler(0, 0, tick % 2 == 0 ? 54f : 126f);
+                leaf.gameObject.AddComponent<Drift>().Velocity = Vector2.up * 1.7f;
+            }));
+        }
+
         private IEnumerator PoseRoutine(Sprite pose)
         {
             _body.sprite = pose;

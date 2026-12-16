@@ -42,6 +42,35 @@ namespace MaPhap.Tests
         }
 
         [UnityTest]
+        public IEnumerator LockedChain_DoesNotAcquireLateTargets()
+        {
+            Use(VariantType.Loi);
+            yield return _rig.StandAt(11f);
+            PlaceWolves(14f, 17f, 25f, 31f);
+            Assert.IsTrue(_rig.Motor.GetComponent<MaPhap.Player.PlayerFocus>().Focus(_rig.Enemies[0].GetComponent<FocusTarget>()));
+            Assert.IsTrue(_attack.TryCast());
+            PlaceWolves(14f, 22f, 16f, 31f);
+            yield return new WaitForSeconds(0.8f);
+            CollectionAssert.AreEqual(new[] { _rig.Enemies[0].gameObject, _rig.Enemies[1].gameObject },
+                _rig.Hits.Select(h => h.target.gameObject).ToArray());
+        }
+
+        [UnityTest]
+        public IEnumerator LockedTornado_OnlyCarriesInitialGroup()
+        {
+            Use(VariantType.Phong);
+            yield return _rig.StandAt(11f);
+            PlaceWolves(15f, 16.5f, 20f, 30f);
+            Assert.IsTrue(_rig.Motor.GetComponent<MaPhap.Player.PlayerFocus>().Focus(_rig.Enemies[0].GetComponent<FocusTarget>()));
+            Assert.IsTrue(_attack.TryCast());
+            Assert.IsEmpty(Object.FindObjectsByType<SkillZone>());
+            yield return new WaitForSeconds(3.2f);
+            Assert.AreEqual(8, _rig.Hits.Count(h => h.target.gameObject == _rig.Enemies[0].gameObject));
+            Assert.AreEqual(8, _rig.Hits.Count(h => h.target.gameObject == _rig.Enemies[1].gameObject));
+            Assert.AreEqual(16, _rig.Hits.Count);
+        }
+
+        [UnityTest]
         public IEnumerator Loi_BouncesThreeTimes_Costs20PercentMoreKi()
         {
             Use(VariantType.Loi);
@@ -81,7 +110,7 @@ namespace MaPhap.Tests
             yield return _rig.StandAt(x - 1.5f);
             Assert.IsTrue(_attack.TryCast());
             yield return new WaitForSeconds(3.2f);
-            // Lốc có thể cuốn thêm con Sói đứng phía sau nên chỉ đếm con đầu.
+            // Chỉ các mục tiêu đã bị cuốn ngay lúc tung chiêu mới nhận đủ nhịp.
             var hits = _rig.Hits.Where(h => h.target.gameObject == wolf.gameObject).ToArray();
             Assert.AreEqual(8, hits.Length, "8 nhịp");
             Assert.AreEqual(_rig.Expected(50f), hits[0].result.Dealt, 1);

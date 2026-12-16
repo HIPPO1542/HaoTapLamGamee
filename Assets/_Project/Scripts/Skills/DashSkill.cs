@@ -139,6 +139,10 @@ namespace MaPhap.Skills
             // Lướt ngắn hơn thì xong sớm hơn, tốc độ không đổi.
             float duration = t.Duration * Mathf.Max(0.3f, delta.magnitude / (t.DistancePixels / 32f * SkillLevelRules.RangeMultiplier(level)));
             if (t.Kind == DashKind.Water && _myStatus != null) _myStatus.BlockSlow(duration + t.SlowImmuneAfter);
+            // Chốt trước khi lướt, sau đó chỉ giữ phần đường thực sự đi được.
+            var crossed = new List<Damageable>();
+            if (t.Kind == DashKind.AfterImage || t.Kind == DashKind.FireTrail)
+                SkillTargets.InBox(from + delta * 0.5f, new Vector2(Mathf.Abs(delta.x) + 0.6f, 1.4f), false, crossed);
             _motor.StartDash(delta, duration);
             // Duy nhất một dải phía sau người, dù lướt lên, lùi hay bị tường chặn.
             SpriteRenderer wake = null;
@@ -160,18 +164,17 @@ namespace MaPhap.Skills
 
             Vector2 end = _rigidbody.position;
             if (wake != null) FitWake(wake, from, end, delta);
-            Vector2 middle = (from + end) * 0.5f;
-            var path = new Vector2(Mathf.Abs(end.x - from.x) + 0.6f, Mathf.Abs(end.y - from.y) + 1.4f);
+            if (Mathf.Abs(end.x - from.x) + 0.05f < Mathf.Abs(delta.x))
+                crossed.RemoveAll(d => !SkillTargets.IsFoe(d) || (d.transform.position.x - end.x) * dir > 0.6f);
             switch (t.Kind)
             {
                 case DashKind.AfterImage:
                     LeaveImages(element, from, end, t.Delay + 0.1f);
                     yield return new WaitForSeconds(t.Delay);
                     StartCoroutine(SlashPath(element, from, end));
-                    SkillTargets.InBox(middle, path, false, _found);
-                    SkillTargets.Restrict(_found, CastTarget);
-                    foreach (Damageable d in _found.ToArray())
+                    foreach (Damageable d in crossed)
                     {
+                        if (!SkillTargets.IsFoe(d)) continue;
                         SpawnImpact(element, d.transform.position, 1.8f);
                         HitTarget(element, level, d, t.DamagePercent, true, true);
                         // Đã lướt ra sau lưng địch: quay lại nhìn nó để đánh tiếp được ngay.
@@ -180,14 +183,12 @@ namespace MaPhap.Skills
                     }
                     break;
                 case DashKind.FireTrail:
-                    SkillZone.Box(this, "Skill3_FireTrail", middle, path, t.TrailDuration, t.TrailInterval, z =>
-                    {
-                        foreach (Damageable d in z.Find(false)) HitTarget(element, level, d, t.DamagePercent, z.Rolled.Add(d), false);
-                    });
-                    int patches = Mathf.Max(1, Mathf.RoundToInt(path.x / 1.2f));
-                    for (int i = 0; i < patches; i++)
-                        StagedFx.Spawn("Skill3_Fire", element.AreaLoop, SkillGround.Below(Vector2.Lerp(from, end, (i + 0.5f) / patches)), 0.62f, 4, 11f,
-                            0, element.AreaLoop.Length - 1, t.TrailDuration, i * 0.03f, i % 2 == 0);
+                    foreach (Damageable d in crossed)
+                        if (SkillTargets.IsFoe(d))
+                            StagedFx.Spawn("Skill3_Fire", element.AreaLoop, SkillGround.Below(d.transform.position), 0.62f, 4, 11f,
+                                0, element.AreaLoop.Length - 1, t.TrailDuration, parent: d.transform);
+                    StartCoroutine(RepeatOn(crossed, false, t.TrailDuration, t.TrailInterval,
+                        (d, tick) => HitTarget(element, level, d, t.DamagePercent, tick == 1, false)));
                     break;
                 case DashKind.Burrow:
                     SpawnImpact(element, end + new Vector2(dir * 0.5f, 0f), 1.4f);

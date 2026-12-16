@@ -18,6 +18,7 @@ namespace MaPhap.Tests
 
         private static int Leftovers() =>
             Object.FindObjectsByType<StagedFx>().Length + Object.FindObjectsByType<RainFx>().Length
+            + Object.FindObjectsByType<ElementBurst>().Length
             + Object.FindObjectsByType<SwordVolley>().Length + Object.FindObjectsByType<DomainStage>().Length;
 
         [UnityTest]
@@ -33,7 +34,7 @@ namespace MaPhap.Tests
             {
                 var rain = Object.FindAnyObjectByType<RainFx>();
                 var layers = rain.GetComponentsInChildren<SpriteRenderer>();
-                Assert.AreEqual(1, layers.Count(s => s.name == "Storm"));
+                Assert.GreaterOrEqual(layers.Count(s => s.name == "Storm"), 2);
                 Assert.AreEqual(32, layers.Count(s => s.name == "Drop"));
                 Assert.IsTrue(layers.Any(s => s.name == "Drop" && Mathf.Abs(s.transform.up.x) > 0.05f));
             }

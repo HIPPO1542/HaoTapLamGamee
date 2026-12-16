@@ -10,8 +10,6 @@ namespace MaPhap.Skills
     {
         [SerializeField] private Sprite _castSprite;
 
-        private readonly List<Damageable> _found = new List<Damageable>();
-
         public override Sprite Icon => CurrentElement != null ? CurrentElement.Skill4Icon : null;
         public override string Title => CurrentElement != null ? CurrentElement.Skill4.Name : "";
         public override string Describe() => CurrentElement != null ? CurrentElement.Skill4.Describe() : "";
@@ -29,118 +27,81 @@ namespace MaPhap.Skills
             ShowPose(_castSprite);
             Damageable aim = FindAim(me, dir, t.CastRangePixels / 32f * RangeMultiplier);
             Vector2 center = aim != null ? (Vector2)aim.transform.position : me;
-            if (aim != null) ShowPulse(element, me, center);
-
-            switch (t.Kind)
+            if (aim != null)
             {
-                case AreaKind.NeedleStrip:
-                    Vector2 strip = new Vector2(t.StripPixels.x * RangeMultiplier, t.StripPixels.y) / 32f;
-                    Vector2 stripCenter = aim != null ? center : me + Vector2.right * dir * (0.3f + strip.x * 0.5f);
-                    SkillZone.Box(this, "Skill4_Needles", stripCenter, strip, t.Duration, t.Interval,
-                        z => Damage(z, element, level, t.TickPercent));
-                    SwordVolley.Spawn(me, dir, stripCenter, strip, t.Duration, element.AreaFrames, element.HitFrames, CastTarget);
-                    break;
-                case AreaKind.SporeField:
-                    var wraps = new Dictionary<Damageable, StagedFx>();
-                    float wither = Time.time + t.Duration;
-                    Spread(element.AreaFrames, center, radius, 2f, 0.75f, 4, 18f, 3, 4, t.Duration);
-                    SkillTargets.InCircle(center, radius, false, _found);
-                    SkillTargets.Restrict(_found, CastTarget);
-                    Wrap(wraps, _found, element.AreaFrames, wither);
-                    SkillZone.Circle(this, "Skill4_Spores", center, radius, t.Duration, t.Interval, z =>
-                    {
-                        Wrap(wraps, Damage(z, element, level, t.TickPercent), element.AreaFrames, wither);
-                        foreach (Damageable d in z.Find(true)) HealAlly(d, t.HealPercent * SkillLevelRules.DamageMultiplier(level));
-                    });
-                    break;
-                case AreaKind.FrostField:
-                    // Hệ Thủy dập lửa trên người mình và đồng đội (tương khắc ô 4–5).
-                    SkillTargets.InCircle(center, radius, true, _found);
-                    foreach (Damageable d in _found) d.GetComponent<StatusEffects>()?.ClearBurn();
-                    var stay = new Dictionary<Damageable, int>();
-                    int freezeTicks = Mathf.Max(1, Mathf.RoundToInt(t.FreezeAfter / t.Interval));
-                    SkillZone.Circle(this, "Skill4_Frost", center, radius, t.Duration, t.Interval, z =>
-                    {
-                        List<Damageable> inside = Damage(z, element, level, t.TickPercent);
-                        var left = new List<Damageable>(stay.Keys);
-                        foreach (Damageable d in left) if (!inside.Contains(d)) stay.Remove(d); // bước ra là đếm lại
-                        foreach (Damageable d in inside)
-                        {
-                            var status = d.GetComponent<StatusEffects>();
-                            if (status == null) continue;
-                            status.ApplySlow(t.SlowPercent, t.Interval + 0.1f);
-                            stay.TryGetValue(d, out int ticks);
-                            stay[d] = ++ticks;
-                            if (ticks % freezeTicks == 0) status.ApplyFreeze(t.FreezeDuration, t.SlowPercent, 1f);
-                        }
-                    });
-                    RainFx.Spawn(center, radius, t.Duration, element.AreaLoop, element.Drop, element.AreaFrames);
-                    break;
-                case AreaKind.Explosion:
-                    // Cột lửa giữa vùng phụt trước, hai bên phụt theo, rồi cả mặt đất cháy tới hết giờ.
-                    Spread(element.AreaFrames, center, radius, 2f, 0.85f, 3, 23f);
-                    Spread(element.AreaLoop, center, radius, 1.6f, 0.72f, 3, 10f, 0, element.AreaLoop.Length - 1, t.Duration);
-                    SkillZone fire = SkillZone.Circle(this, "Skill4_Fire", center, radius, t.Duration, t.Interval,
-                        z => Damage(z, element, level, t.TickPercent));
-                    Damage(fire, element, level, t.BurstPercent);
-                    break;
-                case AreaKind.Quake:
-                    _myStatus?.ClearSlow(); // hệ Thổ dùng ô 4–5 thì hết chậm (tương khắc)
-                    SkillZone quake = SkillZone.Circle(this, "Skill4_Quake", center, radius, 0.5f, 0.5f, null);
-                    // Chông đá đâm lên từ tâm ra hai bên.
-                    Spread(element.AreaFrames, center, radius, 1.45f, 0.85f, 3, 20f, 2, 3, 0.5f);
-                    foreach (Damageable d in Damage(quake, element, level, t.BurstPercent))
-                    {
-                        if (!(d.GetComponent<ICrowdControl>() is ICrowdControl cc)) continue;
-                        float dx = center.x - d.transform.position.x;
-                        // Gom quanh mục tiêu là dừng, không kéo vọt qua.
-                        cc.Push(Mathf.Sign(dx) * Mathf.Min(t.PullPixels / 32f, Mathf.Max(0f, Mathf.Abs(dx) - 0.6f)), 0.2f);
-                        cc.Taunt(GetComponent<Damageable>(), t.TauntDuration);
-                    }
-                    if (_buffs != null) _buffs.Apply(new CombatBuff { Name = t.Name, Duration = t.TauntDuration, DamageTakenPercent = -t.SelfReducePercent });
-                    break;
+                ShowPulse(element, me, center);
+                if (t.Kind != AreaKind.NeedleStrip) ElementBurst.Show(element, aim);
             }
+
+            var targets = new List<Damageable>();
+            if (t.Kind == AreaKind.NeedleStrip)
+            {
+                Vector2 strip = new Vector2(t.StripPixels.x * RangeMultiplier, t.StripPixels.y) / 32f;
+                if (aim == null) center = me + Vector2.right * dir * (0.3f + strip.x * 0.5f);
+                SkillTargets.InBox(center, strip, false, targets);
+                SwordVolley.Spawn(me, dir, t.Duration, element.AreaFrames, element.HitFrames, targets);
+            }
+            else SkillTargets.InCircle(center, radius, false, targets);
+
+            if (t.Kind == AreaKind.SporeField || t.Kind == AreaKind.FrostField)
+            {
+                var allies = new List<Damageable>();
+                SkillTargets.InCircle(center, radius, true, allies);
+                if (t.Kind == AreaKind.SporeField)
+                    HealOverTime(allies, element, t.Duration, t.Interval, t.HealPercent * SkillLevelRules.DamageMultiplier(level));
+                else
+                {
+                    foreach (Damageable ally in allies) ally.GetComponent<StatusEffects>()?.ClearBurn();
+                    RainFx.Spawn(center, radius, t.Duration, element.AreaLoop, element.Drop, element.AreaFrames, aim);
+                }
+            }
+
+            if (t.Kind == AreaKind.Quake)
+            {
+                _myStatus?.ClearSlow();
+                if (_buffs != null) _buffs.Apply(new CombatBuff { Name = t.Name, Duration = t.TauntDuration, DamageTakenPercent = -t.SelfReducePercent });
+            }
+
+            foreach (Damageable foe in targets)
+            {
+                Vector2 at = SkillGround.Below(foe.transform.position);
+                switch (t.Kind)
+                {
+                    case AreaKind.SporeField:
+                        StagedFx.Spawn("Skill4_Wrap", element.AreaFrames, at, 1.05f, 4, 17f, 3, 4, t.Duration, parent: foe.transform);
+                        break;
+                    case AreaKind.Explosion:
+                        StagedFx.Spawn("Skill4_Fx", element.AreaFrames, at, 1.05f, 4, 17f);
+                        StagedFx.Spawn("Skill4_Embers", element.AreaLoop, at, 0.74f, 4, 12f, 0, element.AreaLoop.Length - 1,
+                            t.Duration, parent: foe.transform);
+                        break;
+                    case AreaKind.Quake:
+                        StagedFx.Spawn("Skill4_Fx", element.AreaFrames, at, 1f, 4, 22f, 2, 3, 0.44f);
+                        break;
+                }
+                if (t.BurstPercent > 0) HitTarget(element, level, foe, t.BurstPercent, true, false);
+                if (t.Kind != AreaKind.Quake || foe.Stats.IsDead || !(foe.GetComponent<ICrowdControl>() is ICrowdControl cc)) continue;
+                float dx = center.x - foe.transform.position.x;
+                cc.Push(Mathf.Sign(dx) * Mathf.Min(t.PullPixels / 32f, Mathf.Max(0f, Mathf.Abs(dx) - 0.6f)), 0.2f);
+                cc.Taunt(GetComponent<Damageable>(), t.TauntDuration);
+            }
+
+            if (t.TickPercent <= 0) return true;
+            int freezeTicks = Mathf.Max(1, Mathf.RoundToInt(t.FreezeAfter / t.Interval));
+            StartCoroutine(RepeatOn(targets, false, t.Duration, t.Interval, (foe, tick) =>
+            {
+                HitTarget(element, level, foe, t.TickPercent, tick == 1 && t.BurstPercent <= 0, false);
+                if (foe.Stats.IsDead) return;
+                if (t.Kind == AreaKind.FrostField && foe.TryGetComponent(out StatusEffects status))
+                {
+                    status.ApplySlow(t.SlowPercent, t.Interval + 0.1f);
+                    bool frozen = tick % freezeTicks == 0 && status.ApplyFreeze(t.FreezeDuration, t.SlowPercent, 1f);
+                    SpawnImpact(element, foe.transform.position, frozen ? 1.2f : 0.52f);
+                }
+                else if (t.Kind == AreaKind.SporeField || t.Kind == AreaKind.Explosion)
+                    SpawnImpact(element, foe.transform.position, 0.54f);
+            }));
             return true;
         }
-
-        /// <summary>Đánh mọi địch trong vùng. Mỗi lần dùng chiêu, mỗi mục tiêu chỉ gieo hiệu ứng hệ một lần.</summary>
-        private List<Damageable> Damage(SkillZone zone, ElementDefinition element, int level, float percent)
-        {
-            var hit = new List<Damageable>(zone.Find(false));
-            foreach (Damageable d in hit) HitTarget(element, level, d, percent, zone.Rolled.Add(d), false);
-            return hit;
-        }
-
-        /// <summary>Dựng một hàng hiệu ứng mọc từ mặt đất, lan từ giữa ra hai mép vùng.</summary>
-        private static void Spread(Sprite[] frames, Vector2 center, float radius, float step, float scale, int order, float fps,
-            int loopFrom = 0, int loopTo = -1, float hold = 0f)
-        {
-            int half = Mathf.Max(1, Mathf.FloorToInt(radius / step));
-            step = Mathf.Max(0f, radius - 0.4f) / half;
-            for (int i = -half; i <= half; i++)
-            {
-                int far = Mathf.Abs(i);
-                Vector2 at = SkillGround.Below(new Vector2(center.x + i * step, center.y));
-                float size = scale * (far == 0 ? 1.15f : far % 2 == 0 ? 1f : 0.8f), delay = far * 0.04f;
-                StagedFx.Spawn("Skill4_Fx", frames, at, size, Mathf.Min(4, order + far % 2), fps, loopFrom, loopTo, Mathf.Max(0f, hold - delay), delay, i < 0);
-            }
-        }
-
-        /// <summary>Mộc: địch còn trong vùng thì bị dây quấn chặt (chỉ là hình), ra khỏi vùng hoặc gục thì dây héo.</summary>
-        private static void Wrap(Dictionary<Damageable, StagedFx> wraps, List<Damageable> inside, Sprite[] frames, float until)
-        {
-            foreach (Damageable d in new List<Damageable>(wraps.Keys))
-            {
-                if (d != null && !d.Stats.IsDead && inside.Contains(d)) continue;
-                if (wraps[d] != null) wraps[d].End();
-                wraps.Remove(d);
-            }
-            float left = until - Time.time;
-            if (left <= 0.1f) return;
-            foreach (Damageable d in inside)
-                if (!d.Stats.IsDead && !wraps.ContainsKey(d))
-                    wraps[d] = StagedFx.Spawn("Skill4_Wrap", frames, SkillGround.Below(d.transform.position), 0.82f, 4, 20f, 3, 4, left, 0f, false, d.transform);
-        }
-
     }
 }

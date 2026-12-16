@@ -111,6 +111,30 @@ namespace MaPhap.Tests
         }
 
         [UnityTest]
+        public IEnumerator FireDash_BurnStaysOnInitialEnemies()
+        {
+            _rig.Element.Set(ElementType.Hoa);
+            yield return _rig.StandAt(12f);
+            var first = _rig.Enemies[0];
+            var late = _rig.Enemies[1];
+            first.enabled = late.enabled = false;
+            first.transform.position = new Vector3(14f, 0.75f);
+            late.transform.position = new Vector3(19f, 0.75f);
+            Physics2D.SyncTransforms();
+            _rig.Input.MoveValue = Vector2.right;
+            Assert.IsTrue(_skill.TryCast());
+            _rig.Input.MoveValue = Vector2.zero;
+            yield return new WaitForSeconds(0.34f);
+            Assert.IsEmpty(Object.FindObjectsByType<SkillZone>());
+            first.transform.position = new Vector3(19f, 0.75f);
+            late.transform.position = new Vector3(14f, 0.75f);
+            Physics2D.SyncTransforms();
+            yield return new WaitForSeconds(2.3f);
+            Assert.AreEqual(4, _rig.Hits.Count);
+            foreach (var hit in _rig.Hits) Assert.AreSame(first.gameObject, hit.target.gameObject);
+        }
+
+        [UnityTest]
         public IEnumerator Hoa_TrailBurnsFourTimes()
         {
             _rig.Element.Set(ElementType.Hoa);

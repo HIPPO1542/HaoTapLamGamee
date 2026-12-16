@@ -55,7 +55,7 @@ namespace MaPhap.Skills
             {
                 case SupportKind.HealBarrier:
                     Barrier(element, t, power);
-                    return true; // kết giới nằm trên sân, không phải buff trên người
+                    return true; // hồi theo danh sách phe mình lúc ra chiêu
                 case SupportKind.WaterArmor:
                     _myStatus?.ClearBurn(); // tương khắc ô 4–5: Thủy dập lửa, Thổ phá chậm
                     break;
@@ -117,14 +117,8 @@ namespace MaPhap.Skills
                 d.GetComponent<StatusEffects>()?.CleanseOne();
                 HealAlly(d, t.HealPercent * power);
             }
-            // Cây hồi máu mọc dọc phạm vi kết giới.
-            for (int i = -1; i <= 1; i++)
-                StagedFx.Spawn("Skill5_Tree", element.SupportFrames, SkillGround.Below(me + new Vector2(i * radius * 0.7f, 0f)),
-                    i == 0 ? 0.85f : 0.68f, 4, i == 0 ? 10f : 9f, 2, 4, t.Duration, Mathf.Abs(i) * 0.08f);
-            SkillZone.Circle(this, "Skill5_Barrier", me, radius, t.Duration, 1f, z =>
-            {
-                foreach (Damageable d in z.Find(true)) HealAlly(d, t.HealPerSecondPercent * power);
-            });
+            StagedFx.Spawn("Skill5_Tree", element.SupportFrames, SkillGround.Below(me), 0.88f, 4, 13f, 2, 4, 0.8f);
+            HealOverTime(new List<Damageable>(_allies), element, t.Duration, 1f, t.HealPerSecondPercent * power);
         }
 
         /// <summary>Mảnh năng lượng vọt lên khi còn buff.</summary>

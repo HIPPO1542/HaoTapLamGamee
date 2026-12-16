@@ -119,7 +119,7 @@ namespace MaPhap.Elements
         public string DescribeAttack() => _type switch
         {
             VariantType.Loi => $"sét {_attack.HitPercent:0}% Công Lực, tầm {_attack.RangePixels:0} px, nảy {_attack.Bounces} lần, mỗi lần giảm {_attack.BounceFalloffPercent}%",
-            VariantType.Phong => $"lốc đi {_attack.RangePixels:0} px trong {_attack.Duration:0.#} giây, {Mathf.RoundToInt(_attack.Duration / _attack.Interval)} nhịp × {_attack.TickPercent:0}% Công Lực, hút quái trong {_attack.PullPixels:0} px",
+            VariantType.Phong => $"lốc đi {_attack.RangePixels:0} px trong {_attack.Duration:0.#} giây, {Mathf.RoundToInt(_attack.Duration / _attack.Interval)} nhịp × {_attack.TickPercent:0}% Công Lực, cuốn quái trong {_attack.PullPixels:0} px ngay khi tung chiêu",
             VariantType.AmAnh => $"hắc khí {_attack.HitPercent:0}% rồi {_attack.TickPercent:0}% Công Lực mỗi giây trong {_attack.Duration:0.#} giây, giảm {_attack.HealReducePercent}% hồi phục, tầm {_attack.RangePixels:0} px",
             _ => $"linh thú {_attack.Duration:0.#} giây, mỗi {_attack.Interval:0.#} giây đánh {_attack.TickPercent:0}% Công Lực, máu {_attack.PetHpPercent}% của chủ, chịu thay {_attack.PetSharePercent}% sát thương; hồi chiêu tính từ lúc linh thú biến mất",
         };
@@ -127,9 +127,9 @@ namespace MaPhap.Elements
         public string DescribeControl() => _type switch
         {
             VariantType.Loi => $"lưới điện {_control.RadiusPixels:0} px, tầm {_control.RangePixels:0} px, {_control.HitPercent:0}% Công Lực, tê liệt {_control.ControlDuration:0.#} giây, ngắt chiêu, sau đó giảm {_control.AfterPercent}% tốc đánh {_control.AfterDuration:0.#} giây",
-            VariantType.Phong => $"gió {_control.RadiusPixels:0} px quanh mình, {_control.HitPercent:0}% Công Lực, đẩy {_control.PushPixels:0} px, bản thân +{_control.AfterPercent}% tốc chạy {_control.AfterDuration:0.#} giây",
+            VariantType.Phong => $"gió {_control.RadiusPixels:0} px quanh mục tiêu đã khóa hoặc quanh mình, {_control.HitPercent:0}% Công Lực, đẩy {_control.PushPixels:0} px, bản thân +{_control.AfterPercent}% tốc chạy {_control.AfterDuration:0.#} giây",
             VariantType.AmAnh => $"trói chân {_control.ControlDuration:0.#} giây, {_control.HitPercent:0}% Công Lực, tầm {_control.RangePixels:0} px (địch vẫn đánh được)",
-            _ => $"linh thú giam địch trong {_control.RadiusPixels:0} px quanh nó {_control.ControlDuration:0.#} giây, {_control.HitPercent:0}% Công Lực (cần có linh thú)",
+            _ => $"linh thú giam địch trong {_control.RadiusPixels:0} px quanh mục tiêu đã khóa hoặc quanh linh thú trong {_control.ControlDuration:0.#} giây, {_control.HitPercent:0}% Công Lực (cần có linh thú)",
         };
     }
 }

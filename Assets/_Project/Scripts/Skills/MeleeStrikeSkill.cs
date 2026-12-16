@@ -132,7 +132,7 @@ namespace MaPhap.Skills
             }
 
             // Hỏa: lan thêm phía sau mỗi mục tiêu trúng trực tiếp.
-            if (ReferenceEquals(CastTarget, null) && trait.SplashPixels > 0f && trait.SplashPercent > 0f)
+            if (trait.SplashPixels > 0f && trait.SplashPercent > 0f)
             {
                 float w = trait.SplashPixels / 32f;
                 foreach (Damageable main in _directHits)

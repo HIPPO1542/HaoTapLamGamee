@@ -13,27 +13,26 @@ namespace MaPhap.Skills
         private class Sword
         {
             public Transform Body;
-            public Vector2 Target;
+            public Damageable Target;
+            public Vector2 Offset;
             public float Launch;
+            public Vector2 Start;
         }
 
         private readonly List<Sword> _flying = new List<Sword>();
-        private readonly List<Damageable> _found = new List<Damageable>();
+        private List<Damageable> _targets;
         private Sprite[] _swords, _hit;
-        private Vector2 _origin, _center, _size;
+        private Vector2 _origin;
         private float _dir, _until, _next;
         private int _count;
-        private Damageable _locked;
 
-        public static SwordVolley Spawn(Vector2 origin, float dir, Vector2 center, Vector2 size, float duration, Sprite[] swords, Sprite[] hit, Damageable locked)
+        public static SwordVolley Spawn(Vector2 origin, float dir, float duration, Sprite[] swords, Sprite[] hit, List<Damageable> targets)
         {
             if (swords == null || swords.Length == 0) return null;
             var v = new GameObject("Skill4_Swords").AddComponent<SwordVolley>();
-            v._locked = locked;
+            v._targets = targets;
             v._origin = origin;
             v._dir = dir;
-            v._center = center;
-            v._size = size;
             v._swords = swords;
             v._hit = hit;
             v._until = Time.time + Mathf.Max(0.1f, duration - Hang);
@@ -50,15 +49,29 @@ namespace MaPhap.Skills
             for (int i = _flying.Count - 1; i >= 0; i--)
             {
                 Sword s = _flying[i];
+                if (!SkillTargets.IsFoe(s.Target) || !s.Target.isActiveAndEnabled)
+                {
+                    Destroy(s.Body.gameObject);
+                    _flying.RemoveAt(i);
+                    continue;
+                }
+                Vector2 to = (Vector2)s.Target.transform.position + s.Offset;
+                Vector2 delta = to - (Vector2)s.Body.position;
+                s.Body.rotation = Quaternion.Euler(0, 0, Mathf.Atan2(delta.y, delta.x) * Mathf.Rad2Deg);
                 if (Time.time < s.Launch) // hiện ra, lùi nhẹ lấy đà
                 {
                     s.Body.localScale = Vector3.one * (Size * Mathf.Lerp(1.15f, 0.3f, (s.Launch - Time.time) / Hang));
                     continue;
                 }
                 s.Body.localScale = new Vector3(Size * 1.2f, Size * 0.85f, 1f);
-                s.Body.position = Vector2.MoveTowards(s.Body.position, s.Target, Speed * Time.deltaTime);
-                if (((Vector2)s.Body.position - s.Target).sqrMagnitude > 0.01f) continue;
-                FrameFx.Burst("Skill4_SwordHit", _hit, null, Color.white, s.Target, 0.48f, 18);
+                float t = Mathf.Clamp01((Time.time - s.Launch) * Speed / Mathf.Max(2f, Vector2.Distance(s.Start, to)));
+                Vector2 next = Vector2.Lerp(s.Start, to, t) + Vector2.up * (s.Offset.y * 2.4f * Mathf.Sin(Mathf.PI * t));
+                Vector2 step = next - (Vector2)s.Body.position;
+                if (step.sqrMagnitude > 0.001f)
+                    s.Body.rotation = Quaternion.Euler(0, 0, Mathf.Atan2(step.y, step.x) * Mathf.Rad2Deg);
+                s.Body.position = next;
+                if (((Vector2)s.Body.position - to).sqrMagnitude > 0.01f) continue;
+                FrameFx.Burst("Skill4_SwordHit", _hit, null, Color.white, to, 0.48f, 18);
                 Destroy(s.Body.gameObject);
                 _flying.RemoveAt(i);
             }
@@ -69,11 +82,11 @@ namespace MaPhap.Skills
         private void Summon(int lane)
         {
             Vector2 from = _origin + new Vector2(-_dir * (1.9f - lane * 0.3f), 0.65f + lane * 0.58f);
-            SkillTargets.InBox(_center, _size, false, _found);
-            SkillTargets.Restrict(_found, _locked);
-            Vector2 to = _found.Count > 0
-                ? (Vector2)_found[_count % _found.Count].transform.position + Random.insideUnitCircle * 0.3f
-                : new Vector2(_center.x + _dir * _size.x * 0.5f, from.y - 0.2f);
+            if (_targets.Count == 0) return;
+            Damageable victim = _targets[_count % _targets.Count];
+            if (!SkillTargets.IsFoe(victim)) return;
+            Vector2 offset = Vector2.up * ((lane - 1) * 0.18f);
+            Vector2 to = (Vector2)victim.transform.position + offset;
             Vector2 d = to - from;
             var sr = new GameObject("Sword").AddComponent<SpriteRenderer>();
             sr.transform.SetParent(transform, false);
@@ -81,7 +94,7 @@ namespace MaPhap.Skills
             sr.transform.rotation = Quaternion.Euler(0f, 0f, Mathf.Atan2(d.y, d.x) * Mathf.Rad2Deg);
             sr.sprite = _swords[_count % _swords.Length];
             sr.sortingOrder = 4;
-            _flying.Add(new Sword { Body = sr.transform, Target = to, Launch = Time.time + Hang + lane * Stagger });
+            _flying.Add(new Sword { Body = sr.transform, Start = from, Target = victim, Offset = offset, Launch = Time.time + Hang + lane * Stagger });
             _count++;
         }
     }

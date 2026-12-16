@@ -136,6 +136,57 @@ namespace MaPhap.Tests
         }
 
         [UnityTest]
+        public IEnumerator OriginalTargetsOnly([Values(ElementType.Kim, ElementType.Moc, ElementType.Thuy, ElementType.Hoa)] ElementType type)
+        {
+            yield return _rig.StandAt(11f);
+            _rig.Element.Set(type);
+            var wolves = _rig.Enemies.Take(3).ToArray();
+            foreach (var wolf in wolves)
+            {
+                wolf.enabled = false;
+                wolf.Stats.ResetBase(new MaPhap.Stats.StatSettings { BaseHp = 100000 });
+            }
+            var center = wolves[0].transform.position;
+            wolves[1].transform.position = center + Vector3.right * 0.8f;
+            Physics2D.SyncTransforms();
+            Assert.IsTrue(_rig.Motor.GetComponent<MaPhap.Player.PlayerFocus>().Focus(wolves[0].GetComponent<FocusTarget>()));
+            Assert.IsTrue(_skill.TryCast());
+            Assert.IsEmpty(Object.FindObjectsByType<SkillZone>());
+            _rig.Hits.Clear();
+            wolves[1].transform.position = center + Vector3.right * 8f;
+            wolves[2].transform.position = center + Vector3.right * 0.8f;
+            Physics2D.SyncTransforms();
+            yield return new WaitForSeconds(0.65f);
+            Assert.IsTrue(_rig.Hits.Any(h => h.target.gameObject == wolves[0].gameObject));
+            Assert.IsTrue(_rig.Hits.Any(h => h.target.gameObject == wolves[1].gameObject));
+            Assert.IsFalse(_rig.Hits.Any(h => h.target.gameObject == wolves[2].gameObject));
+        }
+
+        [UnityTest]
+        public IEnumerator Moc_HealingFollowsInitialAllies([Values(4, 5)] int slot)
+        {
+            yield return _rig.StandAt(2f);
+            _rig.Element.Set(ElementType.Moc);
+            var first = Object.Instantiate(_rig.Motor, new Vector3(3f, 0.75f), Quaternion.identity);
+            var late = Object.Instantiate(_rig.Motor, new Vector3(-5f, 0.75f), Quaternion.identity);
+            first.SetInput(new SkillTestRig.TestInput());
+            late.SetInput(new SkillTestRig.TestInput());
+            yield return null;
+            var a = first.GetComponent<Damageable>().Stats;
+            var b = late.GetComponent<Damageable>().Stats;
+            a.PayHp(150);
+            b.PayHp(150);
+            Assert.IsTrue(slot == 4 ? _skill.TryCast() : _rig.Skill<SupportSkill>().TryCast());
+            Assert.IsEmpty(Object.FindObjectsByType<SkillZone>());
+            long hpA = a.Hp, hpB = b.Hp;
+            first.GetComponent<Rigidbody2D>().position = new Vector2(-5f, 0.75f);
+            late.GetComponent<Rigidbody2D>().position = new Vector2(3f, 0.75f);
+            yield return new WaitForSeconds(1.2f);
+            Assert.Greater(a.Hp, hpA);
+            Assert.AreEqual(hpB, b.Hp);
+        }
+
+        [UnityTest]
         public IEnumerator AreaHitsSeveralEnemies()
         {
             foreach (EnemyController e in _rig.Enemies.Take(2)) e.enabled = false;

@@ -11,7 +11,7 @@ namespace MaPhap.Elements
         Vine = 1,
         /// <summary>Thủy: miễn làm chậm.</summary>
         Water = 2,
-        /// <summary>Hỏa: để lại vệt lửa.</summary>
+        /// <summary>Hỏa: đốt địch trên đường lướt.</summary>
         FireTrail = 3,
         /// <summary>Thổ: lặn đất lao tới mục tiêu rồi húc.</summary>
         Burrow = 4,
@@ -26,10 +26,10 @@ namespace MaPhap.Elements
         [Tooltip("Quãng lướt, pixel (32px = 1 ô)")] public float DistancePixels;
         [Tooltip("Mộc: quãng bật lùi, pixel")] public float BackPixels;
         [Tooltip("Thời gian lướt, giây")] public float Duration;
-        [Tooltip("% Công Lực: tàn ảnh (Kim), mỗi nhịp vệt lửa (Hỏa), cú húc (Thổ)")] public float DamagePercent;
+        [Tooltip("% Công Lực: tàn ảnh (Kim), mỗi nhịp cháy (Hỏa), cú húc (Thổ)")] public float DamagePercent;
         [Tooltip("Kim: tàn ảnh ra đòn sau bao lâu, giây")] public float Delay;
-        [Tooltip("Hỏa: vệt lửa tồn tại, giây")] public float TrailDuration;
-        [Tooltip("Hỏa: nhịp vệt lửa, giây")] public float TrailInterval;
+        [Tooltip("Hỏa: thời gian cháy, giây")] public float TrailDuration;
+        [Tooltip("Hỏa: nhịp cháy, giây")] public float TrailInterval;
         [Tooltip("Thổ: hất lùi, pixel")] public float KnockbackPixels;
         [Tooltip("Thủy: miễn chậm thêm bao lâu sau khi lướt, giây")] public float SlowImmuneAfter;
 
@@ -56,7 +56,7 @@ namespace MaPhap.Elements
             DashKind.AfterImage => $"lướt {DistancePixels:0} px xuyên địch, sau {Delay:0.#} giây tàn ảnh kiếm chém lại đường lướt {DamagePercent:0}% Công Lực",
             DashKind.Vine => $"dây leo kéo {DistancePixels:0} px theo hướng đang bấm, giữ S/↓ thì bật lùi {BackPixels:0} px",
             DashKind.Water => $"lướt {DistancePixels:0} px, miễn làm chậm khi lướt và {SlowImmuneAfter:0.#} giây sau",
-            DashKind.FireTrail => $"lướt {DistancePixels:0} px, để lại vệt lửa {TrailDuration:0.#} giây, {DamagePercent:0}% Công Lực mỗi {TrailInterval:0.#} giây",
+            DashKind.FireTrail => $"lướt {DistancePixels:0} px, đốt địch trên đường lướt trong {TrailDuration:0.#} giây, {DamagePercent:0}% Công Lực mỗi {TrailInterval:0.#} giây",
             _ => $"lặn đất lao tới mục tiêu trong {DistancePixels:0} px, húc {DamagePercent:0}% Công Lực và hất {KnockbackPixels:0} px",
         };
     }

@@ -50,6 +50,16 @@ namespace MaPhap.Skills
                 }
                 center = _summoner.Pet.transform.position;
             }
+            if (radius > 0f && c.RangePixels <= 0f && Chosen != null)
+            {
+                if (Vector2.Distance(center, Chosen.transform.position) > radius)
+                {
+                    Notice("Mục tiêu ngoài tầm");
+                    return false;
+                }
+                target = Chosen;
+                center = target.transform.position;
+            }
             if (!TryBegin(out _)) return false;
             ShowPose(_castSprite);
             CastFlare(v, true);
@@ -58,7 +68,6 @@ namespace MaPhap.Skills
             {
                 ShowZone(v, center, radius, c.ControlDuration);
                 SkillTargets.InCircle(center, radius, false, _found);
-                SkillTargets.Restrict(_found, CastTarget);
             }
             else
             {

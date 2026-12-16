@@ -17,45 +17,6 @@ namespace MaPhap.Placeholder
             p.Set(x, y, Ink(0xffffff));
         }
 
-        // Mỗi tầng gồm các khối mây chồng nhau, có rìa sáng phía trên và bụng mây tối.
-        public static PixelCanvas Storm(int frame)
-        {
-            var p = new PixelCanvas(240, 88);
-            float phase = frame * PI / 2;
-            for (int x = 0; x < 240; x++)
-            {
-                float u = (x - 120) / 120f;
-                for (int y = 0; y < 38; y++)
-                    p.Set(x, y, Ink(0x7bccff, 0.19f * y / 38f * Clamp01((1 - Abs(u)) * 7)));
-            }
-            var noise = new System.Random(919);
-            for (int row = 0; row < 3; row++)
-            {
-                for (int j = 0; j <= 10; j++)
-                {
-                    float cx = 17 + j * 20 + noise.Next(-4, 5) + Sin(phase + j * 0.3f) * 1.4f;
-                    float bulge = 1 - Abs(cx - 120) / 120;
-                    float cy = 35 + (1 - row) * (6 + bulge * 8) + noise.Next(-3, 4) + Cos(phase + j) * 0.8f;
-                    float rx = 14 + bulge * 12 + noise.Next(6);
-                    float ry = 7 + bulge * (row == 0 ? 21 : row == 1 ? 13 : 5) + noise.Next(4);
-                    for (int x = Max(0, (int)(cx - rx)); x <= Min(239, (int)(cx + rx)); x++)
-                    for (int y = Max(0, (int)(cy - ry)); y <= Min(87, (int)(cy + ry)); y++)
-                    {
-                        float u = (x - cx) / rx, v = (y - cy) / ry;
-                        float dist = u * u + v * v;
-                        if (dist > 1) continue;
-                        float shade = v * 0.72f - u * 0.25f + 0.13f * Sin(x * 0.3f + y * 0.2f) - 0.32f * row;
-                        int rgb = shade > 0.33f ? 0x91afce : shade > 0.04f ? 0x617da3 :
-                            shade > -0.38f ? 0x425c83 : shade > -0.78f ? 0x31456c : 0x233557;
-                        if (dist > 0.84f && v > 0.32f && row == 0) rgb = 0xc7e6fa;
-                        if (dist > 0.85f && v < -0.5f && row == 2) rgb = 0x486b96;
-                        p.Set(x, y, Ink(rgb, Clamp01((1 - Abs(x - 120) / 120f) * 8)));
-                    }
-                }
-            }
-            return p;
-        }
-
         public static PixelCanvas Drop()
         {
             var p = new PixelCanvas(3, 19);

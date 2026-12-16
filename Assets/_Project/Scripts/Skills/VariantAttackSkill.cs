@@ -74,44 +74,48 @@ namespace MaPhap.Skills
         private IEnumerator Lightning(VariantDefinition v, int level, Damageable target)
         {
             VariantAttack a = v.Attack;
-            bool single = !ReferenceEquals(CastTarget, null);
-            var struck = new HashSet<Damageable>();
+            var chain = new List<Damageable> { target };
+            while (chain.Count <= a.Bounces)
+            {
+                var next = SkillTargets.Nearest(chain[chain.Count - 1].transform.position, a.BouncePixels / 32f, chain);
+                if (next == null) break;
+                chain.Add(next);
+            }
             Vector2 from = (Vector2)target.transform.position + new Vector2(0f, 6f); // tia đầu giáng từ trên trời
             float percent = a.HitPercent;
-            for (int i = 0; i <= a.Bounces && target != null; i++)
+            for (int i = 0; i < chain.Count; i++)
             {
+                target = chain[i];
+                if (!SkillTargets.IsFoe(target)) continue;
                 Vector2 at = target.transform.position;
                 if (i == 0) StagedFx.Spawn("Skill6_Bolt", v.ControlFrames, SkillGround.Below(at), 0.8f, 4, 24f, widthScale: 0.54f);
                 else SpawnLine(v.StrikeFrames.Length > 0 ? v.StrikeFrames[i % v.StrikeFrames.Length] : v.AttackFx, from, at, 0.11f);
                 SpawnImpact(v, at, 0.78f);
-                struck.Add(target);
                 HitTarget(null, level, target, percent, false, i == 0);
-                if (single) yield break;
                 percent *= 1f - a.BounceFalloffPercent / 100f;
                 from = at;
                 yield return new WaitForSeconds(BounceDelay);
-                target = SkillTargets.Nearest(at, a.BouncePixels / 32f, struck);
             }
         }
 
         private void Tornado(VariantDefinition v, int level, Vector2 me, float dir, float range)
         {
             VariantAttack a = v.Attack;
-            SkillZone zone = SkillZone.Circle(this, "Skill6_Tornado", me + new Vector2(dir * 0.6f, 0f), a.PullPixels / 32f, a.Duration, a.Interval, z =>
+            float radius = a.PullPixels / 32f;
+            Vector2 center = CastTarget != null ? (Vector2)CastTarget.transform.position : me + Vector2.right * (dir * 0.6f);
+            var caught = new List<Damageable>();
+            SkillTargets.InCircle(center, radius, false, caught);
+            float travel = dir * range;
+            StartCoroutine(RepeatOn(caught, false, a.Duration, a.Interval, (foe, tick) =>
             {
-                foreach (Damageable d in z.Find(false))
-                {
-                    HitTarget(null, level, d, a.TickPercent, false, false);
-                    SpawnImpact(v, d.transform.position, 0.44f);
-                    // Hút về tâm bão, tâm đang chạy nên kéo tới chỗ tâm ở nhịp sau.
-                    float dx = z.Center.x + z.Velocity.x * a.Interval - d.transform.position.x;
-                    d.GetComponent<ICrowdControl>()?.Push(dx, a.Interval);
-                }
-            });
-            zone.Velocity = new Vector2(dir * range / a.Duration, 0f);
+                HitTarget(null, level, foe, a.TickPercent, false, false);
+                SpawnImpact(v, foe.transform.position, 0.44f);
+                float dx = center.x + travel * Mathf.Min(1f, (tick + 1) * a.Interval / a.Duration) - foe.transform.position.x;
+                foe.GetComponent<ICrowdControl>()?.Push(Mathf.Clamp(dx, -radius, radius), a.Interval);
+            }));
             if (v.AttackFrames.Length > 0)
-                StagedFx.Spawn("Skill6_Wind", v.AttackFrames, SkillGround.Below(zone.Center), zone.Radius * 2f / v.AttackFrames[0].bounds.size.x, 4, 12f,
-                    0, v.AttackFrames.Length - 1, a.Duration - 0.1f, 0f, false, zone.transform);
+                StagedFx.Spawn("Skill6_Wind", v.AttackFrames, SkillGround.Below(center), radius * 2f / v.AttackFrames[0].bounds.size.x, 4, 12f,
+                    0, v.AttackFrames.Length - 1, a.Duration - 0.1f)?.Moving(Vector2.right * (travel / a.Duration));
         }
 
         private IEnumerator Corrode(VariantDefinition v, int level, Damageable target)
