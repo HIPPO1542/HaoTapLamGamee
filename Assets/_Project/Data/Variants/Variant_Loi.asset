@@ -61,3 +61,9 @@ MonoBehaviour:
   - {fileID: 21300000, guid: b4622082882b67d4a85c5d9f294bdc0f, type: 3}
   - {fileID: 21300000, guid: 536d0c095fa9c8f4183eb559fe351b8a, type: 3}
   - {fileID: 21300000, guid: bf39a5a4ec5aab547a5bb20d06c6d3ec, type: 3}
+  _spirit:
+  - {fileID: 21300000, guid: 6343f3117c5d48d41b60c459f6dafe17, type: 3}
+  - {fileID: 21300000, guid: 91e40beb993fbe849adbbab730a0071f, type: 3}
+  - {fileID: 21300000, guid: a78fb4e18e1e7f84fb9e446e2d238995, type: 3}
+  - {fileID: 21300000, guid: f84e058a7c9bab542abab443fc9c4f92, type: 3}
+  - {fileID: 21300000, guid: 7ceba705862d85441b6d4f271b14a4d3, type: 3}

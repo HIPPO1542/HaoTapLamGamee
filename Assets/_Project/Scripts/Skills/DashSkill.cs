@@ -73,14 +73,15 @@ namespace MaPhap.Skills
         private void Shoot(ElementDefinition element, Skill3Trait t, Damageable foe, Vector2 from, float reach)
         {
             Vector2 to = foe.transform.position;
-            ShowPulse(element, from, to);
+            ShowPulse(element, from, to, _level);
             var status = foe.GetComponent<StatusEffects>();
             float damage = t.ShotPercent;
             if (t.Kind == DashKind.FireTrail && status != null &&
                 (status.MoveSpeedMultiplier < 1f || !status.CanAct || status.GiapReducePercent > 0))
                 damage *= 1f + t.UtilityPercent / 100f;
             HitTarget(element, _level, foe, damage, true, true);
-            SpawnImpact(element, to, 0.95f);
+            SpawnImpact(element, to, 0.95f, _level);
+            if (SkillLook.Tier(_level) >= 2) Escort(element, _level, from, to - from, 0.2f);
             if (t.Kind == DashKind.Vine)
             {
                 SkillTargets.InCircle(from, reach, true, _found);
@@ -99,39 +100,51 @@ namespace MaPhap.Skills
             }
         }
 
-        private void LeaveImages(ElementDefinition element, Vector2 from, Vector2 end, float duration)
+        private void LeaveImages(ElementDefinition element, Vector2 from, Vector2 end, float duration, int count)
         {
             if (_body == null) return;
             Color c = element.EnergyColor;
             c.a = 0.44f;
-            for (int i = 0; i < 2; i++)
-                FadeOut.Spawn("Skill3_Image", _body.sprite, Vector2.Lerp(from, end, i / 2f), c, duration, 9).flipX = _body.flipX;
+            for (int i = 0; i < count; i++)
+                FadeOut.Spawn("Skill3_Image", _body.sprite, Vector2.Lerp(from, end, i / (float)count), c, duration, 9).flipX = _body.flipX;
+        }
+
+        /// <summary>Cấp 5 trở lên: linh khí của hệ lao đi cùng đường lướt.</summary>
+        private static void Escort(ElementDefinition element, int level, Vector2 from, Vector2 delta, float duration)
+        {
+            Sprite[] frames = element.AwakenShot;
+            if (frames.Length == 0 || delta.sqrMagnitude < 0.04f) return;
+            SpriteRenderer sr = FadeOut.Spawn("Skill3_Escort", frames[0], from, new Color(1f, 1f, 1f, 0.9f), duration + 0.3f, 4);
+            FrameFx.Attach(sr, frames, 18f, true);
+            sr.flipY = delta.x < 0f;
+            sr.transform.rotation = Quaternion.Euler(0f, 0f, Mathf.Atan2(delta.y, delta.x) * Mathf.Rad2Deg);
+            sr.transform.localScale = Vector3.one * ((SkillLook.Tier(level) >= 3 ? 1.5f : 1.05f) * SkillLook.ShotFit(frames));
+            sr.gameObject.AddComponent<Drift>().Velocity = delta / Mathf.Max(0.05f, duration);
         }
 
         /// <summary>Kim: từng bóng kiếm chém chéo lần lượt dọc đường lướt (chỉ là hình, sát thương tính một lần).</summary>
-        private IEnumerator SlashPath(ElementDefinition element, Vector2 from, Vector2 end)
+        private IEnumerator SlashPath(ElementDefinition element, Vector2 from, Vector2 end, int level)
         {
-
             if (_feedback != null) _feedback.Play(Sfx.Slash, 1f);
             float flip = end.x >= from.x ? 0f : 180f;
-            const int cuts = 3;
+            int cuts = 3 + SkillLook.Tier(level);
             for (int i = 0; i < cuts && element.Skill3Fx != null; i++)
             {
                 SpriteRenderer sword = FadeOut.Spawn("Skill3_Slash", element.Skill3Fx, Vector2.Lerp(from, end, (i + 0.5f) / cuts), Color.white, 0.16f, 19);
                 sword.transform.rotation = Quaternion.Euler(0f, 0f, flip + (i % 2 == 0 ? 38f : -38f));
-                sword.transform.localScale = Vector3.one * 0.75f;
-                yield return new WaitForSeconds(0.035f);
+                sword.transform.localScale = Vector3.one * (0.75f * SkillLook.Size(level));
+                yield return new WaitForSeconds(0.105f / cuts);
             }
         }
 
-        private static void FitWake(SpriteRenderer wake, Vector2 start, Vector2 end, Vector2 direction)
+        private static void FitWake(SpriteRenderer wake, Vector2 start, Vector2 end, Vector2 direction, float height)
         {
             Vector2 axis = direction.normalized;
             float length = Mathf.Clamp(Vector2.Distance(start, end) + 0.9f, 0.9f, 3.6f);
             wake.transform.position = end - axis * (length * 0.5f) + Vector2.down * 0.25f;
             wake.transform.rotation = Quaternion.Euler(0f, 0f, Mathf.Atan2(axis.y, axis.x) * Mathf.Rad2Deg);
             wake.flipY = axis.x < 0f;
-            wake.transform.localScale = new Vector3(length / wake.sprite.bounds.size.x, 1f, 1f);
+            wake.transform.localScale = new Vector3(length / wake.sprite.bounds.size.x, height, 1f);
         }
 
         private IEnumerator Dash(ElementDefinition element, Skill3Trait t, int level, Vector2 from, Vector2 delta, float dir, Damageable target)
@@ -153,29 +166,35 @@ namespace MaPhap.Skills
                 FrameFx.Attach(wake, frames, 19f, true);
             }
             bool burrow = t.Kind == DashKind.Burrow;
+            float wakeHeight = SkillLook.Size(level);
+            int tier = SkillLook.Tier(level);
+            SkillLook.Scatter(element.Skill2Sprite, from + Vector2.down * 0.4f, SkillLook.Motes(level), wakeHeight);
+            if (tier >= 2) Escort(element, level, from, delta, duration);
 
             while (_motor.IsDashing)
             {
-                if (wake != null) FitWake(wake, from, _rigidbody.position, delta);
+                if (wake != null) FitWake(wake, from, _rigidbody.position, delta, wakeHeight);
                 if (burrow && _body != null) _body.color = new Color(1f, 1f, 1f, 0.25f);
                 yield return new WaitForFixedUpdate();
             }
             if (burrow && _body != null) _body.color = Color.white;
 
             Vector2 end = _rigidbody.position;
-            if (wake != null) FitWake(wake, from, end, delta);
+            if (wake != null) FitWake(wake, from, end, delta, wakeHeight);
+            if (tier >= 1 && t.Kind != DashKind.AfterImage) LeaveImages(element, from, end, 0.16f + 0.05f * tier, 1 + tier);
+            if (tier >= 3) SkillLook.Spirit(element.Spirit, end, level, delta.x < 0f, 0.2f, 0.72f);
             if (Mathf.Abs(end.x - from.x) + 0.05f < Mathf.Abs(delta.x))
                 crossed.RemoveAll(d => !SkillTargets.IsFoe(d) || (d.transform.position.x - end.x) * dir > 0.6f);
             switch (t.Kind)
             {
                 case DashKind.AfterImage:
-                    LeaveImages(element, from, end, t.Delay + 0.1f);
+                    LeaveImages(element, from, end, t.Delay + 0.1f, 2 + tier);
                     yield return new WaitForSeconds(t.Delay);
-                    StartCoroutine(SlashPath(element, from, end));
+                    StartCoroutine(SlashPath(element, from, end, level));
                     foreach (Damageable d in crossed)
                     {
                         if (!SkillTargets.IsFoe(d)) continue;
-                        SpawnImpact(element, d.transform.position, 1.8f);
+                        SpawnImpact(element, d.transform.position, 1.8f, level);
                         HitTarget(element, level, d, t.DamagePercent, true, true);
                         // Đã lướt ra sau lưng địch: quay lại nhìn nó để đánh tiếp được ngay.
                         if (_motor.Input == null || _motor.Input.Move.sqrMagnitude < 0.01f)
@@ -185,13 +204,13 @@ namespace MaPhap.Skills
                 case DashKind.FireTrail:
                     foreach (Damageable d in crossed)
                         if (SkillTargets.IsFoe(d))
-                            StagedFx.Spawn("Skill3_Fire", element.AreaLoop, SkillGround.Below(d.transform.position), 0.62f, 4, 11f,
+                            StagedFx.Spawn("Skill3_Fire", element.AreaLoop, SkillGround.Below(d.transform.position), 0.62f * SkillLook.Size(level), 4, 11f,
                                 0, element.AreaLoop.Length - 1, t.TrailDuration, parent: d.transform);
                     StartCoroutine(RepeatOn(crossed, false, t.TrailDuration, t.TrailInterval,
                         (d, tick) => HitTarget(element, level, d, t.DamagePercent, tick == 1, false)));
                     break;
                 case DashKind.Burrow:
-                    SpawnImpact(element, end + new Vector2(dir * 0.5f, 0f), 1.4f);
+                    SpawnImpact(element, end + new Vector2(dir * 0.5f, 0f), 1.4f, level);
                     if (!SkillTargets.IsFoe(target) || Vector2.Distance(end, target.transform.position) > 1.6f)
                     {
                         // Lao hụt mục tiêu (hoặc không có ai để ngắm): húc con đứng ngay trước mặt lúc trồi lên.

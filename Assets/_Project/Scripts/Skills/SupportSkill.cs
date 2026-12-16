@@ -49,8 +49,16 @@ namespace MaPhap.Skills
             for (int side = -1; side <= 1; side += 2)
             {
                 Vector2 foot = (Vector2)transform.position + new Vector2(side * 0.45f, -0.67f);
-                ShowPulse(element, foot, foot + new Vector2(-side * 0.14f, 1.3f));
+                ShowPulse(element, foot, foot + new Vector2(-side * 0.14f, 1.3f * SkillLook.Size(_level)), _level);
             }
+            SkillLook.Scatter(element.Skill2Sprite, (Vector2)transform.position + Vector2.down * 0.3f, SkillLook.Motes(_level), SkillLook.Size(_level));
+            for (int i = 0; i < 2 * SkillLook.Tier(_level); i++) // khí của hệ nổ dồn từ chân lên vai
+                StagedFx.Spawn("Skill5_Rise", element.HitFrames, (Vector2)transform.position + new Vector2((i % 2 == 0 ? 0.75f : -0.75f) - (i % 2 == 0 ? 0.12f : -0.12f) * (i / 2), -0.5f + 0.5f * (i / 2)),
+                    0.5f * SkillLook.Size(_level), 4, 20f, delay: 0.07f * (i / 2));
+            float facing = _motor == null || _motor.FacingRight ? 1f : -1f;
+            // Mộc có cây hồi máu ngay giữa, nên linh thể đứng lùi ra sau.
+            Vector3 behind = t.Kind == SupportKind.HealBarrier ? Vector3.left * (facing * 1.9f) : Vector3.zero;
+            SkillLook.Spirit(element.Spirit, transform.position + behind, _level, facing < 0f, 0.7f, 0.9f);
             switch (t.Kind)
             {
                 case SupportKind.HealBarrier:
@@ -79,7 +87,7 @@ namespace MaPhap.Skills
                     _orbit = new GameObject("Skill5_Shield").AddComponent<ShieldOrbit>();
                     _orbit.transform.SetParent(transform, false);
                 }
-                _orbit.Show(me, element.Skill2Sprite); // Thổ: đá, Thủy: giọt nước
+                _orbit.Show(me, element.Skill2Sprite, _level); // Thổ: đá, Thủy: giọt nước
             }
             return true;
         }
@@ -103,7 +111,7 @@ namespace MaPhap.Skills
                     case SupportKind.InnerFire: buff.Bonus = new StatBonus(0, 0, 0, 0, 0, t.TeamPercent); break;
                 }
                 buffs.Apply(buff);
-                SpawnImpact(element, ally.transform.position + Vector3.up * 0.6f, 0.56f);
+                SpawnImpact(element, ally.transform.position + Vector3.up * 0.6f, 0.56f, _level);
             }
         }
 
@@ -117,7 +125,7 @@ namespace MaPhap.Skills
                 d.GetComponent<StatusEffects>()?.CleanseOne();
                 HealAlly(d, t.HealPercent * power);
             }
-            StagedFx.Spawn("Skill5_Tree", element.SupportFrames, SkillGround.Below(me), 0.88f, 4, 13f, 2, 4, 0.8f);
+            StagedFx.Spawn("Skill5_Tree", element.SupportFrames, SkillGround.Below(me), 0.88f * SkillLook.Size(_level), 4, 13f, 2, 4, 0.8f);
             HealOverTime(new List<Damageable>(_allies), element, t.Duration, 1f, t.HealPerSecondPercent * power);
         }
 
@@ -130,8 +138,8 @@ namespace MaPhap.Skills
                 go.transform.SetParent(transform, false);
                 _aura = go.AddComponent<RisingMotes>();
             }
-            _aura.Show(element.Skill2Sprite);
-            SpawnImpact(element, transform.position, 1.1f);
+            _aura.Show(element.Skill2Sprite, _level);
+            SpawnImpact(element, transform.position, 1.1f, _level);
             _auraBuff = buffName;
         }
     }

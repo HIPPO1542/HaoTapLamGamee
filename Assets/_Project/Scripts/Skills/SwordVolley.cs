@@ -7,7 +7,7 @@ namespace MaPhap.Skills
     /// <summary>Ô 4 hệ Kim: kiếm vàng hiện ra sau lưng rồi phóng liên tiếp vào quái trong dải. Chỉ là hình, sát thương do SkillZone tính.</summary>
     public class SwordVolley : MonoBehaviour
     {
-        private const int PerWave = 3;
+        private const int BasePerWave = 3;
         private const float Hang = 0.14f, Speed = 34f, WaveEvery = 0.44f, Stagger = 0.045f, Size = 0.86f;
 
         private class Sword
@@ -24,13 +24,17 @@ namespace MaPhap.Skills
         private Sprite[] _swords, _hit;
         private Vector2 _origin;
         private float _dir, _until, _next;
-        private int _count;
+        private int _count, _perWave, _level;
+        private float _size;
 
-        public static SwordVolley Spawn(Vector2 origin, float dir, float duration, Sprite[] swords, Sprite[] hit, List<Damageable> targets)
+        public static SwordVolley Spawn(Vector2 origin, float dir, float duration, Sprite[] swords, Sprite[] hit, List<Damageable> targets, int level)
         {
             if (swords == null || swords.Length == 0) return null;
             var v = new GameObject("Skill4_Swords").AddComponent<SwordVolley>();
             v._targets = targets;
+            v._level = level;
+            v._perWave = BasePerWave + SkillLook.Tier(level);
+            v._size = Size * SkillLook.Size(level);
             v._origin = origin;
             v._dir = dir;
             v._swords = swords;
@@ -44,7 +48,7 @@ namespace MaPhap.Skills
             while (Time.time < _until && Time.time >= _next)
             {
                 _next = Mathf.Max(_next, Time.time - WaveEvery) + WaveEvery;
-                for (int lane = 0; lane < PerWave; lane++) Summon(lane);
+                for (int lane = 0; lane < _perWave; lane++) Summon(lane);
             }
             for (int i = _flying.Count - 1; i >= 0; i--)
             {
@@ -60,10 +64,10 @@ namespace MaPhap.Skills
                 s.Body.rotation = Quaternion.Euler(0, 0, Mathf.Atan2(delta.y, delta.x) * Mathf.Rad2Deg);
                 if (Time.time < s.Launch) // hiện ra, lùi nhẹ lấy đà
                 {
-                    s.Body.localScale = Vector3.one * (Size * Mathf.Lerp(1.15f, 0.3f, (s.Launch - Time.time) / Hang));
+                    s.Body.localScale = Vector3.one * (_size * Mathf.Lerp(1.15f, 0.3f, (s.Launch - Time.time) / Hang));
                     continue;
                 }
-                s.Body.localScale = new Vector3(Size * 1.2f, Size * 0.85f, 1f);
+                s.Body.localScale = new Vector3(_size * 1.2f, _size * 0.85f, 1f);
                 float t = Mathf.Clamp01((Time.time - s.Launch) * Speed / Mathf.Max(2f, Vector2.Distance(s.Start, to)));
                 Vector2 next = Vector2.Lerp(s.Start, to, t) + Vector2.up * (s.Offset.y * 2.4f * Mathf.Sin(Mathf.PI * t));
                 Vector2 step = next - (Vector2)s.Body.position;
@@ -71,7 +75,7 @@ namespace MaPhap.Skills
                     s.Body.rotation = Quaternion.Euler(0, 0, Mathf.Atan2(step.y, step.x) * Mathf.Rad2Deg);
                 s.Body.position = next;
                 if (((Vector2)s.Body.position - to).sqrMagnitude > 0.01f) continue;
-                FrameFx.Burst("Skill4_SwordHit", _hit, null, Color.white, to, 0.48f, 18);
+                FrameFx.Burst("Skill4_SwordHit", _hit, null, Color.white, to, 0.48f * SkillLook.Size(_level), 18);
                 Destroy(s.Body.gameObject);
                 _flying.RemoveAt(i);
             }
@@ -81,11 +85,11 @@ namespace MaPhap.Skills
         /// <summary>Một loạt kiếm xòe thành hàng sau lưng, cao dần, rồi cùng lao tới.</summary>
         private void Summon(int lane)
         {
-            Vector2 from = _origin + new Vector2(-_dir * (1.9f - lane * 0.3f), 0.65f + lane * 0.58f);
+            Vector2 from = _origin + new Vector2(-_dir * (1.9f - lane * 0.3f), 0.65f + lane * 0.58f * BasePerWave / _perWave * SkillLook.Size(_level));
             if (_targets.Count == 0) return;
             Damageable victim = _targets[_count % _targets.Count];
             if (!SkillTargets.IsFoe(victim)) return;
-            Vector2 offset = Vector2.up * ((lane - 1) * 0.18f);
+            Vector2 offset = Vector2.up * ((lane - (_perWave - 1) * 0.5f) * 0.18f);
             Vector2 to = (Vector2)victim.transform.position + offset;
             Vector2 d = to - from;
             var sr = new GameObject("Sword").AddComponent<SpriteRenderer>();

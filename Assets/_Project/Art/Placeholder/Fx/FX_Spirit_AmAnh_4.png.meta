@@ -1,0 +1,575 @@
+fileFormatVersion: 2
+guid: 0a7181d8578b659479ff87effc1e281d
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 8598815617123737687
+    second: FX_Spirit_AmAnh_4_0
+  - first:
+      213: 3747346036553012080
+    second: FX_Spirit_AmAnh_4_1
+  - first:
+      213: -3178896837792652664
+    second: FX_Spirit_AmAnh_4_2
+  - first:
+      213: -8592289620575520498
+    second: FX_Spirit_AmAnh_4_3
+  - first:
+      213: 2901305727495716933
+    second: FX_Spirit_AmAnh_4_4
+  - first:
+      213: -6652582041757834390
+    second: FX_Spirit_AmAnh_4_5
+  - first:
+      213: -7120970278925205969
+    second: FX_Spirit_AmAnh_4_6
+  - first:
+      213: -8284563775549628851
+    second: FX_Spirit_AmAnh_4_7
+  - first:
+      213: -3742054668062811565
+    second: FX_Spirit_AmAnh_4_8
+  - first:
+      213: 1887753051173713218
+    second: FX_Spirit_AmAnh_4_9
+  - first:
+      213: 6560955561161867167
+    second: FX_Spirit_AmAnh_4_10
+  - first:
+      213: 7304055508343749698
+    second: FX_Spirit_AmAnh_4_11
+  - first:
+      213: 8832680493279691818
+    second: FX_Spirit_AmAnh_4_12
+  - first:
+      213: 6436184164745443491
+    second: FX_Spirit_AmAnh_4_13
+  - first:
+      213: -1257414015048573210
+    second: FX_Spirit_AmAnh_4_14
+  - first:
+      213: -3444938620874275741
+    second: FX_Spirit_AmAnh_4_15
+  - first:
+      213: -5623602628837040640
+    second: FX_Spirit_AmAnh_4_16
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 9
+  spritePivot: {x: 0.5, y: 0}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: FX_Spirit_AmAnh_4_0
+      rect:
+        serializedVersion: 2
+        x: 35
+        y: 80
+        width: 8
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 750edbbce31255770800000000000000
+      internalID: 8598815617123737687
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_Spirit_AmAnh_4_1
+      rect:
+        serializedVersion: 2
+        x: 44
+        y: 39
+        width: 39
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 073d53fad5f310430800000000000000
+      internalID: 3747346036553012080
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_Spirit_AmAnh_4_2
+      rect:
+        serializedVersion: 2
+        x: 51
+        y: 79
+        width: 13
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 882a1c52b2a42e3d0800000000000000
+      internalID: -3178896837792652664
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_Spirit_AmAnh_4_3
+      rect:
+        serializedVersion: 2
+        x: 78
+        y: 79
+        width: 8
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e09f15e2d1e02c880800000000000000
+      internalID: -8592289620575520498
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_Spirit_AmAnh_4_4
+      rect:
+        serializedVersion: 2
+        x: 101
+        y: 76
+        width: 6
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5404038ff22834820800000000000000
+      internalID: 2901305727495716933
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_Spirit_AmAnh_4_5
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 54
+        width: 19
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a63a1e141e74da3a0800000000000000
+      internalID: -6652582041757834390
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_Spirit_AmAnh_4_6
+      rect:
+        serializedVersion: 2
+        x: 35
+        y: 66
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f2e7c84824b3d2d90800000000000000
+      internalID: -7120970278925205969
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_Spirit_AmAnh_4_7
+      rect:
+        serializedVersion: 2
+        x: 85
+        y: 63
+        width: 18
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d4e9b4fb321570d80800000000000000
+      internalID: -8284563775549628851
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_Spirit_AmAnh_4_8
+      rect:
+        serializedVersion: 2
+        x: 25
+        y: 0
+        width: 73
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 35a160c0b1d811cc0800000000000000
+      internalID: -3742054668062811565
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_Spirit_AmAnh_4_9
+      rect:
+        serializedVersion: 2
+        x: 105
+        y: 50
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2457ed6f565a23a10800000000000000
+      internalID: 1887753051173713218
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_Spirit_AmAnh_4_10
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 12
+        width: 28
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9f3d2a42523d0b50800000000000000
+      internalID: 6560955561161867167
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_Spirit_AmAnh_4_11
+      rect:
+        serializedVersion: 2
+        x: 93
+        y: 9
+        width: 27
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 24c709a49c73d5560800000000000000
+      internalID: 7304055508343749698
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_Spirit_AmAnh_4_12
+      rect:
+        serializedVersion: 2
+        x: 94
+        y: 37
+        width: 12
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2445707c1cf39a70800000000000000
+      internalID: 8832680493279691818
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_Spirit_AmAnh_4_13
+      rect:
+        serializedVersion: 2
+        x: 21
+        y: 6
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a875a0c56be15950800000000000000
+      internalID: 6436184164745443491
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_Spirit_AmAnh_4_14
+      rect:
+        serializedVersion: 2
+        x: 37
+        y: 0
+        width: 13
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ee9e698d94cc8ee0800000000000000
+      internalID: -1257414015048573210
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_Spirit_AmAnh_4_15
+      rect:
+        serializedVersion: 2
+        x: 94
+        y: 0
+        width: 10
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 364c3cd839e1130d0800000000000000
+      internalID: -3444938620874275741
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_Spirit_AmAnh_4_16
+      rect:
+        serializedVersion: 2
+        x: 108
+        y: 6
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 00e17364433f4f1b0800000000000000
+      internalID: -5623602628837040640
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      FX_Spirit_AmAnh_4_0: 8598815617123737687
+      FX_Spirit_AmAnh_4_1: 3747346036553012080
+      FX_Spirit_AmAnh_4_10: 6560955561161867167
+      FX_Spirit_AmAnh_4_11: 7304055508343749698
+      FX_Spirit_AmAnh_4_12: 8832680493279691818
+      FX_Spirit_AmAnh_4_13: 6436184164745443491
+      FX_Spirit_AmAnh_4_14: -1257414015048573210
+      FX_Spirit_AmAnh_4_15: -3444938620874275741
+      FX_Spirit_AmAnh_4_16: -5623602628837040640
+      FX_Spirit_AmAnh_4_2: -3178896837792652664
+      FX_Spirit_AmAnh_4_3: -8592289620575520498
+      FX_Spirit_AmAnh_4_4: 2901305727495716933
+      FX_Spirit_AmAnh_4_5: -6652582041757834390
+      FX_Spirit_AmAnh_4_6: -7120970278925205969
+      FX_Spirit_AmAnh_4_7: -8284563775549628851
+      FX_Spirit_AmAnh_4_8: -3742054668062811565
+      FX_Spirit_AmAnh_4_9: 1887753051173713218
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 21037, guid: 0000000000000000e000000000000000, type: 0}

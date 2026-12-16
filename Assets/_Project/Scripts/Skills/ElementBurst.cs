@@ -9,16 +9,18 @@ namespace MaPhap.Skills
     {
         private const int Count = 6;
         private readonly SpriteRenderer[] _pieces = new SpriteRenderer[Count];
+        private float _size = 1f;
         private Damageable _target;
         private ElementDefinition _element;
         private float _age;
 
-        public static void Show(ElementDefinition element, Damageable target)
+        public static void Show(ElementDefinition element, Damageable target, int level)
         {
             if (element.ShotFrames == null || element.ShotFrames.Length == 0) return;
             var burst = new GameObject("Skill4_Burst").AddComponent<ElementBurst>();
             burst._target = target;
             burst._element = element;
+            burst._size = SkillLook.Size(level);
             for (int i = 0; i < Count; i++)
             {
                 var piece = new GameObject("Spark").AddComponent<SpriteRenderer>();
@@ -79,9 +81,9 @@ namespace MaPhap.Skills
                         size *= 0.78f;
                         break;
                 }
-                sr.transform.localPosition = new Vector3(x, y);
+                sr.transform.localPosition = new Vector3(x, y) * _size;
                 sr.transform.localRotation = Quaternion.Euler(0, 0, angle);
-                sr.transform.localScale = Vector3.one * size;
+                sr.transform.localScale = Vector3.one * (size * _size);
                 sr.color = new Color(1, 1, 1, Mathf.Clamp01((1 - t) * 2.3f));
             }
         }

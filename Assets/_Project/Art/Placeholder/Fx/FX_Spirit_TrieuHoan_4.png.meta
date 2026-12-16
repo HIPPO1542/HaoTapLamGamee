@@ -1,0 +1,913 @@
+fileFormatVersion: 2
+guid: 934612ccc18421d4eaa846cd2cdd16f4
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 4010507932625167186
+    second: FX_Spirit_TrieuHoan_4_0
+  - first:
+      213: 6379751130048455831
+    second: FX_Spirit_TrieuHoan_4_1
+  - first:
+      213: -7339865511695675829
+    second: FX_Spirit_TrieuHoan_4_2
+  - first:
+      213: -2028999991218383263
+    second: FX_Spirit_TrieuHoan_4_3
+  - first:
+      213: 5532121530209132022
+    second: FX_Spirit_TrieuHoan_4_4
+  - first:
+      213: 2521882948524609208
+    second: FX_Spirit_TrieuHoan_4_5
+  - first:
+      213: 1509803908906911191
+    second: FX_Spirit_TrieuHoan_4_6
+  - first:
+      213: -3862800349499704162
+    second: FX_Spirit_TrieuHoan_4_7
+  - first:
+      213: -7890347207453310258
+    second: FX_Spirit_TrieuHoan_4_8
+  - first:
+      213: 3871228800483177116
+    second: FX_Spirit_TrieuHoan_4_9
+  - first:
+      213: 6651028025567426470
+    second: FX_Spirit_TrieuHoan_4_10
+  - first:
+      213: 309756672362017054
+    second: FX_Spirit_TrieuHoan_4_11
+  - first:
+      213: -4553231655367002454
+    second: FX_Spirit_TrieuHoan_4_12
+  - first:
+      213: 1302077395952260150
+    second: FX_Spirit_TrieuHoan_4_13
+  - first:
+      213: 2556352610281955230
+    second: FX_Spirit_TrieuHoan_4_14
+  - first:
+      213: 6600146794202118125
+    second: FX_Spirit_TrieuHoan_4_15
+  - first:
+      213: 2061099842641752547
+    second: FX_Spirit_TrieuHoan_4_16
+  - first:
+      213: 6693645201411093942
+    second: FX_Spirit_TrieuHoan_4_17
+  - first:
+      213: -2693804149318912131
+    second: FX_Spirit_TrieuHoan_4_18
+  - first:
+      213: 3172515558782572606
+    second: FX_Spirit_TrieuHoan_4_19
+  - first:
+      213: 5184900810379327771
+    second: FX_Spirit_TrieuHoan_4_20
+  - first:
+      213: 4048150353111262710
+    second: FX_Spirit_TrieuHoan_4_21
+  - first:
+      213: 2618154753467302649
+    second: FX_Spirit_TrieuHoan_4_22
+  - first:
+      213: 8168565148197902712
+    second: FX_Spirit_TrieuHoan_4_23
+  - first:
+      213: 7741254220903380592
+    second: FX_Spirit_TrieuHoan_4_24
+  - first:
+      213: 2751204033203760195
+    second: FX_Spirit_TrieuHoan_4_25
+  - first:
+      213: -1269010697973819504
+    second: FX_Spirit_TrieuHoan_4_26
+  - first:
+      213: -4308543524888959327
+    second: FX_Spirit_TrieuHoan_4_27
+  - first:
+      213: 6294153286770419737
+    second: FX_Spirit_TrieuHoan_4_28
+  - first:
+      213: 3107732823596039056
+    second: FX_Spirit_TrieuHoan_4_29
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 9
+  spritePivot: {x: 0.5, y: 0}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: FX_Spirit_TrieuHoan_4_0
+      rect:
+        serializedVersion: 2
+        x: 61
+        y: 71
+        width: 16
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 253620557bf28a730800000000000000
+      internalID: 4010507932625167186
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_Spirit_TrieuHoan_4_1
+      rect:
+        serializedVersion: 2
+        x: 77
+        y: 93
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7946fe5f9dd698850800000000000000
+      internalID: 6379751130048455831
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_Spirit_TrieuHoan_4_2
+      rect:
+        serializedVersion: 2
+        x: 86
+        y: 83
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4e0d34943f832a90800000000000000
+      internalID: -7339865511695675829
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_Spirit_TrieuHoan_4_3
+      rect:
+        serializedVersion: 2
+        x: 33
+        y: 46
+        width: 35
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1665822124b87d3e0800000000000000
+      internalID: -2028999991218383263
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_Spirit_TrieuHoan_4_4
+      rect:
+        serializedVersion: 2
+        x: 40
+        y: 78
+        width: 6
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6fdd766a83b06cc40800000000000000
+      internalID: 5532121530209132022
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_Spirit_TrieuHoan_4_5
+      rect:
+        serializedVersion: 2
+        x: 78
+        y: 83
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8be8cef1e278ff220800000000000000
+      internalID: 2521882948524609208
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_Spirit_TrieuHoan_4_6
+      rect:
+        serializedVersion: 2
+        x: 52
+        y: 61
+        width: 11
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d584e6e7a6e3f410800000000000000
+      internalID: 1509803908906911191
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_Spirit_TrieuHoan_4_7
+      rect:
+        serializedVersion: 2
+        x: 76
+        y: 73
+        width: 11
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e9cb0d15c83946ac0800000000000000
+      internalID: -3862800349499704162
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_Spirit_TrieuHoan_4_8
+      rect:
+        serializedVersion: 2
+        x: 94
+        y: 75
+        width: 10
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec20049050bdf7290800000000000000
+      internalID: -7890347207453310258
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_Spirit_TrieuHoan_4_9
+      rect:
+        serializedVersion: 2
+        x: 25
+        y: 45
+        width: 13
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c92bf09551e59b530800000000000000
+      internalID: 3871228800483177116
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_Spirit_TrieuHoan_4_10
+      rect:
+        serializedVersion: 2
+        x: 62
+        y: 51
+        width: 15
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a73d1720c23d4c50800000000000000
+      internalID: 6651028025567426470
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_Spirit_TrieuHoan_4_11
+      rect:
+        serializedVersion: 2
+        x: 67
+        y: 62
+        width: 14
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e11f1f66d0a7c4400800000000000000
+      internalID: 309756672362017054
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_Spirit_TrieuHoan_4_12
+      rect:
+        serializedVersion: 2
+        x: 79
+        y: 60
+        width: 20
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa639c9feebafc0c0800000000000000
+      internalID: -4553231655367002454
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_Spirit_TrieuHoan_4_13
+      rect:
+        serializedVersion: 2
+        x: 97
+        y: 62
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 634dccf2e78e11210800000000000000
+      internalID: 1302077395952260150
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_Spirit_TrieuHoan_4_14
+      rect:
+        serializedVersion: 2
+        x: 103
+        y: 58
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e9f9f78a72df97320800000000000000
+      internalID: 2556352610281955230
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_Spirit_TrieuHoan_4_15
+      rect:
+        serializedVersion: 2
+        x: 53
+        y: 12
+        width: 52
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de7b9dd4a8e689b50800000000000000
+      internalID: 6600146794202118125
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_Spirit_TrieuHoan_4_16
+      rect:
+        serializedVersion: 2
+        x: 75
+        y: 51
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e1764ff26f7a9c10800000000000000
+      internalID: 2061099842641752547
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_Spirit_TrieuHoan_4_17
+      rect:
+        serializedVersion: 2
+        x: 92
+        y: 54
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b53b92a8da94ec50800000000000000
+      internalID: 6693645201411093942
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_Spirit_TrieuHoan_4_18
+      rect:
+        serializedVersion: 2
+        x: 29
+        y: 31
+        width: 34
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d777f59066fad9ad0800000000000000
+      internalID: -2693804149318912131
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_Spirit_TrieuHoan_4_19
+      rect:
+        serializedVersion: 2
+        x: 37
+        y: 45
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e3892ad871a070c20800000000000000
+      internalID: 3172515558782572606
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_Spirit_TrieuHoan_4_20
+      rect:
+        serializedVersion: 2
+        x: 103
+        y: 39
+        width: 10
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b197b46f0d774f740800000000000000
+      internalID: 5184900810379327771
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_Spirit_TrieuHoan_4_21
+      rect:
+        serializedVersion: 2
+        x: 46
+        y: 26
+        width: 27
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f5a1925c4bed2830800000000000000
+      internalID: 4048150353111262710
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_Spirit_TrieuHoan_4_22
+      rect:
+        serializedVersion: 2
+        x: 99
+        y: 32
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f24b6f60ed855420800000000000000
+      internalID: 2618154753467302649
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_Spirit_TrieuHoan_4_23
+      rect:
+        serializedVersion: 2
+        x: 23
+        y: 3
+        width: 39
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 879d8fe29b29c5170800000000000000
+      internalID: 8168565148197902712
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_Spirit_TrieuHoan_4_24
+      rect:
+        serializedVersion: 2
+        x: 29
+        y: 24
+        width: 11
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07670f0f2b57e6b60800000000000000
+      internalID: 7741254220903380592
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_Spirit_TrieuHoan_4_25
+      rect:
+        serializedVersion: 2
+        x: 42
+        y: 0
+        width: 16
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 34c6bbfdd7d3e2620800000000000000
+      internalID: 2751204033203760195
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_Spirit_TrieuHoan_4_26
+      rect:
+        serializedVersion: 2
+        x: 59
+        y: 3
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09799136e71936ee0800000000000000
+      internalID: -1269010697973819504
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_Spirit_TrieuHoan_4_27
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 5
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a62fa3ed7af434c0800000000000000
+      internalID: -4308543524888959327
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_Spirit_TrieuHoan_4_28
+      rect:
+        serializedVersion: 2
+        x: 75
+        y: 3
+        width: 11
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 918eec30113595750800000000000000
+      internalID: 6294153286770419737
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_Spirit_TrieuHoan_4_29
+      rect:
+        serializedVersion: 2
+        x: 84
+        y: 0
+        width: 16
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09b734f9982e02b20800000000000000
+      internalID: 3107732823596039056
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      FX_Spirit_TrieuHoan_4_0: 4010507932625167186
+      FX_Spirit_TrieuHoan_4_1: 6379751130048455831
+      FX_Spirit_TrieuHoan_4_10: 6651028025567426470
+      FX_Spirit_TrieuHoan_4_11: 309756672362017054
+      FX_Spirit_TrieuHoan_4_12: -4553231655367002454
+      FX_Spirit_TrieuHoan_4_13: 1302077395952260150
+      FX_Spirit_TrieuHoan_4_14: 2556352610281955230
+      FX_Spirit_TrieuHoan_4_15: 6600146794202118125
+      FX_Spirit_TrieuHoan_4_16: 2061099842641752547
+      FX_Spirit_TrieuHoan_4_17: 6693645201411093942
+      FX_Spirit_TrieuHoan_4_18: -2693804149318912131
+      FX_Spirit_TrieuHoan_4_19: 3172515558782572606
+      FX_Spirit_TrieuHoan_4_2: -7339865511695675829
+      FX_Spirit_TrieuHoan_4_20: 5184900810379327771
+      FX_Spirit_TrieuHoan_4_21: 4048150353111262710
+      FX_Spirit_TrieuHoan_4_22: 2618154753467302649
+      FX_Spirit_TrieuHoan_4_23: 8168565148197902712
+      FX_Spirit_TrieuHoan_4_24: 7741254220903380592
+      FX_Spirit_TrieuHoan_4_25: 2751204033203760195
+      FX_Spirit_TrieuHoan_4_26: -1269010697973819504
+      FX_Spirit_TrieuHoan_4_27: -4308543524888959327
+      FX_Spirit_TrieuHoan_4_28: 6294153286770419737
+      FX_Spirit_TrieuHoan_4_29: 3107732823596039056
+      FX_Spirit_TrieuHoan_4_3: -2028999991218383263
+      FX_Spirit_TrieuHoan_4_4: 5532121530209132022
+      FX_Spirit_TrieuHoan_4_5: 2521882948524609208
+      FX_Spirit_TrieuHoan_4_6: 1509803908906911191
+      FX_Spirit_TrieuHoan_4_7: -3862800349499704162
+      FX_Spirit_TrieuHoan_4_8: -7890347207453310258
+      FX_Spirit_TrieuHoan_4_9: 3871228800483177116
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 21037, guid: 0000000000000000e000000000000000, type: 0}

@@ -52,6 +52,7 @@ namespace MaPhap.Skills
             dir = _motor.FacingRight ? 1f : -1f;
             ShowPose(_castSprite);
             CastFlare(v, false);
+            SkillLook.Spirit(v.Spirit, target != null ? target.transform.position : transform.position, _level, dir < 0f);
             switch (v.Type)
             {
                 case VariantType.Loi:
@@ -61,7 +62,10 @@ namespace MaPhap.Skills
                     Tornado(v, _level, me, dir, range);
                     break;
                 case VariantType.AmAnh:
-                    StagedFx.Spawn("Skill6_Claw", v.StrikeFrames, SkillGround.Below(target.transform.position), 0.78f, 4, 22f, 0, -1, 0f, 0f, dir < 0f);
+                    StagedFx.Spawn("Skill6_Claw", v.StrikeFrames, SkillGround.Below(target.transform.position), 0.78f * SkillLook.Size(_level), 4, 22f, 0, -1, 0f, 0f, dir < 0f);
+                    for (int i = 0; i < SkillLook.Tier(_level); i++) // mỗi bậc thêm một vuốt cào trễ, đổi hướng
+                        StagedFx.Spawn("Skill6_Claw", v.StrikeFrames, SkillGround.Below(target.transform.position + Vector3.right * ((i % 2 == 0 ? 0.6f : -0.6f) * dir)),
+                            0.6f * SkillLook.Size(_level), 4, 22f, delay: 0.09f * (i + 1), flip: (i % 2 == 0) == (dir > 0f));
                     StartCoroutine(Corrode(v, _level, target));
                     break;
                 case VariantType.TrieuHoan:
@@ -88,9 +92,15 @@ namespace MaPhap.Skills
                 target = chain[i];
                 if (!SkillTargets.IsFoe(target)) continue;
                 Vector2 at = target.transform.position;
-                if (i == 0) StagedFx.Spawn("Skill6_Bolt", v.ControlFrames, SkillGround.Below(at), 0.8f, 4, 24f, widthScale: 0.54f);
-                else SpawnLine(v.StrikeFrames.Length > 0 ? v.StrikeFrames[i % v.StrikeFrames.Length] : v.AttackFx, from, at, 0.11f);
-                SpawnImpact(v, at, 0.78f);
+                if (i == 0)
+                {
+                    StagedFx.Spawn("Skill6_Bolt", v.ControlFrames, SkillGround.Below(at), 0.8f, 4, 24f, widthScale: 0.54f * SkillLook.Size(level));
+                    for (int k = 0; k < SkillLook.Tier(level); k++) // mỗi bậc thêm một tia phụ bên cạnh
+                        StagedFx.Spawn("Skill6_Bolt", v.ControlFrames, SkillGround.Below(at + Vector2.right * ((k % 2 == 0 ? 0.75f : -0.75f) * (1 + k / 2))),
+                            0.6f, 3, 24f, delay: 0.06f * (k + 1), flip: k % 2 == 0, widthScale: 0.4f);
+                }
+                else SpawnLine(v.StrikeFrames.Length > 0 ? v.StrikeFrames[i % v.StrikeFrames.Length] : v.AttackFx, from, at, 0.11f + 0.03f * SkillLook.Tier(level), level);
+                SpawnImpact(v, at, 0.78f, level);
                 HitTarget(null, level, target, percent, false, i == 0);
                 percent *= 1f - a.BounceFalloffPercent / 100f;
                 from = at;
@@ -109,13 +119,18 @@ namespace MaPhap.Skills
             StartCoroutine(RepeatOn(caught, false, a.Duration, a.Interval, (foe, tick) =>
             {
                 HitTarget(null, level, foe, a.TickPercent, false, false);
-                SpawnImpact(v, foe.transform.position, 0.44f);
+                SpawnImpact(v, foe.transform.position, 0.44f, level);
                 float dx = center.x + travel * Mathf.Min(1f, (tick + 1) * a.Interval / a.Duration) - foe.transform.position.x;
                 foe.GetComponent<ICrowdControl>()?.Push(Mathf.Clamp(dx, -radius, radius), a.Interval);
             }));
-            if (v.AttackFrames.Length > 0)
-                StagedFx.Spawn("Skill6_Wind", v.AttackFrames, SkillGround.Below(center), radius * 2f / v.AttackFrames[0].bounds.size.x, 4, 12f,
-                    0, v.AttackFrames.Length - 1, a.Duration - 0.1f)?.Moving(Vector2.right * (travel / a.Duration));
+            if (v.AttackFrames.Length == 0) return;
+            float wind = radius * 2f / v.AttackFrames[0].bounds.size.x * Mathf.Lerp(1f, SkillLook.Size(level), 0.4f);
+            for (int i = 0; i <= SkillLook.Tier(level); i++) // mỗi bậc thêm một lốc con chạy kèm
+            {
+                float side = i == 0 ? 0f : (i % 2 == 0 ? 1f : -1f) * (0.75f + 0.3f * (i / 2)) * radius;
+                StagedFx.Spawn("Skill6_Wind", v.AttackFrames, SkillGround.Below(center + Vector2.right * side), i == 0 ? wind : wind * 0.55f, i == 0 ? 4 : 3, 12f + i,
+                    0, v.AttackFrames.Length - 1, a.Duration - 0.1f, flip: i % 2 == 1)?.Moving(Vector2.right * (travel / a.Duration));
+            }
         }
 
         private IEnumerator Corrode(VariantDefinition v, int level, Damageable target)
@@ -144,7 +159,7 @@ namespace MaPhap.Skills
             Pet = SpiritPet.Spawn(GetComponent<Damageable>(), _focus, v.AttackFx, hp, a.Duration, a.Interval,
                 target =>
                 {
-                    SpawnImpact(v, target.transform.position, 0.62f);
+                    SpawnImpact(v, target.transform.position, 0.62f, level);
                     HitTarget(null, level, target, a.TickPercent, false, false);
                 },
                 () =>
@@ -153,6 +168,7 @@ namespace MaPhap.Skills
                     _cooldown.Trigger(Time.time, cooldown);
                     if (_buffs != null) _buffs.Remove(a.Name);
                 });
+            Pet.transform.localScale *= SkillLook.Size(level);
             if (v.AttackFrames.Length > 0) FrameFx.Attach(Pet.GetComponent<SpriteRenderer>(), v.AttackFrames, 8f, true);
             if (_buffs != null)
                 _buffs.Apply(new CombatBuff

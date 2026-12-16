@@ -141,6 +141,17 @@ MonoBehaviour:
   - {fileID: 21300000, guid: e68e628d5966a3345b6adb8ea88ad45d, type: 3}
   _supportFrames: []
   _drop: {fileID: 0}
+  _awakenShot:
+  - {fileID: 21300000, guid: 309273cc5748a964a9f0d1e29643de55, type: 3}
+  - {fileID: 21300000, guid: 3f9f0f95556c0c1419b692af8aa20bb5, type: 3}
+  - {fileID: 21300000, guid: 727c454c941af284aaf7a77a88caf113, type: 3}
+  - {fileID: 21300000, guid: 17ae3e4383ebe44419d6c29a53bc3dbb, type: 3}
+  _spirit:
+  - {fileID: 21300000, guid: 08ced5dd030b79e45b14c9ccbb7529a6, type: 3}
+  - {fileID: 21300000, guid: 3006377c77cb5f448a21d332a21c0912, type: 3}
+  - {fileID: 21300000, guid: 78aab4cc998062f47a797d54c931923b, type: 3}
+  - {fileID: 21300000, guid: 1f288fe5f95991c43934d822f27f2580, type: 3}
+  - {fileID: 21300000, guid: eb9e17461cad8af4ea6bf18ebd7033e8, type: 3}
   _dataVersion: 8
   _dashFrames:
   - {fileID: 21300000, guid: 213e3ddad7bd95844909bfc90df9b724, type: 3}

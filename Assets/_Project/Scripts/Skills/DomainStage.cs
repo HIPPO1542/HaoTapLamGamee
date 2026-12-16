@@ -18,6 +18,9 @@ namespace MaPhap.Skills
         private Color _tint;
         private float _level, _goal, _darkSpeed, _until = float.MaxValue;
         private bool _closing;
+        private Sprite _mote;
+        private Vector2 _center;
+        private float _radius, _moteEvery, _nextMote;
 
         /// <summary>Bắt đầu vận: trời tối dần trong <paramref name="castTime"/> giây.</summary>
         public static DomainStage Begin(Sprite white, Color color, float castTime)
@@ -43,7 +46,7 @@ namespace MaPhap.Skills
         }
 
         /// <summary>Mở Lĩnh Vực: vật chủ và hai mép phạm vi.</summary>
-        public void Open(Vector2 center, float radius, float duration, Sprite[] core, Sprite[] edge)
+        public void Open(Vector2 center, float radius, float duration, Sprite[] core, Sprite[] edge, int level)
         {
             _level = _goal;
             _until = Time.time + duration;
@@ -64,10 +67,22 @@ namespace MaPhap.Skills
             for (int side = -1; side <= 1; side += 2)
             {
                 Vector2 at = SkillGround.Below(center + Vector2.right * (side * radius));
-                StagedFx marker = StagedFx.Spawn("Skill8_Edge", edge, at, 1f, 4,
+                StagedFx marker = StagedFx.Spawn("Skill8_Edge", edge, at, SkillLook.Size(level), 4,
                     9f, 0, edge.Length - 1, duration, 0f, side < 0);
                 if (marker != null) marker.Sustain(0.96f).transform.SetParent(transform, true);
+                // Mỗi bậc thêm một cặp cột năng lượng phía trong, thấp dần vào giữa.
+                for (int i = 0; i < SkillLook.Tier(level); i++)
+                {
+                    Vector2 inner = SkillGround.Below(center + Vector2.right * (side * radius * (0.78f - 0.2f * i)));
+                    StagedFx pillar = StagedFx.Spawn("Skill8_Pillar", edge, inner, SkillLook.Size(level) * (0.8f - 0.14f * i), 3,
+                        9f, 0, edge.Length - 1, duration, 0.1f * (i + 1), side < 0);
+                    if (pillar != null) pillar.Sustain(0.7f).transform.SetParent(transform, true);
+                }
             }
+            _mote = SkillLook.Tier(level) >= 2 ? edge[0] : null;
+            _moteEvery = SkillLook.Tier(level) >= 3 ? 0.07f : 0.14f;
+            _center = center;
+            _radius = radius;
         }
 
         /// <summary>Đóng sớm (bị ngắt, hết giờ).</summary>
@@ -83,6 +98,15 @@ namespace MaPhap.Skills
         private void LateUpdate()
         {
             if (Time.time >= _until) Close();
+            if (_mote != null && !_closing && Time.time >= _nextMote)
+            {
+                // Cấp 5 trở lên: tia sáng nhỏ bay lên khắp vùng.
+                _nextMote = Time.time + _moteEvery;
+                Vector2 at = SkillGround.Below(_center + Vector2.right * Random.Range(-_radius, _radius));
+                SpriteRenderer ray = FadeOut.Spawn("Skill8_Mote", _mote, at, new Color(1f, 1f, 1f, 0.8f), 0.7f, 3);
+                ray.transform.localScale = Vector3.one * Random.Range(0.25f, 0.45f);
+                ray.gameObject.AddComponent<Drift>().Velocity = Vector2.up * Random.Range(1.5f, 3f);
+            }
             _level = Mathf.MoveTowards(_level, _goal, _darkSpeed * Time.deltaTime);
             Paint();
             if (_closing && _level <= 0f) Destroy(gameObject);

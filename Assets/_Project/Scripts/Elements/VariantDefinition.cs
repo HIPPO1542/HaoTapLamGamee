@@ -73,6 +73,12 @@ namespace MaPhap.Elements
         [Tooltip("Ô 7: sét giáng (Lôi), đao gió (Phong), nanh linh hồn (Triệu Hoán)")]
         [SerializeField] private Sprite[] _controlFrames = new Sprite[0];
 
+        [Tooltip("Linh thể cấp cao (từ cấp 5), chân chạm đất")]
+        [SerializeField] private Sprite[] _spirit = new Sprite[0];
+
+        public Sprite[] Spirit => _spirit;
+        /// <summary>Tool Editor gán linh thể.</summary>
+        public void SetupSpirit(Sprite[] spirit) => _spirit = spirit;
         public Sprite[] HitFrames => _hitFrames;
         public Sprite[] AttackFrames => _attackFrames;
         public Sprite[] StrikeFrames => _strikeFrames;

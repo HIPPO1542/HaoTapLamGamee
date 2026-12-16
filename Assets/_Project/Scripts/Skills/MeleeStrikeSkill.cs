@@ -200,7 +200,23 @@ namespace MaPhap.Skills
             Vector3 pos = transform.position + new Vector3(dir * _skill.RangeUnits * 0.75f, kick ? -0.3f : 0.05f, 0f);
             // Hình riêng của hệ đã có màu sẵn; hình chung (trắng) thì tô màu hệ.
             Sprite[] frames = _element != null && _element.Current != null ? _element.Current.HitFrames : null;
-            FrameFx.Burst("Strike_Energy", frames, sprite, sprite == _energySprite ? CurrentEnergyColor : Color.white, pos, finisher ? 1.08f : kick ? 0.8f : 0.68f, 18);
+            ElementDefinition element = CurrentElement;
+            SkillLook.Impact("Strike_Energy", frames, sprite, sprite == _energySprite ? CurrentEnergyColor : Color.white, pos,
+                finisher ? 1.08f : kick ? 0.8f : 0.68f, 18, _level, finisher && element != null ? element.Skill2Sprite : null);
+            int tier = SkillLook.Tier(_level);
+            if (element == null || tier < 1) return;
+            // Khí của hệ xộc theo nắm đấm, cú đá rồi tắt ngay trước mặt.
+            Sprite[] surge = SkillLook.Shot(element, _level);
+            if (surge.Length > 0 && (finisher || tier >= 2))
+            {
+                SpriteRenderer sr = FadeOut.Spawn("Strike_Surge", surge[0], pos, Color.white, finisher ? 0.24f : 0.15f, 17);
+                sr.flipX = !facingRight;
+                sr.transform.localScale = Vector3.one * ((finisher ? 0.9f : 0.5f) * SkillLook.Size(_level) * SkillLook.ShotFit(surge));
+                FrameFx.Attach(sr, surge, 20f, true);
+                sr.gameObject.AddComponent<Drift>().Velocity = new Vector2(dir * (finisher ? 6f : 4f), 0f);
+            }
+            if (finisher && tier >= 3)
+                SkillLook.Spirit(element.Spirit, transform.position + new Vector3(-dir * 0.5f, 0f, 0f), _level, !facingRight, 0.25f, 0.6f);
         }
     }
 }

@@ -134,6 +134,17 @@ MonoBehaviour:
   _areaLoop: []
   _supportFrames: []
   _drop: {fileID: 0}
+  _awakenShot:
+  - {fileID: 21300000, guid: bd36872dacd78594a92b7cd8a30c1521, type: 3}
+  - {fileID: 21300000, guid: ce7a3c5c8a2bf694b9394a8aa9512927, type: 3}
+  - {fileID: 21300000, guid: cc9bee7fb69f2c84c99182fa510755cd, type: 3}
+  - {fileID: 21300000, guid: c275bca5ecd172d4cb5a6829c794f91a, type: 3}
+  _spirit:
+  - {fileID: 21300000, guid: 0089382ca39d78d4488b942570b78631, type: 3}
+  - {fileID: 21300000, guid: e643bf1d315c6b043b05472fffa93d56, type: 3}
+  - {fileID: 21300000, guid: 2b0bc99d69bf30a4b88a2f149b2b482d, type: 3}
+  - {fileID: 21300000, guid: 75fef598be349d742908ac3126f4748f, type: 3}
+  - {fileID: 21300000, guid: 97b4d75677870cf43bccdf39f4a50f6b, type: 3}
   _dataVersion: 8
   _dashFrames:
   - {fileID: 21300000, guid: 37d1a75a9f1081f48822aac3d6eac2fa, type: 3}

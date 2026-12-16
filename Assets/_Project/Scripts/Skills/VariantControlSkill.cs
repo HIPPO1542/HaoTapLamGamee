@@ -63,15 +63,16 @@ namespace MaPhap.Skills
             if (!TryBegin(out _)) return false;
             ShowPose(_castSprite);
             CastFlare(v, true);
+            SkillLook.Spirit(v.Spirit, target != null ? target.transform.position : (Vector3)center, _level, dir < 0f);
 
             if (radius > 0f)
             {
-                ShowZone(v, center, radius, c.ControlDuration);
+                ShowZone(v, center, radius, c.ControlDuration, _level);
                 SkillTargets.InCircle(center, radius, false, _found);
             }
             else
             {
-                SpawnLine(v.ControlFx, center, target.transform.position, Mathf.Min(0.32f, c.ControlDuration * 0.5f));
+                SpawnLine(v.ControlFx, center, target.transform.position, Mathf.Min(0.32f, c.ControlDuration * 0.5f), _level);
                 _found.Clear();
                 _found.Add(target);
             }
@@ -79,7 +80,7 @@ namespace MaPhap.Skills
             foreach (Damageable d in _found.ToArray())
             {
                 HitTarget(null, _level, d, c.HitPercent, false, d == target);
-                SpawnImpact(v, d.transform.position, 0.66f);
+                SpawnImpact(v, d.transform.position, 0.66f, _level);
                 if (d.Stats.IsDead) continue;
                 var status = d.GetComponent<StatusEffects>();
                 var body = d.GetComponent<ICrowdControl>();
@@ -107,29 +108,32 @@ namespace MaPhap.Skills
         }
 
         /// <summary>Sét giáng khắp vùng, đao gió chém ra hai phía, hoặc nanh linh hồn cắm thành chuồng.</summary>
-        private static void ShowZone(VariantDefinition v, Vector2 center, float radius, float duration)
+        private static void ShowZone(VariantDefinition v, Vector2 center, float radius, float duration, int level)
         {
             Sprite[] frames = v.ControlFrames;
+            float size = SkillLook.Size(level);
+            int tier = SkillLook.Tier(level);
             switch (v.Type)
             {
                 case VariantType.Loi:
-                    for (int i = 0; i < 3; i++)
+                    for (int i = 0; i < 3 + 2 * Mathf.Min(tier, 2); i++)
                     {
-                        float x = center.x + (i == 0 ? 0f : (i % 2 == 0 ? 1f : -1f) * radius * 0.88f);
+                        float x = center.x + (i == 0 ? 0f : (i % 2 == 0 ? 1f : -1f) * radius * (i < 3 ? 0.88f : i < 5 ? 0.45f : 0.67f));
                         StagedFx.Spawn("Skill7_Bolt", frames, SkillGround.Below(new Vector2(x, center.y)), i == 0 ? 0.86f : 0.65f, 4, 24f, delay: i * 0.05f,
-                            flip: i % 2 == 0, widthScale: i == 0 ? 0.54f : 0.4f);
+                            flip: i % 2 == 0, widthScale: (i == 0 ? 0.54f : 0.4f) * size);
                     }
                     break;
                 case VariantType.Phong:
-                    for (int side = -1; side <= 1; side += 2)
-                        StagedFx.Spawn("Skill7_Wind", frames, SkillGround.Below(center) + new Vector2(side * 0.8f, 0f), 0.82f, 4, 13f, 0, -1, 0f, 0f, side < 0)
-                            ?.Moving(new Vector2(side * radius / 0.38f, 0f));
+                    for (int wave = 0; wave <= tier; wave++) // mỗi bậc thêm một đợt đao gió nối theo
+                        for (int side = -1; side <= 1; side += 2)
+                            StagedFx.Spawn("Skill7_Wind", frames, SkillGround.Below(center) + new Vector2(side * 0.8f, 0f), (0.82f - 0.1f * wave) * size, 4, 13f, 0, -1, 0f, wave * 0.08f, side < 0)
+                                ?.Moving(new Vector2(side * radius / 0.38f, 0f));
                     break;
                 case VariantType.TrieuHoan:
                     for (int i = 0; i < 4; i++)
                     {
                         float at = i < 2 ? 1f : 0.45f, side = i % 2 == 0 ? 1f : -1f;
-                        StagedFx.Spawn("Skill7_Fang", frames, SkillGround.Below(center + new Vector2(side * radius * at, 0f)), i < 2 ? 0.9f : 0.48f, 4,
+                        StagedFx.Spawn("Skill7_Fang", frames, SkillGround.Below(center + new Vector2(side * radius * at, 0f)), (i < 2 ? 0.9f : 0.48f) * size, 4,
                             18f, 2, 4, duration, i < 2 ? 0f : 0.07f, side > 0f);
                     }
                     break;

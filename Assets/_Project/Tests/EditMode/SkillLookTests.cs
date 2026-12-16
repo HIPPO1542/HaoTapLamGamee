@@ -1,0 +1,49 @@
+using MaPhap.Elements;
+using MaPhap.Skills;
+using NUnit.Framework;
+using UnityEditor;
+
+namespace MaPhap.Tests
+{
+    public class SkillLookTests
+    {
+        [Test]
+        public void EveryLevel_LooksRicherThanTheOneBefore()
+        {
+            Assert.AreEqual(1f, SkillLook.Size(1), "Cấp 1 giữ nguyên hình đã duyệt");
+            Assert.AreEqual(0, SkillLook.Motes(1));
+            for (int level = 2; level <= SkillLevelRules.MaxLevel; level++)
+            {
+                Assert.Greater(SkillLook.Size(level), SkillLook.Size(level - 1));
+                Assert.Greater(SkillLook.Motes(level), SkillLook.Motes(level - 1));
+            }
+        }
+
+        [Test]
+        public void BigChanges_AtLevels3_5_7()
+        {
+            int[] tiers = { 0, 0, 1, 1, 2, 2, 3 };
+            for (int level = 1; level <= 7; level++) Assert.AreEqual(tiers[level - 1], SkillLook.Tier(level));
+            Assert.AreEqual(0f, SkillLook.SpiritSize(4));
+            Assert.Greater(SkillLook.SpiritSize(5), 0f);
+            Assert.Greater(SkillLook.SpiritSize(7), SkillLook.SpiritSize(6));
+        }
+
+        [Test]
+        public void EveryElement_HasHighLevelArt([Values] ElementType type)
+        {
+            var def = AssetDatabase.LoadAssetAtPath<ElementDefinition>($"Assets/_Project/Data/Elements/Element_{type}.asset");
+            Assert.AreEqual(4, def.AwakenShot.Length);
+            Assert.AreEqual(5, def.Spirit.Length);
+            Assert.AreSame(def.ShotFrames, SkillLook.Shot(def, 4));
+            Assert.AreSame(def.AwakenShot, SkillLook.Shot(def, 5));
+        }
+
+        [Test]
+        public void EveryVariant_HasSpirit([Values] VariantType type)
+        {
+            var def = AssetDatabase.LoadAssetAtPath<VariantDefinition>($"Assets/_Project/Data/Variants/Variant_{type}.asset");
+            Assert.AreEqual(5, def.Spirit.Length);
+        }
+    }
+}

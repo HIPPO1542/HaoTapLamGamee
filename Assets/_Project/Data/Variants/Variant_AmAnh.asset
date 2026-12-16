@@ -57,3 +57,9 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 32b9df5f835cff84099fafa028782c15, type: 3}
   - {fileID: 21300000, guid: e23047228757f044eab8419789f3825a, type: 3}
   _controlFrames: []
+  _spirit:
+  - {fileID: 21300000, guid: e85d68765d80f5d47a59582f08205cc8, type: 3}
+  - {fileID: 21300000, guid: fc20678b9b39beb4ca3473d70951b5ff, type: 3}
+  - {fileID: 21300000, guid: 226b1a6ea6b6225439ad83a0ac0380c2, type: 3}
+  - {fileID: 21300000, guid: 4e09edef2451b0d4c912607bf31e2e2c, type: 3}
+  - {fileID: 21300000, guid: 0a7181d8578b659479ff87effc1e281d, type: 3}

@@ -55,6 +55,11 @@ namespace MaPhap.Elements
         [SerializeField] private Sprite[] _supportFrames = new Sprite[0];
         [Tooltip("Ô 4 Thủy: hạt mưa")]
         [SerializeField] private Sprite _drop;
+        [Header("Hình cấp cao (từ cấp 5)")]
+        [Tooltip("Đạn ô 2 cấp cao, hướng sang phải")]
+        [SerializeField] private Sprite[] _awakenShot = new Sprite[0];
+        [Tooltip("Linh thể của hệ, chân chạm đất: bùng lên, vươn, hai khung đứng, tan")]
+        [SerializeField] private Sprite[] _spirit = new Sprite[0];
         [SerializeField, HideInInspector] private int _dataVersion;
 
         public ElementType Type => _type;
@@ -88,6 +93,14 @@ namespace MaPhap.Elements
         public Sprite[] AreaLoop => _areaLoop;
         public Sprite[] SupportFrames => _supportFrames;
         public Sprite Drop => _drop;
+        public Sprite[] AwakenShot => _awakenShot;
+        public Sprite[] Spirit => _spirit;
+        /// <summary>Tool Editor gán hình cấp cao.</summary>
+        public void SetupAwaken(Sprite[] shot, Sprite[] spirit)
+        {
+            _awakenShot = shot;
+            _spirit = spirit;
+        }
         public int DataVersion => _dataVersion;
 
         /// <summary>Tool Editor gán dải khung hình.</summary>

@@ -1,3 +1,4 @@
+using MaPhap.Combat;
 using MaPhap.Skills;
 using MaPhap.Stats;
 using UnityEditor;
@@ -23,6 +24,12 @@ namespace MaPhap.Editor
             set => EditorPrefs.SetBool(FullKiKey, value);
         }
 
+        private const string LevelPath = "MaPhap/Chơi thử/Đổi cấp chiêu 1, 3, 5, 7 (phím F7)";
+
+        /// <summary>Cấp chiêu đang thử, 0 = chưa đổi. Giữ nguyên khi sang map khác.</summary>
+        private static int _trialLevel;
+        private static MeleeStrikeSkill _leveled;
+
         private static bool _active = !Application.isBatchMode;
         private static MeleeStrikeSkill _player;
         private static CharacterStats _boosted;
@@ -41,6 +48,8 @@ namespace MaPhap.Editor
             if (!Application.isPlaying || Time.frameCount == _keyFrame) return;
             _keyFrame = Time.frameCount;
             if (Keyboard.current != null && Keyboard.current.f8Key.wasPressedThisFrame) Restore();
+            if (Keyboard.current != null && Keyboard.current.f7Key.wasPressedThisFrame) NextLevel();
+            if (_trialLevel > 1 && _leveled == null && Time.frameCount % 15 == 0) ApplyLevel(false);
             if (_active && FullKi) KeepKiFull();
         }
 
@@ -81,6 +90,32 @@ namespace MaPhap.Editor
             return true;
         }
 
+        [MenuItem(LevelPath, priority = 1)]
+        private static void NextLevel()
+        {
+            _trialLevel = _trialLevel >= 7 ? 1 : Mathf.Max(1, _trialLevel) + 2;
+            ApplyLevel(true);
+        }
+
+        /// <summary>Đặt thẳng cấp cho cả 8 ô, bỏ qua trần đột phá (chỉ để thử trong Editor).</summary>
+        public static void SetLevel(GameObject player, int level)
+        {
+            foreach (ActiveSkill skill in player.GetComponents<ActiveSkill>())
+            {
+                var so = new SerializedObject(skill);
+                so.FindProperty("_level").intValue = level;
+                so.ApplyModifiedPropertiesWithoutUndo();
+            }
+        }
+
+        private static void ApplyLevel(bool announce)
+        {
+            _leveled = Object.FindAnyObjectByType<MeleeStrikeSkill>();
+            if (_leveled == null) return;
+            SetLevel(_leveled.gameObject, _trialLevel);
+            if (announce) CombatText.Show(_leveled.transform.position + Vector3.up, $"Chiêu cấp {_trialLevel}", CombatText.Notice);
+        }
+
         private static CharacterStats Player()
         {
             var skill = Object.FindAnyObjectByType<MeleeStrikeSkill>();
@@ -95,6 +130,7 @@ namespace MaPhap.Editor
 
         [MenuItem(GainPath, true)]
         [MenuItem(RestorePath, true)]
+        [MenuItem(LevelPath, true)]
         private static bool OnlyWhenPlaying() => Application.isPlaying;
     }
 }

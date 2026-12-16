@@ -741,6 +741,7 @@ namespace MaPhap.Editor
                 }
                 def.SetupFrames(LoadFrames($"Hit_{t}"), LoadFrames($"Shot_{t}"), LoadFrames($"Area_{t}", t != ElementType.Kim),
                     LoadFrames($"AreaLoop_{t}", t == ElementType.Hoa), LoadFrames($"Support_{t}", true), LoadFrames($"Drop_{t}").FirstOrDefault());
+                def.SetupAwaken(LoadFrames($"Shot2_{t}"), LoadFrames($"Spirit_{t}", true));
                 EditorUtility.SetDirty(def);
                 list.Add(def);
             }
@@ -793,6 +794,7 @@ namespace MaPhap.Editor
                     AssetDatabase.CreateAsset(def, path);
                 }
                 def.SetupFrames(LoadFrames($"Hit_{t}"), LoadFrames($"Loop_{t}", t == VariantType.Phong), LoadFrames($"Strike_{t}", t == VariantType.AmAnh), LoadFrames($"Control_{t}", true));
+                def.SetupSpirit(LoadFrames($"Spirit_{t}", true));
                 EditorUtility.SetDirty(def);
                 list.Add(def);
             }

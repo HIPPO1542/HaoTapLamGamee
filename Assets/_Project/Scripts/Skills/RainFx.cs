@@ -6,7 +6,7 @@ namespace MaPhap.Skills
     /// <summary>Mưa hai lớp. Mỗi giọt có điểm rơi và tốc độ riêng, dùng lại renderer khi chạm đất.</summary>
     public class RainFx : MonoBehaviour
     {
-        private const int Drops = 32;
+        private const int BaseDrops = 32;
         private const float Height = 3.85f;
         private struct Drop
         {
@@ -15,7 +15,8 @@ namespace MaPhap.Skills
             internal float Progress, Rate, Alpha;
         }
 
-        private readonly Drop[] _drops = new Drop[Drops];
+        private Drop[] _drops;
+        private float _size = 1f;
         private readonly System.Random _random = new System.Random(2929);
         private SpriteRenderer[] _sky;
         private Damageable _anchor;
@@ -23,11 +24,13 @@ namespace MaPhap.Skills
         private Vector2 _ground;
         private float _radius, _duration, _age, _nextSplash;
 
-        public static RainFx Spawn(Vector2 center, float radius, float duration, Sprite[] cloud, Sprite drop, Sprite[] splash, Damageable anchor)
+        public static RainFx Spawn(Vector2 center, float radius, float duration, Sprite[] cloud, Sprite drop, Sprite[] splash, Damageable anchor, int level)
         {
             if (drop == null) return null;
             var fx = new GameObject("Skill4_Rain").AddComponent<RainFx>();
             fx._anchor = anchor;
+            fx._size = SkillLook.Size(level);
+            fx._drops = new Drop[BaseDrops + 8 * SkillLook.Tier(level)];
             fx._ground = SkillGround.Below(center);
             fx.transform.position = fx._ground;
             fx._radius = radius;
@@ -42,14 +45,14 @@ namespace MaPhap.Skills
                 {
                     var piece = fx.Layer("Storm", cloud[0], 3 - i % 2);
                     piece.flipX = i % 2 != 0;
-                    piece.transform.localScale = Vector3.one * (i % 2 == 0 ? 1f : 1.05f);
+                    piece.transform.localScale = new Vector3(1f, Mathf.Lerp(1f, fx._size, 0.6f), 1f) * (i % 2 == 0 ? 1f : 1.05f);
                     fx._sky[i] = piece;
                 }
             }
-            for (int i = 0; i < Drops; i++)
+            for (int i = 0; i < fx._drops.Length; i++)
             {
                 fx._drops[i].Image = fx.Layer("Drop", drop, i % 4 == 0 ? 11 : 4);
-                fx.ResetDrop(i, (i + fx.Sample()) / Drops);
+                fx.ResetDrop(i, (i + fx.Sample()) / fx._drops.Length);
             }
             fx.Paint();
             return fx;
@@ -78,7 +81,7 @@ namespace MaPhap.Skills
             d.Progress = progress;
             d.Rate = (near ? 17 : 12) / Mathf.Max(1f, delta.magnitude) * (0.9f + Sample() * 0.22f);
             d.Alpha = near ? 0.96f : 0.62f;
-            d.Image.transform.localScale = new Vector3(near ? 1.2f : 0.88f, (near ? 1.46f : 0.75f) + Sample() * 0.32f, 1);
+            d.Image.transform.localScale = new Vector3(near ? 1.2f : 0.88f, (near ? 1.46f : 0.75f) + Sample() * 0.32f, 1) * Mathf.Lerp(1f, _size, 0.5f);
             d.Image.transform.rotation = Quaternion.Euler(0, 0, Mathf.Atan2(delta.x, -delta.y) * Mathf.Rad2Deg);
             d.Offset = -delta.normalized * d.Image.sprite.bounds.extents.y * d.Image.transform.localScale.y;
         }
@@ -99,7 +102,7 @@ namespace MaPhap.Skills
                     piece.color = new Color(1, 1, 1, fade * (i % 2 == 0 ? 0.96f : 0.9f));
                 }
             }
-            for (int i = 0; i < Drops; i++)
+            for (int i = 0; i < _drops.Length; i++)
             {
                 ref Drop d = ref _drops[i];
                 d.Image.transform.position = Vector2.Lerp(d.Start, d.End, d.Progress) + d.Offset;
@@ -120,7 +123,7 @@ namespace MaPhap.Skills
                 Destroy(gameObject);
                 return;
             }
-            for (int i = 0; i < Drops; i++)
+            for (int i = 0; i < _drops.Length; i++)
             {
                 ref Drop d = ref _drops[i];
                 d.Progress += Time.deltaTime * d.Rate;
@@ -128,7 +131,7 @@ namespace MaPhap.Skills
                 if (_age >= _nextSplash && _duration - _age > 0.18f)
                 {
                     _nextSplash = _age + 0.068f;
-                    StagedFx.Spawn("Splash", _splash, d.End, 0.62f + Sample() * 0.4f, 4, 30f);
+                    StagedFx.Spawn("Splash", _splash, d.End, (0.62f + Sample() * 0.4f) * _size, 4, 30f);
                 }
                 ResetDrop(i, Mathf.Repeat(d.Progress, 1));
             }

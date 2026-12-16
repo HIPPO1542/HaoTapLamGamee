@@ -12,12 +12,14 @@ namespace MaPhap.Skills
         private readonly SpriteRenderer[] _pieces = new SpriteRenderer[Pieces];
         private CharacterStats _stats;
         private long _max;
+        private float _size = 1f;
 
         /// <summary>Số mảnh đang hiện.</summary>
         public int Visible { get; private set; }
 
-        public void Show(CharacterStats stats, Sprite sprite)
+        public void Show(CharacterStats stats, Sprite sprite, int level)
         {
+            _size = SkillLook.Size(level);
             _stats = stats;
             _max = stats.Shield;
             for (int i = 0; i < Pieces; i++)
@@ -29,7 +31,7 @@ namespace MaPhap.Skills
                     _pieces[i] = go.AddComponent<SpriteRenderer>();
                 }
                 _pieces[i].sprite = sprite;
-                _pieces[i].transform.localScale = Vector3.one * (PieceSize / Mathf.Max(sprite.bounds.size.x, sprite.bounds.size.y));
+                _pieces[i].transform.localScale = Vector3.one * (PieceSize * _size / Mathf.Max(sprite.bounds.size.x, sprite.bounds.size.y));
             }
             Update();
         }
@@ -46,7 +48,7 @@ namespace MaPhap.Skills
                 // Mảnh chẵn ở trước mặt, mảnh lẻ ở sau lưng, mỗi vách ba mảnh chồng lên nhau.
                 int row = i / 2;
                 float lean = row == 1 ? 0.14f : 0f, bob = Mathf.Sin(Time.time * 9f + row) * 0.03f;
-                p.transform.localPosition = new Vector3((i % 2 == 0 ? 1f : -1f) * (SideX + lean), (row - 1) * StepY + bob, 0f);
+                p.transform.localPosition = new Vector3((i % 2 == 0 ? 1f : -1f) * (SideX * Mathf.Lerp(1f, _size, 0.4f) + lean), (row - 1) * StepY * _size + bob, 0f);
                 p.sortingOrder = 9;
             }
         }

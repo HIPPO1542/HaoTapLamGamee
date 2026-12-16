@@ -1,0 +1,809 @@
+fileFormatVersion: 2
+guid: a9d4e25047cc6e74fb38a67e70cb48b3
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 5516182828609794855
+    second: FX_Spirit_Moc_4_0
+  - first:
+      213: -1568353622670241114
+    second: FX_Spirit_Moc_4_1
+  - first:
+      213: 327891852990791433
+    second: FX_Spirit_Moc_4_2
+  - first:
+      213: -3404373046033253501
+    second: FX_Spirit_Moc_4_3
+  - first:
+      213: -1701135442040124214
+    second: FX_Spirit_Moc_4_4
+  - first:
+      213: 2764533651476832804
+    second: FX_Spirit_Moc_4_5
+  - first:
+      213: 5585699145214488671
+    second: FX_Spirit_Moc_4_6
+  - first:
+      213: 7264932469637011357
+    second: FX_Spirit_Moc_4_7
+  - first:
+      213: -6409661087596543440
+    second: FX_Spirit_Moc_4_8
+  - first:
+      213: 3885437076386695337
+    second: FX_Spirit_Moc_4_9
+  - first:
+      213: -5329795984357950613
+    second: FX_Spirit_Moc_4_10
+  - first:
+      213: -2812192528420255143
+    second: FX_Spirit_Moc_4_11
+  - first:
+      213: -7531128561578089349
+    second: FX_Spirit_Moc_4_12
+  - first:
+      213: 3210960489512649603
+    second: FX_Spirit_Moc_4_13
+  - first:
+      213: 3437032581946312810
+    second: FX_Spirit_Moc_4_14
+  - first:
+      213: 2214604934716446847
+    second: FX_Spirit_Moc_4_15
+  - first:
+      213: 6459871914529094407
+    second: FX_Spirit_Moc_4_16
+  - first:
+      213: -3566769513398148981
+    second: FX_Spirit_Moc_4_17
+  - first:
+      213: -130493188868171434
+    second: FX_Spirit_Moc_4_18
+  - first:
+      213: 3294936698077477
+    second: FX_Spirit_Moc_4_19
+  - first:
+      213: 8598062210452901996
+    second: FX_Spirit_Moc_4_20
+  - first:
+      213: 4694511110518939371
+    second: FX_Spirit_Moc_4_21
+  - first:
+      213: 2270656102198048979
+    second: FX_Spirit_Moc_4_22
+  - first:
+      213: 7074335553984248352
+    second: FX_Spirit_Moc_4_23
+  - first:
+      213: 5441112697506565174
+    second: FX_Spirit_Moc_4_24
+  - first:
+      213: 6431044365763761972
+    second: FX_Spirit_Moc_4_25
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 9
+  spritePivot: {x: 0.5, y: 0}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: FX_Spirit_Moc_4_0
+      rect:
+        serializedVersion: 2
+        x: 40
+        y: 94
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 723756f7e0b6d8c40800000000000000
+      internalID: 5516182828609794855
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_Spirit_Moc_4_1
+      rect:
+        serializedVersion: 2
+        x: 49
+        y: 91
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a21b8e80b61c3ae0800000000000000
+      internalID: -1568353622670241114
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_Spirit_Moc_4_2
+      rect:
+        serializedVersion: 2
+        x: 58
+        y: 96
+        width: 13
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 90fb24e27e7ec8400800000000000000
+      internalID: 327891852990791433
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_Spirit_Moc_4_3
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 92
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38bf54470cc31c0d0800000000000000
+      internalID: -3404373046033253501
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_Spirit_Moc_4_4
+      rect:
+        serializedVersion: 2
+        x: 77
+        y: 99
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: acc0f56145a5468e0800000000000000
+      internalID: -1701135442040124214
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_Spirit_Moc_4_5
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 90
+        width: 14
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 422e3e975b89d5620800000000000000
+      internalID: 2764533651476832804
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_Spirit_Moc_4_6
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 90
+        width: 10
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f5076bc37c3648d40800000000000000
+      internalID: 5585699145214488671
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_Spirit_Moc_4_7
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 83
+        width: 17
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d975ae1079932d460800000000000000
+      internalID: 7264932469637011357
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_Spirit_Moc_4_8
+      rect:
+        serializedVersion: 2
+        x: 55
+        y: 69
+        width: 28
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0320a2f533f4c07a0800000000000000
+      internalID: -6409661087596543440
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_Spirit_Moc_4_9
+      rect:
+        serializedVersion: 2
+        x: 62
+        y: 86
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a8492f5f68dbe530800000000000000
+      internalID: 3885437076386695337
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_Spirit_Moc_4_10
+      rect:
+        serializedVersion: 2
+        x: 73
+        y: 88
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b6b7a0b6ac2c806b0800000000000000
+      internalID: -5329795984357950613
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_Spirit_Moc_4_11
+      rect:
+        serializedVersion: 2
+        x: 81
+        y: 76
+        width: 10
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95ac0878bc519f8d0800000000000000
+      internalID: -2812192528420255143
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_Spirit_Moc_4_12
+      rect:
+        serializedVersion: 2
+        x: 90
+        y: 81
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b74e651997e0c7790800000000000000
+      internalID: -7531128561578089349
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_Spirit_Moc_4_13
+      rect:
+        serializedVersion: 2
+        x: 100
+        y: 83
+        width: 10
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38347358d8f9f8c20800000000000000
+      internalID: 3210960489512649603
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_Spirit_Moc_4_14
+      rect:
+        serializedVersion: 2
+        x: 36
+        y: 75
+        width: 13
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a688a505ceac2bf20800000000000000
+      internalID: 3437032581946312810
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_Spirit_Moc_4_15
+      rect:
+        serializedVersion: 2
+        x: 63
+        y: 64
+        width: 14
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f78d993647bdbbe10800000000000000
+      internalID: 2214604934716446847
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_Spirit_Moc_4_16
+      rect:
+        serializedVersion: 2
+        x: 29
+        y: 0
+        width: 75
+        height: 71
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70b7708c74316a950800000000000000
+      internalID: 6459871914529094407
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_Spirit_Moc_4_17
+      rect:
+        serializedVersion: 2
+        x: 47
+        y: 60
+        width: 15
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b80e53e660a408ec0800000000000000
+      internalID: -3566769513398148981
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_Spirit_Moc_4_18
+      rect:
+        serializedVersion: 2
+        x: 79
+        y: 62
+        width: 13
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65997e7d225603ef0800000000000000
+      internalID: -130493188868171434
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_Spirit_Moc_4_19
+      rect:
+        serializedVersion: 2
+        x: 99
+        y: 64
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 521427b3ab4bb0000800000000000000
+      internalID: 3294936698077477
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_Spirit_Moc_4_20
+      rect:
+        serializedVersion: 2
+        x: 94
+        y: 33
+        width: 11
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6051c2a604725770800000000000000
+      internalID: 8598062210452901996
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_Spirit_Moc_4_21
+      rect:
+        serializedVersion: 2
+        x: 95
+        y: 23
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bee1b908bf0462140800000000000000
+      internalID: 4694511110518939371
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_Spirit_Moc_4_22
+      rect:
+        serializedVersion: 2
+        x: 26
+        y: 10
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d8769ac1bdf28f10800000000000000
+      internalID: 2270656102198048979
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_Spirit_Moc_4_23
+      rect:
+        serializedVersion: 2
+        x: 90
+        y: 10
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 02ab52574b61d2260800000000000000
+      internalID: 7074335553984248352
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_Spirit_Moc_4_24
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 7
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63c0fbd8b27b28b40800000000000000
+      internalID: 5441112697506565174
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_Spirit_Moc_4_25
+      rect:
+        serializedVersion: 2
+        x: 89
+        y: 1
+        width: 12
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 437502c07c8af3950800000000000000
+      internalID: 6431044365763761972
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      FX_Spirit_Moc_4_0: 5516182828609794855
+      FX_Spirit_Moc_4_1: -1568353622670241114
+      FX_Spirit_Moc_4_10: -5329795984357950613
+      FX_Spirit_Moc_4_11: -2812192528420255143
+      FX_Spirit_Moc_4_12: -7531128561578089349
+      FX_Spirit_Moc_4_13: 3210960489512649603
+      FX_Spirit_Moc_4_14: 3437032581946312810
+      FX_Spirit_Moc_4_15: 2214604934716446847
+      FX_Spirit_Moc_4_16: 6459871914529094407
+      FX_Spirit_Moc_4_17: -3566769513398148981
+      FX_Spirit_Moc_4_18: -130493188868171434
+      FX_Spirit_Moc_4_19: 3294936698077477
+      FX_Spirit_Moc_4_2: 327891852990791433
+      FX_Spirit_Moc_4_20: 8598062210452901996
+      FX_Spirit_Moc_4_21: 4694511110518939371
+      FX_Spirit_Moc_4_22: 2270656102198048979
+      FX_Spirit_Moc_4_23: 7074335553984248352
+      FX_Spirit_Moc_4_24: 5441112697506565174
+      FX_Spirit_Moc_4_25: 6431044365763761972
+      FX_Spirit_Moc_4_3: -3404373046033253501
+      FX_Spirit_Moc_4_4: -1701135442040124214
+      FX_Spirit_Moc_4_5: 2764533651476832804
+      FX_Spirit_Moc_4_6: 5585699145214488671
+      FX_Spirit_Moc_4_7: 7264932469637011357
+      FX_Spirit_Moc_4_8: -6409661087596543440
+      FX_Spirit_Moc_4_9: 3885437076386695337
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 21037, guid: 0000000000000000e000000000000000, type: 0}
