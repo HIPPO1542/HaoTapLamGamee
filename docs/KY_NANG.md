@@ -41,11 +41,19 @@ Hào duyệt bảng số liệu kỹ năng (thư viện: de-xuat/De_Xuat_So_Lieu
 
 Ô 2 (đã làm, `Skill2Trait` trong asset Element_*): KI 5/50/440/2.300/6.100/10.000/28.000, hồi 3,5s → 2,8s. Kim 300% tầm 320px, +10% chí mạng, chí mạng ×2,5, KI ×0,85; Mộc 3 × 90% tầm 224px quạt 15°, +30% khi địch Trúng độc; Thủy 280% tầm 288px, +40% khi địch bị chậm/đóng băng; Hỏa 340% tầm 256px, nổ 32px, trúng 1 mục tiêu; Thổ 200% + 30 × Giáp, tầm 192px, ném vòng cung.
 Claude chọn, bảng chưa ghi: tốc độ đạn Mộc 700, Hỏa 600, Thổ 480 px/s; một lần bắn chỉ gieo hiệu ứng hệ một lần (kể cả 3 gai của Mộc); tầm cấp 6 = +15% (cộng dồn cấp 2 và 6).
-Ngắm ô 2 (sửa 15/12, trước đó đạn chỉ bay ngang nên đang bay là trượt qua đầu quái): bắn về phía con đang chọn, không có thì con gần nhất, chỉ khi nó ở phía trước và trong tầm; không có ai thì bắn thẳng. Gai thấp nhất của Mộc lướt sát đất. Mục tiêu tránh vẫn được.
+Ngắm ô 2 khi không khóa (sửa 15/12, trước đó đạn chỉ bay ngang nên đang bay là trượt qua đầu quái): bắn về phía con đang chọn, không có thì con gần nhất, chỉ khi nó ở phía trước và trong tầm; không có ai thì bắn thẳng. Gai thấp nhất của Mộc lướt sát đất. Mục tiêu tránh vẫn được.
+
+## Khóa một quái khi dùng chiêu
+
+- Nhấp quái, dùng Tab hoặc nút Đổi mục tiêu để khóa. Nhấp lại cùng mục tiêu để tự đánh. Nhấp chỗ trống trên bản đồ để bỏ khóa. Dấu chọn tự động vẫn có thể hiện sau khi bỏ khóa.
+- Khóa chỉ một mục tiêu cho sát thương và hiệu ứng xấu, gồm cả lan, sét nảy, lướt, vùng và lĩnh vực. Đạn có thể vượt qua quái khác. Chiêu đã phóng hoặc vùng đã mở giữ lựa chọn lúc ra chiêu. Linh thú theo lựa chọn hiện tại của chủ. Hồi phục và hỗ trợ đồng đội vẫn hoạt động.
+- Cự ly, va chạm địa hình và thời gian hiệu lực vẫn áp dụng. Vùng nằm lại nơi đặt. Quái có thể chạy ra khỏi vùng. Đòn hụt không chuyển sang mục tiêu khác.
+- Khi game tự nhận diện mục tiêu gần nhất và người chơi chưa chủ động khóa, các chiêu lan vẫn đánh được nhiều quái.
+- Thử với hai sói đứng gần nhau. Khóa con phía sau, dùng ô 2 rồi ô 4 Thủy. Chỉ con sau mất HP và bị chậm. Bỏ khóa, chờ hồi chiêu rồi dùng lại ô 4 để đánh cả hai.
 
 ## Phối hợp ngũ hành từ ô 3 đến ô 5 (16/12/2026)
 
-Các số dưới đây tính ở cấp 1. Tầm chọn mục tiêu chung là 192 px (6 đơn vị), tăng theo cấp. Ô 1 và 2 giữ bộ chiêu cũ. Ô 3 và 4 ưu tiên mục tiêu đang chọn ở phía trước, nếu không hợp lệ thì lấy địch gần nhất phía trước.
+Các số dưới đây tính ở cấp 1. Tầm chọn mục tiêu chung là 192 px (6 đơn vị), tăng theo cấp. Ô 1 và 2 giữ bộ chiêu cũ. Khi không khóa, ô 3 và 4 ưu tiên mục tiêu tự chọn ở phía trước, rồi tới địch gần nhất phía trước. Khi khóa, nhân vật có thể quay lại để đánh mục tiêu phía sau.
 
 | Hệ | Ô 3 đánh tại chỗ, hồi 2 giây | Ô 4 đặt tại mục tiêu, hồi 5 giây | Ô 5 hỗ trợ, hồi 10 giây |
 |---|---|---|---|
@@ -120,7 +128,7 @@ Dùng T để đổi loại trong bản thử, phím 8 để vận 0,6 giây. B�
 - Mục tiêu: con Hào tự bấm, Tab hoặc nút "Đổi mục tiêu" được giữ tới khi nó chết hoặc đi xa, kể cả khi đánh trúng con khác. Chưa tự chọn con nào thì máy chọn con gần nhất.
 - Sát thương có phần lẻ thì làm tròn lên (`DamageCalculator.RoundUp`). Âm thanh đang tắt: bỏ chọn `Muted` trong `Data/SkillFeedback.asset` để bật lại.
 - Animation nhân vật: PNG 96x96 (chân ở hàng 8 từ dưới lên) trong `Art/Placeholder/M1/`, tốc độ trong `Data/M1Animation.asset`. Hào chọn mẫu A ngày 15/12. Hình do Codex vẽ, vẫn là bản nháp, chưa được duyệt vào `Art/Final/`.
-- Hiệu ứng chiêu phạm vi (Hào yêu cầu: dứt khoát, **không dùng vòng tròn**): ô 4 Thổ chông nhô lên từ đất; Hỏa cột lửa rồi cháy cả vùng; Thủy mây đen và mưa; Mộc dây leo quấn từng con quái; Kim mỗi loạt 3 thanh kiếm lao vào quái. Ô 7: Lôi sét đánh từ trời, Phong lưỡi gió hai phía, Triệu Hoán nanh mọc từ đất. Ô 8: nền tối nhẹ, xung sát đất tách hai phía, rồi vết nứt (Không Gian), con mắt (Tâm Linh) hoặc cột sáng (Quang); hai mốc ở biên báo tầm.
+- Hiệu ứng chiêu phạm vi (Hào yêu cầu: dứt khoát, **không dùng vòng tròn**): ô 4 Thổ chông nhô lên từ đất; Hỏa cột lửa rồi cháy cả vùng; Thủy mây nhiều lớp, mưa xiên và nước bắn khi chạm đất hoặc bục; Mộc dây leo quấn từng con quái; Kim mỗi loạt 3 thanh kiếm lao vào quái. Ô 7: Lôi sét đánh từ trời, Phong lưỡi gió hai phía, Triệu Hoán nanh mọc từ đất. Ô 8: nền tối nhẹ, khe nứt trên nền sao (Không Gian), trăng khuyết và tháp (Tâm Linh) hoặc mặt trời có cánh (Quang); hai mốc ở biên báo tầm.
 - Code hình: `StagedFx` (nở, giữ, tan), `RainFx`, `SwordVolley`, `RisingMotes`, `DomainStage`. Hình mọc từ đất có pivot ở đáy.
 - File hình: `Art/Placeholder/Fx/` gồm `FX_Hit_*`, `FX_Shot_*` (đạn ô 2, kiêm icon), `FX_Area_*`, `FX_AreaLoop_*`, `FX_Support_*`, `FX_Drop_*`, `FX_Strike_*`, `FX_Control_*`, `FX_Domain_*`, `FX_DomainEdge_*`, `FX_Loop_*` (lốc, linh thú). Codex vẽ, bản nháp. Còn hình tạm cũ: dây ô 3 Mộc.
 - Nguồn mẫu: ý tưởng icon theo Game Icons (game-icons.net, CC BY 3.0, tác giả Lorc, Delapouite và cộng sự); dáng chạy tham khảo LPC; chuyển động tham khảo Sunny Land và Gothicvania Cemetery của ansimuz (CC0). Chưa chép hình nào của các gói này vào game.

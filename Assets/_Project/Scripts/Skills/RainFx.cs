@@ -2,83 +2,115 @@ using UnityEngine;
 
 namespace MaPhap.Skills
 {
-    /// <summary>Mưa đá lạnh của ô 4 hệ Thủy: mây đen ập tới, hạt mưa trút thẳng xuống ngay dưới mây, chạm đất thì nổ tung. Chỉ là hình.</summary>
+    /// <summary>Mưa hai lớp. Mỗi giọt có điểm rơi và tốc độ riêng, dùng lại renderer khi chạm đất.</summary>
     public class RainFx : MonoBehaviour
     {
-        private const int Drops = 16;
-        private const float CloudHeight = 4.6f, Speed = 22f;
+        private const int Drops = 32;
+        private const float Height = 3.85f;
+        private struct Drop
+        {
+            internal SpriteRenderer Image;
+            internal Vector2 End, Start, Offset;
+            internal float Progress, Rate, Alpha;
+        }
 
-        private readonly Transform[] _drops = new Transform[Drops];
-        private readonly float[] _phase = new float[Drops], _speed = new float[Drops];
-        private Sprite[] _splash;
+        private readonly Drop[] _drops = new Drop[Drops];
+        private readonly System.Random _random = new System.Random(2929);
+        private SpriteRenderer _sky;
+        private Sprite[] _cloud, _splash;
         private Vector2 _ground;
-        private float _radius, _until, _nextSplash;
+        private float _radius, _duration, _age, _nextSplash;
 
         public static RainFx Spawn(Vector2 center, float radius, float duration, Sprite[] cloud, Sprite drop, Sprite[] splash)
         {
             if (drop == null) return null;
-            Vector2 ground = SkillGround.Below(center);
             var fx = new GameObject("Skill4_Rain").AddComponent<RainFx>();
-            fx.transform.position = ground;
-            fx._ground = ground;
+            fx._ground = SkillGround.Below(center);
+            fx.transform.position = fx._ground;
             fx._radius = radius;
+            fx._duration = duration;
             fx._splash = splash;
-            fx._until = Time.time + duration;
+            if (cloud != null && cloud.Length > 0 && cloud[0] != null)
+            {
+                fx._cloud = cloud;
+                fx._sky = fx.Layer("Storm", cloud[0], 3);
+                fx._sky.transform.localScale = new Vector3(2.2f * radius / cloud[0].bounds.size.x, 1, 1);
+            }
             for (int i = 0; i < Drops; i++)
             {
-                var sr = new GameObject("Drop").AddComponent<SpriteRenderer>();
-                sr.transform.SetParent(fx.transform, false);
-                sr.sprite = drop;
-                sr.transform.localScale = Vector3.one * (i % 2 == 0 ? 1f : 0.8f);
-                sr.sortingOrder = 4;
-                sr.color = new Color(1, 1, 1, 0.8f);
-                fx._drops[i] = sr.transform;
-                fx._phase[i] = (i + Random.value) / Drops * CloudHeight; // rải đều theo chiều cao để mưa liền mạch
-                fx._speed[i] = Speed * Random.Range(0.8f, 1.2f);
-                fx.Place(i);
+                fx._drops[i].Image = fx.Layer("Drop", drop, i % 4 == 0 ? 11 : 4);
+                fx.ResetDrop(i, (i + fx.Sample()) / Drops);
             }
-            if (cloud != null && cloud.Length > 0)
-            {
-                float width = cloud[0].bounds.size.x;
-                int n = Mathf.Max(1, Mathf.RoundToInt(radius * 2f / (width * 0.72f)));
-                for (int i = 0; i < n; i++)
-                {
-                    float x = n == 1 ? 0f : Mathf.Lerp(-radius + width * 0.35f, radius - width * 0.35f, i / (n - 1f));
-                    StagedFx.Spawn("Cloud", cloud, ground + new Vector2(x, CloudHeight + (i % 2) * 0.3f), 1f, 4 - i % 2, 7f,
-                        0, cloud.Length - 1, duration);
-                }
-            }
+            fx.Paint();
             return fx;
         }
 
-        /// <summary>Đặt hạt vào một cột ngẫu nhiên trong vùng, cao đúng theo quãng đã rơi.</summary>
-        private void Place(int i) =>
-            _drops[i].position = _ground + new Vector2(Mathf.Lerp(-_radius, _radius, (i + Random.value) / Drops), CloudHeight - _phase[i]);
+        private SpriteRenderer Layer(string label, Sprite sprite, int order)
+        {
+            var sr = new GameObject(label).AddComponent<SpriteRenderer>();
+            sr.transform.SetParent(transform, false);
+            sr.sprite = sprite;
+            sr.sortingOrder = order;
+            return sr;
+        }
+
+        private float Sample() => (float)_random.NextDouble();
+
+        private void ResetDrop(int index, float progress)
+        {
+            ref Drop d = ref _drops[index];
+            float x = _radius * (2f * (index % 8 + Sample()) / 8f - 1f);
+            float wind = 0.52f + 0.24f * Mathf.Sin(_age * 3f) + Sample() * 0.16f;
+            d.Start = _ground + new Vector2(Mathf.Min(_radius, x + wind), Height + Sample() * 0.32f);
+            d.End = SkillGround.Below(_ground + new Vector2(x, Height - 0.1f));
+            Vector2 delta = d.End - d.Start;
+            bool near = index % 4 == 0;
+            d.Progress = progress;
+            d.Rate = (near ? 17 : 12) / Mathf.Max(1f, delta.magnitude) * (0.9f + Sample() * 0.22f);
+            d.Alpha = near ? 0.96f : 0.62f;
+            d.Image.transform.localScale = new Vector3(near ? 1.2f : 0.88f, (near ? 1.46f : 0.75f) + Sample() * 0.32f, 1);
+            d.Image.transform.rotation = Quaternion.Euler(0, 0, Mathf.Atan2(delta.x, -delta.y) * Mathf.Rad2Deg);
+            d.Offset = -delta.normalized * d.Image.sprite.bounds.extents.y * d.Image.transform.localScale.y;
+        }
+
+        private void Paint()
+        {
+            float fade = Mathf.Clamp01(Mathf.Min((_age + 0.03f) / 0.17f, (_duration - _age) / 0.26f));
+            if (_sky != null)
+            {
+                _sky.sprite = _cloud[(int)(_age * 6) % _cloud.Length];
+                _sky.transform.localPosition = new Vector3(0.13f * Mathf.Sin(_age * 2f), Height + 0.58f + 0.06f * Mathf.Cos(_age * 3f));
+                _sky.color = new Color(1, 1, 1, fade * 0.96f);
+            }
+            for (int i = 0; i < Drops; i++)
+            {
+                ref Drop d = ref _drops[i];
+                d.Image.transform.position = Vector2.Lerp(d.Start, d.End, d.Progress) + d.Offset;
+                d.Image.color = new Color(1, 1, 1, fade * d.Alpha);
+            }
+        }
 
         private void Update()
         {
-            if (Time.time >= _until)
+            _age += Time.deltaTime;
+            if (_age >= _duration)
             {
                 Destroy(gameObject);
                 return;
             }
             for (int i = 0; i < Drops; i++)
             {
-                float step = _speed[i] * Time.deltaTime;
-                _phase[i] += step;
-                if (_phase[i] < CloudHeight)
+                ref Drop d = ref _drops[i];
+                d.Progress += Time.deltaTime * d.Rate;
+                if (d.Progress < 1) continue;
+                if (_age >= _nextSplash && _duration - _age > 0.18f)
                 {
-                    _drops[i].position += Vector3.down * step;
-                    continue;
+                    _nextSplash = _age + 0.068f;
+                    StagedFx.Spawn("Splash", _splash, d.End, 0.62f + Sample() * 0.4f, 4, 30f);
                 }
-                if (Time.time >= _nextSplash)
-                {
-                    _nextSplash = Time.time + 0.16f;
-                    StagedFx.Spawn("Splash", _splash, new Vector2(_drops[i].position.x, _ground.y), Random.Range(0.38f, 0.6f), 4, 24f);
-                }
-                _phase[i] = Mathf.Repeat(_phase[i], CloudHeight);
-                Place(i);
+                ResetDrop(i, Mathf.Repeat(d.Progress, 1));
             }
+            Paint();
         }
     }
 }

@@ -30,7 +30,13 @@ namespace MaPhap.Tests
             yield return null;
             Assert.Greater(Leftovers(), 0, "Ra chiêu phải thấy hình ngay");
             if (type == ElementType.Thuy)
-                Assert.AreEqual(16, Object.FindAnyObjectByType<RainFx>().transform.childCount);
+            {
+                var rain = Object.FindAnyObjectByType<RainFx>();
+                var layers = rain.GetComponentsInChildren<SpriteRenderer>();
+                Assert.AreEqual(1, layers.Count(s => s.name == "Storm"));
+                Assert.AreEqual(32, layers.Count(s => s.name == "Drop"));
+                Assert.IsTrue(layers.Any(s => s.name == "Drop" && Mathf.Abs(s.transform.up.x) > 0.05f));
+            }
             yield return new WaitForSeconds(0.12f);
             foreach (StagedFx fx in Object.FindObjectsByType<StagedFx>().Where(f => f.name == "Skill4_Fx"))
                 Assert.AreEqual(0f, fx.transform.position.y, 0.05f, "Mọc từ mặt đất");
@@ -50,6 +56,8 @@ namespace MaPhap.Tests
             Assert.IsTrue(Object.FindObjectsByType<StagedFx>().Any(f => f.name == "Skill8_Core"));
             var stage = Object.FindAnyObjectByType<DomainStage>();
             Assert.IsNull(stage.transform.Find("Flash"));
+            var core = stage.transform.Find("Skill8_Core").GetComponent<SpriteRenderer>();
+            Assert.AreEqual(t.RadiusPixels / 16f, core.bounds.size.x, 0.1f);
             Assert.AreEqual(2, stage.GetComponentsInChildren<StagedFx>().Count(f => f.name == "Skill8_Edge"));
             yield return new WaitForSeconds(t.Duration + 0.8f);
             Assert.AreEqual(0, Leftovers());

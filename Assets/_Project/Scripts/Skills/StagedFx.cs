@@ -58,6 +58,12 @@ namespace MaPhap.Skills
             return this;
         }
 
+        public StagedFx Sustain(float opacity)
+        {
+            _sustain = Mathf.Clamp01(opacity);
+            return this;
+        }
+
         /// <summary>Tan ngay, không chờ hết giờ.</summary>
         public void End()
         {

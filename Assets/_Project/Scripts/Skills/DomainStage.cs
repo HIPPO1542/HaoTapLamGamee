@@ -9,8 +9,8 @@ namespace MaPhap.Skills
     public class DomainStage : MonoBehaviour
     {
         // Nền trời, núi, đồi nằm dưới -80; đất ở 0; người và quái từ 5 trở lên.
-        private const int DarkOrder = -10, CoreOrder = -5;
-        private const float Shade = 0.14f, FadeTime = 0.25f;
+        private const int DarkOrder = -10, CoreOrder = 2;
+        private const float Shade = 0.23f, FadeTime = 0.25f;
 
         private Transform _camera;
         private SpriteRenderer _dark;
@@ -43,35 +43,30 @@ namespace MaPhap.Skills
         }
 
         /// <summary>Mở Lĩnh Vực: vật chủ và hai mép phạm vi.</summary>
-        public void Open(Vector2 center, float radius, float duration, Sprite[] core, Sprite[] edge, bool coreOnGround)
+        public void Open(Vector2 center, float radius, float duration, Sprite[] core, Sprite[] edge)
         {
             _level = _goal;
             _until = Time.time + duration;
             Vector2 ground = SkillGround.Below(center);
             if (core != null && core.Length > 0)
             {
-                float lift = coreOnGround ? 0f : 1.1f; // hình neo ở đáy
-                _core = StagedFx.Spawn("Skill8_Core", core, ground + new Vector2(0f, lift), 0.59f, CoreOrder, 16f,
-                    Mathf.Max(0, core.Length - 2), core.Length - 1, duration);
-                if (_core != null) _core.transform.SetParent(transform, true);
+                float width = radius * 2f / core[0].bounds.size.x;
+                _core = StagedFx.Spawn("Skill8_Core", core, ground, 1f, CoreOrder, 5f,
+                    0, core.Length - 1, duration, widthScale: width);
+                if (_core != null)
+                {
+                    _core.Sustain(0.97f);
+                    _core.transform.SetParent(transform, true);
+                }
             }
             if (edge == null || edge.Length == 0 || edge[0] == null) return;
-            // Xung mở vùng chạy sát đất từ giữa ra hai biên.
-            for (int side = -1; side <= 1; side += 2)
-            {
-                var ray = FadeOut.Spawn("Skill8_Wave", edge[0], ground, Color.white, 0.32f, 4);
-                ray.transform.localScale = new Vector3(0.8f, 0.42f, 1);
-                ray.flipX = side < 0;
-                ray.gameObject.AddComponent<Drift>().Velocity = Vector2.right * (side * radius / 0.32f);
-                FrameFx.Attach(ray, edge, 22f, true);
-            }
             // Hai mốc biên cho người chơi biết vị trí an toàn, giữa sân để trống.
             for (int side = -1; side <= 1; side += 2)
             {
                 Vector2 at = SkillGround.Below(center + Vector2.right * (side * radius));
-                StagedFx marker = StagedFx.Spawn("Skill8_Edge", edge, at, 0.85f, 4,
+                StagedFx marker = StagedFx.Spawn("Skill8_Edge", edge, at, 1f, 4,
                     9f, 0, edge.Length - 1, duration, 0f, side < 0);
-                if (marker != null) marker.transform.SetParent(transform, true);
+                if (marker != null) marker.Sustain(0.96f).transform.SetParent(transform, true);
             }
         }
 
