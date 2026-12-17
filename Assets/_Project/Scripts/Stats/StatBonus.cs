@@ -14,12 +14,12 @@ namespace MaPhap.Stats
         [Tooltip("% KI gốc")] public int KiPercent;
         [Tooltip("% Công Lực gốc")] public int CongLucPercent;
         [Tooltip("% Giáp gốc")] public int GiapPercent;
-        [Tooltip("Điểm Chí Mạng cộng thẳng (3 = +3%)")] public int ChiMangFlat;
-        [Tooltip("% sát thương gây ra (mọi kỹ năng)")] public int DamagePercent;
+        [Tooltip("Điểm Chí Mạng cộng thẳng (3 = +3%)")] public float ChiMangFlat;
+        [Tooltip("% sát thương gây ra (mọi kỹ năng)")] public float DamagePercent;
 
         public static readonly StatBonus None = default;
 
-        public StatBonus(int hpPercent, int kiPercent, int congLucPercent, int giapPercent, int chiMangFlat, int damagePercent = 0)
+        public StatBonus(int hpPercent, int kiPercent, int congLucPercent, int giapPercent, float chiMangFlat, float damagePercent = 0)
         {
             DamagePercent = damagePercent;
             HpPercent = hpPercent;
@@ -53,6 +53,6 @@ namespace MaPhap.Stats
             return parts.Count == 0 ? "Không" : string.Join(", ", parts);
         }
 
-        private static string Sign(int v) => v > 0 ? "+" + v : v.ToString();
+        private static string Sign(float v) => v.ToString("+0.##;-0.##;0");
     }
 }

@@ -52,13 +52,45 @@ namespace MaPhap.Tests
         [TestCase(ElementType.Kim, "Sát Ý Bộc Phát", 5f)]
         [TestCase(ElementType.Moc, "Kết Giới Mộc Linh", 4f)]
         [TestCase(ElementType.Thuy, "Thủy Giáp Hộ Thể", 5f)]
-        [TestCase(ElementType.Hoa, "Cuồng Viêm Nội Tức", 6f)]
+        [TestCase(ElementType.Hoa, "Cuồng Viêm Nội Tức", 4f)]
         [TestCase(ElementType.Tho, "Bất Hoại Kim Thân", 6f)]
         public void Slot5_MatchesTable(ElementType t, string name, float duration)
         {
             Assert.AreEqual(name, Element(t).Skill5.Name);
             Assert.AreEqual(duration, Element(t).Skill5.Duration);
             Assert.IsNotNull(Element(t).Skill5Icon);
+        }
+
+        /// <summary>Đối chiếu từng ô của bảng trong docs/BUFF_O_5.md với asset.</summary>
+        [Test]
+        public void Slot5_LevelTable_MatchesDocument()
+        {
+            void Row(ElementType t, System.Func<Skill5Level, float> pick, params float[] values)
+            {
+                Assert.AreEqual(7, Element(t).Skill5.Levels.Length);
+                for (int i = 0; i < 7; i++) Assert.AreEqual(values[i], pick(Element(t).Skill5.At(i + 1)), 1e-4f, $"{t} cấp {i + 1}");
+            }
+            Row(ElementType.Kim, v => v.AttackSpeedPercent, 14, 15, 16, 17, 18, 19, 20);
+            Row(ElementType.Kim, v => v.CritBonus, 3, 3.5f, 4, 4.5f, 5, 5.5f, 6);
+            Row(ElementType.Kim, v => v.CritMultiplier, 2.05f, 2.05f, 2.1f, 2.1f, 2.15f, 2.15f, 2.2f);
+            Row(ElementType.Kim, v => v.GiapPercent, -10, -10, -10, -10, -10, -10, -10);
+            Row(ElementType.Kim, v => v.TeamPercent, 4, 5, 6, 7, 8, 9, 10);
+            Row(ElementType.Moc, v => v.HealPercent, 6, 7, 8, 9, 10, 11, 12);
+            Row(ElementType.Moc, v => v.HealPerSecondPercent, 1, 1, 1.25f, 1.5f, 1.5f, 1.75f, 2);
+            Row(ElementType.Thuy, v => v.ShieldPercent, 8, 9, 10, 11, 12, 13, 14);
+            Row(ElementType.Thuy, v => v.ReducePercent, 4, 5, 6, 7, 8, 9, 10);
+            Row(ElementType.Thuy, v => v.MoveSpeedPercent, 8, 10, 12, 14, 16, 18, 20);
+            Row(ElementType.Thuy, v => v.TeamPercent, 8, 10, 12, 14, 16, 18, 20);
+            Row(ElementType.Hoa, v => v.DamagePercent, 14, 15, 16, 17, 18, 19, 20);
+            Row(ElementType.Hoa, v => v.TeamPercent, 5, 5.5f, 6, 6.5f, 7, 7.5f, 8);
+            Row(ElementType.Hoa, v => v.KiRestorePercent, 1.5f, 1.75f, 2, 2.25f, 2.5f, 2.75f, 3);
+            Row(ElementType.Tho, v => v.ShieldPercent, 13, 15, 17, 19, 21, 23, 25);
+            Row(ElementType.Tho, v => v.GiapPercent, 22, 25, 28, 31, 34, 37, 40);
+            Row(ElementType.Tho, v => v.ReflectPercent, 4, 5, 6, 7, 8, 9, 10);
+            Row(ElementType.Tho, v => v.TeamPercent, 6, 7, 8, 9, 10, 11, 12);
+            Assert.AreEqual(0.5f, Element(ElementType.Tho).Skill5.KiPercentPerBlock);
+            Assert.AreEqual(3, Element(ElementType.Tho).Skill5.KiBlockLimit);
+            Assert.AreEqual(10f, Element(ElementType.Hoa).Skill5.HpCostPercent);
         }
 
         private static VariantDefinition Variant(VariantType t) =>

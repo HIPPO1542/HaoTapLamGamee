@@ -97,23 +97,103 @@ MonoBehaviour:
   _skill5:
     Name: "Cu\u1ED3ng Vi\xEAm N\u1ED9i T\u1EE9c"
     Kind: 3
-    Duration: 6
-    CritMultiplier: 0
-    CritBonus: 0
-    AttackSpeedPercent: 0
-    GiapPercent: 0
-    RadiusPixels: 0
-    HealPercent: 0
-    HealPerSecondPercent: 0
-    ShieldPercent: 0
-    ReducePercent: 0
+    Duration: 4
     HpCostPercent: 10
-    KiRestorePercent: 5
-    DamagePercent: 20
-    ReflectPercent: 0
     KiPercentPerBlock: 0
+    KiBlockLimit: 0
     TeamRadius: 192
-    TeamPercent: 10
+    Levels:
+    - CritMultiplier: 0
+      CritBonus: 0
+      AttackSpeedPercent: 0
+      GiapPercent: 0
+      HealPercent: 0
+      HealPerSecondPercent: 0
+      ShieldPercent: 0
+      ReducePercent: 0
+      MoveSpeedPercent: 0
+      KiRestorePercent: 1.5
+      DamagePercent: 14
+      ReflectPercent: 0
+      TeamPercent: 5
+    - CritMultiplier: 0
+      CritBonus: 0
+      AttackSpeedPercent: 0
+      GiapPercent: 0
+      HealPercent: 0
+      HealPerSecondPercent: 0
+      ShieldPercent: 0
+      ReducePercent: 0
+      MoveSpeedPercent: 0
+      KiRestorePercent: 1.75
+      DamagePercent: 15
+      ReflectPercent: 0
+      TeamPercent: 5.5
+    - CritMultiplier: 0
+      CritBonus: 0
+      AttackSpeedPercent: 0
+      GiapPercent: 0
+      HealPercent: 0
+      HealPerSecondPercent: 0
+      ShieldPercent: 0
+      ReducePercent: 0
+      MoveSpeedPercent: 0
+      KiRestorePercent: 2
+      DamagePercent: 16
+      ReflectPercent: 0
+      TeamPercent: 6
+    - CritMultiplier: 0
+      CritBonus: 0
+      AttackSpeedPercent: 0
+      GiapPercent: 0
+      HealPercent: 0
+      HealPerSecondPercent: 0
+      ShieldPercent: 0
+      ReducePercent: 0
+      MoveSpeedPercent: 0
+      KiRestorePercent: 2.25
+      DamagePercent: 17
+      ReflectPercent: 0
+      TeamPercent: 6.5
+    - CritMultiplier: 0
+      CritBonus: 0
+      AttackSpeedPercent: 0
+      GiapPercent: 0
+      HealPercent: 0
+      HealPerSecondPercent: 0
+      ShieldPercent: 0
+      ReducePercent: 0
+      MoveSpeedPercent: 0
+      KiRestorePercent: 2.5
+      DamagePercent: 18
+      ReflectPercent: 0
+      TeamPercent: 7
+    - CritMultiplier: 0
+      CritBonus: 0
+      AttackSpeedPercent: 0
+      GiapPercent: 0
+      HealPercent: 0
+      HealPerSecondPercent: 0
+      ShieldPercent: 0
+      ReducePercent: 0
+      MoveSpeedPercent: 0
+      KiRestorePercent: 2.75
+      DamagePercent: 19
+      ReflectPercent: 0
+      TeamPercent: 7.5
+    - CritMultiplier: 0
+      CritBonus: 0
+      AttackSpeedPercent: 0
+      GiapPercent: 0
+      HealPercent: 0
+      HealPerSecondPercent: 0
+      ShieldPercent: 0
+      ReducePercent: 0
+      MoveSpeedPercent: 0
+      KiRestorePercent: 3
+      DamagePercent: 20
+      ReflectPercent: 0
+      TeamPercent: 8
   _skill5Icon: {fileID: 21300000, guid: ae9e69cdcf2242245b28fd10ac56ecd6, type: 3}
   _skill5Fx: {fileID: 21300000, guid: 470c11aff9ee6d14a97fb38bbbf98ce2, type: 3}
   _hitFrames:
@@ -152,7 +232,7 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 78aab4cc998062f47a797d54c931923b, type: 3}
   - {fileID: 21300000, guid: 1f288fe5f95991c43934d822f27f2580, type: 3}
   - {fileID: 21300000, guid: eb9e17461cad8af4ea6bf18ebd7033e8, type: 3}
-  _dataVersion: 9
+  _dataVersion: 10
   _dashFrames:
   - {fileID: 21300000, guid: 213e3ddad7bd95844909bfc90df9b724, type: 3}
   - {fileID: 21300000, guid: d97d67b9cec20be4db9dc4b173a70566, type: 3}

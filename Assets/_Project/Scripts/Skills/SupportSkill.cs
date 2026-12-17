@@ -7,7 +7,7 @@ using UnityEngine;
 
 namespace MaPhap.Skills
 {
-    /// <summary>Ô 5: buff, khiên, hồi máu, mỗi hệ một kiểu (số liệu ở <see cref="Skill5Trait"/>). Khiên và hồi máu tăng theo cấp.</summary>
+    /// <summary>Ô 5: buff, khiên, hồi máu, mỗi hệ một kiểu (số liệu từng cấp ở <see cref="Skill5Trait"/>).</summary>
     public class SupportSkill : ActiveSkill
     {
         private readonly List<Damageable> _allies = new List<Damageable>();
@@ -17,7 +17,7 @@ namespace MaPhap.Skills
 
         public override Sprite Icon => CurrentElement != null ? CurrentElement.Skill5Icon : null;
         public override string Title => CurrentElement != null ? CurrentElement.Skill5.Name : "";
-        public override string Describe() => CurrentElement != null ? CurrentElement.Skill5.Describe() : "";
+        public override string Describe() => CurrentElement != null ? CurrentElement.Skill5.Describe(_level) : "";
 
         protected override void Update()
         {
@@ -32,18 +32,21 @@ namespace MaPhap.Skills
             if (element == null || _buffs == null || element.Skill5.Duration <= 0f || !TryBegin(out _)) return false;
             Skill5Trait t = element.Skill5;
             CharacterStats me = _stats.Stats;
-            float power = SkillLevelRules.DamageMultiplier(_level);
+            Skill5Level v = t.At(_level);
             var buff = new CombatBuff
             {
                 Name = t.Name,
+                Group = t.Name,
                 Duration = t.Duration,
-                Shield = (long)Math.Round(me.MaxHp * t.ShieldPercent * power / 100.0),
-                Bonus = new StatBonus(0, 0, 0, t.GiapPercent, t.CritBonus, t.DamagePercent),
-                DamageTakenPercent = -t.ReducePercent,
-                CritMultiplier = t.CritMultiplier,
-                AttackSpeedPercent = t.AttackSpeedPercent,
-                ReflectPercent = t.ReflectPercent,
+                Shield = (long)Math.Round(me.MaxHp * (double)v.ShieldPercent / 100.0),
+                Bonus = new StatBonus(0, 0, 0, v.GiapPercent, v.CritBonus, v.DamagePercent),
+                DamageTakenPercent = -v.ReducePercent,
+                CritMultiplier = v.CritMultiplier,
+                AttackSpeedPercent = v.AttackSpeedPercent,
+                MoveSpeedPercent = v.MoveSpeedPercent,
+                ReflectPercent = v.ReflectPercent,
                 KiPercentPerBlock = t.KiPercentPerBlock,
+                KiBlocksLeft = t.KiBlockLimit,
             };
             // Hai vệt ngắn dựng hai bên nhân vật để phân biệt hỗ trợ với đòn bắn.
             for (int side = -1; side <= 1; side += 2)
@@ -62,9 +65,10 @@ namespace MaPhap.Skills
             switch (t.Kind)
             {
                 case SupportKind.HealBarrier:
-                    Barrier(element, t, power);
+                    Barrier(element, t, v);
                     return true; // hồi theo danh sách phe mình lúc ra chiêu
                 case SupportKind.WaterArmor:
+                    _myStatus?.ClearSlow();
                     _myStatus?.ClearBurn(); // tương khắc ô 4–5: Thủy dập lửa, Thổ phá chậm
                     break;
                 case SupportKind.GoldenBody:
@@ -73,12 +77,12 @@ namespace MaPhap.Skills
                 case SupportKind.InnerFire:
                     me.PayHp((long)Math.Round(me.Hp * t.HpCostPercent / 100.0));
                     long before = me.Ki;
-                    me.RestoreKi((long)Math.Round(me.MaxKi * t.KiRestorePercent / 100.0));
+                    me.RestoreKi((long)Math.Round(me.MaxKi * (double)v.KiRestorePercent / 100.0));
                     CombatText.Show(transform.position + new Vector3(0f, 0.6f, 0f), $"+{me.Ki - before} KI", CombatText.Ki);
                     break;
             }
             _buffs.Apply(buff);
-            Share(element, t);
+            Share(element, t, v.TeamPercent);
             if (buff.Shield <= 0) ShowAura(element, t.Name);
             if (buff.Shield > 0 && element.Skill2Sprite != null)
             {
@@ -92,41 +96,43 @@ namespace MaPhap.Skills
             return true;
         }
 
-        private void Share(ElementDefinition element, Skill5Trait t)
+        private void Share(ElementDefinition element, Skill5Trait t, float percent)
         {
-            if (t.TeamPercent <= 0) return;
+            if (percent <= 0f) return;
             SkillTargets.InCircle(transform.position, t.TeamRadius / 32f * RangeMultiplier, true, _allies);
             foreach (Damageable ally in _allies)
             {
                 if (ally.transform == transform || !ally.TryGetComponent(out CombatBuffs buffs)) continue;
-                var buff = new CombatBuff { Name = "Đội · " + t.Name, Duration = t.Duration };
+                var buff = new CombatBuff { Name = "Đội · " + t.Name, Group = t.Name, Duration = t.Duration };
                 switch (t.Kind)
                 {
-                    case SupportKind.KillingIntent: buff.AttackSpeedPercent = t.TeamPercent; break;
-                    case SupportKind.GoldenBody: buff.DamageTakenPercent = -t.TeamPercent; break;
+                    case SupportKind.KillingIntent: buff.AttackSpeedPercent = Mathf.RoundToInt(percent); break;
+                    case SupportKind.GoldenBody: buff.DamageTakenPercent = -Mathf.RoundToInt(percent); break;
                     case SupportKind.WaterArmor:
                         ally.GetComponent<StatusEffects>()?.ClearSlow();
-                        buff.MoveSpeedPercent = t.TeamPercent;
+                        buff.MoveSpeedPercent = Mathf.RoundToInt(percent);
                         break;
-                    case SupportKind.InnerFire: buff.Bonus = new StatBonus(0, 0, 0, 0, 0, t.TeamPercent); break;
+                    case SupportKind.InnerFire: buff.Bonus = new StatBonus(0, 0, 0, 0, 0, percent); break;
                 }
                 buffs.Apply(buff);
                 SpawnImpact(element, ally.transform.position + Vector3.up * 0.6f, 0.56f, _level);
             }
         }
 
-        private void Barrier(ElementDefinition element, Skill5Trait t, float power)
+        private void Barrier(ElementDefinition element, Skill5Trait t, Skill5Level v)
         {
             Vector2 me = transform.position;
-            float radius = t.RadiusPixels / 32f * RangeMultiplier;
+            float radius = t.TeamRadius / 32f * RangeMultiplier;
             SkillTargets.InCircle(me, radius, true, _allies);
             foreach (Damageable d in _allies)
             {
-                d.GetComponent<StatusEffects>()?.CleanseOne();
-                HealAlly(d, t.HealPercent * power);
+                Damageable target = d;
+                if (!target.TryGetComponent(out HealReceiver receiver)) receiver = target.gameObject.AddComponent<HealReceiver>();
+                if (!receiver.Receive(v.HealPerSecondPercent, t.Duration, (percent, tick) => HealTick(target, element, percent, tick))) continue;
+                target.GetComponent<StatusEffects>()?.CleanseOne();
+                HealAlly(target, v.HealPercent);
             }
             StagedFx.Spawn("Skill5_Tree", element.SupportFrames, SkillGround.Below(me), 0.88f * SkillLook.Size(_level), 4, 13f, 2, 4, 0.8f);
-            HealOverTime(new List<Damageable>(_allies), element, t.Duration, 1f, t.HealPerSecondPercent * power);
         }
 
         /// <summary>Mảnh năng lượng vọt lên khi còn buff.</summary>

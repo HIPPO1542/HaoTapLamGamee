@@ -10,7 +10,7 @@ namespace MaPhap.Elements
     public static class ElementPresets
     {
         /// <summary>Tăng khi bảng số đổi, để tool cập nhật lại asset cũ.</summary>
-        public const int DataVersion = 9;
+        public const int DataVersion = 10;
 
         public static ElementCombat Combat(ElementType t) => t switch
         {
@@ -100,14 +100,26 @@ namespace MaPhap.Elements
             _ => new Skill4Trait { Name = "Địa Chấn Khiêu Khích", Kind = AreaKind.Quake, RadiusPixels = 112f, Duration = 3f, BurstPercent = 180f, PullPixels = 48f, TauntDuration = 3f, SelfReducePercent = 20, KiCostPercent = 100, CastRangePixels = 192 },
         };
 
-        /// <summary>Chiêu ô 5 hỗ trợ đội, hồi 1% KI mỗi lần khiên Thổ đỡ đòn theo tài liệu kỹ năng gốc.</summary>
+        /// <summary>Chiêu ô 5 theo bảng cấp 1–7 chốt 17/12 (docs/BUFF_O_5.md).</summary>
         public static Skill5Trait Skill5(ElementType t) => t switch
         {
-            ElementType.Kim => new Skill5Trait { Name = "Sát Ý Bộc Phát", Kind = SupportKind.KillingIntent, Duration = 5f, CritMultiplier = 2.5f, CritBonus = 8, AttackSpeedPercent = 20, GiapPercent = -15, TeamRadius = 192, TeamPercent = 12 },
-            ElementType.Moc => new Skill5Trait { Name = "Kết Giới Mộc Linh", Kind = SupportKind.HealBarrier, Duration = 4f, RadiusPixels = 96f, HealPercent = 15f, HealPerSecondPercent = 2f, TeamRadius = 192, TeamPercent = 0 },
-            ElementType.Thuy => new Skill5Trait { Name = "Thủy Giáp Hộ Thể", Kind = SupportKind.WaterArmor, Duration = 5f, ShieldPercent = 15f, ReducePercent = 20, TeamRadius = 192, TeamPercent = 15 },
-            ElementType.Hoa => new Skill5Trait { Name = "Cuồng Viêm Nội Tức", Kind = SupportKind.InnerFire, Duration = 6f, HpCostPercent = 10f, KiRestorePercent = 5f, DamagePercent = 20, TeamRadius = 192, TeamPercent = 10 },
-            _ => new Skill5Trait { Name = "Bất Hoại Kim Thân", Kind = SupportKind.GoldenBody, Duration = 6f, ShieldPercent = 20f, GiapPercent = 50, ReflectPercent = 15, KiPercentPerBlock = 1, TeamRadius = 192, TeamPercent = 12 },
+            ElementType.Kim => new Skill5Trait { Name = "Sát Ý Bộc Phát", Kind = SupportKind.KillingIntent, Duration = 5f, TeamRadius = 192, Levels = SevenLevels(i => new Skill5Level
+                { CritMultiplier = new[] { 2.05f, 2.05f, 2.1f, 2.1f, 2.15f, 2.15f, 2.2f }[i], CritBonus = 3f + 0.5f * i, AttackSpeedPercent = 14 + i, GiapPercent = -10, TeamPercent = 4 + i }) },
+            ElementType.Moc => new Skill5Trait { Name = "Kết Giới Mộc Linh", Kind = SupportKind.HealBarrier, Duration = 4f, TeamRadius = 96, Levels = SevenLevels(i => new Skill5Level
+                { HealPercent = 6 + i, HealPerSecondPercent = new[] { 1f, 1f, 1.25f, 1.5f, 1.5f, 1.75f, 2f }[i] }) },
+            ElementType.Thuy => new Skill5Trait { Name = "Thủy Giáp Hộ Thể", Kind = SupportKind.WaterArmor, Duration = 5f, TeamRadius = 192, Levels = SevenLevels(i => new Skill5Level
+                { ShieldPercent = 8 + i, ReducePercent = 4 + i, MoveSpeedPercent = 8 + 2 * i, TeamPercent = 8 + 2 * i }) },
+            ElementType.Hoa => new Skill5Trait { Name = "Cuồng Viêm Nội Tức", Kind = SupportKind.InnerFire, Duration = 4f, HpCostPercent = 10f, TeamRadius = 192, Levels = SevenLevels(i => new Skill5Level
+                { KiRestorePercent = 1.5f + 0.25f * i, DamagePercent = 14 + i, TeamPercent = 5f + 0.5f * i }) },
+            _ => new Skill5Trait { Name = "Bất Hoại Kim Thân", Kind = SupportKind.GoldenBody, Duration = 6f, KiPercentPerBlock = 0.5f, KiBlockLimit = 3, TeamRadius = 192, Levels = SevenLevels(i => new Skill5Level
+                { ShieldPercent = 13 + 2 * i, GiapPercent = 22 + 3 * i, ReflectPercent = 4 + i, TeamPercent = 6 + i }) },
         };
+
+        private static Skill5Level[] SevenLevels(System.Func<int, Skill5Level> at)
+        {
+            var levels = new Skill5Level[7];
+            for (int i = 0; i < levels.Length; i++) levels[i] = at(i);
+            return levels;
+        }
     }
 }

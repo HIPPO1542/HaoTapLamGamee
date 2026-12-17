@@ -32,7 +32,10 @@ namespace MaPhap.Stats
         public long MaxKi => StatBonus.ApplyPercent(BaseKi, Bonus.KiPercent);
         public long CongLuc => StatBonus.ApplyPercent(BaseCongLuc, Bonus.CongLucPercent);
         public long Giap => StatBonus.ApplyPercent(BaseGiap, Bonus.GiapPercent);
-        public long ChiMang => Math.Max(0, BaseChiMang + Bonus.ChiMangFlat);
+        /// <summary>Chí Mạng làm tròn xuống, để hiển thị. Tính đòn dùng <see cref="CritChance"/>.</summary>
+        public long ChiMang => (long)Math.Floor(CritChance);
+        /// <summary>% chí mạng thực, có phần lẻ.</summary>
+        public double CritChance => Math.Max(0, BaseChiMang + (double)Bonus.ChiMangFlat);
 
         public long Hp { get; private set; }
         public long Ki { get; private set; }

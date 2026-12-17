@@ -35,7 +35,7 @@ namespace MaPhap.Stats
         /// <param name="chiMangPercent">Tỉ lệ chí mạng 0..100.</param>
         /// <param name="flat">Sát thương cộng thẳng trước dao động.</param>
         /// <param name="critMultiplier">Hệ số chí mạng (mặc định 2).</param>
-        public static DamageRoll Roll(long congLuc, float skillPercent, long chiMangPercent, Random rng,
+        public static DamageRoll Roll(long congLuc, float skillPercent, double chiMangPercent, Random rng,
             long flat = 0, float critMultiplier = CriticalMultiplier)
         {
             double baseDamage = congLuc * (skillPercent / 100.0) + Math.Max(0, flat);

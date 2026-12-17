@@ -427,7 +427,7 @@ namespace MaPhap.UI
             if (tab == BagTab)
                 return $"HP  {NumberFormat.Full(s.Hp)} / {NumberFormat.Full(s.MaxHp)}\n" +
                     $"KI   {NumberFormat.Full(s.Ki)} / {NumberFormat.Full(s.MaxKi)}\n" +
-                    $"Sức đánh  {NumberFormat.Full(s.CongLuc)}\nGiáp  {NumberFormat.Full(s.Giap)}    Chí mạng  {s.ChiMang}%\n" +
+                    $"Sức đánh  {NumberFormat.Full(s.CongLuc)}\nGiáp  {NumberFormat.Full(s.Giap)}    Chí mạng  {s.CritChance:0.#}%\n" +
                     $"<color=#FFE985>TL {NumberFormat.Short(s.TinhLuc)}    TN {NumberFormat.Short(s.TinhNang)}</color>";
             if (tab == SkillTab) return $"M1   •   Tiềm năng\n<color=#FFE985>Tinh Năng: {tn}</color>\nTinh Lực: {tl}";
             return $"M1\n{s.StageName}\n<color=#FFE985>Tinh Lực: {tl}</color>";
