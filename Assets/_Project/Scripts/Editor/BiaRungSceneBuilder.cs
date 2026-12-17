@@ -391,6 +391,21 @@ namespace MaPhap.Editor
             EditorUtility.SetDirty(def);
         }
 
+        /// <summary>Đỉnh đầu nhìn thấy lúc đứng, tính từ tâm quái: hình vẽ có thể cao hơn khung va chạm (bờm, sừng).</summary>
+        private static float HeadHeight(EnemyDefinition def)
+        {
+            float box = def.Sprite.bounds.extents.y;
+            string path = def.IdleFrames.Length > 0 ? AssetDatabase.GetAssetPath(def.IdleFrames[0]) : null;
+            if (string.IsNullOrEmpty(path)) return box * def.BodyScale;
+            var tex = new Texture2D(2, 2);
+            tex.LoadImage(File.ReadAllBytes(path));
+            Color32[] px = tex.GetPixels32();
+            int last = Array.FindLastIndex(px, p => p.a > 0); // hàng cuối của mảng là hàng trên cùng
+            float top = (last / tex.width + 1 - def.IdleFrames[0].pivot.y) / def.IdleFrames[0].pixelsPerUnit;
+            UnityEngine.Object.DestroyImmediate(tex);
+            return Mathf.Max(box, top) * def.BodyScale;
+        }
+
         private static void CreateEnemy(EnemyDefinition def, float x, Transform parent, Sprite white, Ledge ledge = default, float superChance = 0f)
         {
             Vector2 size = def.Sprite.bounds.size * def.BodyScale;
@@ -420,12 +435,12 @@ namespace MaPhap.Editor
             damageable.GivesTinh = true;
             go.AddComponent<StatusEffects>();
 
-            go.AddComponent<FocusTarget>().Setup(def.DisplayName, visual, col, size.y * 0.5f + 0.95f, def.Sprite); // trên bảng tên
+            go.AddComponent<FocusTarget>().Setup(def.DisplayName, visual, col, HeadHeight(def) + 0.95f, def.Sprite); // trên bảng tên
 
             const float barWidth = 1.2f;
             var plateGo = new GameObject("Nameplate");
             plateGo.transform.SetParent(go.transform, false);
-            plateGo.transform.localPosition = new Vector3(0f, size.y * 0.5f + 0.2f, 0f);
+            plateGo.transform.localPosition = new Vector3(0f, HeadHeight(def) + 0.2f, 0f);
             var label = WorldLabel.Create(plateGo.transform, def.DisplayName, new Vector3(0f, 0.28f, 0f), Color.white, 16);
             Vector2 px = white.bounds.size;
             var back = CreateSprite("HpBack", white, plateGo.transform, 14);
@@ -903,6 +918,7 @@ namespace MaPhap.Editor
                         EnsurePlaceholder("FX_ZoneCircle", PlaceholderSkillIcons.ZoneCircle(), false, ElementArtDir));
                     AssetDatabase.CreateAsset(def, path);
                 }
+                def.SetupSpirit(LoadFrames($"Spirit_{t}", true));
                 def.SetupStage(LoadFrames($"Domain_{t}", true), LoadFrames($"DomainEdge_{t}", true), EnsurePlaceholder("UI_White", PlaceholderArt.UiWhite(), false, UiArtDir));
                 EditorUtility.SetDirty(def);
                 list.Add(def);

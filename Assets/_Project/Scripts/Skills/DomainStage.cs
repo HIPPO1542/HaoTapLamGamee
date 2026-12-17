@@ -46,7 +46,7 @@ namespace MaPhap.Skills
         }
 
         /// <summary>Mở Lĩnh Vực: vật chủ và hai mép phạm vi.</summary>
-        public void Open(Vector2 center, float radius, float duration, Sprite[] core, Sprite[] edge, int level)
+        public void Open(Vector2 center, float radius, float duration, Sprite[] core, Sprite[] edge, Sprite[] spirit, int level, bool flip = false)
         {
             _level = _goal;
             _until = Time.time + duration;
@@ -61,6 +61,15 @@ namespace MaPhap.Skills
                     _core.Sustain(0.97f);
                     _core.transform.SetParent(transform, true);
                 }
+            }
+            // Cấp 5 trở lên: linh thể của Lĩnh Vực đứng sau lưng người vận tới khi vùng tắt,
+            // lệch về phía sau để không đè lên vật chủ ở giữa vùng.
+            float spiritSize = SkillLook.SpiritSize(level) * 1.12f;
+            Vector2 behind = SkillGround.Below(center + Vector2.right * ((flip ? 1f : -1f) * Mathf.Min(3.2f, radius * 0.55f)));
+            if (spiritSize > 0f && spirit != null && spirit.Length >= 4)
+            {
+                StagedFx giant = StagedFx.Spawn("Skill8_Spirit", spirit, behind, spiritSize, 3, 5f, 2, 3, duration, 0f, flip);
+                if (giant != null) giant.Sustain(0.92f).transform.SetParent(transform, true);
             }
             if (edge == null || edge.Length == 0 || edge[0] == null) return;
             // Hai mốc biên cho người chơi biết vị trí an toàn, giữa sân để trống.

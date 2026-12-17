@@ -34,4 +34,10 @@ MonoBehaviour:
   - {fileID: 21300000, guid: e1e942a28aee21c4f93a78b536c9782a, type: 3}
   _edgeFrames:
   - {fileID: 21300000, guid: e6d0c4e03fe201442a67fcf731574745, type: 3}
+  _spirit:
+  - {fileID: 21300000, guid: 20c7fdb463022d9418575ea316a4880d, type: 3}
+  - {fileID: 21300000, guid: ea7fb223adf4cf04da5eb7adb688162d, type: 3}
+  - {fileID: 21300000, guid: 7c7f6b8bffcbe084ba39ed670f1e0897, type: 3}
+  - {fileID: 21300000, guid: ceff28b1d962b9749a89711c57cd870c, type: 3}
+  - {fileID: 21300000, guid: aad35fd5714644744839edc9a20c7105, type: 3}
   _white: {fileID: 21300000, guid: bc663196f87526c40b4a040120c5cfd8, type: 3}

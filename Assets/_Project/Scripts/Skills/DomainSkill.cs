@@ -60,7 +60,7 @@ namespace MaPhap.Skills
             DomainTrait t = d.Trait;
             SkillZone zone = SkillZone.Circle(this, "Skill8_Domain", transform.position,
                 t.RadiusPixels / 32f * SkillLevelRules.RangeMultiplier(level), t.Duration, t.Duration, null);
-            stage.Open(zone.Center, zone.Radius, t.Duration, d.CoreFrames, d.EdgeFrames, level);
+            stage.Open(zone.Center, zone.Radius, t.Duration, d.CoreFrames, d.EdgeFrames, d.Spirit, level, _motor != null && !_motor.FacingRight);
             DomainField.Open(zone, t, true, stage, d.EdgeFrames, d.Color);
         }
     }

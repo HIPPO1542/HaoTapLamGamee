@@ -45,5 +45,12 @@ namespace MaPhap.Tests
             var def = AssetDatabase.LoadAssetAtPath<VariantDefinition>($"Assets/_Project/Data/Variants/Variant_{type}.asset");
             Assert.AreEqual(5, def.Spirit.Length);
         }
+
+        [Test]
+        public void EveryDomain_HasSpirit([Values] DomainType type)
+        {
+            var def = AssetDatabase.LoadAssetAtPath<DomainDefinition>($"Assets/_Project/Data/Domains/Domain_{type}.asset");
+            Assert.AreEqual(5, def.Spirit.Length);
+        }
     }
 }

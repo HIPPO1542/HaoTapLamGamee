@@ -41,6 +41,8 @@ namespace MaPhap.Elements
         [SerializeField] private Sprite[] _coreFrames = new Sprite[0];
         [Tooltip("Năng lượng trồi dọc mặt đất, báo phạm vi")]
         [SerializeField] private Sprite[] _edgeFrames = new Sprite[0];
+        [Tooltip("Linh thể từ cấp 5: 2 khung trồi lên, 2 khung đứng, 1 khung tan")]
+        [SerializeField] private Sprite[] _spirit = new Sprite[0];
         [Tooltip("Ô trắng để phủ tối và lóe sáng")]
         [SerializeField] private Sprite _white;
 
@@ -52,7 +54,11 @@ namespace MaPhap.Elements
         public Sprite Fx => _fx;
         public Sprite[] CoreFrames => _coreFrames;
         public Sprite[] EdgeFrames => _edgeFrames;
+        public Sprite[] Spirit => _spirit;
         public Sprite White => _white;
+
+        /// <summary>Tool Editor gán linh thể cấp cao.</summary>
+        public void SetupSpirit(Sprite[] spirit) => _spirit = spirit;
 
         /// <summary>Tool Editor gán hình.</summary>
         public void SetupStage(Sprite[] core, Sprite[] edge, Sprite white)
