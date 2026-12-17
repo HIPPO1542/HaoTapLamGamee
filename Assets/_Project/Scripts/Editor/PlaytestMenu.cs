@@ -4,6 +4,7 @@ using MaPhap.Stats;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
 
 namespace MaPhap.Editor
 {
@@ -50,6 +51,7 @@ namespace MaPhap.Editor
             if (Keyboard.current != null && Keyboard.current.f8Key.wasPressedThisFrame) Restore();
             if (Keyboard.current != null && Keyboard.current.f7Key.wasPressedThisFrame) NextLevel();
             if (_trialLevel > 1 && _leveled == null && Time.frameCount % 15 == 0) ApplyLevel(false);
+            if (_active && _bar == null && Time.frameCount % 15 == 0) ShowLevelBar();
             if (_active && FullKi) KeepKiFull();
         }
 
@@ -97,6 +99,74 @@ namespace MaPhap.Editor
             ApplyLevel(true);
         }
 
+        // ---------- Thanh chọn cấp chiêu trên màn hình (chỉ khi Play trong Editor) ----------
+        private static readonly int[] TrialLevels = { 1, 3, 5, 7 };
+        private static readonly Image[] _levelButtons = new Image[4];
+        private static GameObject _bar;
+
+        /// <summary>Bốn nút 1, 3, 5, 7 ở giữa mép trên, bấm là đổi cấp cả 8 ô chiêu.</summary>
+        public static void ShowLevelBar()
+        {
+            if (_bar != null || Object.FindAnyObjectByType<MeleeStrikeSkill>() == null) return;
+            _bar = new GameObject("ThuCapChieu", typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
+            var canvas = _bar.GetComponent<Canvas>();
+            canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+            canvas.sortingOrder = 9; // dưới HUD, để bảng Menu che được
+            var scaler = _bar.GetComponent<CanvasScaler>();
+            scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+            scaler.referenceResolution = new Vector2(1280, 720);
+            scaler.matchWidthOrHeight = 0.5f;
+            Image back = Box(_bar.transform, new Color(0.05f, 0.08f, 0.2f, 0.75f), 0f, 372f, 44f);
+            back.rectTransform.anchorMin = back.rectTransform.anchorMax = back.rectTransform.pivot = new Vector2(0.5f, 1f);
+            back.rectTransform.anchoredPosition = new Vector2(27f, -10f);
+            Caption(Box(back.transform, Color.clear, -108f, 140f, 36f).transform, "Thử chiêu cấp");
+            for (int i = 0; i < TrialLevels.Length; i++)
+            {
+                int level = TrialLevels[i];
+                _levelButtons[i] = Box(back.transform, Color.white, 0f + i * 50f, 44f, 34f);
+                _levelButtons[i].gameObject.AddComponent<Button>().onClick.AddListener(() =>
+                {
+                    _trialLevel = level;
+                    ApplyLevel(true);
+                });
+                Caption(_levelButtons[i].transform, level.ToString());
+            }
+            PaintLevelBar();
+        }
+
+        private static Image Box(Transform parent, Color color, float x, float width, float height)
+        {
+            var image = new GameObject("O", typeof(Image)).GetComponent<Image>();
+            image.transform.SetParent(parent, false);
+            image.color = color;
+            image.rectTransform.sizeDelta = new Vector2(width, height);
+            image.rectTransform.anchoredPosition = new Vector2(x, 0f);
+            return image;
+        }
+
+        private static void Caption(Transform parent, string text)
+        {
+            var label = new GameObject("Chu", typeof(Text)).GetComponent<Text>();
+            label.transform.SetParent(parent, false);
+            label.rectTransform.anchorMin = Vector2.zero;
+            label.rectTransform.anchorMax = Vector2.one;
+            label.rectTransform.sizeDelta = Vector2.zero;
+            label.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            label.fontSize = 17;
+            label.fontStyle = FontStyle.Bold;
+            label.alignment = TextAnchor.MiddleCenter;
+            label.color = Color.white;
+            label.raycastTarget = false;
+            label.text = text;
+        }
+
+        private static void PaintLevelBar()
+        {
+            if (_bar == null) return;
+            for (int i = 0; i < TrialLevels.Length; i++)
+                _levelButtons[i].color = TrialLevels[i] == Mathf.Max(1, _trialLevel) ? new Color(0.95f, 0.55f, 0.1f) : new Color(0.2f, 0.3f, 0.55f);
+        }
+
         /// <summary>Đặt thẳng cấp cho cả 8 ô, bỏ qua trần đột phá (chỉ để thử trong Editor).</summary>
         public static void SetLevel(GameObject player, int level)
         {
@@ -113,6 +183,7 @@ namespace MaPhap.Editor
             _leveled = Object.FindAnyObjectByType<MeleeStrikeSkill>();
             if (_leveled == null) return;
             SetLevel(_leveled.gameObject, _trialLevel);
+            PaintLevelBar();
             if (announce) CombatText.Show(_leveled.transform.position + Vector3.up, $"Chiêu cấp {_trialLevel}", CombatText.Notice);
         }
 

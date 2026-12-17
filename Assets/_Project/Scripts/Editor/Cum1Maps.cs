@@ -350,7 +350,6 @@ namespace MaPhap.Editor
             House(t, "CoiXayGio", 25.55f, 223, 0, 216);
             Platform(t, "Buc_Dat_4", 12.5f, MeadowA.Y, 7);
             Platform(t, "Buc_Dat_5", 17.8f, MeadowB.Y, 9);
-            Platform(t, "Buc_Dat_3", 31.4f, 1.6f, 13);
             Platform(t, "Buc_Dat_3", 7.4f, 4.3f, 13);
             Scatter(t, -6, ("CuonRom", -5.8f), ("BuNhin", 2.6f), ("XeHong", 29.9f), ("Da_Reu", 33.4f));
             Scatter(t, -5, ("LuaMi", -4.4f), ("HoaDong", -2.4f), ("LuaMi", 1.9f), ("LuaMi", 3.4f), ("HoaDong", 5f), ("LauSay", 8.9f), ("LauSay", 16.3f), ("HoaDong", 19.6f),
@@ -418,7 +417,7 @@ namespace MaPhap.Editor
 
         // ---------- 5. Đường Mòn Đá Cuội ----------
         private static Ledge Around(Vector2 p) => new Ledge(p.x - 2.5f, p.x + 2.5f, p.y);
-        private static readonly Vector2 HillStep = new Vector2(0.2f, 2.5f), EastLow = new Vector2(27.6f, 2.8f), EastHigh = new Vector2(29.2f, 5.4f);
+        private static readonly Vector2 HillStep = new Vector2(-0.1f, 2.5f);
 
         private static void DuongMonScenery(Transform map)
         {
@@ -426,9 +425,8 @@ namespace MaPhap.Editor
             Scatter(t, -30, ("Cay_Thong", -8.4f), ("Cay_ThongCong", 5.4f), ("Cay_Thong", 14.8f), ("Cay_Kho", 19.4f));
             ScatterBelow(t, -41, 2f, ("Cay_Thong", 0.8f));
             Scatter(t, -8, ("Da_Nhon", -3.4f), ("Da_Chong", 10.8f));
-            Platform(t, "Buc_Nui_5", HillStep.x, HillStep.y, 4);
-            Platform(t, "Buc_Nui_3", EastLow.x, EastLow.y, 3);
-            Platform(t, "Buc_Nui_5", EastHigh.x, EastHigh.y, 4);
+            // Vách phía đông để trống: có bậc sát vách là chắn đường bay lên xuống đỉnh núi.
+            Platform(t, "Buc_Nui_3", HillStep.x, HillStep.y, 3);
             Scatter(t, -5, ("ThapDa", -6f), ("CoCao", 3.8f), ("DuongXi", 16f), ("ThapDa", 20.4f));
             ScatterBelow(t, -5, 2f, ("Da_Nho", 4.6f), ("Da_Chong", 17f), ("Xuong", 21f), ("DuongXi", 25.2f));
             ScatterBelow(t, -12, 2f, ("Cong_PhongAn", 30.1f));
@@ -447,9 +445,8 @@ namespace MaPhap.Editor
             Place(wolf, white, -3.2f);
             PlaceBelow(wolf, white, 2f, 6.5f, 17.5f);
             PlaceBelow(bear, white, 2f, 23.5f);
-            Place(wolf, white, 5.6f);
+            Place(wolf, white, 5.6f, 14.8f);
             Place(bear, white, 10.5f, 20.6f);
-            PlaceOn(wolf, white, Around(EastHigh));
         }
 
         // ---------- 6. Hang Sói Hoang ----------
