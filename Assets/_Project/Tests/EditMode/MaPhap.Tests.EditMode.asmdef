@@ -3,6 +3,7 @@
     "rootNamespace": "MaPhap.Tests",
     "references": [
         "MaPhap.Runtime",
+        "MaPhap.Editor",
         "UnityEngine.TestRunner",
         "UnityEditor.TestRunner"
     ],

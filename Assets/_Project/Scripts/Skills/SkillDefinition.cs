@@ -22,7 +22,7 @@ namespace MaPhap.Skills
         [Header("Tiêu hao KI")]
         [SerializeField] private KiCostMode _kiCostMode = KiCostMode.Fixed;
         [Tooltip("Ô 1–5: KI tốn ở cấp 1 → 7")]
-        [SerializeField] private long[] _kiCostByLevel = { 2, 15, 130, 700, 1_800, 3_100, 8_400 };
+        [SerializeField] private long[] _kiCostByLevel = { 1, 2, 8, 40, 100, 160, 400 };
         [Tooltip("Ô 6–8: % KI tối đa ở cấp 1 (cấp cao nhân hệ số 100% → 140%)")]
         [SerializeField] private float _kiPercentOfMax;
 
@@ -48,7 +48,7 @@ namespace MaPhap.Skills
         [SerializeField] private float _comboWindow = 1f;
         [SerializeField, HideInInspector] private int _dataVersion;
 
-        public const int CurrentDataVersion = 3;
+        public const int CurrentDataVersion = 4;
 
         public int ComboLength => _comboPercents != null && _comboPercents.Length > 0 ? _comboPercents.Length : 1;
         public float ComboWindow => _comboWindow;

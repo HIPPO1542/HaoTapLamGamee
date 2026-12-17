@@ -10,7 +10,7 @@ namespace MaPhap.Elements
     public static class ElementPresets
     {
         /// <summary>Tăng khi bảng số đổi, để tool cập nhật lại asset cũ.</summary>
-        public const int DataVersion = 8;
+        public const int DataVersion = 9;
 
         public static ElementCombat Combat(ElementType t) => t switch
         {
@@ -106,7 +106,7 @@ namespace MaPhap.Elements
             ElementType.Kim => new Skill5Trait { Name = "Sát Ý Bộc Phát", Kind = SupportKind.KillingIntent, Duration = 5f, CritMultiplier = 2.5f, CritBonus = 8, AttackSpeedPercent = 20, GiapPercent = -15, TeamRadius = 192, TeamPercent = 12 },
             ElementType.Moc => new Skill5Trait { Name = "Kết Giới Mộc Linh", Kind = SupportKind.HealBarrier, Duration = 4f, RadiusPixels = 96f, HealPercent = 15f, HealPerSecondPercent = 2f, TeamRadius = 192, TeamPercent = 0 },
             ElementType.Thuy => new Skill5Trait { Name = "Thủy Giáp Hộ Thể", Kind = SupportKind.WaterArmor, Duration = 5f, ShieldPercent = 15f, ReducePercent = 20, TeamRadius = 192, TeamPercent = 15 },
-            ElementType.Hoa => new Skill5Trait { Name = "Cuồng Viêm Nội Tức", Kind = SupportKind.InnerFire, Duration = 6f, HpCostPercent = 10f, KiRestorePercent = 35f, DamagePercent = 20, TeamRadius = 192, TeamPercent = 10 },
+            ElementType.Hoa => new Skill5Trait { Name = "Cuồng Viêm Nội Tức", Kind = SupportKind.InnerFire, Duration = 6f, HpCostPercent = 10f, KiRestorePercent = 5f, DamagePercent = 20, TeamRadius = 192, TeamPercent = 10 },
             _ => new Skill5Trait { Name = "Bất Hoại Kim Thân", Kind = SupportKind.GoldenBody, Duration = 6f, ShieldPercent = 20f, GiapPercent = 50, ReflectPercent = 15, KiPercentPerBlock = 1, TeamRadius = 192, TeamPercent = 12 },
         };
     }

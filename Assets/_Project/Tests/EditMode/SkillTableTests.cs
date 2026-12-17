@@ -24,10 +24,10 @@ namespace MaPhap.Tests
         }
 
         [Test]
-        public void Slot3_KiAndCooldown() => AssertFixedKi(Skill("Skill3_CoDong"), 3, 2f, 6, 60, 530, 2_800, 7_300, 12_000, 34_000);
+        public void Slot3_KiAndCooldown() => AssertFixedKi(Skill("Skill3_CoDong"), 3, 2f, 2, 6, 50, 240, 600, 1_000, 2_400);
 
         [Test]
-        public void Slot4_KiAndCooldown() => AssertFixedKi(Skill("Skill4_ChuyenBiet"), 4, 5f, 12, 130, 1_100, 5_500, 15_000, 25_000, 67_000);
+        public void Slot4_KiAndCooldown() => AssertFixedKi(Skill("Skill4_ChuyenBiet"), 4, 5f, 3, 15, 120, 600, 1_500, 2_400, 6_000);
 
         [TestCase(ElementType.Kim, "Loạn Vũ Kim Châm", 0f, 2f, 480f)]
         [TestCase(ElementType.Moc, "Vùng Bào Tử Sinh Mệnh", 96f, 5f, 200f)]
@@ -47,7 +47,7 @@ namespace MaPhap.Tests
         }
 
         [Test]
-        public void Slot5_KiAndCooldown() => AssertFixedKi(Skill("Skill5_HoTro"), 5, 10f, 15, 160, 1_300, 6_900, 18_000, 31_000, 84_000);
+        public void Slot5_KiAndCooldown() => AssertFixedKi(Skill("Skill5_HoTro"), 5, 10f, 4, 20, 160, 800, 2_000, 3_200, 8_000);
 
         [TestCase(ElementType.Kim, "Sát Ý Bộc Phát", 5f)]
         [TestCase(ElementType.Moc, "Kết Giới Mộc Linh", 4f)]
@@ -64,15 +64,15 @@ namespace MaPhap.Tests
         private static VariantDefinition Variant(VariantType t) =>
             AssetDatabase.LoadAssetAtPath<VariantDefinition>($"Assets/_Project/Data/Variants/Variant_{t}.asset");
 
-        [TestCase("Skill6_DiBien", 6, 16, 22, 14f)]
-        [TestCase("Skill7_KhongChe", 7, 20, 28, 19f)]
-        [TestCase("Skill8_LinhVuc", 8, 35, 49, 50f)]
-        public void Slots6To8_CostPercentOfMaxKi(string file, int slot, int kiLevel1, int kiLevel7, float cooldown)
+        [TestCase("Skill6_DiBien", 6, 4, 5.6f, 14f)]
+        [TestCase("Skill7_KhongChe", 7, 5, 7f, 19f)]
+        [TestCase("Skill8_LinhVuc", 8, 12, 16.8f, 50f)]
+        public void Slots6To8_CostPercentOfMaxKi(string file, int slot, int kiLevel1, float kiLevel7, float cooldown)
         {
             SkillDefinition def = Skill(file);
             Assert.AreEqual(slot, def.Slot);
             Assert.AreEqual(kiLevel1 * 100, def.GetKiCost(1, 10_000));
-            Assert.AreEqual(kiLevel7 * 100, def.GetKiCost(7, 10_000), 50);
+            Assert.AreEqual(kiLevel7 * 100, def.GetKiCost(7, 10_000), 1);
             Assert.AreEqual(cooldown, def.GetCooldown(1));
         }
 

@@ -16,7 +16,7 @@ MonoBehaviour:
   _slot: 8
   _kiCostMode: 1
   _kiCostByLevel: 
-  _kiPercentOfMax: 35
+  _kiPercentOfMax: 12
   _cooldown: 50
   _damagePercent: 100
   _rangePixels: 48
@@ -25,4 +25,4 @@ MonoBehaviour:
   _comboRangePixels: []
   _finisherKnockbackPixels: 0
   _comboWindow: 0
-  _dataVersion: 3
+  _dataVersion: 4

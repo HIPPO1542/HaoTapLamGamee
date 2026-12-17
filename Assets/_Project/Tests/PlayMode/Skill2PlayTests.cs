@@ -83,7 +83,7 @@ namespace MaPhap.Tests
             long ki = _me.Ki;
             _input.Skill2 = true; // bấm phím 2
             yield return new WaitForSeconds(1f);
-            Assert.AreEqual(type == ElementType.Kim ? 4 : 5, ki - _me.Ki, "KI cấp 1 (Kim ít hơn 15%)");
+            Assert.AreEqual(2, ki - _me.Ki, "KI cấp 1");
             Assert.AreEqual(t.Count, _hits.Count, "Số viên trúng");
             foreach (var h in _hits)
             {

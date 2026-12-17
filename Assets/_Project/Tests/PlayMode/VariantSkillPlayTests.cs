@@ -79,7 +79,7 @@ namespace MaPhap.Tests
             long max = _rig.Me.MaxKi, ki = _rig.Me.Ki;
             _rig.Input.Slot = 6;
             yield return new WaitForSeconds(0.8f);
-            Assert.AreEqual(System.Math.Round(System.Math.Round(max * 0.16) * 1.2), ki - _rig.Me.Ki, 1);
+            Assert.AreEqual(System.Math.Round(System.Math.Round(max * 0.04) * 1.2), ki - _rig.Me.Ki, 1);
             CollectionAssert.AreEqual(new[] { 0, 1, 2, 3 },
                 _rig.Hits.Select(h => System.Array.FindIndex(_rig.Enemies, e => e.Stats == h.target.Stats)).ToArray(), "Nảy lần lượt sang con gần nhất");
             float[] percents = { 400f, 320f, 256f, 204.8f };

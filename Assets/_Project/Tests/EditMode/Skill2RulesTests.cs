@@ -32,7 +32,7 @@ namespace MaPhap.Tests
         {
             var def = AssetDatabase.LoadAssetAtPath<SkillDefinition>("Assets/_Project/Data/Skill2_TamXa.asset");
             Assert.AreEqual(2, def.Slot);
-            long[] ki = { 5, 50, 440, 2_300, 6_100, 10_000, 28_000 };
+            long[] ki = { 2, 6, 50, 240, 600, 1_000, 2_400 };
             for (int i = 0; i < 7; i++) Assert.AreEqual(ki[i], def.GetKiCost(i + 1, 999));
             Assert.AreEqual(3.5f, def.GetCooldown(1), 1e-4f);
             Assert.AreEqual(2.8f, def.GetCooldown(7), 1e-4f);

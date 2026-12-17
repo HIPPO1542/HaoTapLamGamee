@@ -138,9 +138,9 @@ namespace MaPhap.Tests
             Assert.IsTrue(_element.Set(ElementType.Kim));
             _me.SetCapTier(2);
             _skill.SetLevel(7);
-            Assert.AreEqual(7_140, _skill.CurrentKiCost, "8.400 × 85%");
+            Assert.AreEqual(340, _skill.CurrentKiCost, "400 × 85%");
             Assert.IsTrue(_element.Set(ElementType.Hoa));
-            Assert.AreEqual(8_400, _skill.CurrentKiCost);
+            Assert.AreEqual(400, _skill.CurrentKiCost);
             yield return null;
         }
     }

@@ -66,7 +66,7 @@ namespace MaPhap.Tests
             yield return PlaceAt(3f, true);
             long ki0 = _me.Ki, hp0 = _dummy.Hp;
             yield return PressAttack();
-            Assert.AreEqual(ki0 - 2, _me.Ki, "Chiêu 1 tốn 1 KI");
+            Assert.AreEqual(ki0 - 1, _me.Ki, "Chiêu 1 tốn 1 KI");
             long dmg = hp0 - _dummy.Hp;
             Assert.That(dmg, Is.InRange(9, 12), "Sát thương = Công Lực 10 × 100% × 104% (hệ Hỏa +4%) ±10%, cọc Giáp 0");
         }
@@ -82,7 +82,7 @@ namespace MaPhap.Tests
             Assert.AreEqual(hp, _dummy.Hp);
             yield return new WaitForSeconds(0.75f);
             yield return PressAttack();
-            Assert.AreEqual(ki - 2, _me.Ki, "Hết 0,7 giây thì đánh được");
+            Assert.AreEqual(ki - 1, _me.Ki, "Hết 0,7 giây thì đánh được");
             Assert.Less(_dummy.Hp, hp);
         }
 
@@ -128,11 +128,11 @@ namespace MaPhap.Tests
         public IEnumerator Level_CappedByBreakthrough_ChangesKiAndCooldown()
         {
             Assert.AreEqual(4, _skill.SetLevel(7), "Khởi đầu: tối đa cấp 4");
-            Assert.AreEqual(700, _skill.CurrentKiCost);
+            Assert.AreEqual(40, _skill.CurrentKiCost);
             Assert.AreEqual(0.54f, _skill.CurrentCooldown, 1e-4f);
             _me.SetCapTier(2);
             Assert.AreEqual(7, _skill.SetLevel(7), "Đột phá lần 2: mở cấp 7");
-            Assert.AreEqual(8_400, _skill.CurrentKiCost);
+            Assert.AreEqual(400, _skill.CurrentKiCost);
             yield return null;
         }
     }

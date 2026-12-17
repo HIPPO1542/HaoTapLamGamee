@@ -67,16 +67,19 @@ namespace MaPhap.Editor
             if (!ReferenceEquals(me, _boosted))
             {
                 _boosted = me;
-                RaiseKiToCap(me);
+                RaiseKi(me);
             }
             me.RestoreKi(me.MaxKi);
         }
 
-        /// <summary>Đưa KI gốc lên trần của mốc hiện tại, các chỉ số gốc khác giữ nguyên.</summary>
-        public static void RaiseKiToCap(CharacterStats me) => me.ResetBase(new StatSettings
+        /// <summary>Trần KI cao nhất (sau Đột phá lần 2): đủ cho mọi ô ở cấp 7.</summary>
+        public const long TrialKi = 500_000;
+
+        /// <summary>Đưa KI gốc lên mức thử chiêu, các chỉ số gốc khác giữ nguyên.</summary>
+        public static void RaiseKi(CharacterStats me) => me.ResetBase(new StatSettings
         {
             BaseHp = me.BaseHp,
-            BaseKi = System.Math.Max(me.BaseKi, me.CurrentCaps.MaxKi),
+            BaseKi = System.Math.Max(me.BaseKi, TrialKi),
             BaseCongLuc = me.BaseCongLuc,
             BaseGiap = me.BaseGiap,
             BaseChiMang = me.BaseChiMang,

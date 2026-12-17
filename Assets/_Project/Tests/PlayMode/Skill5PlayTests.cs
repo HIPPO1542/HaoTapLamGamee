@@ -90,7 +90,7 @@ namespace MaPhap.Tests
             int damage = _rig.Me.Bonus.DamagePercent;
             yield return Cast(ElementType.Hoa);
             Assert.AreEqual(hp - hp / 10, _rig.Me.Hp, 1);
-            Assert.AreEqual(20 - 15 + System.Math.Round(max * 0.35), _rig.Me.Ki, 1);
+            Assert.AreEqual(20 - 4 + System.Math.Round(max * 0.05), _rig.Me.Ki, 1);
             Assert.AreEqual(damage + 20, _rig.Me.Bonus.DamagePercent);
         }
 

@@ -132,21 +132,21 @@ namespace MaPhap.Editor
             List<ElementDefinition> elements = EnsureElements();
             if (skill1.DataVersion < SkillDefinition.CurrentDataVersion)
             {
-                // Ô 1: KI cố định theo cấp, hồi chiêu 0,6s, combo 3 đòn (bảng số liệu Hào duyệt 15/12).
-                skill1.SetupLevels(KiCostMode.Fixed, new long[] { 2, 15, 130, 700, 1_800, 3_100, 8_400 }, 0f, 0.6f, 100f);
+                // Ô 1: KI cố định theo cấp, hồi chiêu 0,6s, combo 3 đòn (Hào duyệt 15/12), KI mới duyệt 17/12.
+                skill1.SetupLevels(KiCostMode.Fixed, new long[] { 1, 2, 8, 40, 100, 160, 400 }, 0f, 0.6f, 100f);
                 skill1.SetupCombo(new[] { 100f, 100f, 150f }, new[] { 48f, 48f, 56f }, 8f, 1f);
                 EditorUtility.SetDirty(skill1);
                 AssetDatabase.SaveAssets();
             }
-            // KI cố định theo cấp và hồi chiêu theo bảng Hào duyệt 15/12. Sát thương, tầm, thời lượng theo hệ nằm ở asset Element_*.
-            SkillDefinition skill2 = EnsureSkill(Skill2Path, "Tầm xa một mục tiêu", 2, 3.5f, 5, 50, 440, 2_300, 6_100, 10_000, 28_000);
-            SkillDefinition skill3 = EnsureSkill(Skill3Path, "Cơ động", 3, 2f, 6, 60, 530, 2_800, 7_300, 12_000, 34_000);
-            SkillDefinition skill4 = EnsureSkill(Skill4Path, "Chuyên biệt", 4, 5f, 12, 130, 1_100, 5_500, 15_000, 25_000, 67_000);
-            SkillDefinition skill5 = EnsureSkill(Skill5Path, "Hỗ trợ", 5, 10f, 15, 160, 1_300, 6_900, 18_000, 31_000, 84_000);
+            // Hồi chiêu theo bảng Hào duyệt 15/12, KI theo bảng 17/12: chiêu thường rẻ để đánh liên tục, chiêu lớn mới tốn. Sát thương, tầm, thời lượng theo hệ nằm ở asset Element_*.
+            SkillDefinition skill2 = EnsureSkill(Skill2Path, "Tầm xa một mục tiêu", 2, 3.5f, 2, 6, 50, 240, 600, 1_000, 2_400);
+            SkillDefinition skill3 = EnsureSkill(Skill3Path, "Cơ động", 3, 2f, 2, 6, 50, 240, 600, 1_000, 2_400);
+            SkillDefinition skill4 = EnsureSkill(Skill4Path, "Chuyên biệt", 4, 5f, 3, 15, 120, 600, 1_500, 2_400, 6_000);
+            SkillDefinition skill5 = EnsureSkill(Skill5Path, "Hỗ trợ", 5, 10f, 4, 20, 160, 800, 2_000, 3_200, 8_000);
             // Ô 6–8 tốn % KI tối đa.
-            SkillDefinition skill6 = EnsureSkill(Skill6Path, "Dị Biến tấn công", 6, 14f, KiCostMode.PercentOfMaxKi, new long[0], 16f);
-            SkillDefinition skill7 = EnsureSkill(Skill7Path, "Dị Biến khống chế", 7, 19f, KiCostMode.PercentOfMaxKi, new long[0], 20f);
-            SkillDefinition skill8 = EnsureSkill(Skill8Path, "Lĩnh Vực", 8, 50f, KiCostMode.PercentOfMaxKi, new long[0], 35f);
+            SkillDefinition skill6 = EnsureSkill(Skill6Path, "Dị Biến tấn công", 6, 14f, KiCostMode.PercentOfMaxKi, new long[0], 4f);
+            SkillDefinition skill7 = EnsureSkill(Skill7Path, "Dị Biến khống chế", 7, 19f, KiCostMode.PercentOfMaxKi, new long[0], 5f);
+            SkillDefinition skill8 = EnsureSkill(Skill8Path, "Lĩnh Vực", 8, 50f, KiCostMode.PercentOfMaxKi, new long[0], 12f);
             List<VariantDefinition> variants = EnsureVariants();
             List<DomainDefinition> domains = EnsureDomains();
             dummyStats = AssetDatabase.LoadAssetAtPath<CharacterStatsConfig>(DummyStatsPath);
@@ -332,14 +332,20 @@ namespace MaPhap.Editor
             Debug.Log($"[MaPhap] Đã dựng scene {scenePath}");
         }
 
-        /// <summary>Asset kỹ năng ô 2–5: KI cố định theo cấp. Asset đã có thì giữ nguyên.</summary>
+        /// <summary>Asset kỹ năng ô 2–5: KI cố định theo cấp. Asset theo bảng số cũ thì cập nhật KI, đã mới thì giữ nguyên.</summary>
         private static SkillDefinition EnsureSkill(string path, string displayName, int slot, float cooldown, params long[] kiByLevel) =>
             EnsureSkill(path, displayName, slot, cooldown, KiCostMode.Fixed, kiByLevel, 0f);
 
         private static SkillDefinition EnsureSkill(string path, string displayName, int slot, float cooldown, KiCostMode mode, long[] kiByLevel, float kiPercent)
         {
             var def = AssetDatabase.LoadAssetAtPath<SkillDefinition>(path);
-            if (def != null) return def;
+            if (def != null)
+            {
+                if (def.DataVersion >= SkillDefinition.CurrentDataVersion) return def;
+                def.SetupLevels(mode, kiByLevel, kiPercent, cooldown, 100f);
+                EditorUtility.SetDirty(def);
+                return def;
+            }
             def = ScriptableObject.CreateInstance<SkillDefinition>();
             def.SetupIdentity(displayName, slot);
             def.SetupLevels(mode, kiByLevel, kiPercent, cooldown, 100f);

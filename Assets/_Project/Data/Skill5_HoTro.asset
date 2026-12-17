@@ -15,7 +15,7 @@ MonoBehaviour:
   _displayName: "H\u1ED7 tr\u1EE3"
   _slot: 5
   _kiCostMode: 0
-  _kiCostByLevel: 0f00000000000000a0000000000000001405000000000000f41a000000000000504600000000000018790000000000002048010000000000l
+  _kiCostByLevel: 04000000000000001400000000000000a0000000000000002003000000000000d007000000000000800c000000000000401f000000000000l
   _kiPercentOfMax: 0
   _cooldown: 10
   _damagePercent: 100
@@ -25,4 +25,4 @@ MonoBehaviour:
   _comboRangePixels: []
   _finisherKnockbackPixels: 0
   _comboWindow: 0
-  _dataVersion: 3
+  _dataVersion: 4

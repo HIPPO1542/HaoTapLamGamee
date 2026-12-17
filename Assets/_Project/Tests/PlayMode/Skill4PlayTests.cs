@@ -49,7 +49,7 @@ namespace MaPhap.Tests
             _rig.Me.TakeDamage(100, 100);
             long hp = _rig.Me.Hp, ki = _rig.Me.Ki;
             yield return CastAt(ElementType.Moc, 3f);
-            Assert.AreEqual(14, ki - _rig.Me.Ki, "12 × 1,2");
+            Assert.AreEqual(4, ki - _rig.Me.Ki, "3 × 1,2");
             yield return new WaitForSeconds(5.2f);
             Assert.AreEqual(10, _rig.Hits.Count, "5 giây, mỗi 0,5 giây một nhịp");
             Assert.AreEqual(_rig.Expected(20f), _rig.Hits[0].result.Dealt, 1);

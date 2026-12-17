@@ -1,0 +1,16 @@
+# KI của 8 ô chiêu (Hào duyệt 17/12/2026)
+
+Thay bảng KI cũ trong `KY_NANG.md` và `nguon-claude/so-lieu-ky-nang.md` (mục 2). Hướng: chiêu thường rẻ để đánh liên tục, chiêu lớn mới tốn. Sát thương và hồi chiêu không đổi.
+
+| Ô | C1 | C2 | C3 | C4 | C5 | C6 | C7 |
+|---|---|---|---|---|---|---|---|
+| 1 | 1 | 2 | 8 | 40 | 100 | 160 | 400 |
+| 2 | 2 | 6 | 50 | 240 | 600 | 1.000 | 2.400 |
+| 3 | 2 | 6 | 50 | 240 | 600 | 1.000 | 2.400 |
+| 4 | 3 | 15 | 120 | 600 | 1.500 | 2.400 | 6.000 |
+| 5 | 4 | 20 | 160 | 800 | 2.000 | 3.200 | 8.000 |
+
+- Ô 6, 7, 8: 4%, 5%, 12% KI tối đa ở cấp 1, nhân hệ số KI theo cấp, thành 5,6%, 7%, 16,8% ở cấp 7.
+- Giữ nguyên: Kim ô 1–2 ×0,85, Mộc ô 4 ×1,2, Lôi ×1,2.
+- Ô 5 hệ Hỏa hồi 5% KI tối đa (trước là 35%).
+- Với 500.000 KI ở cấp 7: chỉ ô 1 đánh được 10 phút, xoay vòng ô 1–5 được 88 giây, cả 8 ô được 40 giây.

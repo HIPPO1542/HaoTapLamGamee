@@ -34,7 +34,7 @@ namespace MaPhap.Tests
             yield return new WaitForSeconds(0.6f);
             float expected = _rig.Element.Current.Skill3.DistancePixels / 32f;
             Assert.AreEqual(expected, _rig.Body.position.x - x0, 0.2f);
-            Assert.AreEqual(6, ki - _rig.Me.Ki);
+            Assert.AreEqual(2, ki - _rig.Me.Ki);
             Assert.AreEqual(2f, _skill.CooldownRemaining, 0.8f);
             Assert.IsFalse(_skill.TryCast(), "Đang hồi chiêu");
             Assert.IsTrue(_rig.Motor.IsGrounded, "Lướt xong vẫn đứng trên đất");

@@ -39,7 +39,7 @@ namespace MaPhap.Tests
             long max = _rig.Me.MaxKi, ki = _rig.Me.Ki;
             _rig.Motor.GetComponent<PlayerDomain>().Select((int)DomainType.KhongGian);
             Assert.IsTrue(_skill.TryCast());
-            Assert.AreEqual(System.Math.Round(max * 0.35), ki - _rig.Me.Ki, 1);
+            Assert.AreEqual(System.Math.Round(max * 0.12), ki - _rig.Me.Ki, 1);
             yield return new WaitForSeconds(0.4f);
             Assert.IsNull(Zone, "Đang vận chiêu 0,6 giây");
             yield return new WaitForSeconds(0.35f);
