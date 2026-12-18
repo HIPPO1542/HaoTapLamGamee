@@ -98,12 +98,15 @@ namespace MaPhap.World
                 if (go != null) SceneManager.MoveGameObjectToScene(go, scene); // về lại scene thường, không treo mãi giữa các map
 
             var map = FindAnyObjectByType<MapInfo>();
+            if (_player.TryGetComponent<OriginJourney>(out var journey))
+                RegionalMap.Install(map, journey.Profile, _destination);
             MapExit exit = null;
             foreach (MapExit e in FindObjectsByType<MapExit>())
                 if (e.name == _exit) exit = e;
             Vector3 at = exit != null ? exit.ArrivePosition : map.StartPosition;
-            // Đang bay qua mép thì giữ nguyên độ cao.
-            if (exit != null && exit.Kind == MapExitKind.Side && _player.IsFlying)
+            // Cửa hang theo tuyến có trần thấp. Luôn đặt nhân vật dưới vòm khi vào hang.
+            if (exit != null && exit.Kind == MapExitKind.Side && _player.IsFlying &&
+                (journey == null || _destination != "Map_HangSoi"))
                 at.y = Mathf.Clamp(_player.transform.position.y, at.y, map.HeightRange.y);
             if (exit != null && exit.Kind == MapExitKind.Top) _player.SetFlying(true);
             _player.transform.position = at;
@@ -119,7 +122,7 @@ namespace MaPhap.World
             }
             var follow = FindAnyObjectByType<CameraFollow2D>();
             if (follow != null) follow.SetTarget(_player.transform);
-            if (_player.TryGetComponent<OriginJourney>(out var journey)) journey.EnterMap(_destination);
+            if (journey != null) journey.EnterMap(_destination);
         }
 
         private void BuildCurtain()

@@ -1,0 +1,449 @@
+fileFormatVersion: 2
+guid: 95d42620181e4580a46fe736d8e75ce4
+TextureImporter:
+  serializedVersion: 13
+  mipmaps:
+    enableMipMap: 0
+    sRGBTexture: 1
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    wrapU: 1
+    wrapV: 1
+  nPOTScale: 0
+  spriteMode: 2
+  spriteMeshType: 0
+  spritePixelsToUnits: 32
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  textureType: 8
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    textureFormat: -1
+    textureCompression: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Hoa_0_0
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 1339
+        width: 206
+        height: 146
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: 02305410000000000800000000000000
+      internalID: 21300000
+    - serializedVersion: 2
+      name: Hoa_0_1
+      rect:
+        serializedVersion: 2
+        x: 279
+        y: 1340
+        width: 209
+        height: 140
+      alignment: 9
+      pivot: {x: 0.5, y: 0.52142857}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: 22305410000000000800000000000000
+      internalID: 21300002
+    - serializedVersion: 2
+      name: Hoa_0_2
+      rect:
+        serializedVersion: 2
+        x: 529
+        y: 1341
+        width: 219
+        height: 132
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5530303}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: 42305410000000000800000000000000
+      internalID: 21300004
+    - serializedVersion: 2
+      name: Hoa_0_3
+      rect:
+        serializedVersion: 2
+        x: 781
+        y: 1339
+        width: 220
+        height: 136
+      alignment: 9
+      pivot: {x: 0.5, y: 0.53676471}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: 62305410000000000800000000000000
+      internalID: 21300006
+    - serializedVersion: 2
+      name: Hoa_1_0
+      rect:
+        serializedVersion: 2
+        x: 14
+        y: 1137
+        width: 212
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: 82305410000000000800000000000000
+      internalID: 21300008
+    - serializedVersion: 2
+      name: Hoa_1_1
+      rect:
+        serializedVersion: 2
+        x: 270
+        y: 1138
+        width: 215
+        height: 143
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5034965}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: a2305410000000000800000000000000
+      internalID: 21300010
+    - serializedVersion: 2
+      name: Hoa_1_2
+      rect:
+        serializedVersion: 2
+        x: 523
+        y: 1138
+        width: 220
+        height: 138
+      alignment: 9
+      pivot: {x: 0.5, y: 0.52173913}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: c2305410000000000800000000000000
+      internalID: 21300012
+    - serializedVersion: 2
+      name: Hoa_1_3
+      rect:
+        serializedVersion: 2
+        x: 781
+        y: 1141
+        width: 236
+        height: 140
+      alignment: 9
+      pivot: {x: 0.5, y: 0.51428571}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: e2305410000000000800000000000000
+      internalID: 21300014
+    - serializedVersion: 2
+      name: Hoa_2_0
+      rect:
+        serializedVersion: 2
+        x: 22
+        y: 910
+        width: 204
+        height: 189
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: 03305410000000000800000000000000
+      internalID: 21300016
+    - serializedVersion: 2
+      name: Hoa_2_1
+      rect:
+        serializedVersion: 2
+        x: 275
+        y: 911
+        width: 217
+        height: 188
+      alignment: 9
+      pivot: {x: 0.5, y: 0.50265957}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: 23305410000000000800000000000000
+      internalID: 21300018
+    - serializedVersion: 2
+      name: Hoa_2_2
+      rect:
+        serializedVersion: 2
+        x: 531
+        y: 918
+        width: 228
+        height: 165
+      alignment: 9
+      pivot: {x: 0.5, y: 0.57272727}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: 43305410000000000800000000000000
+      internalID: 21300020
+    - serializedVersion: 2
+      name: Hoa_2_3
+      rect:
+        serializedVersion: 2
+        x: 784
+        y: 912
+        width: 235
+        height: 180
+      alignment: 9
+      pivot: {x: 0.5, y: 0.525}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: 63305410000000000800000000000000
+      internalID: 21300022
+    - serializedVersion: 2
+      name: Hoa_3_0
+      rect:
+        serializedVersion: 2
+        x: 10
+        y: 706
+        width: 235
+        height: 163
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: 83305410000000000800000000000000
+      internalID: 21300024
+    - serializedVersion: 2
+      name: Hoa_3_1
+      rect:
+        serializedVersion: 2
+        x: 262
+        y: 708
+        width: 237
+        height: 160
+      alignment: 9
+      pivot: {x: 0.5, y: 0.509375}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: a3305410000000000800000000000000
+      internalID: 21300026
+    - serializedVersion: 2
+      name: Hoa_3_2
+      rect:
+        serializedVersion: 2
+        x: 524
+        y: 711
+        width: 237
+        height: 153
+      alignment: 9
+      pivot: {x: 0.5, y: 0.53267974}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: c3305410000000000800000000000000
+      internalID: 21300028
+    - serializedVersion: 2
+      name: Hoa_3_3
+      rect:
+        serializedVersion: 2
+        x: 776
+        y: 706
+        width: 238
+        height: 163
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: e3305410000000000800000000000000
+      internalID: 21300030
+    - serializedVersion: 2
+      name: Hoa_4_0
+      rect:
+        serializedVersion: 2
+        x: 13
+        y: 510
+        width: 227
+        height: 148
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: 04305410000000000800000000000000
+      internalID: 21300032
+    - serializedVersion: 2
+      name: Hoa_4_1
+      rect:
+        serializedVersion: 2
+        x: 263
+        y: 510
+        width: 233
+        height: 148
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: 24305410000000000800000000000000
+      internalID: 21300034
+    - serializedVersion: 2
+      name: Hoa_4_2
+      rect:
+        serializedVersion: 2
+        x: 519
+        y: 514
+        width: 234
+        height: 140
+      alignment: 9
+      pivot: {x: 0.5, y: 0.52857143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: 44305410000000000800000000000000
+      internalID: 21300036
+    - serializedVersion: 2
+      name: Hoa_4_3
+      rect:
+        serializedVersion: 2
+        x: 776
+        y: 510
+        width: 232
+        height: 147
+      alignment: 9
+      pivot: {x: 0.5, y: 0.50340136}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: 64305410000000000800000000000000
+      internalID: 21300038
+    - serializedVersion: 2
+      name: Hoa_5_0
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 293
+        width: 224
+        height: 175
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: 84305410000000000800000000000000
+      internalID: 21300040
+    - serializedVersion: 2
+      name: Hoa_5_1
+      rect:
+        serializedVersion: 2
+        x: 263
+        y: 297
+        width: 232
+        height: 170
+      alignment: 9
+      pivot: {x: 0.5, y: 0.51470588}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: a4305410000000000800000000000000
+      internalID: 21300042
+    - serializedVersion: 2
+      name: Hoa_5_2
+      rect:
+        serializedVersion: 2
+        x: 523
+        y: 301
+        width: 232
+        height: 159
+      alignment: 9
+      pivot: {x: 0.5, y: 0.55031447}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: c4305410000000000800000000000000
+      internalID: 21300044
+    - serializedVersion: 2
+      name: Hoa_5_3
+      rect:
+        serializedVersion: 2
+        x: 775
+        y: 300
+        width: 238
+        height: 167
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5239521}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: e4305410000000000800000000000000
+      internalID: 21300046
+    - serializedVersion: 2
+      name: Hoa_6_0
+      rect:
+        serializedVersion: 2
+        x: 9
+        y: 50
+        width: 231
+        height: 195
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: 05305410000000000800000000000000
+      internalID: 21300048
+    - serializedVersion: 2
+      name: Hoa_6_1
+      rect:
+        serializedVersion: 2
+        x: 267
+        y: 52
+        width: 222
+        height: 194
+      alignment: 9
+      pivot: {x: 0.5, y: 0.50257732}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: 25305410000000000800000000000000
+      internalID: 21300050
+    - serializedVersion: 2
+      name: Hoa_6_2
+      rect:
+        serializedVersion: 2
+        x: 510
+        y: 61
+        width: 240
+        height: 169
+      alignment: 9
+      pivot: {x: 0.5, y: 0.57692308}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: 45305410000000000800000000000000
+      internalID: 21300052
+    - serializedVersion: 2
+      name: Hoa_6_3
+      rect:
+        serializedVersion: 2
+        x: 772
+        y: 57
+        width: 248
+        height: 181
+      alignment: 9
+      pivot: {x: 0.5, y: 0.53867403}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: 65305410000000000800000000000000
+      internalID: 21300054
+    nameFileIdTable:
+      Hoa_0_0: 21300000
+      Hoa_0_1: 21300002
+      Hoa_0_2: 21300004
+      Hoa_0_3: 21300006
+      Hoa_1_0: 21300008
+      Hoa_1_1: 21300010
+      Hoa_1_2: 21300012
+      Hoa_1_3: 21300014
+      Hoa_2_0: 21300016
+      Hoa_2_1: 21300018
+      Hoa_2_2: 21300020
+      Hoa_2_3: 21300022
+      Hoa_3_0: 21300024
+      Hoa_3_1: 21300026
+      Hoa_3_2: 21300028
+      Hoa_3_3: 21300030
+      Hoa_4_0: 21300032
+      Hoa_4_1: 21300034
+      Hoa_4_2: 21300036
+      Hoa_4_3: 21300038
+      Hoa_5_0: 21300040
+      Hoa_5_1: 21300042
+      Hoa_5_2: 21300044
+      Hoa_5_3: 21300046
+      Hoa_6_0: 21300048
+      Hoa_6_1: 21300050
+      Hoa_6_2: 21300052
+      Hoa_6_3: 21300054

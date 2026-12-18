@@ -9,6 +9,8 @@ namespace MaPhap.Enemies
     public class EnemyDefinition : ScriptableObject
     {
         [SerializeField] private string _displayName = "Quái";
+        [SerializeField] private EnemyDefinition _archetype;
+        public EnemyDefinition Archetype => _archetype != null ? _archetype : this;
         [Tooltip("Hình quay mặt sang phải")]
         [SerializeField] private Sprite _sprite;
 
@@ -102,6 +104,16 @@ namespace MaPhap.Enemies
         }
 
         public void SetSprite(Sprite sprite) => _sprite = sprite;
+        public void SetRegionalForm(EnemyDefinition source, string displayName, Sprite[] poses, float width)
+        {
+            _archetype = source;
+            _displayName = displayName;
+            _sprite = poses[0];
+            _bodyScale = width / _sprite.bounds.size.x;
+            SetupFrames(new[] { poses[0] }, new[] { poses[1], poses[0], poses[2], poses[0] },
+                new[] { poses[0], poses[2], poses[3], poses[3], poses[1] },
+                new[] { poses[2], poses[0] }, new[] { poses[1], poses[2] });
+        }
         public void SetSuperChance(float percent) => _superChance = percent;
 
         /// <summary>Tool Editor gán hạng khi tạo asset. Tinh Anh và Boss không ra Siêu Quái.</summary>

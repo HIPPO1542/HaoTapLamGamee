@@ -1,0 +1,449 @@
+fileFormatVersion: 2
+guid: 7be4c6809658404ab966fe589a5824f9
+TextureImporter:
+  serializedVersion: 13
+  mipmaps:
+    enableMipMap: 0
+    sRGBTexture: 1
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    wrapU: 1
+    wrapV: 1
+  nPOTScale: 0
+  spriteMode: 2
+  spriteMeshType: 0
+  spritePixelsToUnits: 32
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  textureType: 8
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    textureFormat: -1
+    textureCompression: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Thuy_0_0
+      rect:
+        serializedVersion: 2
+        x: 30
+        y: 1349
+        width: 205
+        height: 139
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: 02305410000000000800000000000000
+      internalID: 21300000
+    - serializedVersion: 2
+      name: Thuy_0_1
+      rect:
+        serializedVersion: 2
+        x: 280
+        y: 1350
+        width: 211
+        height: 139
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: 22305410000000000800000000000000
+      internalID: 21300002
+    - serializedVersion: 2
+      name: Thuy_0_2
+      rect:
+        serializedVersion: 2
+        x: 522
+        y: 1354
+        width: 225
+        height: 113
+      alignment: 9
+      pivot: {x: 0.5, y: 0.61504425}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: 42305410000000000800000000000000
+      internalID: 21300004
+    - serializedVersion: 2
+      name: Thuy_0_3
+      rect:
+        serializedVersion: 2
+        x: 777
+        y: 1354
+        width: 239
+        height: 130
+      alignment: 9
+      pivot: {x: 0.5, y: 0.53461538}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: 62305410000000000800000000000000
+      internalID: 21300006
+    - serializedVersion: 2
+      name: Thuy_1_0
+      rect:
+        serializedVersion: 2
+        x: 25
+        y: 1145
+        width: 191
+        height: 130
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: 82305410000000000800000000000000
+      internalID: 21300008
+    - serializedVersion: 2
+      name: Thuy_1_1
+      rect:
+        serializedVersion: 2
+        x: 280
+        y: 1145
+        width: 193
+        height: 131
+      alignment: 9
+      pivot: {x: 0.5, y: 0.49618321}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: a2305410000000000800000000000000
+      internalID: 21300010
+    - serializedVersion: 2
+      name: Thuy_1_2
+      rect:
+        serializedVersion: 2
+        x: 531
+        y: 1146
+        width: 206
+        height: 113
+      alignment: 9
+      pivot: {x: 0.5, y: 0.57522124}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: c2305410000000000800000000000000
+      internalID: 21300012
+    - serializedVersion: 2
+      name: Thuy_1_3
+      rect:
+        serializedVersion: 2
+        x: 789
+        y: 1144
+        width: 202
+        height: 133
+      alignment: 9
+      pivot: {x: 0.5, y: 0.4887218}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: e2305410000000000800000000000000
+      internalID: 21300014
+    - serializedVersion: 2
+      name: Thuy_2_0
+      rect:
+        serializedVersion: 2
+        x: 35
+        y: 923
+        width: 176
+        height: 173
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: 03305410000000000800000000000000
+      internalID: 21300016
+    - serializedVersion: 2
+      name: Thuy_2_1
+      rect:
+        serializedVersion: 2
+        x: 277
+        y: 922
+        width: 195
+        height: 175
+      alignment: 9
+      pivot: {x: 0.5, y: 0.49428571}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: 23305410000000000800000000000000
+      internalID: 21300018
+    - serializedVersion: 2
+      name: Thuy_2_2
+      rect:
+        serializedVersion: 2
+        x: 532
+        y: 926
+        width: 219
+        height: 151
+      alignment: 9
+      pivot: {x: 0.5, y: 0.57284768}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: 43305410000000000800000000000000
+      internalID: 21300020
+    - serializedVersion: 2
+      name: Thuy_2_3
+      rect:
+        serializedVersion: 2
+        x: 792
+        y: 920
+        width: 217
+        height: 177
+      alignment: 9
+      pivot: {x: 0.5, y: 0.48870056}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: 63305410000000000800000000000000
+      internalID: 21300022
+    - serializedVersion: 2
+      name: Thuy_3_0
+      rect:
+        serializedVersion: 2
+        x: 25
+        y: 712
+        width: 198
+        height: 168
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: 83305410000000000800000000000000
+      internalID: 21300024
+    - serializedVersion: 2
+      name: Thuy_3_1
+      rect:
+        serializedVersion: 2
+        x: 276
+        y: 713
+        width: 207
+        height: 169
+      alignment: 9
+      pivot: {x: 0.5, y: 0.49704142}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: a3305410000000000800000000000000
+      internalID: 21300026
+    - serializedVersion: 2
+      name: Thuy_3_2
+      rect:
+        serializedVersion: 2
+        x: 530
+        y: 713
+        width: 219
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.55263158}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: c3305410000000000800000000000000
+      internalID: 21300028
+    - serializedVersion: 2
+      name: Thuy_3_3
+      rect:
+        serializedVersion: 2
+        x: 788
+        y: 710
+        width: 222
+        height: 168
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: e3305410000000000800000000000000
+      internalID: 21300030
+    - serializedVersion: 2
+      name: Thuy_4_0
+      rect:
+        serializedVersion: 2
+        x: 22
+        y: 508
+        width: 211
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: 04305410000000000800000000000000
+      internalID: 21300032
+    - serializedVersion: 2
+      name: Thuy_4_1
+      rect:
+        serializedVersion: 2
+        x: 272
+        y: 508
+        width: 216
+        height: 146
+      alignment: 9
+      pivot: {x: 0.5, y: 0.49315068}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: 24305410000000000800000000000000
+      internalID: 21300034
+    - serializedVersion: 2
+      name: Thuy_4_2
+      rect:
+        serializedVersion: 2
+        x: 521
+        y: 505
+        width: 237
+        height: 132
+      alignment: 9
+      pivot: {x: 0.5, y: 0.54545455}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: 44305410000000000800000000000000
+      internalID: 21300036
+    - serializedVersion: 2
+      name: Thuy_4_3
+      rect:
+        serializedVersion: 2
+        x: 783
+        y: 507
+        width: 238
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.47368421}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: 64305410000000000800000000000000
+      internalID: 21300038
+    - serializedVersion: 2
+      name: Thuy_5_0
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 292
+        width: 227
+        height: 175
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: 84305410000000000800000000000000
+      internalID: 21300040
+    - serializedVersion: 2
+      name: Thuy_5_1
+      rect:
+        serializedVersion: 2
+        x: 258
+        y: 293
+        width: 241
+        height: 177
+      alignment: 9
+      pivot: {x: 0.5, y: 0.49435028}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: a4305410000000000800000000000000
+      internalID: 21300042
+    - serializedVersion: 2
+      name: Thuy_5_2
+      rect:
+        serializedVersion: 2
+        x: 522
+        y: 300
+        width: 241
+        height: 148
+      alignment: 9
+      pivot: {x: 0.5, y: 0.59121622}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: c4305410000000000800000000000000
+      internalID: 21300044
+    - serializedVersion: 2
+      name: Thuy_5_3
+      rect:
+        serializedVersion: 2
+        x: 772
+        y: 295
+        width: 245
+        height: 169
+      alignment: 9
+      pivot: {x: 0.5, y: 0.51775148}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: e4305410000000000800000000000000
+      internalID: 21300046
+    - serializedVersion: 2
+      name: Thuy_6_0
+      rect:
+        serializedVersion: 2
+        x: 19
+        y: 43
+        width: 216
+        height: 202
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: 05305410000000000800000000000000
+      internalID: 21300048
+    - serializedVersion: 2
+      name: Thuy_6_1
+      rect:
+        serializedVersion: 2
+        x: 273
+        y: 43
+        width: 209
+        height: 194
+      alignment: 9
+      pivot: {x: 0.5, y: 0.52061856}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: 25305410000000000800000000000000
+      internalID: 21300050
+    - serializedVersion: 2
+      name: Thuy_6_2
+      rect:
+        serializedVersion: 2
+        x: 519
+        y: 40
+        width: 230
+        height: 182
+      alignment: 9
+      pivot: {x: 0.5, y: 0.55494505}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: 45305410000000000800000000000000
+      internalID: 21300052
+    - serializedVersion: 2
+      name: Thuy_6_3
+      rect:
+        serializedVersion: 2
+        x: 774
+        y: 43
+        width: 246
+        height: 188
+      alignment: 9
+      pivot: {x: 0.5, y: 0.53723404}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: 65305410000000000800000000000000
+      internalID: 21300054
+    nameFileIdTable:
+      Thuy_0_0: 21300000
+      Thuy_0_1: 21300002
+      Thuy_0_2: 21300004
+      Thuy_0_3: 21300006
+      Thuy_1_0: 21300008
+      Thuy_1_1: 21300010
+      Thuy_1_2: 21300012
+      Thuy_1_3: 21300014
+      Thuy_2_0: 21300016
+      Thuy_2_1: 21300018
+      Thuy_2_2: 21300020
+      Thuy_2_3: 21300022
+      Thuy_3_0: 21300024
+      Thuy_3_1: 21300026
+      Thuy_3_2: 21300028
+      Thuy_3_3: 21300030
+      Thuy_4_0: 21300032
+      Thuy_4_1: 21300034
+      Thuy_4_2: 21300036
+      Thuy_4_3: 21300038
+      Thuy_5_0: 21300040
+      Thuy_5_1: 21300042
+      Thuy_5_2: 21300044
+      Thuy_5_3: 21300046
+      Thuy_6_0: 21300048
+      Thuy_6_1: 21300050
+      Thuy_6_2: 21300052
+      Thuy_6_3: 21300054

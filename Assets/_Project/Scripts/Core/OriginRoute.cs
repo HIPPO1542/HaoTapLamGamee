@@ -38,6 +38,14 @@ namespace MaPhap.Core
         public static string Name(ElementType region, string map)
         {
             if (map == Town) return "Thị Trấn Thác Bạc";
+            if (map == "Map_HangSoi") return region switch
+            {
+                ElementType.Kim => "Hang Bạch Hổ",
+                ElementType.Moc => "Hang Báo Sừng",
+                ElementType.Thuy => "Động Giao Long",
+                ElementType.Hoa => "Hang Hỏa Khuyển",
+                _ => "Động Ma Mút"
+            };
             string village = VillageLore.For(region).Name;
             if (map == "Map_Lang") return village;
             string area = map switch
@@ -46,7 +54,6 @@ namespace MaPhap.Core
                 "Map_CanhDong" => "Cánh Đồng",
                 "Map_BiaRung" => "Bìa Rừng",
                 "Map_DuongMon" => "Đường Mòn",
-                "Map_HangSoi" => "Hang Sói",
                 "Map_TanTich" => "Tàn Tích",
                 _ => ""
             };

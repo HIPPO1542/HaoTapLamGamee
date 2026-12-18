@@ -1,0 +1,519 @@
+using System;
+using System.Linq;
+using MaPhap.Core;
+using MaPhap.Elements;
+using MaPhap.Enemies;
+using MaPhap.World;
+using UnityEditor;
+using UnityEngine;
+
+namespace MaPhap.Editor
+{
+    public static partial class BiaRungSceneBuilder
+    {
+        private const string RegionalEnemies = EnemyDataDir + "/NguThon";
+        private const string RegionalPrefabs = "Assets/_Project/Prefabs/Resources";
+
+        // Mỗi loài kế thừa chỉ số của đúng bậc quái. Hai loài đi đường núi dùng số liệu map 5.
+        private static EnemyDefinition[] BuildFauna(ElementType type)
+        {
+            string[] names = type switch
+            {
+                ElementType.Kim => new[] { "Bọ Kim Dương", "Chồn Nanh Bạc", "Dê Thiết Giáp", "Lợn Máy Đồng", "Ưng Sư", "Bạch Hổ Kim Giáp", "Kim Nghê Giữ Chuông" },
+                ElementType.Moc => new[] { "Nấm Chân Lá", "Bọ Ngựa Trúc", "Gấu Trúc Đỏ", "Thụ Nhân Rêu", "Kỳ Đà Hoa", "Báo Sừng Cổ Thụ", "Viên Vương Rừng Già" },
+                ElementType.Thuy => new[] { "Cua Càng Đỏ", "Cá Thòi Lòi", "Rái Cá Vỏ Ốc", "Rùa San Hô", "Tôm Hùm Tím", "Giao Long Bích Hải", "Hải Tượng Tàu Đắm" },
+                ElementType.Hoa => new[] { "Thằn Lằn Lửa", "Tê Tê Than", "Cáo Bờm Lửa", "Trâu Dung Nham", "Hỏa Tích", "Song Đầu Hỏa Khuyển", "Cự Nhân Lõi Lửa" },
+                _ => new[] { "Nhím Cát", "Chuột Chũi", "Tê Tê Ngọc", "Tê Giác Đá", "Bọ Cạp Vàng", "Voi Ma Mút Cổ", "Nhân Sư Sa Thạch" }
+            };
+            string[] models = { "BoCapDat","SoiNon","SoiXam","GauRung","SoiDauDan","HacLangVuong","GauCoThu","SoiXam_Map5","GauRung_Map5" };
+            float[] widths = { 1.26f, 1.45f, 1.72f, 2.03f, 2.28f, 3.35f, 2.95f };
+            var atlas = AssetDatabase.LoadAllAssetsAtPath($"{EnemyArtDir}/Fauna_{type}.png")
+                .OfType<Sprite>().ToDictionary(s=>s.name);
+            var result = new EnemyDefinition[models.Length];
+            for (int i = 0; i < result.Length; i++)
+            {
+                int row = i < 7 ? i : i-5;
+                string key = $"{type}_{models[i]}";
+                string path = $"{RegionalEnemies}/{key}.asset";
+                var source = AssetDatabase.LoadAssetAtPath<EnemyDefinition>($"{EnemyDataDir}/Enemy_{models[i]}.asset");
+                var def = AssetDatabase.LoadAssetAtPath<EnemyDefinition>(path);
+                if (!def)
+                {
+                    def = UnityEngine.Object.Instantiate(source);
+                    AssetDatabase.CreateAsset(def, path);
+                }
+                else EditorUtility.CopySerialized(source, def);
+                def.name = key;
+                var frames = Enumerable.Range(0,4).Select(n=>atlas[$"{type}_{row}_{n}"]).ToArray();
+                def.SetRegionalForm(source,names[row],frames,widths[row]);
+                EditorUtility.SetDirty(def);
+                result[i] = def;
+            }
+            return result;
+        }
+
+        [MenuItem("MaPhap/Dựng địa hình và quái năm tuyến Cụm 1")]
+        public static void BuildRegionalMaps()
+        {
+            EnsureFolder(RegionalEnemies);
+            EnsureFolder(RegionalPrefabs + "/TuyenCum1");
+            var previous = _map;
+            var enemies = _enemyRoot;
+            var white = AssetDatabase.LoadAssetAtPath<Sprite>($"{UiArtDir}/UI_White.png");
+            try
+            {
+                foreach (ElementType type in Enum.GetValues(typeof(ElementType)))
+                {
+                    var builder = new RegionalBuilder(type, BuildFauna(type), white);
+                    foreach (MapSpec spec in Cum1Maps())
+                    {
+                        if (spec.Scene == "Map_Lang") continue;
+                        _map = spec;
+                        string scene = spec.Scene;
+                        string path = RegionalMap.Path(type, scene);
+                        _map.Scene = $"Map_Tuyen_{type}_{scene.Substring(4)}";
+                        var root = new GameObject(_map.Scene);
+                        try
+                        {
+                            builder.Build(root.transform, scene);
+                            if (!PrefabUtility.SaveAsPrefabAsset(root,$"{RegionalPrefabs}/{path}.prefab"))
+                                throw new InvalidOperationException(path);
+                        }
+                        finally { UnityEngine.Object.DestroyImmediate(root); }
+                    }
+                    Debug.Log($"Đã dựng địa hình và quái {type}.");
+                }
+                AssetDatabase.SaveAssets();
+            }
+            finally { _map = previous; _enemyRoot = enemies; }
+        }
+
+        private sealed class RegionalBuilder
+        {
+            private ElementType Region { get; }
+            private readonly EnemyDefinition[] _fauna;
+            private readonly Sprite _white;
+            private Transform _decor, _gates;
+            private bool _cave;
+
+            public RegionalBuilder(ElementType type, EnemyDefinition[] fauna, Sprite white)
+            {
+                Region = type;
+                _fauna = fauna;
+                _white = white;
+            }
+
+            public void Build(Transform root, string scene)
+            {
+                _map.Water = Array.Empty<Rect>();
+                _map.Back = Array.Empty<Solid>();
+                _decor = Group(root,"Canh");
+                _gates = Group(root,"Exits");
+                _enemyRoot = Group(root,"Enemies");
+                if (Region == ElementType.Tho || Region == ElementType.Kim)
+                {
+                    _map.Ground = "L6_DatSoi";
+                    _map.GroundRow = 9;
+                }
+                _cave = scene == "Map_HangSoi";
+                if (Region == ElementType.Hoa || _cave)
+                {
+                    _map.Ground = "L6_DatHang";
+                    _map.GroundRow = 17;
+                }
+                switch (scene)
+                {
+                    case "Map_Nha": HouseGarden(); break;
+                    case "Map_CanhDong": Meadow(); break;
+                    case "Map_BiaRung": Forest(); break;
+                    case "Map_DuongMon": Ridge(); break;
+                    case "Map_HangSoi": Den(); break;
+                    case "Map_TanTich": Ruins(); break;
+                    default: throw new InvalidOperationException(scene);
+                }
+                float x = _map.Start.x;
+                root.gameObject.AddComponent<RegionalMap>().SetEntry(new Vector3(x, Floor(x)+0.8f));
+                BuildTerrain(root);
+            }
+
+            // Mặt cắt đất của từng tuyến. Bậc nổi, trần, vách và nền hầm dùng cùng bộ tô địa hình gốc.
+            private void Land(params float[] xy)
+            {
+                var floor = Line(xy);
+                // Đường chính phải đi bộ được theo góc tiếp đất 45° của PlayerMotor2D.
+                for (int i=1; i<floor.Length; i++)
+                {
+                    Vector2 step = floor[i] - floor[i-1];
+                    if (Mathf.Abs(step.y) > step.x)
+                        throw new InvalidOperationException($"{_map.Scene} quá dốc ở {floor[i]}");
+                }
+                _map.Solids = new[] { new Solid(floor) };
+            }
+            private float Floor(float x) => Solid.At(_map.Solids[0].Top,x,true);
+            private void Span(float[] top, float[] bottom)
+            {
+                var ledge = new Solid(Line(top),Line(bottom));
+                _map.Solids = _map.Solids.Append(ledge).ToArray();
+            }
+            private void Tunnel(float x, float end, float top, float clearance)
+            {
+                Span(new[] { x,top, end,top }, new[] { x,clearance, (x+end)*0.5f,clearance+0.3f, end,clearance });
+                _map.Back = _map.Back.Append(new Solid(Line(x+0.15f,clearance+0.48f,end-0.15f,clearance+0.48f))).ToArray();
+            }
+            private void Pool(float start, float end, float y)
+            {
+                _map.Water = _map.Water.Append(new Rect(start,-3,end-start,y+3)).ToArray();
+            }
+            private void Tree(params float[] xs)
+            {
+                foreach (float x in xs) Decor("Cay_1",_decor,x,-30);
+            }
+            private void Underbrush(params float[] xs)
+            {
+                string[] props = Region switch
+                {
+                    ElementType.Kim => new[] { "Da_Chong", "HoaDong", "Da_Nho" },
+                    ElementType.Moc => new[] { "DuongXi", "Nam", "Bui_Tron" },
+                    ElementType.Thuy => new[] { "LauSay", "Da_Reu", "ThungGo" },
+                    ElementType.Hoa => new[] { "Da_Nhon", "Xuong", "Da_Chong" },
+                    _ => new[] { "ThapDa", "BuiGai", "Da_Nho" }
+                };
+                for (int i=0;i<xs.Length;i++) Decor(props[i%3],_decor,xs[i],-6);
+            }
+            private void At(int role, params float[] xs)
+            {
+                foreach (float x in xs) PlaceBelow(_fauna[role],_white,Floor(x)+0.1f,x);
+            }
+            private void Shelf(int role, float x, float y, bool rare = false)
+            {
+                string sprite = _cave ? "Buc_Hang_5" :
+                    _map.Ground == "L6_DatRung" ? "Buc_Dat_5" : "Buc_Da_5";
+                var ledge = Platform(_decor,sprite,x,y,sprite=="Buc_Hang_5" ? 6 : sprite=="Buc_Dat_5" ? 9 : 10);
+                if (role>=0) CreateEnemy(_fauna[role],x,_enemyRoot,_white,ledge,rare ? TreeTopSuperChance : 0f);
+            }
+            private void Door(string id, float x, string text, string scene, string exit)
+            {
+                DoorExit(id,_gates,new Vector2(x,Floor(x)+0.8f),text,1.9f,scene,exit,1.55f);
+            }
+            private void Edge(string id, bool right, string text, string target, string arrival)
+                => SideExit(id,_gates,right,text,target,arrival);
+
+            private void HouseGarden()
+            {
+                switch (Region)
+                {
+                    case ElementType.Kim:
+                        Land(-12,1.4f,-9,1.4f,-7,0,-4,0,-1,1.4f,11,1.4f,15,3.2f,20,3.2f);
+                        Tree(-9,13); Underbrush(-3,12,16); break;
+                    case ElementType.Moc:
+                        Land(-12,0,-5,0,-3,-0.9f,-2,-0.9f,1,1.4f,11,1.4f,13,0,15,0,18,1,20,1);
+                        Pool(-5,1,-0.25f); Bridge(_decor,-4.9f,-0.6f,0.15f);
+                        Tree(-8,11,17); Underbrush(-5,1,14); break;
+                    case ElementType.Thuy:
+                        Land(-12,0,-4,0,-1,1.4f,10.4f,1.4f,13,-0.9f,14,-0.9f,15.5f,0,20,0);
+                        Pool(11,15.5f,-0.2f); Bridge(_decor,11.9f,15.5f,0.12f);
+                        Tree(-9,-2,17.7f); Underbrush(-4,11,16.8f); break;
+                    case ElementType.Hoa:
+                        Land(-12,2.4f,-10,2.4f,-7,0,-4,0,-2,1.4f,10.5f,1.4f,13,-0.2f,15,-0.2f,18,2.1f,20,2.1f);
+                        Tree(-9,14); Underbrush(-3,10.8f,17); break;
+                    default:
+                        Land(-12,0,-4,0,-1,1.4f,10.4f,1.4f,12.5f,2.7f,14.5f,2.7f,17,1.4f,20,1.4f);
+                        Tree(-8,15); Underbrush(-3,1,13); break;
+                }
+                House(_decor,"Nha_M1",4.5f,29,27,238);
+                Scatter(_decor,3,("LinhThao",-6.6f),("LinhThao",-5.6f),("RuongDo",9.6f));
+                NameTag(_decor,-6.1f,1.6f,"Cây Linh Thảo");
+                NameTag(_decor,9.6f,1.3f,"Rương Đồ Cá Nhân");
+                Decor("Gieng",_decor,Region==ElementType.Thuy ? -2 : 13.5f,-6);
+                Edge("Exit_Lang",true,"Làng","Map_Lang","Exit_Nha");
+                Edge("Exit_VuonSau",false,"Cánh Đồng","Map_CanhDong","Exit_VuonNha");
+            }
+
+            private void Meadow()
+            {
+                float garden, flight, chest;
+                switch (Region)
+                {
+                    case ElementType.Kim: // Ba thềm trên mây, đỉnh cao phía đông
+                        Land(-12,0,-4,0,0,2,6,2,10,4.5f,15,4.5f,19,2.5f,22,2.5f,26,5.6f,36,5.6f);
+                        garden=2; flight=12; chest=30;
+                        Tree(-9,6,18,31); Underbrush(-4,5,13,21,25,33);
+                        At(0,-2,5,10,19,28); At(1,14,22); Shelf(1,26,8);
+                        Shelf(-1,21,5.8f); Shelf(-1,30,10.3f);
+                        break;
+                    case ElementType.Moc: // Võng rừng và cầu thấp bắc qua suối
+                        Land(-12,2,-5,2,-2,0,4,0,7,1.7f,9,1.7f,12,-1,16,-1,19,1,23,1,27,3.4f,29,3.4f,33,0,36,0);
+                        garden=-4; flight=21; chest=12;
+                        Pool(8,20,-0.18f); Bridge(_decor,11,17,-0.04f);
+                        Tree(-8,3,8,20,29,33); Underbrush(-6,-1,4,9,17,22,27,32);
+                        At(0,-1,4,8,20,30); At(1,24,27); Shelf(1,16,3);
+                        Shelf(-1,12,5.5f); break;
+                    case ElementType.Thuy: // Hai đầm triều, bãi cát giữa các cầu gỗ
+                        Land(-12,1,-5,1,-2,-1,3,-1,6,0.7f,12,0.7f,15,-1.2f,23,-1.2f,26,1,30,1,33,0,36,0);
+                        garden=7; flight=24; chest=4;
+                        Pool(-5,6,-0.2f); Pool(12,26,-0.12f);
+                        Bridge(_decor,-3.7f,5,0.25f); Bridge(_decor,13,24.8f,0.27f);
+                        Tree(-7,10,27,33); Underbrush(-4,6,12,25,29);
+                        At(0,-5,7,11,26,31); At(1,28); Shelf(1,16,3.3f); Shelf(1,22.4f,4.6f);
+                        Shelf(-1,4,3.3f); break;
+                    case ElementType.Hoa: // Triền núi hình phễu, lò bỏ hoang ở đáy
+                        Land(-12,5,-6,5,-1,1,3,1,6,-0.6f,15,-0.6f,20,2.4f,23,2.4f,27,5.2f,31,5.2f,34,3,36,3);
+                        garden=1; flight=17; chest=9;
+                        Tree(-9,4,19,30); Underbrush(-4,2,8,16,21,26,32);
+                        At(0,-3,3,7,14,22); At(1,18,28); Shelf(1,12,2.3f);
+                        Shelf(-1,9,5.2f); Shelf(-1,5,7.6f); break;
+                    default: // Hai đường trên và dưới cổng sa thạch
+                        Land(-12,0,0,0,3,1.8f,6,1.8f,9,0,25,0,29,2.5f,36,2.5f);
+                        Tunnel(10,23,5.4f,3.5f);
+                        garden=-3; flight=19; chest=20;
+                        Tree(-7,4,15,28,33); Underbrush(-4,1,7,13,22,26,31);
+                        At(0,-1,5,10,17,30); At(1,22); Place(_fauna[1],_white,12,20);
+                        Shelf(-1,7,3.4f); Shelf(-1,25.7f,3.5f); break;
+                }
+                float goldY = Region switch
+                {
+                    ElementType.Kim => 10.3f, ElementType.Moc => 5.5f,
+                    ElementType.Thuy => 3.3f, ElementType.Hoa => 5.2f, _ => Floor(chest)
+                };
+                Chest(_decor,"Ruong_CanhDong",chest,goldY,50);
+                Decor("BienGo",_gates,garden,-4);
+                Door("Exit_VuonNha",garden,"Lối vườn sau về Nhà","Map_Nha","Exit_VuonSau");
+                Edge("Exit_Lang",false,"Làng","Map_Lang","Exit_CongLang");
+                Edge("Exit_BiaRung",true,"Bìa Rừng","Map_BiaRung","Exit_CanhDong");
+                TopExit("Exit_Troi",_gates,flight,"Đường Mòn","Map_DuongMon","Exit_Troi");
+            }
+
+            private void Forest()
+            {
+                float hidden, den;
+                switch (Region)
+                {
+                    case ElementType.Kim:
+                        Land(-12,1,-6,1,-2,3,8,3,12,0,22,0,26,2,30,2,34,4.8f,42,4.8f);
+                        hidden=27; den=17;
+                        Tree(-8,-1,7,23,29,39); Underbrush(-5,4,11,19,25,33,38);
+                        At(2,1,10,20); At(3,5,24,35); Shelf(3,14,4.2f); Shelf(3,31,8,true);
+                        Shelf(-1,9,6); break;
+                    case ElementType.Moc:
+                        Land(-12,0,15,0,18,-1,21,-1,24,1,34,1,38,3.4f,42,3.4f);
+                        hidden=6; den=29;
+                        Pool(14,24,-0.28f); Bridge(_decor,14.9f,22.6f,0.05f);
+                        Tree(-9,-3,16,24,35,40); Underbrush(-6,1,5,12,15,22,25,32,38);
+                        BigDecor("CayCoThu",_decor,hidden-232*Px,TreeBase,-11);
+                        foreach (var ledge in new[] {TreeLeft,TreeRight,TreeTop})
+                        {
+                            var branch=new Ledge(ledge.MinX-TreeX+hidden-232*Px,ledge.MaxX-TreeX+hidden-232*Px,ledge.Y);
+                            LedgeCollider("Cành "+ledge.Y,_decor,branch);
+                            CreateEnemy(_fauna[3],(branch.MinX+branch.MaxX)*0.5f,_enemyRoot,_white,branch,
+                                ledge.Y==TreeTop.Y ? TreeTopSuperChance : 0);
+                        }
+                        At(2,-2,9,24); At(3,14,34); Shelf(-1,18.4f,3.2f);
+                        break;
+                    case ElementType.Thuy:
+                        Land(-12,2,3,2,7,-0.8f,13,-0.8f,17,1.6f,20,1.6f,23,-0.9f,30,-0.9f,34,1.3f,42,1.3f);
+                        hidden=36; den=-2;
+                        Pool(3,17,-0.18f); Pool(20,34,-0.14f);
+                        Bridge(_decor,5.5f,15,0.38f); Bridge(_decor,21.5f,32.5f,0.4f);
+                        Tree(-8,4,18,33,39); Underbrush(-6,3,16,20,35,39);
+                        At(2,3,17,35); At(3,1,20); Shelf(3,9,3); Shelf(3,25,3.3f); Shelf(3,30,6.4f,true);
+                        break;
+                    case ElementType.Hoa:
+                        Land(-12,0,-5,0,0,3.2f,3,3.2f,8,0,9,0,14,3.6f,16,3.6f,22,0,33,0,38,3.7f,42,3.7f);
+                        hidden=15; den=27;
+                        Tree(-7,3,18,34); Underbrush(-5,2,7,13,16,21,31,37);
+                        At(2,-1,8,20); At(3,3,13,30,37); Shelf(3,8,6.3f,true);
+                        Shelf(-1,18,6); Shelf(-1,23,3.4f);
+                        break;
+                    default:
+                        Land(-12,0,11,0,16,3.4f,22,3.4f,27,0,36,0,39,2,42,2);
+                        hidden=4; den=32;
+                        Tunnel(-2,9,5.1f,3.2f);
+                        Tree(-8,2,10,20,27,39); Underbrush(-5,1,8,15,21,26,35);
+                        At(2,-3,7,18); At(3,1,13,25,35);
+                        CreateEnemy(_fauna[3],4,_enemyRoot,_white,new Ledge(0,0,_map.SurfaceFrom),TreeTopSuperChance);
+                        Shelf(-1,12,5); Shelf(-1,23,6.4f); break;
+                }
+                if (Region!=ElementType.Moc)
+                {
+                    string seal = Region switch { ElementType.Thuy => "ThungGo", ElementType.Hoa => "Da_Nhon",
+                        ElementType.Tho => "TruGay", _ => "ThapDa" };
+                    Decor(seal,_decor,hidden,-7,false,Floor(hidden)+0.15f);
+                }
+                BigDecor("CuaHang",_decor,den-186*Px,CaveBase,-20,Floor(den));
+                Edge("Exit_CanhDong",false,"Cánh Đồng","Map_CanhDong","Exit_BiaRung");
+                Edge("Exit_DuongMon",true,"Đường Mòn","Map_DuongMon","Exit_BiaRung");
+                Door("Exit_HangSoi",den,"Hang Sói","Map_HangSoi","Exit_BiaRung");
+                Door("Exit_MapAn",hidden,"Có ánh sáng lạ…","Map_TanTich","Exit_GocCay");
+            }
+
+            private void Ridge()
+            {
+                float crack, gold, flight;
+                switch (Region)
+                {
+                    case ElementType.Kim:
+                        Land(-12,0,-6,0,-2,2.5f,0,2.5f,4,5,7,5,11,7.6f,14,7.6f,18,4.6f,21,4.6f,26,1.3f,34,1.3f);
+                        crack=20; gold=12; flight=4;
+                        Tree(-8,5,14,23); Underbrush(-4,1,7,16,21,28);
+                        At(7,-2,5,12,24); At(8,8,16,22,28);
+                        Shelf(-1,12,10.2f); Shelf(-1,19,8); break;
+                    case ElementType.Moc:
+                        Land(-12,3,-5,3,-1,0,4,0,7,-1,13,-1,16,0,22,0,27,3.3f,34,3.3f);
+                        crack=21; gold=8; flight=20;
+                        Pool(4,16,-0.3f); Bridge(_decor,4,16,0.05f);
+                        Tree(-7,3,17,24,31); Underbrush(-3,1,4,16,23,28);
+                        At(7,-3,2,17,24); At(8,20,28);
+                        Shelf(8,5,3.3f); Shelf(8,13.5f,5.5f);
+                        Shelf(-1,8,8); break;
+                    case ElementType.Thuy:
+                        Land(-12,0,-3,0,0,-1,6,-1,10,1.4f,15,1.4f,20,-1.1f,25,-1.1f,29,1,34,1);
+                        crack=13; gold=22; flight=2;
+                        Pool(-3,9,-0.28f); Pool(15,29,-0.28f);
+                        Bridge(_decor,-3,8,0.1f); Bridge(_decor,17.7f,27.6f,0.14f);
+                        Tree(-6,10,16,30); Underbrush(-4,9,14,17,29);
+                        At(7,-4,9,16,28); At(8,12);
+                        Shelf(8,2,3); Shelf(8,7,6); Shelf(8,20,3.1f);
+                        Shelf(-1,25,5.5f); Shelf(-1,22,8); break;
+                    case ElementType.Hoa:
+                        Land(-12,4,-5,4,0,0,17,0,22,3.7f,25,3.7f,30,0,34,0);
+                        crack=7; gold=6; flight=23;
+                        Tunnel(2,15,5.7f,3.45f);
+                        Tree(-9,1,14,26); Underbrush(-5,4,12,17,23,28);
+                        At(7,-3,3,12,27); At(8,8,20);
+                        Place(_fauna[8],_white,5,12);
+                        Shelf(-1,6,8.5f); Shelf(-1,18,5); break;
+                    default:
+                        Land(-12,0,6,0,9,1.6f,13,1.6f,16,0,27,0,31,2,34,2);
+                        crack=11; gold=21; flight=8;
+                        Tunnel(-4,5,5.1f,3.2f); Tunnel(16,26,6.5f,3.7f);
+                        Tree(-8,0,12,22,28); Underbrush(-5,4,10,16,24,29);
+                        At(7,-2,7,14,25); At(8,3,20);
+                        Place(_fauna[8],_white,0,19);
+                        Shelf(-1,21,9.2f); Shelf(-1,12,5.1f); break;
+                }
+                float chestY = Region switch { ElementType.Kim=>10.2f, ElementType.Hoa=>8.5f, ElementType.Tho=>9.2f,_=>8 };
+                Chest(_decor,"Ruong_DinhNui",gold,chestY,150);
+                Decor("Cong_PhongAn",_decor,30,-12);
+                Decor("Da_Nhon",_gates,crack,-6,false,Floor(crack)+0.15f);
+                Door("Exit_KheNut",crack,"Khe nứt","Map_HangSoi","Exit_KheNut");
+                Edge("Exit_BiaRung",false,"Bìa Rừng","Map_BiaRung","Exit_DuongMon");
+                Edge("Exit_Cum2",true,"Cổng Thác Bạc","","");
+                TopExit("Exit_Troi",_gates,flight,"Cánh Đồng","Map_CanhDong","Exit_Troi");
+            }
+
+            private void Den()
+            {
+                float hidden, boss, vault, vaultY;
+                float[] roof;
+                switch (Region)
+                {
+                    case ElementType.Kim: // Đường xuống hang từ phía trên
+                        Land(-12,6,-6,6,-1,3,4,3,9,0,23,0,27,2.5f,32,2.5f);
+                        roof=new float[]{-12,12,-4,12,3,10,9,8,16,10,25,9,32,11};
+                        hidden=1; boss=18; vault=25; vaultY=5.4f;
+                        At(7,-3); At(4,4,10); Shelf(4,12,4); Shelf(4,18,6.5f);
+                        break;
+                    case ElementType.Moc: // Buồng hang cao dần, sảnh dưới vòm rễ
+                        Land(-12,0,-4,0,0,2.4f,3,2.4f,7,0,16,0,21,3.4f,32,3.4f);
+                        roof=new float[]{-12,7,-1,10,6,8,13,11,21,12,28,10,32,11};
+                        hidden=22; boss=12; vault=4; vaultY=6.2f;
+                        At(7,-2); At(4,2,19); Shelf(4,9,4.2f); Shelf(4,15,6.4f);
+                        break;
+                    case ElementType.Thuy: // Hai bờ nước, sảnh boss ở đảo giữa
+                        Land(-12,1,-6,1,-2,-1,4,-1,8,1.2f,20,1.2f,23,-0.8f,25,-0.8f,28,1,32,1);
+                        roof=new float[]{-12,8,1,7.4f,9,11,17,11,24,8,32,10};
+                        Pool(-6,8,-0.22f); Pool(20,29,-0.22f);
+                        Bridge(_decor,-4.6f,6.7f,0.38f); Bridge(_decor,21,27,0.58f);
+                        hidden=8; boss=15; vault=23; vaultY=4;
+                        At(7,-5); At(4,9,20); Shelf(4,2,3.6f); Shelf(4,12,5.7f);
+                        break;
+                    case ElementType.Hoa: // Đường gấp xuống lòng núi lửa
+                        Land(-12,3,-6,3,-2,0,1,0,6,3.8f,8,3.8f,14,0,24,0,29,3,32,3);
+                        roof=new float[]{-12,10,-2,8,7,12,13,9,20,11,24,8,32,10};
+                        hidden=0; boss=19; vault=9; vaultY=7.2f;
+                        At(7,-4); At(4,5,12); Shelf(4,1,4.4f); Shelf(4,17,4);
+                        break;
+                    default: // Lối hầm ngắn trước điện voi
+                        Land(-12,0,7,0,11,2.2f,20,2.2f,24,0,32,0);
+                        roof=new float[]{-12,9,-6,11,5,11,10,9,17,12,26,9,32,8};
+                        Tunnel(-3,5,5,3.4f);
+                        hidden=2; boss=15; vault=22; vaultY=5;
+                        At(7,-4); At(4,3,9); Place(_fauna[4],_white,2); Shelf(4,14,6.2f);
+                        break;
+                }
+                Span(new float[]{-12,17,32,17},roof);
+                foreach(float x in new[]{-6f,5f,13f,26f})
+                    Hanging(_decor,"ThachNhu",x,Solid.At(Line(roof),x,false)+0.22f);
+                Scatter(_decor,-8,("PhaLe_Lon",-8f),("MangDa",7),("PhaLe_Lon",boss+2),("PhaLe_Nho",27));
+                Scatter(_decor,-5,("Nam",-4),("Xuong",6),("PhaLe_Nho",boss-3));
+                At(5,boss);
+                Shelf(-1,vault,vaultY);
+                Chest(_decor,"Ruong_TranHang",vault,vaultY,100);
+                Decor("Da_VetCao",_decor,hidden,-8,false,Floor(hidden)+0.12f);
+                Edge("Exit_BiaRung",false,"Bìa Rừng","Map_BiaRung","Exit_HangSoi");
+                Edge("Exit_KheNut",true,"Đường Mòn","Map_DuongMon","Exit_KheNut");
+                Door("Exit_MapAn",hidden,"Có gió lùa sau tảng đá…","Map_TanTich","Exit_HangSoi");
+            }
+
+            private void Ruins()
+            {
+                float boss, gold;
+                switch (Region)
+                {
+                    case ElementType.Kim:
+                        Land(-12,0,-5,0,-1,2.8f,2,2.8f,7,5.8f,16,5.8f,20,3,23,3,27,0,34,0);
+                        gold=24; boss=11;
+                        Tree(-7,4,22,31); At(7,-3); At(8,1,7,16,23);
+                        Shelf(8,4,8); Shelf(7,14,10.5f); Shelf(-1,24,7.5f);
+                        break;
+                    case ElementType.Moc:
+                        Land(-12,2,4,2,9,0,20,0,24,-1,26,-1,30,1.6f,34,1.6f);
+                        Pool(19,30,-0.34f); Bridge(_decor,20,28,0.18f);
+                        gold=-1; boss=14;
+                        Tree(-8,2,9,20,29); Monument(-6,2);
+                        At(7,6); At(8,-3,9,18,28); Shelf(8,22,4); Shelf(7,15,6.2f);
+                        break;
+                    case ElementType.Thuy:
+                        Land(-12,0,-6,0,-3,-1,2,-1,6,1,18,1,22,-1,25,-1,29,0,34,0);
+                        Pool(-6,6,-0.18f); Pool(18,29,-0.18f);
+                        Bridge(_decor,-6,4.8f,0.1f); Bridge(_decor,19.8f,29,0.1f);
+                        boss=12; gold=22;
+                        Tree(-8,6,18,30); At(7,5); At(8,8,17,29);
+                        Shelf(8,-2,3); Shelf(8,3,5.6f); Shelf(7,19,4.4f); Shelf(-1,22,7.4f);
+                        break;
+                    case ElementType.Hoa:
+                        Land(-12,4,-4,4,1,0,6,0,10,-1,18,-1,23,2,26,2,30,4.7f,34,4.7f);
+                        gold=2; boss=14;
+                        Tree(-8,7,25); At(7,-4); At(8,0,7,19,27);
+                        Shelf(8,22,5.4f); Shelf(7,13,4); Shelf(-1,2,6);
+                        break;
+                    default:
+                        Land(-12,1,-4,1,0,0,19,0,22,1.3f,34,1.3f);
+                        boss=10; gold=25;
+                        Tunnel(18,29,6.1f,4.4f);
+                        Tree(-8,17,28); At(7,-2); At(8,3,16,24);
+                        Place(_fauna[8],_white,20,27); Shelf(7,9,5);
+                        break;
+                }
+                float y = Region switch
+                {
+                    ElementType.Kim=>7.5f, ElementType.Moc=>2, ElementType.Thuy=>7.4f,
+                    ElementType.Hoa=>6, _=>Floor(gold)
+                };
+                At(6,boss);
+                Scatter(_decor,-6,("DauCot",boss-4),("TruGay",boss+4),("DauCot",-7),("TruGay",28));
+                Underbrush(-6,3,15,26,30);
+                Chest(_decor,"Ruong_TanTich",gold,y,300);
+                Edge("Exit_GocCay",false,"Bìa Rừng","Map_BiaRung","Exit_MapAn");
+                Edge("Exit_HangSoi",true,"Hang Sói","Map_HangSoi","Exit_MapAn");
+            }
+
+            private void Monument(float left, float y)
+            {
+                BigDecor("TanTich",_decor,left,RuinBase,-15,y);
+                LedgeCollider("Sân đền",_decor,RuinAt(left,RuinFloor,y));
+                LedgeCollider("Mái đền",_decor,RuinAt(left,RuinRoof,y));
+            }
+        }
+    }
+}

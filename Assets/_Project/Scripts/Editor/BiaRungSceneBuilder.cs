@@ -25,6 +25,7 @@ namespace MaPhap.Editor
     /// Menu: MaPhap > Dựng lại scene Bìa rừng.
     /// Hình tạm chỉ được ghi khi file PNG chưa có, nên asset thật đã thay vào sẽ không bị ghi đè.
     /// </summary>
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
     public static partial class BiaRungSceneBuilder
     {
         public const string ScenePath = "Assets/_Project/Scenes/Map_BiaRung.unity";
@@ -64,7 +65,7 @@ namespace MaPhap.Editor
         {
             if (File.Exists(ScenePath) &&
                 !EditorUtility.DisplayDialog("Dựng lại các map Cụm 1",
-                    "Dựng lại sẽ ghi đè các chỉnh sửa trong 7 scene (hình PNG và dữ liệu giữ nguyên). Tiếp tục?",
+                    "Dựng lại 7 scene, địa hình, prefab và dữ liệu quái theo tuyến. Các chỉnh sửa tay ở những bản dựng này sẽ bị ghi đè. Tiếp tục?",
                     "Dựng lại", "Hủy"))
                 return;
             Build();
@@ -82,6 +83,7 @@ namespace MaPhap.Editor
                 _map = spec;
                 BuildMap();
             }
+            BuildRegionalMaps();
         }
 
         private static void BuildMap()
@@ -401,6 +403,8 @@ namespace MaPhap.Editor
         private static float HeadHeight(EnemyDefinition def)
         {
             float box = def.Sprite.bounds.extents.y;
+            // Các hình trong atlas đã được cắt sát viền, tránh đo cả bảy hàng.
+            if (def.Archetype != def) return box * def.BodyScale;
             string path = def.IdleFrames.Length > 0 ? AssetDatabase.GetAssetPath(def.IdleFrames[0]) : null;
             if (string.IsNullOrEmpty(path)) return box * def.BodyScale;
             var tex = new Texture2D(2, 2);

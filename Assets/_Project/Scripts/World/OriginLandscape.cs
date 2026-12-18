@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace MaPhap.World
 {
-    /// <summary>Cùng mẫu địa hình và bãi quái, mỗi tuyến có cảnh nền và đường nhảy riêng.</summary>
+    /// <summary>Trang trí địa hình và phối cảnh theo từng vùng.</summary>
     [DefaultExecutionOrder(105)]
     public sealed class OriginLandscape : MonoBehaviour
     {
@@ -15,7 +15,8 @@ namespace MaPhap.World
 
         public void Build(OriginJourney journey)
         {
-            _scenery = transform.Find("Canh");
+            var level = journey.Town ? transform : GetComponentInChildren<RegionalMap>().transform;
+            _scenery = level.Find("Canh");
             string map = journey.Here;
             ElementType region = journey.Town ? ElementType.Thuy : journey.Profile.Local;
             var art = journey.Data.Village(region);
@@ -27,7 +28,7 @@ namespace MaPhap.World
                 ElementType.Hoa => new Color32(255, 159, 120, 255),
                 _ => new Color32(255, 220, 165, 255)
             };
-            foreach (var sr in transform.Find("L6_Ground").GetComponentsInChildren<SpriteRenderer>())
+            foreach (var sr in level.Find("L6_Ground").GetComponentsInChildren<SpriteRenderer>())
                 if (sr.name != "Nuoc") sr.color *= tint;
             if (map == "Map_HangSoi")
             {
@@ -36,7 +37,7 @@ namespace MaPhap.World
                     sr.color *= tint;
                 foreach (var sr in _scenery.GetComponentsInChildren<SpriteRenderer>())
                     if (sr.name.StartsWith("PhaLe") || sr.name == "ThachNhu") sr.color = tint;
-                VaryPath(region, map);
+
                 enabled = false;
                 return;
             }
@@ -70,49 +71,6 @@ namespace MaPhap.World
                 else if (sr.name.StartsWith("Buc_") || sr.name == "CayCoThu" ||
                     sr.name == "CuaHang" || sr.name == "TanTich") sr.color *= tint;
             }
-            VaryPath(region, map);
-        }
-
-        // Chỉ dời những bệ không có quái tuần tra. Mặt va chạm và rương đi theo bệ.
-        private void VaryPath(ElementType region, string map)
-        {
-            Vector2 offset = region switch
-            {
-                ElementType.Kim => new Vector2(-0.8f, 0.65f),
-                ElementType.Moc => new Vector2(0.55f, 0.25f),
-                ElementType.Thuy => new Vector2(-0.45f, -0.5f),
-                ElementType.Hoa => new Vector2(0.9f, 0.75f),
-                _ => new Vector2(0.15f, -0.2f)
-            };
-            switch (map)
-            {
-                case "Map_CanhDong":
-                    ShiftLedge("Buc_7_4", offset * 1.75f);
-                    ShiftLedge("Buc_13_2", new Vector2(-offset.x * 0.6f, offset.y));
-                    break;
-                case "Map_BiaRung":
-                    ShiftLedge("Buc_-7_5", offset);
-                    ShiftLedge("Buc_-2_3", new Vector2(-offset.x, offset.y));
-                    ShiftLedge("Buc_22_6", offset * 2);
-                    break;
-                case "Map_DuongMon":
-                    ShiftLedge("Buc_0_3", offset * 0.75f);
-                    break;
-                case "Map_HangSoi":
-                    Vector3 move = new Vector3(offset.x, offset.y * 0.55f);
-                    ShiftLedge("Buc_27_6", move);
-                    _scenery.Find("Ruong_TranHang").position += move;
-                    break;
-                case "Map_TanTich":
-                    ShiftLedge("Buc_17_2", offset);
-                    break;
-            }
-        }
-
-        private void ShiftLedge(string name, Vector3 offset)
-        {
-            _scenery.Find(name).position += offset;
-            _scenery.Find(name + "_Mat").position += offset;
         }
 
         // Chỗ đáp chung đầu Cụm 2. Không mang quầy, rương hay sân tập của làng mẫu sang.

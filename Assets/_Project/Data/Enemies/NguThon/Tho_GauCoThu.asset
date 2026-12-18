@@ -1,0 +1,59 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 29771fab8de5b054a864716d3b14740e, type: 3}
+  m_Name: Tho_GauCoThu
+  m_EditorClassIdentifier: MaPhap.Runtime::MaPhap.Enemies.EnemyDefinition
+  _displayName: "Nh\xE2n S\u01B0 Sa Th\u1EA1ch"
+  _archetype: {fileID: 11400000, guid: a3fc21ec0be16954c9a60e4dadc035f2, type: 2}
+  _sprite: {fileID: 21300048, guid: d46d1237af39427785f3b54e6e78b39e, type: 3}
+  _idleFrames:
+  - {fileID: 21300048, guid: d46d1237af39427785f3b54e6e78b39e, type: 3}
+  _moveFrames:
+  - {fileID: 21300050, guid: d46d1237af39427785f3b54e6e78b39e, type: 3}
+  - {fileID: 21300048, guid: d46d1237af39427785f3b54e6e78b39e, type: 3}
+  - {fileID: 21300052, guid: d46d1237af39427785f3b54e6e78b39e, type: 3}
+  - {fileID: 21300048, guid: d46d1237af39427785f3b54e6e78b39e, type: 3}
+  _attackFrames:
+  - {fileID: 21300048, guid: d46d1237af39427785f3b54e6e78b39e, type: 3}
+  - {fileID: 21300052, guid: d46d1237af39427785f3b54e6e78b39e, type: 3}
+  - {fileID: 21300054, guid: d46d1237af39427785f3b54e6e78b39e, type: 3}
+  - {fileID: 21300054, guid: d46d1237af39427785f3b54e6e78b39e, type: 3}
+  - {fileID: 21300050, guid: d46d1237af39427785f3b54e6e78b39e, type: 3}
+  _hurtFrames:
+  - {fileID: 21300052, guid: d46d1237af39427785f3b54e6e78b39e, type: 3}
+  - {fileID: 21300048, guid: d46d1237af39427785f3b54e6e78b39e, type: 3}
+  _dieFrames:
+  - {fileID: 21300050, guid: d46d1237af39427785f3b54e6e78b39e, type: 3}
+  - {fileID: 21300052, guid: d46d1237af39427785f3b54e6e78b39e, type: 3}
+  _rank: 2
+  _bodyScale: 0.4627451
+  _aggroRange: 7.8125
+  _hpMin: 8000
+  _hpMax: 8000
+  _congLucMin: 90
+  _congLucMax: 90
+  _giap: 0
+  _patrolRadius: 2.5
+  _patrolSpeed: 1.2
+  _chaseSpeed: 2.6
+  _leash: 13
+  _attackRange: 2.4
+  _attackHeight: 2.2
+  _attackInterval: 2
+  _windup: 0.55
+  _respawnDelay: 300
+  _superChance: 0
+  _superHpMultiplier: 5
+  _goldChance: 75
+  _goldMin: 150
+  _goldMax: 250
+  _goldSprite: {fileID: 21300000, guid: df43dee981e29ec4c8b22f18663098b7, type: 3}

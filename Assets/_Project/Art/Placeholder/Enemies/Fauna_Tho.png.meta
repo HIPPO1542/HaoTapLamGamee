@@ -1,0 +1,449 @@
+fileFormatVersion: 2
+guid: d46d1237af39427785f3b54e6e78b39e
+TextureImporter:
+  serializedVersion: 13
+  mipmaps:
+    enableMipMap: 0
+    sRGBTexture: 1
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    wrapU: 1
+    wrapV: 1
+  nPOTScale: 0
+  spriteMode: 2
+  spriteMeshType: 0
+  spritePixelsToUnits: 32
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  textureType: 8
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    textureFormat: -1
+    textureCompression: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Tho_0_0
+      rect:
+        serializedVersion: 2
+        x: 38
+        y: 1341
+        width: 174
+        height: 148
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: 02305410000000000800000000000000
+      internalID: 21300000
+    - serializedVersion: 2
+      name: Tho_0_1
+      rect:
+        serializedVersion: 2
+        x: 293
+        y: 1341
+        width: 178
+        height: 149
+      alignment: 9
+      pivot: {x: 0.5, y: 0.4966443}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: 22305410000000000800000000000000
+      internalID: 21300002
+    - serializedVersion: 2
+      name: Tho_0_2
+      rect:
+        serializedVersion: 2
+        x: 545
+        y: 1341
+        width: 189
+        height: 139
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5323741}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: 42305410000000000800000000000000
+      internalID: 21300004
+    - serializedVersion: 2
+      name: Tho_0_3
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 1341
+        width: 191
+        height: 156
+      alignment: 9
+      pivot: {x: 0.5, y: 0.47435897}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: 62305410000000000800000000000000
+      internalID: 21300006
+    - serializedVersion: 2
+      name: Tho_1_0
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 1130
+        width: 182
+        height: 125
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: 82305410000000000800000000000000
+      internalID: 21300008
+    - serializedVersion: 2
+      name: Tho_1_1
+      rect:
+        serializedVersion: 2
+        x: 286
+        y: 1130
+        width: 189
+        height: 127
+      alignment: 9
+      pivot: {x: 0.5, y: 0.49212598}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: a2305410000000000800000000000000
+      internalID: 21300010
+    - serializedVersion: 2
+      name: Tho_1_2
+      rect:
+        serializedVersion: 2
+        x: 534
+        y: 1131
+        width: 206
+        height: 119
+      alignment: 9
+      pivot: {x: 0.5, y: 0.52521008}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: c2305410000000000800000000000000
+      internalID: 21300012
+    - serializedVersion: 2
+      name: Tho_1_3
+      rect:
+        serializedVersion: 2
+        x: 793
+        y: 1134
+        width: 211
+        height: 127
+      alignment: 9
+      pivot: {x: 0.5, y: 0.49212598}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: e2305410000000000800000000000000
+      internalID: 21300014
+    - serializedVersion: 2
+      name: Tho_2_0
+      rect:
+        serializedVersion: 2
+        x: 14
+        y: 927
+        width: 211
+        height: 114
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: 03305410000000000800000000000000
+      internalID: 21300016
+    - serializedVersion: 2
+      name: Tho_2_1
+      rect:
+        serializedVersion: 2
+        x: 265
+        y: 928
+        width: 226
+        height: 113
+      alignment: 9
+      pivot: {x: 0.5, y: 0.50442478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: 23305410000000000800000000000000
+      internalID: 21300018
+    - serializedVersion: 2
+      name: Tho_2_2
+      rect:
+        serializedVersion: 2
+        x: 517
+        y: 930
+        width: 236
+        height: 103
+      alignment: 9
+      pivot: {x: 0.5, y: 0.55339806}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: 43305410000000000800000000000000
+      internalID: 21300020
+    - serializedVersion: 2
+      name: Tho_2_3
+      rect:
+        serializedVersion: 2
+        x: 774
+        y: 927
+        width: 235
+        height: 122
+      alignment: 9
+      pivot: {x: 0.5, y: 0.46721311}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: 63305410000000000800000000000000
+      internalID: 21300022
+    - serializedVersion: 2
+      name: Tho_3_0
+      rect:
+        serializedVersion: 2
+        x: 14
+        y: 717
+        width: 222
+        height: 136
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: 83305410000000000800000000000000
+      internalID: 21300024
+    - serializedVersion: 2
+      name: Tho_3_1
+      rect:
+        serializedVersion: 2
+        x: 265
+        y: 717
+        width: 231
+        height: 136
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: a3305410000000000800000000000000
+      internalID: 21300026
+    - serializedVersion: 2
+      name: Tho_3_2
+      rect:
+        serializedVersion: 2
+        x: 525
+        y: 717
+        width: 234
+        height: 133
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5112782}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: c3305410000000000800000000000000
+      internalID: 21300028
+    - serializedVersion: 2
+      name: Tho_3_3
+      rect:
+        serializedVersion: 2
+        x: 783
+        y: 716
+        width: 229
+        height: 143
+      alignment: 9
+      pivot: {x: 0.5, y: 0.47552448}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: e3305410000000000800000000000000
+      internalID: 21300030
+    - serializedVersion: 2
+      name: Tho_4_0
+      rect:
+        serializedVersion: 2
+        x: 25
+        y: 496
+        width: 200
+        height: 167
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: 04305410000000000800000000000000
+      internalID: 21300032
+    - serializedVersion: 2
+      name: Tho_4_1
+      rect:
+        serializedVersion: 2
+        x: 279
+        y: 498
+        width: 209
+        height: 164
+      alignment: 9
+      pivot: {x: 0.5, y: 0.50914634}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: 24305410000000000800000000000000
+      internalID: 21300034
+    - serializedVersion: 2
+      name: Tho_4_2
+      rect:
+        serializedVersion: 2
+        x: 529
+        y: 496
+        width: 214
+        height: 162
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5154321}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: 44305410000000000800000000000000
+      internalID: 21300036
+    - serializedVersion: 2
+      name: Tho_4_3
+      rect:
+        serializedVersion: 2
+        x: 788
+        y: 494
+        width: 212
+        height: 177
+      alignment: 9
+      pivot: {x: 0.5, y: 0.47175141}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: 64305410000000000800000000000000
+      internalID: 21300038
+    - serializedVersion: 2
+      name: Tho_5_0
+      rect:
+        serializedVersion: 2
+        x: 9
+        y: 295
+        width: 230
+        height: 167
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: 84305410000000000800000000000000
+      internalID: 21300040
+    - serializedVersion: 2
+      name: Tho_5_1
+      rect:
+        serializedVersion: 2
+        x: 259
+        y: 293
+        width: 235
+        height: 170
+      alignment: 9
+      pivot: {x: 0.5, y: 0.49117647}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: a4305410000000000800000000000000
+      internalID: 21300042
+    - serializedVersion: 2
+      name: Tho_5_2
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 300
+        width: 241
+        height: 156
+      alignment: 9
+      pivot: {x: 0.5, y: 0.53525641}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: c4305410000000000800000000000000
+      internalID: 21300044
+    - serializedVersion: 2
+      name: Tho_5_3
+      rect:
+        serializedVersion: 2
+        x: 770
+        y: 295
+        width: 247
+        height: 171
+      alignment: 9
+      pivot: {x: 0.5, y: 0.48830409}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: e4305410000000000800000000000000
+      internalID: 21300046
+    - serializedVersion: 2
+      name: Tho_6_0
+      rect:
+        serializedVersion: 2
+        x: 9
+        y: 57
+        width: 204
+        height: 193
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: 05305410000000000800000000000000
+      internalID: 21300048
+    - serializedVersion: 2
+      name: Tho_6_1
+      rect:
+        serializedVersion: 2
+        x: 252
+        y: 60
+        width: 214
+        height: 190
+      alignment: 9
+      pivot: {x: 0.5, y: 0.50789474}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: 25305410000000000800000000000000
+      internalID: 21300050
+    - serializedVersion: 2
+      name: Tho_6_2
+      rect:
+        serializedVersion: 2
+        x: 496
+        y: 64
+        width: 236
+        height: 172
+      alignment: 9
+      pivot: {x: 0.5, y: 0.56104651}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: 45305410000000000800000000000000
+      internalID: 21300052
+    - serializedVersion: 2
+      name: Tho_6_3
+      rect:
+        serializedVersion: 2
+        x: 759
+        y: 60
+        width: 252
+        height: 195
+      alignment: 9
+      pivot: {x: 0.5, y: 0.49487179}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: 65305410000000000800000000000000
+      internalID: 21300054
+    nameFileIdTable:
+      Tho_0_0: 21300000
+      Tho_0_1: 21300002
+      Tho_0_2: 21300004
+      Tho_0_3: 21300006
+      Tho_1_0: 21300008
+      Tho_1_1: 21300010
+      Tho_1_2: 21300012
+      Tho_1_3: 21300014
+      Tho_2_0: 21300016
+      Tho_2_1: 21300018
+      Tho_2_2: 21300020
+      Tho_2_3: 21300022
+      Tho_3_0: 21300024
+      Tho_3_1: 21300026
+      Tho_3_2: 21300028
+      Tho_3_3: 21300030
+      Tho_4_0: 21300032
+      Tho_4_1: 21300034
+      Tho_4_2: 21300036
+      Tho_4_3: 21300038
+      Tho_5_0: 21300040
+      Tho_5_1: 21300042
+      Tho_5_2: 21300044
+      Tho_5_3: 21300046
+      Tho_6_0: 21300048
+      Tho_6_1: 21300050
+      Tho_6_2: 21300052
+      Tho_6_3: 21300054

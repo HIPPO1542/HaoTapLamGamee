@@ -58,10 +58,41 @@ namespace MaPhap.Tests
                     "Map_HangSoi","Map_TanTich","Map_Nha" })
                 {
                     p.Map=map;
+                    p.Step = map=="Map_CanhDong" ? Lesson.Hunt : Lesson.Complete;
                     yield return StartProfile(p);
                     var j = Object.FindAnyObjectByType<OriginJourney>();
                     Assert.AreEqual(map,j.Here);
                     Assert.IsTrue(ids.Add(j.LocationId));
+                    if (OriginRoute.IsField(map) || map=="Map_Nha")
+                    {
+                        var level = Object.FindAnyObjectByType<RegionalMap>();
+                        Assert.IsNotNull(level,j.LocationId);
+                        Physics2D.SyncTransforms();
+                        foreach (var e in level.GetComponentsInChildren<EnemyController>())
+                        {
+                            var feet = e.Home - Vector2.up * (e.Definition.Sprite.bounds.extents.y * e.Definition.BodyScale);
+                            var hits = Physics2D.RaycastAll(feet + Vector2.up * 0.12f,Vector2.down,0.25f);
+                            Assert.IsTrue(hits.Any(h=>!h.collider.isTrigger && h.transform.IsChildOf(level.transform)),
+                                $"{j.LocationId} {e.name} {feet}");
+                        }
+                        foreach (var exit in level.GetComponentsInChildren<MapExit>())
+                            Assert.IsFalse(Physics2D.OverlapPointAll(exit.ArrivePosition)
+                                .Any(c=>!c.isTrigger && c.transform.IsChildOf(level.transform) && c.attachedRigidbody==null),
+                                $"{j.LocationId} {exit.name}");
+                    }
+                    if (map=="Map_CanhDong")
+                    {
+                        var prey=Object.FindObjectsByType<EnemyController>();
+                        Assert.AreEqual(8,prey.Length);
+                        foreach (var model in new[]{j.Data.Scorpion,j.Data.Wolf})
+                        {
+                            var target = prey.First(e=>e.Definition.Archetype==model);
+                            StringAssert.Contains(target.Definition.DisplayName,j.Objective);
+                            target.GetComponent<Damageable>().ReceiveHit(99999,false,0,j.Stats);
+                        }
+                        Assert.AreEqual(1,p.Scorpions);
+                        Assert.AreEqual(1,p.Wolves);
+                    }
                     var hud = Object.FindAnyObjectByType<HudController>();
                     if (map!="Map_Nha") Assert.AreEqual(OriginRoute.Name(p.Element,map),hud.MapName);
                     if (map=="Map_HangSoi" || map=="Map_TanTich")
@@ -114,8 +145,16 @@ namespace MaPhap.Tests
                 yield return Arrive();
                 yield return Travel(j,"Map_CanhDong");
                 yield return Travel(j,"Map_BiaRung");
-                yield return Travel(j,"Map_HangSoi");
+                var door = Object.FindObjectsByType<MapExit>().Single(e=>e.name=="Exit_HangSoi");
+                var motor = j.GetComponent<PlayerMotor2D>();
+                Move(j,door.transform.position.x,12);
+                motor.SetFlying(true);
+                Assert.IsTrue(MapTravel.Go(motor,door.TargetScene,door.TargetExit));
+                yield return Arrive();
+                var arrival = Object.FindObjectsByType<MapExit>().Single(e=>e.name=="Exit_BiaRung");
+                Assert.LessOrEqual(j.transform.position.y,arrival.ArrivePosition.y+0.5f);
                 Assert.AreEqual($"C1/{target}/Map_HangSoi",j.LocationId);
+                Assert.AreEqual($"Fauna_{target}",King().Definition.Sprite.texture.name);
                 Assert.AreEqual(target==p.Element,King().State==EnemyState.Dead);
                 Assert.AreEqual(target==p.Element,Chest().Opened);
             }
@@ -408,7 +447,7 @@ namespace MaPhap.Tests
             var enemies = Object.FindObjectsByType<EnemyController>();
             foreach (var kind in new[]{data.Scorpion,data.Wolf})
             {
-                var enemy = enemies.First(e=>e.Definition==kind);
+                var enemy = enemies.First(e=>e.Definition.Archetype==kind);
                 var target = enemy.GetComponent<Damageable>();
                 int count = kind == data.Scorpion ? data.ScorpionGoal : data.WolfGoal;
                 for (int i=0;i<count;i++)

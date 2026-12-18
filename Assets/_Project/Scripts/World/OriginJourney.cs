@@ -40,6 +40,7 @@ namespace MaPhap.World
         private PlayerFocus _focus;
         private MeleeStrikeSkill _strike;
         private OriginEffect _impact, _collect;
+        private string _firstPrey, _secondPrey;
         private float _nextSave;
         private bool _persistent, _leaving;
         public bool Available => !MapTravel.Busy && !_leaving && !Stats.IsDead && !_hud.MenuOpen;
@@ -104,6 +105,11 @@ namespace MaPhap.World
             Lore = VillageLore.For(Profile.Local);
             LocationId = OriginRoute.Id(Profile, Here);
             var map = FindAnyObjectByType<MapInfo>();
+            if (starting && RegionalMap.Install(map, Profile, Here))
+            {
+                transform.position = map.StartPosition;
+                GetComponent<Rigidbody2D>().position = map.StartPosition;
+            }
             if (Station)
             {
                 map.gameObject.AddComponent<OriginStation>().Build(Data);
@@ -143,8 +149,10 @@ namespace MaPhap.World
             {
                 foreach (var enemy in FindObjectsByType<EnemyController>())
                 {
-                    bool scorpion = enemy.Definition == Data.Scorpion;
-                    if (!scorpion && enemy.Definition != Data.Wolf) continue;
+                    bool scorpion = enemy.Definition.Archetype == Data.Scorpion;
+                    if (!scorpion && enemy.Definition.Archetype != Data.Wolf) continue;
+                    if (scorpion) _firstPrey = enemy.Definition.DisplayName;
+                    else _secondPrey = enemy.Definition.DisplayName;
                     var victim = enemy.GetComponent<Damageable>();
                     victim.HitBy += (source, amount) =>
                     {
@@ -174,10 +182,11 @@ namespace MaPhap.World
                 }
                 else if (exit.TargetScene == "Map_Lang")
                     exit.Redirect(Lore.Name, exit.TargetScene, exit.TargetExit);
-                else if (OriginRoute.IsField(exit.TargetScene) && exit.TargetExit != "Exit_MapAn" && exit.name != "Exit_MapAn")
+                else if (OriginRoute.IsField(exit.TargetScene) && exit.name != "Exit_MapAn")
                 {
                     string prompt = exit.Kind == MapExitKind.Top ? "Bay lên • " : exit.name == "Exit_KheNut" ? "Khe nứt • " : "";
-                    exit.Redirect(prompt + OriginRoute.Name(Profile.Local, exit.TargetScene), exit.TargetScene, exit.TargetExit);
+                    string hint = exit.Kind == MapExitKind.Door ? "\n[S] hoặc bấm vào để đi" : "";
+                    exit.Redirect(prompt + OriginRoute.Name(Profile.Local, exit.TargetScene) + hint, exit.TargetScene, exit.TargetExit);
                 }
             }
             _view.Rebuild();
@@ -221,7 +230,7 @@ namespace MaPhap.World
                 if (!Village)
                 {
                     if (Here == "Map_CanhDong" && Profile.Step == Lesson.Hunt)
-                        return $"Bọ Cạp Đất  {Profile.Scorpions}/{Data.ScorpionGoal}    Sói Non  {Profile.Wolves}/{Data.WolfGoal}";
+                        return $"{_firstPrey}  {Profile.Scorpions}/{Data.ScorpionGoal}\n{_secondPrey}  {Profile.Wolves}/{Data.WolfGoal}";
                     if (Here == "Map_DuongMon" && Profile.CanEnterClusterTwo) return "Qua cổng bên phải đến Thác Bạc";
                     return Here == "Map_CanhDong" ? "Mép trái về " + Lore.Name : "Qua Cánh Đồng về " + Lore.Name;
                 }

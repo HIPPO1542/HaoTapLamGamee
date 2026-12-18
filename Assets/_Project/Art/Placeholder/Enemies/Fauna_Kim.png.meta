@@ -1,0 +1,449 @@
+fileFormatVersion: 2
+guid: b11ebaf3796c412ab5d6c19b49e627ec
+TextureImporter:
+  serializedVersion: 13
+  mipmaps:
+    enableMipMap: 0
+    sRGBTexture: 1
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    wrapU: 1
+    wrapV: 1
+  nPOTScale: 0
+  spriteMode: 2
+  spriteMeshType: 0
+  spritePixelsToUnits: 32
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  textureType: 8
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    textureFormat: -1
+    textureCompression: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Kim_0_0
+      rect:
+        serializedVersion: 2
+        x: 26
+        y: 1349
+        width: 196
+        height: 123
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: 02305410000000000800000000000000
+      internalID: 21300000
+    - serializedVersion: 2
+      name: Kim_0_1
+      rect:
+        serializedVersion: 2
+        x: 273
+        y: 1349
+        width: 210
+        height: 121
+      alignment: 9
+      pivot: {x: 0.5, y: 0.50826446}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: 22305410000000000800000000000000
+      internalID: 21300002
+    - serializedVersion: 2
+      name: Kim_0_2
+      rect:
+        serializedVersion: 2
+        x: 526
+        y: 1350
+        width: 228
+        height: 105
+      alignment: 9
+      pivot: {x: 0.5, y: 0.58571429}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: 42305410000000000800000000000000
+      internalID: 21300004
+    - serializedVersion: 2
+      name: Kim_0_3
+      rect:
+        serializedVersion: 2
+        x: 790
+        y: 1348
+        width: 215
+        height: 141
+      alignment: 9
+      pivot: {x: 0.5, y: 0.43617021}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: 62305410000000000800000000000000
+      internalID: 21300006
+    - serializedVersion: 2
+      name: Kim_1_0
+      rect:
+        serializedVersion: 2
+        x: 13
+        y: 1125
+        width: 209
+        height: 133
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: 82305410000000000800000000000000
+      internalID: 21300008
+    - serializedVersion: 2
+      name: Kim_1_1
+      rect:
+        serializedVersion: 2
+        x: 268
+        y: 1126
+        width: 212
+        height: 132
+      alignment: 9
+      pivot: {x: 0.5, y: 0.50378788}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: a2305410000000000800000000000000
+      internalID: 21300010
+    - serializedVersion: 2
+      name: Kim_1_2
+      rect:
+        serializedVersion: 2
+        x: 511
+        y: 1127
+        width: 236
+        height: 110
+      alignment: 9
+      pivot: {x: 0.5, y: 0.60454545}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: c2305410000000000800000000000000
+      internalID: 21300012
+    - serializedVersion: 2
+      name: Kim_1_3
+      rect:
+        serializedVersion: 2
+        x: 773
+        y: 1125
+        width: 237
+        height: 137
+      alignment: 9
+      pivot: {x: 0.5, y: 0.48540146}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: e2305410000000000800000000000000
+      internalID: 21300014
+    - serializedVersion: 2
+      name: Kim_2_0
+      rect:
+        serializedVersion: 2
+        x: 29
+        y: 901
+        width: 188
+        height: 180
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: 03305410000000000800000000000000
+      internalID: 21300016
+    - serializedVersion: 2
+      name: Kim_2_1
+      rect:
+        serializedVersion: 2
+        x: 272
+        y: 902
+        width: 203
+        height: 185
+      alignment: 9
+      pivot: {x: 0.5, y: 0.48648649}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: 23305410000000000800000000000000
+      internalID: 21300018
+    - serializedVersion: 2
+      name: Kim_2_2
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 906
+        width: 218
+        height: 159
+      alignment: 9
+      pivot: {x: 0.5, y: 0.56603774}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: 43305410000000000800000000000000
+      internalID: 21300020
+    - serializedVersion: 2
+      name: Kim_2_3
+      rect:
+        serializedVersion: 2
+        x: 789
+        y: 902
+        width: 215
+        height: 184
+      alignment: 9
+      pivot: {x: 0.5, y: 0.48913043}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: 63305410000000000800000000000000
+      internalID: 21300022
+    - serializedVersion: 2
+      name: Kim_3_0
+      rect:
+        serializedVersion: 2
+        x: 10
+        y: 704
+        width: 222
+        height: 142
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: 83305410000000000800000000000000
+      internalID: 21300024
+    - serializedVersion: 2
+      name: Kim_3_1
+      rect:
+        serializedVersion: 2
+        x: 266
+        y: 704
+        width: 227
+        height: 145
+      alignment: 9
+      pivot: {x: 0.5, y: 0.48965517}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: a3305410000000000800000000000000
+      internalID: 21300026
+    - serializedVersion: 2
+      name: Kim_3_2
+      rect:
+        serializedVersion: 2
+        x: 526
+        y: 707
+        width: 232
+        height: 133
+      alignment: 9
+      pivot: {x: 0.5, y: 0.53383459}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: c3305410000000000800000000000000
+      internalID: 21300028
+    - serializedVersion: 2
+      name: Kim_3_3
+      rect:
+        serializedVersion: 2
+        x: 783
+        y: 705
+        width: 236
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0.49305556}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: e3305410000000000800000000000000
+      internalID: 21300030
+    - serializedVersion: 2
+      name: Kim_4_0
+      rect:
+        serializedVersion: 2
+        x: 10
+        y: 495
+        width: 219
+        height: 147
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: 04305410000000000800000000000000
+      internalID: 21300032
+    - serializedVersion: 2
+      name: Kim_4_1
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 496
+        width: 232
+        height: 146
+      alignment: 9
+      pivot: {x: 0.5, y: 0.50342466}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: 24305410000000000800000000000000
+      internalID: 21300034
+    - serializedVersion: 2
+      name: Kim_4_2
+      rect:
+        serializedVersion: 2
+        x: 508
+        y: 496
+        width: 246
+        height: 135
+      alignment: 9
+      pivot: {x: 0.5, y: 0.54444444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: 44305410000000000800000000000000
+      internalID: 21300036
+    - serializedVersion: 2
+      name: Kim_4_3
+      rect:
+        serializedVersion: 2
+        x: 773
+        y: 495
+        width: 244
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.48355263}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: 64305410000000000800000000000000
+      internalID: 21300038
+    - serializedVersion: 2
+      name: Kim_5_0
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 283
+        width: 220
+        height: 165
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: 84305410000000000800000000000000
+      internalID: 21300040
+    - serializedVersion: 2
+      name: Kim_5_1
+      rect:
+        serializedVersion: 2
+        x: 254
+        y: 285
+        width: 233
+        height: 165
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: a4305410000000000800000000000000
+      internalID: 21300042
+    - serializedVersion: 2
+      name: Kim_5_2
+      rect:
+        serializedVersion: 2
+        x: 500
+        y: 284
+        width: 256
+        height: 148
+      alignment: 9
+      pivot: {x: 0.5, y: 0.55743243}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: c4305410000000000800000000000000
+      internalID: 21300044
+    - serializedVersion: 2
+      name: Kim_5_3
+      rect:
+        serializedVersion: 2
+        x: 772
+        y: 284
+        width: 239
+        height: 171
+      alignment: 9
+      pivot: {x: 0.5, y: 0.48245614}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: e4305410000000000800000000000000
+      internalID: 21300046
+    - serializedVersion: 2
+      name: Kim_6_0
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 53
+        width: 213
+        height: 184
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: 05305410000000000800000000000000
+      internalID: 21300048
+    - serializedVersion: 2
+      name: Kim_6_1
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 54
+        width: 227
+        height: 182
+      alignment: 9
+      pivot: {x: 0.5, y: 0.50549451}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: 25305410000000000800000000000000
+      internalID: 21300050
+    - serializedVersion: 2
+      name: Kim_6_2
+      rect:
+        serializedVersion: 2
+        x: 515
+        y: 64
+        width: 237
+        height: 155
+      alignment: 9
+      pivot: {x: 0.5, y: 0.59354839}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: 45305410000000000800000000000000
+      internalID: 21300052
+    - serializedVersion: 2
+      name: Kim_6_3
+      rect:
+        serializedVersion: 2
+        x: 774
+        y: 53
+        width: 242
+        height: 186
+      alignment: 9
+      pivot: {x: 0.5, y: 0.49462366}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: 65305410000000000800000000000000
+      internalID: 21300054
+    nameFileIdTable:
+      Kim_0_0: 21300000
+      Kim_0_1: 21300002
+      Kim_0_2: 21300004
+      Kim_0_3: 21300006
+      Kim_1_0: 21300008
+      Kim_1_1: 21300010
+      Kim_1_2: 21300012
+      Kim_1_3: 21300014
+      Kim_2_0: 21300016
+      Kim_2_1: 21300018
+      Kim_2_2: 21300020
+      Kim_2_3: 21300022
+      Kim_3_0: 21300024
+      Kim_3_1: 21300026
+      Kim_3_2: 21300028
+      Kim_3_3: 21300030
+      Kim_4_0: 21300032
+      Kim_4_1: 21300034
+      Kim_4_2: 21300036
+      Kim_4_3: 21300038
+      Kim_5_0: 21300040
+      Kim_5_1: 21300042
+      Kim_5_2: 21300044
+      Kim_5_3: 21300046
+      Kim_6_0: 21300048
+      Kim_6_1: 21300050
+      Kim_6_2: 21300052
+      Kim_6_3: 21300054
