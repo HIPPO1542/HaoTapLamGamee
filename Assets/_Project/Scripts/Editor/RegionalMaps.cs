@@ -366,7 +366,7 @@ namespace MaPhap.Editor
                         Shelf(8,5,3.3f); Shelf(8,13.5f,5.5f);
                         Shelf(-1,8,8); break;
                     case ElementType.Thuy:
-                        Land(-12,0,-3,0,0,-1,6,-1,10,1.4f,15,1.4f,20,-1.1f,25,-1.1f,29,1,34,1);
+                        Land(-12,0,-3,0,0,-1,6,-1,10,1.4f,15,1.4f,20,-1.1f,25,-1.1f,28.5f,1,34,1);
                         crack=13; gold=22; flight=2;
                         Pool(-3,9,-0.28f); Pool(15,29,-0.28f);
                         Bridge(_decor,-3,8,0.1f); Bridge(_decor,17.7f,27.6f,0.14f);
@@ -375,25 +375,25 @@ namespace MaPhap.Editor
                         Shelf(8,2,3); Shelf(8,7,6); Shelf(8,20,3.1f);
                         Shelf(-1,25,5.5f); Shelf(-1,22,8); break;
                     case ElementType.Hoa:
-                        Land(-12,4,-5,4,0,0,17,0,22,3.7f,25,3.7f,30,0,34,0);
+                        Land(-12,4,-5,4,0,0,17,0,22,3.7f,24,3.7f,28.5f,0,34,0);
                         crack=7; gold=6; flight=23;
                         Tunnel(2,15,5.7f,3.45f);
-                        Tree(-9,1,14,26); Underbrush(-5,4,12,17,23,28);
+                        Tree(-9,1,14,26); Underbrush(-6,4,12,17,23,25);
                         At(7,-3,3,12,27); At(8,8,20);
                         Place(_fauna[8],_white,5,12);
                         Shelf(-1,6,8.5f); Shelf(-1,18,5); break;
                     default:
-                        Land(-12,0,6,0,9,1.6f,13,1.6f,16,0,27,0,31,2,34,2);
+                        Land(-12,0,6,0,9,1.6f,13,1.6f,16,0,26,0,28.5f,2,34,2);
                         crack=11; gold=21; flight=8;
                         Tunnel(-4,5,5.1f,3.2f); Tunnel(16,26,6.5f,3.7f);
-                        Tree(-8,0,12,22,28); Underbrush(-5,4,10,16,24,29);
+                        Tree(-8,0,12,22,27); Underbrush(-5,4,10,16,24,26);
                         At(7,-2,7,14,25); At(8,3,20);
                         Place(_fauna[8],_white,0,19);
                         Shelf(-1,21,9.2f); Shelf(-1,12,5.1f); break;
                 }
                 float chestY = Region switch { ElementType.Kim=>10.2f, ElementType.Hoa=>8.5f, ElementType.Tho=>9.2f,_=>8 };
                 Chest(_decor,"Ruong_DinhNui",gold,chestY,150);
-                Decor("Cong_PhongAn",_decor,30,-12);
+                Decor("Cong_PhongAn",_decor,30.5f,-12);
                 Decor("Da_Nhon",_gates,crack,-6,false,Floor(crack)+0.15f);
                 Door("Exit_KheNut",crack,"Khe nứt","Map_HangSoi","Exit_KheNut");
                 Edge("Exit_BiaRung",false,"Bìa Rừng","Map_BiaRung","Exit_DuongMon");

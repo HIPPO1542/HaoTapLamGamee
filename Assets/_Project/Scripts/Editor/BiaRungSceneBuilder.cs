@@ -608,8 +608,24 @@ namespace MaPhap.Editor
             Sprite sprite = MapSprite(name);
             var sr = CreateSprite(name, sprite, parent, order);
             sr.flipX = flip;
-            float y = GroundAt(x, from), root = sprite.bounds.extents.x * 0.35f;
-            if (order <= -30) y = Mathf.Min(y, Mathf.Min(GroundAt(x - root, from), GroundAt(x + root, from))); // cây to trên dốc: gốc không hở
+            float y = GroundAt(x, from);
+            // Dò cả chân vật trên đúng khối đất đang đỡ nó, kể cả khi có đường hầm bên dưới.
+            // Không hạ nhà có collider mái, NPC hoặc vật tương tác theo phần tán/viền ảnh.
+            if (order < 0 && _map.Solids != null && !name.StartsWith("Nha_"))
+            {
+                float half = sprite.bounds.extents.x;
+                if (order <= -30) half *= 0.4f;
+                if (name == "BienGo") half *= 0.18f;
+                var surface = _map.Solids.First(s => s.Covers(x) && Mathf.Approximately(Solid.At(s.Top,x,true),y));
+                var top = surface.Top;
+                if (top[top.Length-1].x - top[0].x >= 2 * half)
+                    x = Mathf.Clamp(x,top[0].x+half,top[top.Length-1].x-half);
+                float left = Mathf.Max(top[0].x, x-half);
+                float right = Mathf.Min(top[top.Length-1].x, x+half);
+                y = Mathf.Min(Solid.At(top,left,false), Solid.At(top,right,false));
+                foreach (var point in top)
+                    if (point.x > left && point.x < right) y = Mathf.Min(y,point.y);
+            }
             sr.transform.position = new Vector3(x, y + sprite.bounds.extents.y - 3 * Px, 0f);
             return sr;
         }

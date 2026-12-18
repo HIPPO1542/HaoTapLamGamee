@@ -68,6 +68,19 @@ namespace MaPhap.Tests
                         var level = Object.FindAnyObjectByType<RegionalMap>();
                         Assert.IsNotNull(level,j.LocationId);
                         Physics2D.SyncTransforms();
+                        var ground = level.GetComponentsInChildren<PolygonCollider2D>();
+                        foreach (var prop in level.GetComponentsInChildren<SpriteRenderer>())
+                        {
+                            if (!prop.name.StartsWith("Da_") && prop.name!="Cong_PhongAn") continue;
+                            var bounds = prop.bounds;
+                            for (int point=0;point<=8;point++)
+                            {
+                                var foot=new Vector2(Mathf.Lerp(bounds.min.x+0.01f,bounds.max.x-0.01f,point/8f),
+                                    bounds.min.y+0.01f);
+                                Assert.IsTrue(ground.Any(g=>g.OverlapPoint(foot)),
+                                    $"{j.LocationId} {prop.name} bị hở ở {foot}");
+                            }
+                        }
                         foreach (var e in level.GetComponentsInChildren<EnemyController>())
                         {
                             var feet = e.Home - Vector2.up * (e.Definition.Sprite.bounds.extents.y * e.Definition.BodyScale);

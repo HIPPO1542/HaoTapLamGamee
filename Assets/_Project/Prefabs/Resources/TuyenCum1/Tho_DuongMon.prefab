@@ -26,7 +26,7 @@ Transform:
   m_GameObject: {fileID: 132815583171367125}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 31.7, y: 2.3, z: 0}
+  m_LocalPosition: {x: 31.7, y: 2.8, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -78,7 +78,7 @@ Transform:
   m_GameObject: {fileID: 158707417937912401}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 29, y: 1.21875, z: 0}
+  m_LocalPosition: {x: 25.3125, y: 6.71875, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -574,7 +574,7 @@ Transform:
   m_GameObject: {fileID: 789881238496735133}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 16, y: 6.984375, z: 0}
+  m_LocalPosition: {x: 16.59375, y: 6.984375, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -758,7 +758,7 @@ Transform:
   m_GameObject: {fileID: 916630427998859660}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 28, y: 3.28125, z: 0}
+  m_LocalPosition: {x: 27, y: 3.28125, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -4740,7 +4740,7 @@ Transform:
   m_GameObject: {fileID: 6087612431411896148}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 12, y: 4.4520836, z: 0}
+  m_LocalPosition: {x: 12, y: 4.3145833, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -6263,7 +6263,7 @@ Transform:
   m_GameObject: {fileID: 7301013126047414495}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 30, y: 3.03125, z: 0}
+  m_LocalPosition: {x: 30.5, y: 3.53125, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -7752,8 +7752,8 @@ PolygonCollider2D:
       - {x: 9, y: 1.6}
       - {x: 13, y: 1.6}
       - {x: 16, y: 0}
-      - {x: 27, y: 0}
-      - {x: 31, y: 2}
+      - {x: 26, y: 0}
+      - {x: 28.5, y: 2}
       - {x: 34, y: 2}
       - {x: 34, y: -4}
       - {x: -12, y: -4}
