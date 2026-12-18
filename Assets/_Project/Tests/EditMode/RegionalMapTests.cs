@@ -29,9 +29,16 @@ namespace MaPhap.Tests
                 Assert.IsTrue(profiles.Add(string.Join("|",floor.GetPath(0).Select(p=>p.ToString("F2")))),path);
                 var enemies = level.GetComponentsInChildren<EnemyController>();
                 Assert.AreEqual(count,enemies.Length,path);
+                if (map=="Map_CanhDong")
+                    CollectionAssert.AreEqual(new[] { 3, 5 }, enemies.GroupBy(e=>e.Definition.Archetype)
+                        .Select(g=>g.Count()).OrderBy(n=>n).ToArray(),path+" MQ-02");
+                var occupied = new List<Bounds>();
                 foreach (var enemy in enemies)
                 {
                     var form = enemy.Definition;
+                    var body = new Bounds(enemy.transform.position,form.Sprite.bounds.size * form.BodyScale);
+                    Assert.IsFalse(occupied.Any(b=>b.Intersects(body)), $"{path} {form.DisplayName} trùng vị trí {body.center}");
+                    occupied.Add(body);
                     Assert.AreNotSame(form,form.Archetype);
                     Assert.AreEqual(form.Archetype.Rank,form.Rank);
                     Assert.AreEqual(form.Archetype.HpMin,form.HpMin);

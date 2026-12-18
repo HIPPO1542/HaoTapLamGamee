@@ -28,12 +28,18 @@ Cánh Đồng có 5 quái mục tiêu thứ nhất và 3 quái mục tiêu thứ
 
 Hai cột MQ-02 dùng hai bộ đếm cũ của Bọ Cạp Đất và Sói Non để giữ tiến độ nhân vật. Hai loài rừng dùng mẫu Sói Xám và Gấu Rừng. Tinh anh, boss hang và boss ẩn lần lượt dùng mẫu Sói Đầu Đàn, Hắc Lang Vương và Gấu Cổ Thụ. Các tên mẫu trong tài liệu cân bằng dùng để tra chỉ số, thưởng và thời gian hồi. Trên HUD, tên quái theo bảng trên. Phiên bản này giữ AI và chỉ số theo bậc. Chưa có chiêu riêng từng loài. MQ-03 đến MQ-06 chưa chơi được.
 
+### Vị trí xuất hiện và hồi sinh
+
+Cả 190 điểm sinh quái trên 25 bản đồ chiến đấu đều nằm trên mặt ngang. Quái hồi sinh tại điểm ban đầu và tuần tra trên cùng đoạn bằng, kể cả khi đứng trên cầu, cành cây, bệ hoặc nóc hầm. Quái dưới đất vẫn có thể chạy qua dốc khi đuổi người chơi hoặc quay về. Mỗi Cánh Đồng giữ 5 quái cho mục tiêu thứ nhất và 3 quái cho mục tiêu thứ hai của MQ-02.
+
+Khi dựng lại tuyến, công cụ kiểm tra toàn bộ chiều ngang hình quái ở kích thước thường và chừa ít nhất một pixel mỗi bên. Nếu không đủ chỗ, công cụ báo tên map, tên quái và tọa độ cần chỉnh.
+
 ## Dựng và kiểm tra
 
 Mỗi làng dùng [VillageLayout](../Assets/_Project/Scripts/World/VillageLayout.cs). Sáu địa điểm còn lại mỗi tuyến có prefab riêng trong [TuyenCum1](../Assets/_Project/Prefabs/Resources/TuyenCum1). [RegionalMap](../Assets/_Project/Scripts/World/RegionalMap.cs) thay địa hình, quái và cửa của cảnh khung trước khi đặt nhân vật. Mở trực tiếp cảnh khung sẽ thấy bản thử cũ.
 
 Sửa mặt cắt, vòm hầm, mặt nước, bệ, cửa và vị trí quái ở [RegionalMaps.cs](../Assets/_Project/Scripts/Editor/RegionalMaps.cs). Sau khi sửa, chọn **MaPhap → Dựng địa hình và quái năm tuyến Cụm 1**. Lệnh ghi lại prefab, hình địa hình và [45 dữ liệu quái](../Assets/_Project/Data/Enemies/NguThon). Hình quái là 5 bộ hình tạm `Fauna_*.png` trong [Art/Placeholder/Enemies](../Assets/_Project/Art/Placeholder/Enemies), mỗi bộ 7 loài × 4 tư thế. Mỗi tuyến có hai loài rừng dùng thêm bản chỉ số Đường Mòn.
 
-- **EditMode** chạy [RegionalMapTests](../Assets/_Project/Tests/EditMode/RegionalMapTests.cs) để so sánh mặt cắt va chạm, tên, hình, chỉ số và cửa hai chiều.
+- **EditMode** chạy [RegionalMapTests](../Assets/_Project/Tests/EditMode/RegionalMapTests.cs) để so sánh mặt cắt va chạm, tên, hình, chỉ số, số quái MQ-02, vị trí chồng nhau và cửa hai chiều.
 - **PlayMode** chạy [OriginPlayTests](../Assets/_Project/Tests/PlayMode/OriginPlayTests.cs) để nạp 35 địa điểm, kiểm tra chân quái, điểm vào, HUD và điểm hạ quái của MQ-02. Thử đi thuyền giữa hai tuyến, quay lại kiểm tra hồi boss, rương và cổng Thác Bạc.
 - **Chơi thử** theo [hướng dẫn mở đầu](CHOI_THU_KHOI_DAU.md). Thử đi bộ tới hai đầu mỗi bản đồ, nhảy lên bệ và mở rương. Khi đứng gần lối ẩn, nhấn S hoặc bấm vào cửa.

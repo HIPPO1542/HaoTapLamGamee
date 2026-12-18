@@ -416,7 +416,8 @@ namespace MaPhap.Editor
             return Mathf.Max(box, top) * def.BodyScale;
         }
 
-        private static void CreateEnemy(EnemyDefinition def, float x, Transform parent, Sprite white, Ledge ledge = default, float superChance = 0f)
+        private static void CreateEnemy(EnemyDefinition def, float x, Transform parent, Sprite white,
+            Ledge ledge = default, float superChance = 0f, Vector2 patrolRange = default)
         {
             Vector2 size = def.Sprite.bounds.size * def.BodyScale;
             bool onTerrain = _map.Solids != null && ledge.MaxX <= ledge.MinX;
@@ -467,6 +468,7 @@ namespace MaPhap.Editor
             controller.Setup(def, visual, col, plate);
             if (ledge.MaxX > ledge.MinX) controller.SetWalkRange(ledge.MinX + size.x * 0.4f, ledge.MaxX - size.x * 0.4f);
             controller.SetFollowGround(onTerrain);
+            controller.SetPatrolRange(patrolRange);
             controller.SetSuperChance(superChance);
             go.AddComponent<EnemyAnimator>().Setup(visual);
             if (def.Rank == EnemyRank.Thuong) return;

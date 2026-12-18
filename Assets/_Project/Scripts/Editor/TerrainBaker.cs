@@ -254,7 +254,7 @@ namespace MaPhap.Editor
         }
 
         /// <summary>Cầu ván bắc ngang hố nước, đi được một chiều như bục.</summary>
-        private static void Bridge(Transform parent, float minX, float maxX, float y)
+        private static Ledge Bridge(Transform parent, float minX, float maxX, float y)
         {
             string path = $"{Cum1ArtDir}/Cau_Go.png";
             if (!File.Exists(path))
@@ -287,7 +287,9 @@ namespace MaPhap.Editor
             sr.tileMode = SpriteTileMode.Continuous;
             sr.size = new Vector2(maxX - minX, sprite.bounds.size.y);
             sr.transform.position = new Vector3((minX + maxX) * 0.5f, y - sprite.bounds.extents.y, 0f);
-            LedgeCollider("Cau_Mat", parent, new Ledge(minX, maxX, y));
+            var deck = new Ledge(minX, maxX, y);
+            LedgeCollider("Cau_Mat", parent, deck);
+            return deck;
         }
     }
 }

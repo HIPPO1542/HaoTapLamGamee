@@ -125,7 +125,7 @@ Transform:
   m_GameObject: {fileID: 110220954462557036}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 20, y: 1.5467241, z: 0}
+  m_LocalPosition: {x: 13, y: 0.5067241, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -283,9 +283,10 @@ MonoBehaviour:
   _visual: {fileID: 3372893120776874870}
   _collider: {fileID: 6171586102288112026}
   _nameplate: {fileID: 769808894357673404}
-  _walkRange: {x: -9.396043, y: 33.396015}
+  _walkRange: {x: 11.504, y: 16.496}
+  _patrolRange: {x: 11.66125, y: 16.33875}
   _superChance: 0
-  _followGround: 1
+  _followGround: 0
 --- !u!114 &7468221045414550787
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1558,7 +1559,7 @@ Transform:
   m_GameObject: {fileID: 1324191881458184200}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 24, y: 2.2605555, z: 0}
+  m_LocalPosition: {x: 22, y: 1.6605556, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -1716,7 +1717,8 @@ MonoBehaviour:
   _visual: {fileID: 27315254170073385}
   _collider: {fileID: 2966729811459852419}
   _nameplate: {fileID: 535424385023691880}
-  _walkRange: {x: -9.320058, y: 33.32}
+  _walkRange: {x: -9.32005, y: 33.320007}
+  _patrolRange: {x: 19.75625, y: 22.24375}
   _superChance: 0
   _followGround: 1
 --- !u!114 &4860252568252519825
@@ -2622,6 +2624,7 @@ MonoBehaviour:
   _collider: {fileID: 1559049408284588685}
   _nameplate: {fileID: 9017916908987898258}
   _walkRange: {x: 14.08, y: 17.92}
+  _patrolRange: {x: 14.25625, y: 17.74375}
   _superChance: 0
   _followGround: 0
 --- !u!114 &9066573174785592095
@@ -3343,7 +3346,7 @@ Transform:
   m_GameObject: {fileID: 3571828179379471566}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 30, y: 3.0967243, z: 0}
+  m_LocalPosition: {x: 20, y: 1.5467241, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -3501,7 +3504,8 @@ MonoBehaviour:
   _visual: {fileID: 8152627311207945645}
   _collider: {fileID: 3556601400403014451}
   _nameplate: {fileID: 5815385697249222473}
-  _walkRange: {x: -9.396081, y: 33.495975}
+  _walkRange: {x: -9.396043, y: 33.396015}
+  _patrolRange: {x: 19.66125, y: 22.33875}
   _superChance: 0
   _followGround: 1
 --- !u!114 &1918761410869718530
@@ -4382,6 +4386,7 @@ MonoBehaviour:
   _collider: {fileID: 8740543304162396960}
   _nameplate: {fileID: 3929843558833555686}
   _walkRange: {x: -9.396002, y: 33.396053}
+  _patrolRange: {x: -1.33875, y: 3.33875}
   _superChance: 0
   _followGround: 1
 --- !u!114 &1208057225700163347
@@ -4824,6 +4829,7 @@ MonoBehaviour:
   _collider: {fileID: 1687431889267907887}
   _nameplate: {fileID: 5102711859253487968}
   _walkRange: {x: -9.495997, y: 33.39606}
+  _patrolRange: {x: 7.66125, y: 8.33875}
   _superChance: 0
   _followGround: 1
 --- !u!114 &8079778013919177149
@@ -5744,7 +5750,7 @@ Transform:
   m_GameObject: {fileID: 6399713333301595871}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 27, y: 4.0605555, z: 0}
+  m_LocalPosition: {x: 28, y: 4.0605555, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -5902,7 +5908,8 @@ MonoBehaviour:
   _visual: {fileID: 8125624301100578597}
   _collider: {fileID: 1004900473197395547}
   _nameplate: {fileID: 2885013409548842049}
-  _walkRange: {x: -9.320069, y: 33.419987}
+  _walkRange: {x: -9.320073, y: 33.419983}
+  _patrolRange: {x: 27.75625, y: 28.24375}
   _superChance: 0
   _followGround: 1
 --- !u!114 &7243233246619316450
@@ -6296,7 +6303,7 @@ Transform:
   m_GameObject: {fileID: 6789449036126870804}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 4, y: 0.54672414, z: 0}
+  m_LocalPosition: {x: 3, y: 0.54672414, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -6454,7 +6461,8 @@ MonoBehaviour:
   _visual: {fileID: 3163773521608160686}
   _collider: {fileID: 3580724369543964856}
   _nameplate: {fileID: 227245849357416939}
-  _walkRange: {x: -9.396001, y: 33.396057}
+  _walkRange: {x: -9.396002, y: 33.396053}
+  _patrolRange: {x: -1.33875, y: 3.33875}
   _superChance: 0
   _followGround: 1
 --- !u!114 &6057182699616404706

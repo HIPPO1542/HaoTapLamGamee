@@ -18,6 +18,8 @@ namespace MaPhap.Enemies
         [SerializeField] private EnemyNameplate _nameplate;
         [Tooltip("Biên trái/phải của bục quái đứng. Bằng nhau = không giới hạn (đứng dưới đất).")]
         [SerializeField] private Vector2 _walkRange;
+        [Tooltip("Đoạn bằng để tuần tra khi chưa giao chiến. Để trống dùng biên đi lại bình thường.")]
+        [SerializeField] private Vector2 _patrolRange;
         [Tooltip("Tỉ lệ ra Siêu Quái riêng của chỗ này. Đơn vị %, 0 = theo loại quái.")]
         [SerializeField] private float _superChance;
 
@@ -75,6 +77,7 @@ namespace MaPhap.Enemies
 
         /// <summary>Quái đứng trên bục cao: không đi, không bị đẩy ra ngoài mép bục.</summary>
         public void SetWalkRange(float minX, float maxX) => _walkRange = new Vector2(minX, maxX);
+        public void SetPatrolRange(Vector2 range) => _patrolRange = range;
 
         public void SetFollowGround(bool follow) => _followGround = follow;
 
@@ -142,6 +145,9 @@ namespace MaPhap.Enemies
             _status.IsBoss = _definition.Rank == EnemyRank.Boss;
             _body.position = _home;
             transform.position = _home;
+            // Không giữ lại góc nghiêng nếu quái vừa bị hạ khi đuổi trên dốc.
+            _tilt = _tiltTo = 0f;
+            if (_followGround && _visual != null) _visual.transform.localRotation = Quaternion.identity;
             _patrolX = _home.x;
             _patrolPauseUntil = Time.time + 1f;
             State = EnemyState.Patrol;
@@ -328,6 +334,7 @@ namespace MaPhap.Enemies
             {
                 _patrolPauseUntil = now + 0.8f + (float)_rng.NextDouble() * 1.7f;
                 _patrolX = _home.x + ((float)_rng.NextDouble() * 2f - 1f) * _definition.PatrolRadius;
+                if (_patrolRange.y > _patrolRange.x) _patrolX = Mathf.Clamp(_patrolX, _patrolRange.x, _patrolRange.y);
                 if (_walkRange.y > _walkRange.x) _patrolX = Mathf.Clamp(_patrolX, _walkRange.x, _walkRange.y); // khỏi đứng ủn ở mép bục
                 return;
             }

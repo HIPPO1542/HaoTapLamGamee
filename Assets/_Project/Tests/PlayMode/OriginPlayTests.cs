@@ -83,10 +83,17 @@ namespace MaPhap.Tests
                         }
                         foreach (var e in level.GetComponentsInChildren<EnemyController>())
                         {
-                            var feet = e.Home - Vector2.up * (e.Definition.Sprite.bounds.extents.y * e.Definition.BodyScale);
-                            var hits = Physics2D.RaycastAll(feet + Vector2.up * 0.12f,Vector2.down,0.25f);
-                            Assert.IsTrue(hits.Any(h=>!h.collider.isTrigger && h.transform.IsChildOf(level.transform)),
-                                $"{j.LocationId} {e.name} {feet}");
+                            var half = e.Definition.Sprite.bounds.extents * e.Definition.BodyScale;
+                            var feet = e.Home - Vector2.up * half.y;
+                            // Tâm có thể ở trên nền bằng nhưng một bên chân vẫn lấn ra dốc.
+                            foreach (float dx in new[] { -half.x, 0f, half.x })
+                            {
+                                var point = feet + Vector2.right * dx;
+                                var hits = Physics2D.RaycastAll(point + Vector2.up * 0.12f,Vector2.down,0.25f);
+                                Assert.IsTrue(hits.Any(h=>!h.collider.isTrigger && h.rigidbody==null &&
+                                    h.transform.IsChildOf(level.transform) && h.normal.y > 0.9999f &&
+                                    Mathf.Abs(h.point.y - feet.y) < 0.01f), $"{j.LocationId} {e.name} {point}");
+                            }
                         }
                         foreach (var exit in level.GetComponentsInChildren<MapExit>())
                             Assert.IsFalse(Physics2D.OverlapPointAll(exit.ArrivePosition)

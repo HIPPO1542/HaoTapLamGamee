@@ -296,6 +296,7 @@ MonoBehaviour:
   _collider: {fileID: 7355185045433980995}
   _nameplate: {fileID: 8336373611274319664}
   _walkRange: {x: -9.396031, y: 33.396027}
+  _patrolRange: {x: 9.66125, y: 24.33875}
   _superChance: 0
   _followGround: 1
 --- !u!114 &4955959562353538012
@@ -503,6 +504,7 @@ MonoBehaviour:
   _collider: {fileID: 2142576645197307698}
   _nameplate: {fileID: 5152208084959780687}
   _walkRange: {x: -9.396081, y: 33.495975}
+  _patrolRange: {x: 29.66125, y: 33.33875}
   _superChance: 0
   _followGround: 1
 --- !u!114 &1143716833476521066
@@ -1809,6 +1811,7 @@ MonoBehaviour:
   _collider: {fileID: 8623945238527067789}
   _nameplate: {fileID: 7117912137567871650}
   _walkRange: {x: -9.496, y: 33.396057}
+  _patrolRange: {x: 3.66125, y: 5.33875}
   _superChance: 0
   _followGround: 1
 --- !u!114 &4894262687767617822
@@ -2632,6 +2635,7 @@ MonoBehaviour:
   _collider: {fileID: 1237254862192155993}
   _nameplate: {fileID: 3472718625397182296}
   _walkRange: {x: -9.32005, y: 33.320007}
+  _patrolRange: {x: 9.75625, y: 24.24375}
   _superChance: 0
   _followGround: 1
 --- !u!114 &9127330519301463229
@@ -4819,6 +4823,7 @@ MonoBehaviour:
   _collider: {fileID: 4053588105794698676}
   _nameplate: {fileID: 1621076118376742863}
   _walkRange: {x: 10.679993, y: 22.320042}
+  _patrolRange: {x: 10.75625, y: 22.24375}
   _superChance: 0
   _followGround: 1
 --- !u!114 &7522020268114801717
@@ -6500,6 +6505,7 @@ MonoBehaviour:
   _collider: {fileID: 6438318886808310171}
   _nameplate: {fileID: 754533221388282229}
   _walkRange: {x: 10.679962, y: 22.320011}
+  _patrolRange: {x: 10.75625, y: 22.24375}
   _superChance: 0
   _followGround: 1
 --- !u!114 &2774426009015175081
@@ -7552,6 +7558,7 @@ MonoBehaviour:
   _collider: {fileID: 2917419040932641016}
   _nameplate: {fileID: 6071180300086610235}
   _walkRange: {x: -9.396002, y: 33.396053}
+  _patrolRange: {x: -9.33875, y: -0.66125}
   _superChance: 0
   _followGround: 1
 --- !u!114 &1391772967058002130
@@ -7851,6 +7858,7 @@ MonoBehaviour:
   _collider: {fileID: 4723009803068152275}
   _nameplate: {fileID: 8220443591960511533}
   _walkRange: {x: -9.396004, y: 33.396053}
+  _patrolRange: {x: 9.66125, y: 24.33875}
   _superChance: 0
   _followGround: 1
 --- !u!114 &5478711372658197804
