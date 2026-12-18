@@ -16,9 +16,19 @@ namespace MaPhap.Core
         }
 
         [SerializeField] private Clip[] _effects;
-        public Clip Landmark(ElementType type) => _effects[(int)type];
-        public Clip Impact => _effects[5];
-        public Clip Collect => _effects[6];
+        [System.Serializable]
+        public struct VillageSprites
+        {
+            public Sprite panorama, smith, shop, landmark, hall, tree, prop, elder, mentor;
+        }
+        [SerializeField] private VillageSprites[] _villages;
+        [SerializeField] private Sprite _ferry, _bamboo, _well;
+        public Sprite Well => _well;
+        public VillageSprites Village(ElementType type) => _villages[(int)type];
+        public Sprite Ferry => _ferry;
+        public Sprite Bamboo => _bamboo;
+        public Clip Impact => _effects[0];
+        public Clip Collect => _effects[1];
         [SerializeField] private ElementDefinition[] _elements;
         [SerializeField] private Sprite _portrait, _hills, _dummy, _elder;
         [SerializeField] private EnemyDefinition _scorpion, _wolf;

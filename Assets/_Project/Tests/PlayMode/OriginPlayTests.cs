@@ -43,10 +43,10 @@ namespace MaPhap.Tests
                 yield return null;
                 var screen = Object.FindAnyObjectByType<OriginScreen>();
                 var type = (ElementType)i;
-                var clip = screen.Settings.Landmark(type);
+                var art = screen.Settings.Village(type);
                 Assert.AreEqual(type,screen.Settings.Element(type).Type);
-                Assert.AreEqual(FilterMode.Point,clip.sheet.texture.filterMode);
-                Assert.AreEqual(32,clip.sheet.pixelsPerUnit);
+                Assert.AreEqual(FilterMode.Point,art.panorama.texture.filterMode);
+                Assert.AreEqual(32,art.panorama.pixelsPerUnit);
                 var p = new OriginProfile { Name="Hào", Element=type, Step=Lesson.Practice };
                 screen.StartSession(p,false);
                 float until = Time.realtimeSinceStartup + 15;
@@ -54,10 +54,49 @@ namespace MaPhap.Tests
                 yield return null;
                 var village = Object.FindAnyObjectByType<OriginVillage>();
                 Assert.IsTrue(village);
-                var effects = village.GetComponentsInChildren<OriginEffect>();
-                Assert.AreEqual(1,effects.Length);
-                Assert.AreEqual(clip.sheet.texture,effects[0].GetComponent<SpriteRenderer>().sprite.texture);
+                var stage = village.GetComponent<VillageStage>();
+                Assert.AreEqual(art.panorama,stage.Panorama);
+                Assert.IsTrue(art.smith && art.shop && art.hall && art.landmark && art.tree && art.prop);
+                Assert.AreEqual(0,village.GetComponentsInChildren<OriginEffect>().Length);
+                var j = Object.FindAnyObjectByType<OriginJourney>();
+                Assert.AreEqual(type,j.Layout.Type);
+                Assert.IsTrue(j.Village);
+                Assert.IsTrue(art.elder && art.mentor);
+                Assert.AreEqual(1,village.GetComponentsInChildren<TreasureChest>().Length);
+                Physics2D.SyncTransforms();
+                foreach(float x in new[]{j.Layout.Elder,j.Layout.First,j.Layout.Second,j.Layout.Mentor,
+                    j.Layout.Smith,j.Layout.Shop,j.Layout.Dock,j.Layout.Courier,j.Layout.Yard})
+                {
+                    Vector3 point=j.Layout.Standing(x);
+                    Assert.IsTrue(village.GetComponent<PolygonCollider2D>().OverlapPoint(point-Vector3.up*0.9f));
+                    Assert.IsFalse(village.GetComponent<PolygonCollider2D>().OverlapPoint(point));
+                    Move(j,point.x,point.y);
+                    if (x==j.Layout.Smith) Assert.AreEqual(j.Lore.Smith,j.ActionText());
+                    if (x==j.Layout.Shop) Assert.AreEqual(j.Lore.Shop,j.ActionText());
+                    if (x==j.Layout.Dock) Assert.AreEqual("Trạm Vân Môn",j.ActionText());
+                }
                 Assert.AreEqual(VillageLore.For(type).Goals.Length,village.GetComponentsInChildren<Damageable>().Length);
+                var motor = j.GetComponent<PlayerMotor2D>();
+                var input = new SkillTestRig.TestInput();
+                motor.SetInput(input);
+                Move(j,-8,j.Layout.Standing(-8).y);
+                yield return new WaitForSeconds(0.2f);
+                float previous = Time.timeScale;
+                try
+                {
+                    Time.timeScale = 5;
+                    input.MoveValue = Vector2.right;
+                    float end = Time.time+18;
+                    var body = motor.GetComponent<Rigidbody2D>();
+                    while (body.position.x < 38 && Time.time < end)
+                    {
+                        yield return new WaitForFixedUpdate();
+                        Assert.Greater(body.position.y, j.Layout.Height(body.position.x)+0.35f);
+                    }
+                    input.MoveValue = Vector2.zero;
+                    Assert.GreaterOrEqual(body.position.x,38,$"Kẹt đường làng {type} ở {body.position}");
+                }
+                finally { Time.timeScale = previous; }
             }
         }
 
@@ -73,7 +112,7 @@ namespace MaPhap.Tests
             while (screen && Time.realtimeSinceStartup<until) yield return null;
             yield return null;
             var j = Object.FindAnyObjectByType<OriginJourney>();
-            Move(j,-4.4f,0.8f);
+            Move(j,j.Layout.Smith,j.Layout.Standing(j.Layout.Smith).y);
             j.Interact();
             Button[] offers = Object.FindObjectsByType<Button>().Where(b=>b.name=="Gold").ToArray();
             Assert.AreEqual(4,offers.Length);
@@ -98,9 +137,9 @@ namespace MaPhap.Tests
             yield return null;
             var guest = Object.FindAnyObjectByType<OriginJourney>();
             Assert.Greater(guest.Stats.CongLuc,attack);
-            foreach (float x in new[]{-4.4f,3.4f})
+            foreach (float x in new[]{guest.Layout.Smith,guest.Layout.Shop})
             {
-                Move(guest,x,0.8f);
+                Move(guest,x,guest.Layout.Standing(x).y);
                 guest.Interact();
                 Assert.IsTrue(guest.GetComponent<OriginCounter>().Open);
                 Assert.IsFalse(Object.FindObjectsByType<Button>().Any(b=>b.name=="Gold" || b.name=="Crystal"));
@@ -120,10 +159,10 @@ namespace MaPhap.Tests
             while (screen && Time.realtimeSinceStartup<until) yield return null;
             yield return null;
             var j = Object.FindAnyObjectByType<OriginJourney>();
-            Move(j,8.9f,0.8f);
+            Move(j,j.Layout.Dock,j.Layout.Standing(j.Layout.Dock).y);
             Assert.IsFalse(j.Board(null));
             p.Step = Lesson.Complete;
-            Move(j,-4.4f,0.8f);
+            Move(j,j.Layout.Smith,j.Layout.Standing(j.Layout.Smith).y);
             j.Interact();
             Assert.IsTrue(j.GetComponent<OriginCounter>().Open);
             Assert.IsNotNull(j.Buy(8));
@@ -136,14 +175,14 @@ namespace MaPhap.Tests
             Assert.IsTrue(j.ToggleGear(14,false));
             Assert.AreEqual(attack,j.Stats.CongLuc);
             j.GetComponent<OriginCounter>().Close();
-            Move(j,3.4f,0.8f);
+            Move(j,j.Layout.Shop,j.Layout.Standing(j.Layout.Shop).y);
             j.Interact();
             Assert.IsNull(j.Buy(OriginBag.Potion));
             Assert.AreEqual(1,p.Potions);
             Assert.IsNull(j.Buy(OriginBag.Hammer,true));
             Assert.AreEqual(15,p.Crystals);
             Assert.AreEqual(1,p.Inventory.Counts[28]);
-            Move(j,8.9f,0.8f);
+            Move(j,j.Layout.Dock,j.Layout.Standing(j.Layout.Dock).y);
             Assert.IsTrue(j.Board(null));
             yield return Arrive();
             Assert.IsTrue(j.Station);
@@ -156,12 +195,12 @@ namespace MaPhap.Tests
             Assert.AreEqual("Bích Hải Thôn",j.Lore.Name);
             Assert.AreEqual(ElementType.Hoa,p.Element);
             long gold = j.Gold;
-            Move(j,-4.4f,0.8f);
+            Move(j,j.Layout.Smith,j.Layout.Standing(j.Layout.Smith).y);
             j.Interact();
             Assert.IsNotNull(j.Buy(8));
             Assert.IsNotNull(j.Buy(12));
             j.GetComponent<OriginCounter>().Close();
-            Move(j,3.4f,0.8f);
+            Move(j,j.Layout.Shop,j.Layout.Standing(j.Layout.Shop).y);
             j.Interact();
             Assert.IsNotNull(j.Buy(OriginBag.Potion));
             Assert.IsNotNull(j.Buy(OriginBag.Hammer,true));
@@ -172,11 +211,11 @@ namespace MaPhap.Tests
             yield return Travel(j,"Map_CanhDong");
             yield return Travel(j,"Map_Lang");
             Assert.AreEqual(ElementType.Thuy,p.Local);
-            Move(j,8.9f,0.8f);
+            Move(j,j.Layout.Dock,j.Layout.Standing(j.Layout.Dock).y);
             Assert.IsTrue(j.Board(ElementType.Hoa));
             yield return Arrive();
             Assert.AreEqual(ElementType.Hoa,p.Local);
-            Assert.AreEqual(8.9f,j.transform.position.x,0.2f);
+            Assert.AreEqual(j.Layout.Dock,j.transform.position.x,0.2f);
             foreach (var destination in new[]{ElementType.Kim,ElementType.Moc,ElementType.Tho,ElementType.Hoa})
             {
                 Assert.IsTrue(j.Board(null));
@@ -216,13 +255,13 @@ namespace MaPhap.Tests
             yield return null;
             var j = Object.FindAnyObjectByType<OriginJourney>();
             Assert.IsTrue(j.Village);
-            foreach (var point in new[]{new Vector2(19.4f,2.4f),new Vector2(22.8f,1),new Vector2(27.7f,1.3f),new Vector2(33.6f,2.6f)})
+            foreach (float x in new[]{j.Layout.Elder,j.Layout.First,j.Layout.Second,j.Layout.Mentor})
             {
-                Move(j,point.x,point.y);
+                Move(j,x,j.Layout.Standing(x).y);
                 j.Interact();
             }
             Assert.AreEqual(Lesson.Practice,p.Step);
-            Move(j,36.4f,2.55f);
+            Move(j,j.Layout.Yard-0.8f,j.Layout.Standing(j.Layout.Yard).y);
             var post = Object.FindObjectsByType<Damageable>().Single(d=>d.name=="Mộc nhân 2");
             Assert.IsTrue(j.GetComponent<PlayerFocus>().Focus(post.GetComponent<FocusTarget>()));
             for (int i=0;i<6;i++)
@@ -233,7 +272,7 @@ namespace MaPhap.Tests
             }
             Assert.AreEqual(0,j.Stats.TinhLuc);
             Assert.AreEqual(0,j.Stats.TinhNang);
-            Move(j,33.6f,2.6f);
+            Move(j,j.Layout.Mentor,j.Layout.Standing(j.Layout.Mentor).y);
             j.Interact();
             Assert.AreEqual(2,p.OpenSlots);
             yield return Travel(j,"Map_Nha");
@@ -245,7 +284,7 @@ namespace MaPhap.Tests
             Assert.AreEqual(1,p.StoredFruit);
             j.StoreFruit(false);
             yield return Travel(j,"Map_Lang");
-            Move(j,33.6f,2.6f);
+            Move(j,j.Layout.Mentor,j.Layout.Standing(j.Layout.Mentor).y);
             j.Interact();
             j.Interact();
             Assert.AreEqual(data.FirstGold,p.Gold);
@@ -265,7 +304,7 @@ namespace MaPhap.Tests
             }
             Assert.AreEqual(Lesson.Return,p.Step,$"{p.Scorpions}/{p.Wolves}");
             yield return Travel(j,"Map_Lang");
-            Move(j,33.6f,2.6f);
+            Move(j,j.Layout.Mentor,j.Layout.Standing(j.Layout.Mentor).y);
             j.Interact();
             j.Interact();
             Assert.AreEqual(3,p.OpenSlots);

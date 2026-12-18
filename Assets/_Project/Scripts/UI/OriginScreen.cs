@@ -18,7 +18,7 @@ namespace MaPhap.UI
         private readonly Button[] _buttons = new Button[5];
         private Text _title, _role, _note, _submitLabel, _error;
         private InputField _name;
-        private Image _seal, _stripe;
+        private Image _seal, _stripe, _panorama;
         private Button _submit;
         private ElementType _chosen;
         private OriginProfile _profile;
@@ -36,7 +36,7 @@ namespace MaPhap.UI
             var bg = Box(canvas, "Backdrop", 0, 0, 0, 0, new Color32(49, 77, 85, 255)).rectTransform;
             bg.anchorMin = Vector2.zero;
             bg.anchorMax = Vector2.one;
-            Box(canvas, "Hills", 0, -120, 2600, 920, new Color(0.55f,0.75f,0.77f), _settings.Hills);
+            _panorama = Box(canvas, "Hills", 0, 0, 2736, 912, Color.white);
             Box(canvas, "Shade", 0, -64, 2600, 1440, new Color(0.05f,0.1f,0.16f,0.49f));
             Label(canvas, "M A   P H Á P    •    H U Y Ễ N   G I Ớ I", 0, 288, 860, 42, 21, Amber);
             Label(canvas, "Chọn quê hương", 0, 234, 840, 72, 46, Paper);
@@ -79,6 +79,7 @@ namespace MaPhap.UI
             var lore = VillageLore.For(type);
             _chosen = type;
             _title.text = lore.Name;
+            _panorama.sprite = _settings.Village(type).panorama;
             _role.text = lore.Role;
             _stripe.color = Color.Lerp(Night, _settings.Element(type).EnergyColor, 0.45f);
             _seal.sprite = _settings.Element(type).Icon;

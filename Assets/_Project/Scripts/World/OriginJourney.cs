@@ -34,6 +34,7 @@ namespace MaPhap.World
         private HudController _hud;
         private OriginTracker _view;
         private OriginVillage _village;
+        public VillageLayout Layout => _village.Layout;
         private PlayerFocus _focus;
         private MeleeStrikeSkill _strike;
         private OriginEffect _impact, _collect;
@@ -73,7 +74,7 @@ namespace MaPhap.World
             _collect = OriginEffect.Create(transform, data.Collect, 0.65f);
             WorldLabel.Create(transform, profile.Name, Vector3.up * 1.15f, Color.white, 27);
             SyncSlots();
-            EnterMap();
+            EnterMap(true);
         }
 
         private void SyncSlots()
@@ -82,17 +83,18 @@ namespace MaPhap.World
             for (int n = 1; n <= SkillUnlocks.SlotCount; n++) slots.Set(n, n <= Profile.OpenSlots);
         }
 
-        public void EnterMap()
+        public void EnterMap(bool starting = false)
         {
             _village = null;
             if (Here != "Map_Lang" || Profile.Step != Lesson.Complete) Profile.AtStation = false;
             if (Home || Profile.Step != Lesson.Complete) Profile.LastVillage = 0;
-            if (_trip.HasValue)
+            bool arrivedByBoat = _trip.HasValue;
+            if (arrivedByBoat)
             {
                 Profile.AtStation = _trip.Value == 0;
                 if (!Profile.AtStation) Profile.LastVillage = _trip.Value;
                 _trip = null;
-                Vector3 landing = new Vector3(Profile.AtStation ? -6f : 8.9f,0.85f,0);
+                Vector3 landing = new Vector3(-6,0.85f,0);
                 transform.position = landing;
                 GetComponent<Rigidbody2D>().position = landing;
             }
@@ -109,6 +111,14 @@ namespace MaPhap.World
                 _hud.SetMapName(Lore.Name);
                 _village = FindAnyObjectByType<MapInfo>().gameObject.AddComponent<OriginVillage>();
                 _village.Build(this);
+                float entry = Layout.Elder-2.45f;
+                float x = arrivedByBoat ? Layout.Dock : starting && Profile.Step == Lesson.Elder ? entry : transform.position.x;
+                var at = Layout.Standing(x);
+                if (!arrivedByBoat && GetComponent<PlayerMotor2D>().IsFlying)
+                    at.y = Mathf.Max(at.y,transform.position.y);
+                transform.position = at;
+                GetComponent<Rigidbody2D>().position = at;
+                _village.GetComponent<MapInfo>().Setup(Lore.Name,true,Layout.Standing(entry),new Vector2(0.8f,14.5f));
             }
             if (Home)
             {
@@ -177,9 +187,9 @@ namespace MaPhap.World
             if (!Village) return -10f;
             return Profile.Step switch
             {
-                Lesson.Elder => 19.4f, Lesson.Inspect => 22.8f, Lesson.Collect => 27.7f,
-                Lesson.Practice => _village.PostX, Lesson.Valve => 31f, Lesson.Harvest => -10f,
-                Lesson.Hunt => 40f, Lesson.Complete => 8.9f, _ => 33.6f
+                Lesson.Elder => Layout.Elder, Lesson.Inspect => Layout.First, Lesson.Collect => Layout.Second,
+                Lesson.Practice => _village.PostX, Lesson.Valve => Layout.Valve, Lesson.Harvest => -10f,
+                Lesson.Hunt => 40f, Lesson.Complete => Layout.Dock, _ => Layout.Mentor
             };
         }
 
@@ -233,19 +243,20 @@ namespace MaPhap.World
                 if (Near(9.6f, 1.4f)) return "Rương cá nhân";
             }
             if (!Village) return "";
+            bool At(float x) => Near(x,Layout.Height(x));
             switch (Profile.Step)
             {
-                case Lesson.Inspect when Near(22.8f, 0.25f): return Lore.ClueA;
-                case Lesson.Collect when Near(27.7f, 0.5f): return Lore.ClueB;
-                case Lesson.Valve when Near(31, 1.8f): return "Mở van tưới";
-                case Lesson.Practice when Near(33.6f, 1.8f): return "Hồi KI luyện tập";
+                case Lesson.Inspect when At(Layout.First): return Lore.ClueA;
+                case Lesson.Collect when At(Layout.Second): return Lore.ClueB;
+                case Lesson.Valve when At(Layout.Valve): return "Mở van tưới";
+                case Lesson.Practice when At(Layout.Mentor): return "Hồi KI luyện tập";
             }
-            if (Near(19.4f, 1.6f)) return Lore.Elder;
-            if (Near(33.6f, 1.8f)) return Lore.Mentor;
-            if (Near(-4.4f, 0)) return Lore.Smith;
-            if (Near(3.4f, 0)) return Lore.Shop;
-            if (Near(15f, 1.6f)) return Lore.Courier;
-            if (Near(8.9f, 0)) return "Trạm Vân Môn";
+            if (At(Layout.Elder)) return Lore.Elder;
+            if (At(Layout.Mentor)) return Lore.Mentor;
+            if (At(Layout.Smith)) return Lore.Smith;
+            if (At(Layout.Shop)) return Lore.Shop;
+            if (At(Layout.Courier)) return Lore.Courier;
+            if (At(Layout.Dock)) return "Trạm Vân Môn";
             return "";
         }
 
@@ -274,7 +285,7 @@ namespace MaPhap.World
                     $"Trái tiếp theo sau {Math.Max(0, Profile.GrowthFrom + Data.HarvestSeconds - Now)} giây.";
             }
             else if (action == Lore.Elder && Profile.Advance(Lesson.Elder)) message = Lore.Story;
-            else if (action == Lore.ClueA && Profile.Advance(Lesson.Inspect)) message = "Có dấu vết ở đầu cầu bên kia. " + Lore.ClueB;
+            else if (action == Lore.ClueA && Profile.Advance(Lesson.Inspect)) message = "Đã tìm thấy dấu vết. " + Lore.ClueB;
             else if (action == Lore.ClueB && Profile.Advance(Lesson.Collect)) message = "Mang vật chứng đến Đạo Sư " + Lore.Mentor + ".";
             else if (action == "Mở van tưới" && Profile.Advance(Lesson.Valve)) message = "Nước đã về vườn. Báo lại Thanh Y.";
             else if (action == "Hồi KI luyện tập") { Stats.RestoreKi(Stats.MaxKi); message = Lore.Training; }

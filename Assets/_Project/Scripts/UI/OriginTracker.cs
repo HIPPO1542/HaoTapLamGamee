@@ -103,7 +103,7 @@ namespace MaPhap.UI
             _title.text = _journey.Title;
             float dx = _journey.ObjectiveX() - transform.position.x;
             string direction = dx > 1.65f ? "→  " : dx < -1.65f ? "←  " : "";
-            if (p.Step == Lesson.Hunt && _journey.Here == "Map_CanhDong" || p.Step == Lesson.Complete) direction = "";
+            if (p.Step == Lesson.Hunt && _journey.Here == "Map_CanhDong" || p.Step == Lesson.Complete && !_journey.Village && !_journey.Station) direction = "";
             _task.text = direction + objective;
             long cooldown = Math.Max(0, p.CanEatAt - OriginJourney.Now);
             _fruit.text = cooldown > 0 ? $"Linh Đan   {cooldown}s" : $"H   Linh Đan ×{p.Fruits}";

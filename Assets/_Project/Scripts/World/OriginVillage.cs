@@ -1,7 +1,7 @@
 using MaPhap.Combat;
 using MaPhap.Core;
 using MaPhap.Elements;
-using MaPhap.Placeholder;
+
 using MaPhap.Stats;
 using UnityEngine;
 
@@ -15,6 +15,7 @@ namespace MaPhap.World
         private Damageable[] _posts;
         private TextMesh[] _counts;
         private Transform _marker, _float;
+        public VillageLayout Layout { get; private set; }
         private bool _open;
         public float PostX => _posts[Mathf.Max(0,_p.NextPost(_lore))].transform.position.x;
         public int IndexOf(Damageable target) => System.Array.IndexOf(_posts, target);
@@ -24,42 +25,16 @@ namespace MaPhap.World
             _owner = owner;
             _p = owner.Profile;
             _lore = owner.Lore;
-            var el = owner.Data.Element(_p.Local);
-            Color tint = Color.Lerp(Color.white, el.EnergyColor, 0.34f);
-            var art = gameObject.AddComponent<OriginArt>();
-            art.Paint(_p.Local, el.EnergyColor);
-            float height = _p.Local == ElementType.Thuy ? 2.78f : 3.16f;
-            OriginEffect.Create(transform, owner.Data.Landmark(_p.Local), 0.78f, true)
-                .Play(new Vector3(30f, height, 0));
-            foreach (var label in GetComponentsInChildren<TextMesh>(true))
-                label.text = label.text switch
-                {
-                    "Thợ Rèn" => _lore.Smith + " • Rèn",
-                    "Shop" => _lore.Shop + " • Tiệm",
-                    "Thương Hội" => _lore.Courier + " • Bến",
-                    "Đạo Sư" => _lore.Mentor + " • Đạo Sư",
-                    "Trạm Dịch Chuyển (chưa mở)" => "Trạm Vân Môn",
-                    _ => label.text
-                };
-            foreach (var sr in GetComponentsInChildren<SpriteRenderer>())
-                if (sr.sprite != null && (sr.sprite.name.StartsWith("Nha_") || sr.sprite.name.StartsWith("Cay_") ||
-                    sr.sprite.name.StartsWith("NPC_") || sr.sprite.name.StartsWith("LauSay"))) sr.color = tint;
-            foreach (float x in new[] {-6.5f, 0.5f, 8.9f, 13f, 17.6f, 29.7f, 35f, 39f})
+            Layout = VillageLayout.For(_p.Local);
+            gameObject.AddComponent<VillageStage>().Build(owner,Layout);
+            if (_p.Local == ElementType.Thuy)
             {
-                float baseY = x < 10 ? 0 : x < 20 ? 1.6f : 1.8f;
-                Prop("Cờ quê", art.Banner, x, baseY + 3.55f, 0.82f, 3);
+                var art=gameObject.AddComponent<MaPhap.Placeholder.OriginArt>();
+                art.Paint(_p.Local,owner.Data.Element(_p.Local).EnergyColor);
+                _float=Prop("Phao",art.Relic,Layout.First,0,0.48f,3).transform;
             }
-            SpriteRenderer elder = Prop("Trưởng làng", owner.Data.Elder, 19.4f, 1.6f, 1, 5);
-            elder.transform.position += Vector3.up * (1.6f - elder.bounds.min.y);
-            elder.flipX = true;
-            elder.color = tint;
-            Label(_lore.Elder + " • Trưởng làng", 19.4f, 3.8f);
-            Prop("Dấu tích", art.Relic, 22.8f, 0.96f, 0.86f, 4);
-            _float = Prop("Vật chứng", art.Relic, 27.7f, 1.26f, 0.92f, 4).transform;
-            if (_p.Local == ElementType.Moc) Prop("Van tưới", art.Cart, 31f, 2.2f, 0.72f, 3);
-            if (_p.Local == ElementType.Tho) Prop("Xe hàng", art.Cart, 34.85f, 2.3f, 0.96f, 4);
-            _marker = Prop("Điểm nhiệm vụ", el.Icon, 0, 0, 1, 31).transform;
-            if (el.Icon != null) _marker.localScale = Vector3.one * (0.72f / el.Icon.bounds.size.x);
+            _marker = Label("▼",0,0).transform;
+            _marker.GetComponent<TextMesh>().characterSize=0.1f;
             _posts = new Damageable[_lore.Goals.Length];
             _counts = new TextMesh[_posts.Length];
             for (int i = 0; i < _posts.Length; i++) CreatePost(i);
@@ -86,8 +61,8 @@ namespace MaPhap.World
 
         private void CreatePost(int i)
         {
-            float x = _posts.Length == 1 ? 37f : 35.6f + 1.6f * i;
-            var sr = Prop("Mộc nhân " + (i+1), _owner.Data.Dummy, x, 2.55f, 1, 5);
+            float x = Layout.Post(i,_posts.Length);
+            var sr = Prop("Mộc nhân " + (i+1), _owner.Data.Dummy, x, Layout.Height(x)+0.75f, 1, 5);
             var go = sr.gameObject;
             var col = go.AddComponent<BoxCollider2D>();
             col.isTrigger = true;
@@ -110,7 +85,7 @@ namespace MaPhap.World
         {
             ElementType.Kim => chosen && index == 1,
             ElementType.Hoa => _open,
-            ElementType.Tho => _owner.transform.position.x > 34.85f && _owner.transform.position.x < _posts[index].transform.position.x,
+            ElementType.Tho => _owner.transform.position.x > Layout.Cart && _owner.transform.position.x < _posts[index].transform.position.x,
             _ => true
         };
 
@@ -131,22 +106,24 @@ namespace MaPhap.World
             _open = Mathf.Repeat(t, 3.2f) < 2f;
             if (_p.Local == ElementType.Thuy)
             {
-                _posts[0].transform.position = new Vector3(37f + Mathf.Clamp(Mathf.Sin(t * 1.4f)*2.3f,-1.6f,1.6f),2.55f);
-                if (_p.Step == Lesson.Collect)
-                    _float.position = new Vector3(22.8f + 4.9f * Mathf.Repeat(t * 0.25f,1), 0.8f);
-                else _float.position = new Vector3(27.7f,1.26f);
+                float moving = Layout.Yard + Mathf.Clamp(Mathf.Sin(t*1.4f)*2.3f,-1.6f,1.6f);
+                _posts[0].transform.position = new Vector3(moving,Layout.Height(moving)+0.75f);
+                _float.gameObject.SetActive(_p.Step == Lesson.Collect);
+                float buoy = Mathf.Lerp(Layout.First,Layout.Second,Mathf.Repeat(t*0.25f,1));
+                _float.position = new Vector3(buoy,-0.57f+0.04f*Mathf.Sin(4*t));
             }
             for (int i=0;i<_posts.Length;i++)
             {
                 bool needed = _p.Step == Lesson.Practice && _p.Hits[i] < _lore.Goals[i] &&
                     (_p.Element != ElementType.Tho || _p.NextPost(_lore) == i);
                 bool fire = needed && _p.Element == ElementType.Hoa;
-                _posts[i].Visual.color = fire ? (_open ? Color.green : Color.red) : needed ? Color.white : Color.gray;
+                _posts[i].Visual.color = fire && !_open ? new Color(0.8f,0.45f,0.4f) : Color.white;
                 _counts[i].transform.position = _posts[i].transform.position + Vector3.up * 1.44f;
                 _counts[i].text = fire ? (_open ? "MỞ" : "ĐÓNG") : needed ? $"{_p.Hits[i]}/{_lore.Goals[i]}" : "";
             }
             float x = _owner.ObjectiveX();
-            float y = x < 0 || x == 40 ? 2 : x < 20 ? 4.58f : x < 28 ? 2.1f : 4.65f;
+            _marker.gameObject.SetActive(_p.Step != Lesson.Complete);
+            float y = Layout.Height(x) + (_p.Step == Lesson.Practice ? 2.9f : 2.66f);
             _marker.position = new Vector3(x,y + Mathf.Sin(t*3)*0.1f,0);
         }
     }

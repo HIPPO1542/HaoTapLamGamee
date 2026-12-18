@@ -8,6 +8,55 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e0d0c2d0418c401a9b0ab044e98e887c, type: 3}
   m_Name: OriginSettings
   m_EditorClassIdentifier: MaPhap.Runtime::MaPhap.Core.OriginSettings
+  _ferry: {fileID: 21300010, guid: 66f4ae2e8f4b383ee87e3d998c408102, type: 3}
+  _bamboo: {fileID: 21300010, guid: 6cbe40b7b09688e57e4a94a7c3cfebcd, type: 3}
+  _well: {fileID: 21300000, guid: c2da403fe8233fe44a3d85d462cd214b, type: 3}
+  _villages:
+  - elder: {fileID: 21300000, guid: acee902830fd879b07b72f91c3d2859d, type: 3}
+    mentor: {fileID: 21300010, guid: acee902830fd879b07b72f91c3d2859d, type: 3}
+    panorama: {fileID: 21300000, guid: 8667c2edaa597a9ea8fefb55c48d0c75, type: 3}
+    smith: {fileID: 21300000, guid: dd6d44b833d73f69160f03f3f705401a, type: 3}
+    shop: {fileID: 21300002, guid: dd6d44b833d73f69160f03f3f705401a, type: 3}
+    landmark: {fileID: 21300004, guid: dd6d44b833d73f69160f03f3f705401a, type: 3}
+    hall: {fileID: 21300006, guid: dd6d44b833d73f69160f03f3f705401a, type: 3}
+    tree: {fileID: 21300000, guid: 6cbe40b7b09688e57e4a94a7c3cfebcd, type: 3}
+    prop: {fileID: 21300000, guid: 66f4ae2e8f4b383ee87e3d998c408102, type: 3}
+  - elder: {fileID: 21300002, guid: acee902830fd879b07b72f91c3d2859d, type: 3}
+    mentor: {fileID: 21300012, guid: acee902830fd879b07b72f91c3d2859d, type: 3}
+    panorama: {fileID: 21300000, guid: 0339624e1f010579c2f5b30a797e5e4b, type: 3}
+    smith: {fileID: 21300000, guid: da7eb68348aad2d113f1332feb5df5a8, type: 3}
+    shop: {fileID: 21300002, guid: da7eb68348aad2d113f1332feb5df5a8, type: 3}
+    landmark: {fileID: 21300004, guid: da7eb68348aad2d113f1332feb5df5a8, type: 3}
+    hall: {fileID: 21300006, guid: da7eb68348aad2d113f1332feb5df5a8, type: 3}
+    tree: {fileID: 21300002, guid: 6cbe40b7b09688e57e4a94a7c3cfebcd, type: 3}
+    prop: {fileID: 21300002, guid: 66f4ae2e8f4b383ee87e3d998c408102, type: 3}
+  - elder: {fileID: 21300004, guid: acee902830fd879b07b72f91c3d2859d, type: 3}
+    mentor: {fileID: 21300014, guid: acee902830fd879b07b72f91c3d2859d, type: 3}
+    panorama: {fileID: 21300000, guid: 1b7f741c8d705510883ade375aab1e19, type: 3}
+    smith: {fileID: 21300000, guid: 1f6297650809e0bd7cdf6a01a08e1502, type: 3}
+    shop: {fileID: 21300002, guid: 1f6297650809e0bd7cdf6a01a08e1502, type: 3}
+    landmark: {fileID: 21300004, guid: 1f6297650809e0bd7cdf6a01a08e1502, type: 3}
+    hall: {fileID: 21300006, guid: 1f6297650809e0bd7cdf6a01a08e1502, type: 3}
+    tree: {fileID: 21300004, guid: 6cbe40b7b09688e57e4a94a7c3cfebcd, type: 3}
+    prop: {fileID: 21300004, guid: 66f4ae2e8f4b383ee87e3d998c408102, type: 3}
+  - elder: {fileID: 21300006, guid: acee902830fd879b07b72f91c3d2859d, type: 3}
+    mentor: {fileID: 21300016, guid: acee902830fd879b07b72f91c3d2859d, type: 3}
+    panorama: {fileID: 21300000, guid: b53fbaa01b99f39c0bf8d72bfdbcc841, type: 3}
+    smith: {fileID: 21300000, guid: cb1d3cbad8e5fbc783105f06b5b95e72, type: 3}
+    shop: {fileID: 21300002, guid: cb1d3cbad8e5fbc783105f06b5b95e72, type: 3}
+    landmark: {fileID: 21300004, guid: cb1d3cbad8e5fbc783105f06b5b95e72, type: 3}
+    hall: {fileID: 21300006, guid: cb1d3cbad8e5fbc783105f06b5b95e72, type: 3}
+    tree: {fileID: 21300006, guid: 6cbe40b7b09688e57e4a94a7c3cfebcd, type: 3}
+    prop: {fileID: 21300006, guid: 66f4ae2e8f4b383ee87e3d998c408102, type: 3}
+  - elder: {fileID: 21300008, guid: acee902830fd879b07b72f91c3d2859d, type: 3}
+    mentor: {fileID: 21300018, guid: acee902830fd879b07b72f91c3d2859d, type: 3}
+    panorama: {fileID: 21300000, guid: db0b61bcab538fbbcbb5677d67eee444, type: 3}
+    smith: {fileID: 21300000, guid: f201887544a98ddab61e00ef27655fce, type: 3}
+    shop: {fileID: 21300002, guid: f201887544a98ddab61e00ef27655fce, type: 3}
+    landmark: {fileID: 21300004, guid: f201887544a98ddab61e00ef27655fce, type: 3}
+    hall: {fileID: 21300006, guid: f201887544a98ddab61e00ef27655fce, type: 3}
+    tree: {fileID: 21300008, guid: 6cbe40b7b09688e57e4a94a7c3cfebcd, type: 3}
+    prop: {fileID: 21300008, guid: 66f4ae2e8f4b383ee87e3d998c408102, type: 3}
   _elements:
   - {fileID: 11400000, guid: da86a6ec0efbe7941b3da97080bd0108, type: 2}
   - {fileID: 11400000, guid: 7cf740198eddd2c49942ed3861549e91, type: 2}
@@ -44,26 +93,6 @@ MonoBehaviour:
   _guardCrystals: 2
   _hammerCrystals: 15
   _effects:
-  - sheet: {fileID: 21300000, guid: 91598a34d56d47298c55ff4dd4b7dfce, type: 3}
-    size: {x: 88, y: 84}
-    frames: 26
-    fps: 16
-  - sheet: {fileID: 21300000, guid: 90e7e79a41a849a39ae06af52a41a08c, type: 3}
-    size: {x: 128, y: 88}
-    frames: 38
-    fps: 12
-  - sheet: {fileID: 21300000, guid: 67929a322fcd414b9e29b1e517488240, type: 3}
-    size: {x: 120, y: 104}
-    frames: 24
-    fps: 12
-  - sheet: {fileID: 21300000, guid: 8e7e18ac257843bca60fb3d5e5fea53a, type: 3}
-    size: {x: 72, y: 120}
-    frames: 32
-    fps: 16
-  - sheet: {fileID: 21300000, guid: c85f2da4e94a4e9daa995e7652369b02, type: 3}
-    size: {x: 64, y: 76}
-    frames: 38
-    fps: 12
   - sheet: {fileID: 21300000, guid: d2583b29bd3e446eb437c9e2706d4e64, type: 3}
     size: {x: 128, y: 88}
     frames: 15
