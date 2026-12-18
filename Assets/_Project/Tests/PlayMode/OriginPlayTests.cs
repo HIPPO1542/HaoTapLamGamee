@@ -289,9 +289,18 @@ namespace MaPhap.Tests
             long attack = j.Stats.CongLuc;
             var hud = Object.FindAnyObjectByType<HudController>();
             hud.SetMenuOpen(true);
+            var bag=hud.BagPage.Find("Viewport/Content");
+            hud.BagPage.Find("Items").GetComponent<Button>().onClick.Invoke();
+            Assert.AreEqual(-((RectTransform)bag.Find("Capacity")).anchoredPosition.y,((RectTransform)bag).anchoredPosition.y);
+            var icon=bag.Find("BagSlot_0/Cell/Symbol").GetComponent<Image>();
+            Assert.IsTrue(icon.enabled);
+            Assert.AreEqual("Gloves",icon.sprite.name);
             hud.BagPage.GetComponentsInChildren<Button>().Single(b=>b.name=="BagSlot_0").onClick.Invoke();
             Assert.Greater(j.Stats.CongLuc,attack);
             Assert.IsTrue(p.Inventory.Worn[2]);
+            hud.BagPage.Find("Gear").GetComponent<Button>().onClick.Invoke();
+            Assert.AreEqual(Vector2.zero,((RectTransform)bag).anchoredPosition);
+            Assert.AreEqual(OriginBag.Name(6),bag.Find("Equipment_2/Item").GetComponent<Text>().text);
             j.Save();
             var save = JsonUtility.FromJson<OriginProfile>(JsonUtility.ToJson(p));
             save.LastVillage = (int)ElementType.Kim+1;

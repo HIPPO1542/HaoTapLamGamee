@@ -4,6 +4,20 @@ Mở [Map_KhoiDau](../Assets/_Project/Scenes/Map_KhoiDau.unity) trong Unity và 
 
 Trong tab **Game**, kéo thanh **Scale** về mức nhỏ nhất để thấy toàn bộ khung hình. Khi phóng to, Unity cắt cả cảnh lẫn giao diện ở mép. Ở Free Aspect, thử thay đổi chiều rộng cửa sổ. Chân dung, thanh HP/KI và bảng nhiệm vụ phải thẳng lề trái, không chồng lên dòng buff hoặc nút Linh Đan.
 
+## HUD và menu nhân vật
+
+Khi chơi, bên trái có chân dung, HP, KI, Tinh Lực, hệ, mục tiêu nhiệm vụ và Linh Đan. Khi chọn quái hoặc cọc, kiểm tra khung mục tiêu ở giữa mép trên. Tên địa điểm, Vàng và nút Menu ở góc phải. Dưới cùng là 8 ô chiêu và nút đổi mục tiêu. Bấm chân dung để vào Kỹ năng, bấm bảng nhiệm vụ để xem nhật ký hoặc bấm **K** để vào Hành trang.
+
+| Tab | Thao tác kiểm tra |
+|---|---|
+| Nhiệm vụ | Đối chiếu tên map, yêu cầu và số quái đã hạ với bảng bên ngoài. Thử Quay lại hoặc Đổi nhân vật. |
+| Hành trang | Chọn **Đang mặc** hoặc **Túi đồ** để cuộn đến đúng phần. Thử mặc, tháo, dùng thuốc và kéo tới ô cuối. Xem Vàng và Tinh Thạch ở chân menu. |
+| Kỹ năng | Bấm dấu cộng để xem chi phí cho 1, 10 hoặc 100 lần tăng. Cuộn xuống để xem chi tiết từng chiêu. |
+| Bang hội | Xem các hàng Tìm bang hội, Thành viên và Tin nhắn. Nội dung trực tuyến chưa mở. |
+| Chức năng | Cờ PK, Treo máy, Đổi khu và Cài đặt vẫn là các mục chờ triển khai. |
+
+Khi mở menu, HUD thu gọn để nhường chỗ cho bảng bên trái. Nhấn Esc để đóng bảng con trước rồi đóng menu. [HudLayout](../Assets/_Project/Scripts/UI/HudLayout.cs) sắp xếp các nút và khung khi vào game. Bộ hình tạm [HudIcons](../Assets/_Project/Data/Resources/HudIcons.asset) tham chiếu 25 biểu tượng trong cùng một ảnh.
+
 ## Năm tuyến Cụm 1
 
 Mỗi tuyến có Nhà, Làng, Cánh Đồng, Bìa Rừng, Đường Mòn, hang boss và Tàn Tích. [OriginRoute](../Assets/_Project/Scripts/Core/OriginRoute.cs) phân biệt 35 địa điểm bằng hệ của làng và tên map. [RegionalMap](../Assets/_Project/Scripts/World/RegionalMap.cs) nạp địa hình, cửa, rương và quái theo vùng. [Xem các lối đi, hai mục tiêu đi săn và boss của từng làng](DIA_HINH_VA_QUAI_CUM_1.md).
@@ -14,6 +28,8 @@ Mỗi tuyến có Nhà, Làng, Cánh Đồng, Bìa Rừng, Đường Mòn, hang 
 4. Tới mép phải Đường Mòn. Trước khi trả MQ-06, cổng phải báo khóa, kể cả khi đã đủ 15 triệu TL. Khi đã trả MQ-06, cả năm cổng cùng đến Thị Trấn Thác Bạc. Mép trái thị trấn đưa về Đường Mòn của tuyến vừa rời.
 
 **Giới hạn bản thử** — Đã có điểm đến đầu Cụm 2 và cổng hai chiều. Nhiệm vụ chơi trực tiếp hiện đến MQ-02. Khi triển khai MQ-06, đặt `OriginProfile.Mq06TurnedIn` lúc trả thành công cho Đạo Sư quê. Không cấp quyền này khi vừa đủ TL, khi hạ boss hoặc khi mở bến. Kiểm thử `RouteGateNeedsTurnInAndReturnsToVisitedTrail` dùng hồ sơ tạm để kiểm tra cả hai trạng thái. Chưa có hoạt động Cụm 2 hay máy chủ nhiều người.
+
+**Kiểm tra chân vật trang trí.** Đến bên phải Đường Mòn Huyền Sơn và Xích Viêm. Hai trụ cổng cùng đặt trên thềm phẳng. Quan sát tảng nhọn ở dốc đầu Cánh Đồng Xích Viêm khi đi qua hai hướng. Ở hầm đá, kiểm tra riêng các vật trên nóc và dưới hầm. Dựng lại các tuyến bằng lệnh trong [hướng dẫn địa hình](DIA_HINH_VA_QUAI_CUM_1.md) khi sửa bố cục trong mã nguồn.
 
 ## Một vòng chơi
 

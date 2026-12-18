@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using MaPhap.Combat;
 using MaPhap.Elements;
+using MaPhap.Placeholder;
 using MaPhap.Player;
 using MaPhap.Skills;
 using MaPhap.Stats;
@@ -77,6 +78,9 @@ namespace MaPhap.UI
         [SerializeField] private ScrollRect _bagScroll;
         [SerializeField] private ScrollRect _skillScroll;
         private int _selectedSkill = -1;
+        internal HudIcons Icons { get; private set; }
+        internal HudFrames Frames { get; private set; }
+        private HudLayout _layout;
 
         public void BindMenu(Button avatar, Text bagGold, List<Image> icons, List<Text> levels,
             List<Text> names, List<Text> costs, List<Button> details, Button dismiss,
@@ -208,11 +212,18 @@ namespace MaPhap.UI
             _menuAction.AddBinding("<Keyboard>/k"); // phím K theo tổng quan v3
             _menuAction.AddBinding("<Keyboard>/escape");
             _menuAction.AddBinding("<Gamepad>/start");
+            Icons = Resources.Load<HudIcons>("HudIcons");
+            Frames = new HudFrames();
+            _layout = new HudLayout(transform, Icons, Frames);
         }
 
         private void OnEnable() => _menuAction.Enable();
         private void OnDisable() => _menuAction.Disable();
-        private void OnDestroy() => _menuAction.Dispose();
+        private void OnDestroy()
+        {
+            _menuAction?.Dispose();
+            Frames?.Release();
+        }
 
         private void Start()
         {
@@ -305,13 +316,18 @@ namespace MaPhap.UI
         {
             if (_menuPanel == null) return;
             _menuPanel.SetActive(open);
+            _avatar.transform.parent.gameObject.SetActive(!open);
+            _buffText.gameObject.SetActive(!open);
+            _switchButton.gameObject.SetActive(!open);
+            _layout?.ShowWorld(!open);
+            _goldText.gameObject.SetActive(!open);
             if (!open) CloseUpgrade();
             else ShowTab(BagTab);
         }
 
         private void OpenPage(int index)
         {
-            _menuPanel.SetActive(true);
+            SetMenuOpen(true);
             ShowTab(index);
         }
 
@@ -321,12 +337,15 @@ namespace MaPhap.UI
         {
             if (_menuPanel == null || !(transform is RectTransform canvas)) return;
             var panel = (RectTransform)_menuPanel.transform;
-            if (canvas.rect.height > 0) panel.localScale = Vector3.one * (canvas.rect.height / panel.rect.height);
+            if (canvas.rect.height > 0 && canvas.rect.width > 0)
+                panel.localScale = Vector3.one * Mathf.Min(canvas.rect.height/panel.rect.height,
+                    canvas.rect.width*0.72f/panel.rect.width);
         }
 
         public void ShowTab(int tab)
         {
             _currentTab = Mathf.Clamp(tab, 0, _tabPages.Count - 1);
+            _layout?.Select(_currentTab);
             ShowSkill(-1);
             if (_currentTab == SkillTab) RefreshSkills();
             for (int i = 0; i < _tabPages.Count; i++) _tabPages[i].SetActive(i == _currentTab);

@@ -62,6 +62,33 @@ namespace MaPhap.Tests
         }
 
         [UnityTest]
+        public IEnumerator AdventureHudKeepsTargetsClearAndRestoresControls()
+        {
+            var icons=Resources.Load<HudIcons>("HudIcons");
+            foreach(HudIcon icon in System.Enum.GetValues(typeof(HudIcon)))
+            {
+                Assert.IsNotNull(icons[icon],icon.ToString());
+                Assert.AreEqual(icon.ToString(),icons[icon].name);
+                Assert.AreEqual(32,icons[icon].pixelsPerUnit);
+                Assert.AreEqual(FilterMode.Point,icons[icon].texture.filterMode);
+            }
+            var root=_hud.transform;
+            var target=root.Find("TargetFrame").GetComponent<CanvasGroup>();
+            var avatar=root.Find("PlayerFrame").gameObject;
+            var bar=root.Find("SkillBar").gameObject;
+            Assert.AreEqual(0.5f,((RectTransform)target.transform).anchorMin.x);
+            _hud.SetMenuOpen(true);
+            Assert.IsFalse(avatar.activeSelf);
+            Assert.IsFalse(bar.activeSelf);
+            Assert.AreEqual(0,target.alpha);
+            _hud.SetMenuOpen(false);
+            Assert.IsTrue(avatar.activeSelf);
+            Assert.IsTrue(bar.activeSelf);
+            Assert.AreEqual(1,target.alpha);
+            yield return null;
+        }
+
+        [UnityTest]
         public IEnumerator Menu_SwitchesFiveTabs_AndShowsEquippedStats()
         {
             Assert.IsFalse(_hud.MenuOpen);

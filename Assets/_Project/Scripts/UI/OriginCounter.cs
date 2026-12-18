@@ -15,6 +15,9 @@ namespace MaPhap.UI
         private string _npc;
         private Text _feedback, _balance, _capacity;
         private readonly Text[] _equipment = new Text[5], _items = new Text[OriginBag.Capacity];
+        private readonly Text[] _gearTitles = new Text[5], _numbers = new Text[OriginBag.Capacity];
+        private readonly Image[] _symbols = new Image[OriginBag.Capacity];
+        private static readonly string[] GearLabels = { "Áo", "Quần", "Găng", "Giày", "Ngọc Tinh Cầu" };
         private readonly int[] _ids = new int[OriginBag.Capacity];
         private readonly Text[] _limits = new Text[2];
         private OriginProfile P => _j.Profile;
@@ -31,12 +34,17 @@ namespace MaPhap.UI
                 if (name == "Capacity") _capacity = child.GetComponent<Text>();
                 if (name.StartsWith("BagSlot_") && int.TryParse(name.Substring(8),out int row) && row < _items.Length)
                 {
-                    _items[row] = Label(child,"",28,0,360,54,16,Ink,TextAnchor.MiddleLeft);
+                    var cell=child.Find("Cell");
+                    _numbers[row]=cell.Find("Index").GetComponent<Text>();
+                    _symbols[row]=Box(cell,"Symbol",0,0,43,43,Color.white);
+                    _symbols[row].preserveAspect=true;
+                    _items[row] = Label(child,"",30,0,364,54,16,Ink,TextAnchor.MiddleLeft);
                     Click(child, () => Use(_ids[row],true));
                 }
                 if (name.StartsWith("Equipment_") && int.TryParse(name.Substring(10),out int slot) && slot < 5)
                 {
                     _equipment[slot] = child.Find("State").GetComponent<Text>();
+                    _gearTitles[slot] = child.Find("Item").GetComponent<Text>();
                     Click(child, () => Use(OriginBag.GearId(P.Element,slot),false));
                 }
             }
@@ -78,7 +86,8 @@ namespace MaPhap.UI
             for (int slot=0;slot<5;slot++)
             {
                 int id = OriginBag.GearId(P.Element,slot);
-                _equipment[slot].text = bag.Worn[slot] ? OriginBag.Name(id)+" • "+OriginBag.Detail(id,Data)+" • Tháo" : "Chưa trang bị";
+                _gearTitles[slot].text=bag.Worn[slot] ? OriginBag.Name(id) : GearLabels[slot];
+                _equipment[slot].text = bag.Worn[slot] ? OriginBag.Detail(id,Data)+" • Tháo" : "Chưa trang bị";
             }
             for (int id=0;id<=OriginBag.Fruit;id++)
             {
@@ -87,6 +96,9 @@ namespace MaPhap.UI
                 {
                     string hint = id<=OriginBag.Orb ? " • Mặc" : id is OriginBag.Potion or OriginBag.Fruit ? " • Dùng" : "";
                     _ids[row] = id;
+                    _numbers[row].enabled=false;
+                    _symbols[row].enabled=true;
+                    _symbols[row].sprite=_hud.Icons[ItemIcon(id)];
                     _items[row++].text = $"{OriginBag.Name(id)}  ×{Mathf.Min(n,stack)}{hint}\n{OriginBag.Detail(id,Data)}";
                 }
             }
@@ -94,9 +106,21 @@ namespace MaPhap.UI
             while (row<_ids.Length)
             {
                 _ids[row] = -1;
+                _numbers[row].enabled=true;
+                _symbols[row].enabled=false;
                 _items[row++].text = "";
             }
         }
+
+        private static HudIcon ItemIcon(int id) => id switch
+        {
+            < OriginBag.Orb => HudIcon.Coat + id%4,
+            OriginBag.Orb => HudIcon.Orb,
+            OriginBag.Potion => HudIcon.Potion,
+            OriginBag.Fruit => HudIcon.Fruit,
+            OriginBag.Hammer or 28 => HudIcon.Hammer,
+            _ => HudIcon.Gem
+        };
 
         public void Close()
         {
