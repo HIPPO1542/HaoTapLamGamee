@@ -12,6 +12,7 @@ namespace MaPhap.UI
         private OriginJourney _journey;
         private HudController _hud;
         private RectTransform _canvas;
+        private RectTransform _frame, _buffs, _quest, _eat;
         private Text _title, _task, _action, _fruit, _notice, _chestCount, _log, _crystals;
         private Button _interact;
         private GameObject _chest;
@@ -22,6 +23,10 @@ namespace MaPhap.UI
         {
             _journey = journey;
             _hud = hud;
+            // Cùng chế độ 1280 × 720 Expand với canvas Hành trình, kể cả khi đổi Free Aspect.
+            hud.GetComponent<CanvasScaler>().screenMatchMode = CanvasScaler.ScreenMatchMode.Expand;
+            _frame = (RectTransform)hud.transform.Find("PlayerFrame");
+            _buffs = (RectTransform)hud.transform.Find("Buffs");
             var page = hud.QuestPage;
             foreach (Transform child in page) child.gameObject.SetActive(false);
             var detail = Box(page, "Nhật ký", 0, 0, 440, 480, Paper).transform;
@@ -36,12 +41,12 @@ namespace MaPhap.UI
         public void Rebuild()
         {
             _canvas = CanvasRoot("Hành trình", 15);
-            var panel = Box(_canvas, "Quest", 0, 0, 364, 104, Night);
-            panel.rectTransform.anchorMin = panel.rectTransform.anchorMax = new Vector2(0,1);
-            panel.rectTransform.anchoredPosition = new Vector2(192,-184);
-            Box(panel.transform, "Accent", -180, 0, 4,104, Amber);
-            _title = Label(panel.transform, "", 0, 30, 330, 30, 19, Amber, TextAnchor.MiddleLeft);
-            _task = Label(panel.transform, "", 0, -14, 330, 58, 17, Paper, TextAnchor.MiddleLeft);
+            var panel = Box(_canvas, "Quest", 0, 0, _frame.rect.width, 78, Night);
+            _quest = panel.rectTransform;
+            _quest.anchorMin = _quest.anchorMax = _quest.pivot = Vector2.up;
+            Box(panel.transform, "Accent", -178, 0, 4, 78, Amber);
+            _title = Label(panel.transform, "", 2, 20, 330, 27, 19, Amber, TextAnchor.MiddleLeft);
+            _task = Label(panel.transform, "", 2, -12, 330, 43, 17, Paper, TextAnchor.MiddleLeft);
             panel.raycastTarget = true;
             var open = panel.gameObject.AddComponent<Button>();
             open.navigation = new Navigation { mode = Navigation.Mode.None };
@@ -49,9 +54,8 @@ namespace MaPhap.UI
             _interact = Action(_canvas, "Talk", "", 0, -177, 346, 52, Amber, _journey.Interact);
             _action = _interact.GetComponentInChildren<Text>();
             var eat = Action(_canvas, "Eat", "", 0, 0, 176, 43, Mint, _journey.Eat);
-            var eatRect = (RectTransform)eat.transform;
-            eatRect.anchorMin = eatRect.anchorMax = new Vector2(0,1);
-            eatRect.anchoredPosition = new Vector2(98,-267);
+            _eat = (RectTransform)eat.transform;
+            _eat.anchorMin = _eat.anchorMax = _eat.pivot = Vector2.up;
             _fruit = eat.GetComponentInChildren<Text>();
             var notice = Box(_canvas, "Message", 0, -109, 632, 68, Night);
             _notice = Label(notice.transform, "", 0, 0, 606, 64, 18, Paper);
@@ -85,6 +89,20 @@ namespace MaPhap.UI
             if (!_ready || _canvas == null || Time.unscaledTime < _nextRefresh) return;
             _nextRefresh = Time.unscaledTime + 0.1f;
             Refresh();
+        }
+
+        private void LateUpdate()
+        {
+            if (!_ready || !_canvas || !_canvas.gameObject.activeInHierarchy) return;
+            Rect safe = Screen.safeArea;
+            float scale = Mathf.Max(0.01f, Screen.height / _canvas.rect.height);
+            var corner = new Vector2(16 + safe.xMin / scale, -16 - (Screen.height - safe.yMax) / scale);
+            _frame.anchoredPosition = corner;
+            corner.y -= _frame.rect.height + 8;
+            _buffs.anchoredPosition = corner + Vector2.right * 4;
+            if (!string.IsNullOrEmpty(_hud.BuffText)) corner.y -= _buffs.rect.height + 4;
+            _quest.anchoredPosition = corner;
+            _eat.anchoredPosition = corner - Vector2.up * (_quest.rect.height + 8);
         }
 
         private void Refresh()
