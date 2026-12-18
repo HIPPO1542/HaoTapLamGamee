@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using MaPhap.Core;
 using MaPhap.Elements;
@@ -93,6 +94,7 @@ namespace MaPhap.Editor
             private ElementType Region { get; }
             private readonly EnemyDefinition[] _fauna;
             private readonly Sprite _white;
+            private readonly List<(int Role, float X, Ledge Flat, bool Terrain, bool Rare)> _residents = new();
             private Transform _decor, _gates;
             private bool _cave;
 
@@ -105,6 +107,7 @@ namespace MaPhap.Editor
 
             public void Build(Transform root, string scene)
             {
+                _residents.Clear();
                 _map.Water = Array.Empty<Rect>();
                 _map.Back = Array.Empty<Solid>();
                 _decor = Group(root,"Canh");
@@ -133,6 +136,7 @@ namespace MaPhap.Editor
                 }
                 float x = _map.Start.x;
                 root.gameObject.AddComponent<RegionalMap>().SetEntry(new Vector3(x, Floor(x)+0.8f));
+                PlaceResidents();
                 BuildTerrain(root);
             }
 
@@ -140,11 +144,11 @@ namespace MaPhap.Editor
             private void Land(params float[] xy)
             {
                 var floor = Line(xy);
-                // Đường chính phải đi bộ được theo góc tiếp đất 45° của PlayerMotor2D.
+                // Đường chính lên hoặc xuống tối đa 1 ô cho mỗi 2 ô ngang (khoảng 26,6°).
                 for (int i=1; i<floor.Length; i++)
                 {
                     Vector2 step = floor[i] - floor[i-1];
-                    if (Mathf.Abs(step.y) > step.x)
+                    if (Mathf.Abs(step.y) > step.x * 0.5f + 0.001f)
                         throw new InvalidOperationException($"{_map.Scene} quá dốc ở {floor[i]}");
                 }
                 _map.Solids = new[] { new Solid(floor) };
@@ -204,24 +208,52 @@ namespace MaPhap.Editor
                 }
                 throw new InvalidOperationException($"{_map.Scene}: {_fauna[role].DisplayName} ở x={x} nằm trên dốc.");
             }
-            // Chừa cả bề ngang hình và một pixel mỗi bên. Chỉ giới hạn tuần tra, vẫn đuổi qua dốc được.
             private void SpawnOnFlat(int role, float x, Ledge flat, bool terrain = false, bool rare = false)
+                => _residents.Add((role,x,flat,terrain,rare));
+
+            // Chờ đủ cửa và quái rồi chia khoảng tuần tra. Khi giao chiến vẫn dùng đường đi gốc.
+            private void PlaceResidents()
             {
-                var def = _fauna[role];
-                float margin = def.Sprite.bounds.extents.x * def.BodyScale + Px;
-                var patrol = new Vector2(Mathf.Max(flat.MinX,MapMinX)+margin,Mathf.Min(flat.MaxX,MapMaxX)-margin);
-                if (x < patrol.x || x > patrol.y || patrol.x >= patrol.y)
-                    throw new InvalidOperationException($"{_map.Scene}: {def.DisplayName} ở x={x} sát mép, cần nằm trong {patrol}.");
-                CreateEnemy(def,x,_enemyRoot,_white,terrain ? new Ledge(0,0,flat.Y+0.1f) : flat,
-                    rare ? TreeTopSuperChance : 0f,patrol);
+                var exits = _gates.GetComponentsInChildren<MapExit>();
+                const float tierHeight = 3.2f;
+                foreach (var (role,x,flat,terrain,rare) in _residents)
+                {
+                    var def = _fauna[role];
+                    Vector2 half = def.Sprite.bounds.extents * def.BodyScale;
+                    float margin = half.x + Px;
+                    float left = Mathf.Max(flat.MinX,MapMinX) + margin;
+                    float right = Mathf.Min(flat.MaxX,MapMaxX) - margin;
+                    void KeepClear(float center, float distance)
+                    {
+                        if (center < x) left = Mathf.Max(left,center+distance);
+                        else right = Mathf.Min(right,center-distance);
+                    }
+                    foreach (var exit in exits)
+                    {
+                        Vector2 arrival = exit.ArrivePosition;
+                        float dy = Mathf.Abs(flat.Y+half.y-arrival.y);
+                        float gap = (exit.Kind==MapExitKind.Side || dy<tierHeight) ? 3f+half.x : 0f;
+                        // Tinh anh và boss cùng tầng không phát hiện người vừa qua cửa.
+                        if (def.AggroRange>0f && dy <= def.AttackHeight+1.6f) gap = Mathf.Max(gap,def.AggroRange+0.25f);
+                        if (gap>0f) KeepClear(arrival.x,gap);
+                    }
+                    foreach (var other in _residents)
+                    {
+                        if (other.X==x || Mathf.Abs(other.Flat.Y-flat.Y)>=tierHeight) continue;
+                        KeepClear((x+other.X)*0.5f, Mathf.Max(1.7f,half.x+0.8f));
+                    }
+                    if (x<left || x>right || left>=right)
+                        throw new InvalidOperationException($"{_map.Scene}: {def.DisplayName} ở x={x} cần nằm trong [{left}, {right}].");
+                    CreateEnemy(def,x,_enemyRoot,_white,terrain ? new Ledge(0,0,flat.Y+0.1f) : flat,
+                        rare ? TreeTopSuperChance : 0f,new Vector2(left,right));
+                }
             }
-            private Ledge Shelf(int role, float x, float y, bool rare = false)
+            private void Shelf(int role, float x, float y, bool rare = false)
             {
                 string sprite = _cave ? "Buc_Hang_5" :
                     _map.Ground == "L6_DatRung" ? "Buc_Dat_5" : "Buc_Da_5";
                 var ledge = Platform(_decor,sprite,x,y,sprite=="Buc_Hang_5" ? 6 : sprite=="Buc_Dat_5" ? 9 : 10);
                 if (role>=0) SpawnOnFlat(role,x,ledge,rare:rare);
-                return ledge;
             }
             private void Door(string id, float x, string text, string scene, string exit)
             {
@@ -235,21 +267,21 @@ namespace MaPhap.Editor
                 switch (Region)
                 {
                     case ElementType.Kim:
-                        Land(-12,1.4f,-9,1.4f,-7,0,-4,0,-1,1.4f,11,1.4f,15,3.2f,20,3.2f);
+                        Land(-12,1.3f,-10,1.3f,-7,0,-4,0,-1,1.4f,11,1.4f,15,3.2f,20,3.2f);
                         Tree(-9,13); Underbrush(-3,12,16); break;
                     case ElementType.Moc:
-                        Land(-12,0,-5,0,-3,-0.9f,-2,-0.9f,1,1.4f,11,1.4f,13,0,15,0,18,1,20,1);
+                        Land(-12,0,-5,0,-3.6f,-0.6f,-3,-0.6f,1,1.4f,11,1.4f,14,0,15,0,18,1,20,1);
                         Pool(-5,1,-0.25f); Bridge(_decor,-4.9f,-0.6f,0.15f);
                         Tree(-8,11,17); Underbrush(-5,1,14); break;
                     case ElementType.Thuy:
-                        Land(-12,0,-4,0,-1,1.4f,10.4f,1.4f,13,-0.9f,14,-0.9f,15.5f,0,20,0);
+                        Land(-12,0,-4,0,-1,1.4f,10,1.4f,14,-0.6f,14.5f,-0.6f,16,0,20,0);
                         Pool(11,15.5f,-0.2f); Bridge(_decor,11.9f,15.5f,0.12f);
                         Tree(-9,-2,17.7f); Underbrush(-4,11,16.8f); break;
                     case ElementType.Hoa:
-                        Land(-12,2.4f,-10,2.4f,-7,0,-4,0,-2,1.4f,10.5f,1.4f,13,-0.2f,15,-0.2f,18,2.1f,20,2.1f);
+                        Land(-12,1.4f,-10,1.4f,-7,0,-5,0,-2,1.4f,10.5f,1.4f,14,-0.15f,15,-0.15f,18,1.25f,20,1.25f);
                         Tree(-9,14); Underbrush(-3,10.8f,17); break;
                     default:
-                        Land(-12,0,-4,0,-1,1.4f,10.4f,1.4f,12.5f,2.7f,14.5f,2.7f,17,1.4f,20,1.4f);
+                        Land(-12,0,-4,0,-1,1.4f,10.4f,1.4f,12.5f,2.4f,14.5f,2.4f,17,1.4f,20,1.4f);
                         Tree(-8,15); Underbrush(-3,1,13); break;
                 }
                 House(_decor,"Nha_M1",4.5f,29,27,238);
@@ -267,42 +299,43 @@ namespace MaPhap.Editor
                 switch (Region)
                 {
                     case ElementType.Kim: // Ba thềm trên mây, đỉnh cao phía đông
-                        Land(-12,0,-4,0,0,2,6,2,10,4.5f,15,4.5f,19,2.5f,22,2.5f,26,5.6f,36,5.6f);
+                        Land(-12,0,-2.5f,0,1.5f,1.6f,7,1.6f,10,3,16,3,19.5f,1.5f,23,1.5f,27,3.4f,36,3.4f);
                         garden=2; flight=12; chest=30;
                         Tree(-9,6,18,31); Underbrush(-4,5,13,21,25,33);
-                        At(0,0.9f,5,11,20.5f,28); At(1,14,31.5f); Shelf(1,26,8);
-                        Shelf(-1,21,5.8f); Shelf(-1,30,10.3f);
+                        At(0,-3.5f,6,11,21,28); At(1,15); Shelf(1,26,7.4f);
+                        Shelf(1,21,5.8f); Shelf(-1,30,10.3f);
                         break;
                     case ElementType.Moc: // Võng rừng và cầu thấp bắc qua suối
-                        Land(-12,2,-5,2,-2,0,4,0,7,1.7f,9,1.7f,12,-1,16,-1,19,1,23,1,27,3.4f,29,3.4f,33,0,36,0);
+                        Land(-12,1.4f,-5,1.4f,-2,0,4.8f,0,7.4f,1,9.4f,1,13.5f,-0.8f,15,-0.8f,18,0.65f,24,0.65f,27,2,30,2,34,0.2f,36,0.2f);
                         garden=-4; flight=21; chest=12;
                         Pool(8,20,-0.18f); var creek = Bridge(_decor,11,17,-0.04f);
                         Tree(-8,3,8,20,29,33); Underbrush(-6,-1,4,9,17,22,27,32);
-                        At(0,-1,3,8); SpawnOnFlat(0,13,creek); At(0,20);
-                        At(1,22,28); Shelf(1,16,3);
+                        At(0,0,4,8.4f); SpawnOnFlat(0,13,creek); At(0,18.8f);
+                        At(1,23,28); Shelf(1,16,4.2f);
                         Shelf(-1,12,5.5f); break;
                     case ElementType.Thuy: // Hai đầm triều, bãi cát giữa các cầu gỗ
-                        Land(-12,1,-5,1,-2,-1,3,-1,6,0.7f,12,0.7f,15,-1.2f,23,-1.2f,26,1,30,1,33,0,36,0);
+                        Land(-12,0.7f,-5,0.7f,-2,-0.7f,3,-0.7f,6,0.6f,12,0.6f,15.5f,-0.9f,23,-0.9f,26.5f,0.75f,30,0.75f,33,0,36,0);
                         garden=7; flight=24; chest=4;
                         Pool(-5,6,-0.2f); Pool(12,26,-0.12f);
                         var west = Bridge(_decor,-3.7f,5,0.25f);
                         var east = Bridge(_decor,13,24.8f,0.27f);
                         Tree(-7,10,27,33); Underbrush(-4,6,12,25,29);
-                        SpawnOnFlat(0,-1,west); At(0,8,11); SpawnOnFlat(0,15,east); SpawnOnFlat(0,21,east);
-                        At(1,28); Shelf(1,16,3.3f); Shelf(1,22.4f,4.6f);
+                        SpawnOnFlat(0,-2.5f,west); SpawnOnFlat(0,2.5f,west); At(0,11);
+                        SpawnOnFlat(0,16.5f,east); SpawnOnFlat(0,22,east); At(1,28);
+                        Shelf(1,14,4); Shelf(1,24,5.3f);
                         Shelf(-1,4,3.3f); break;
                     case ElementType.Hoa: // Triền núi hình phễu, lò bỏ hoang ở đáy
-                        Land(-12,5,-6,5,-1,1,3,1,6,-0.6f,15,-0.6f,20,2.4f,23,2.4f,27,5.2f,31,5.2f,34,3,36,3);
+                        Land(-12,2.35f,-2.25f,2.35f,1,0.8f,2.5f,0.8f,5,-0.4f,15.5f,-0.4f,19.5f,1.45f,23,1.45f,27,3.15f,31,3.15f,34,1.8f,36,1.8f);
                         garden=1; flight=17; chest=9;
                         Tree(-9,4,19,30); Underbrush(-4,2,8,16,21,26,32);
-                        At(0,0,7,10.5f,14,21.5f); At(1,28,30); Shelf(1,12,2.3f);
-                        Shelf(-1,9,5.2f); Shelf(-1,5,7.6f); break;
+                        At(0,-3.25f,5.8f,10.3f,14.7f,21); At(1,28); Shelf(1,13,3.6f);
+                        Shelf(-1,9,5.2f); Shelf(1,5,7.6f); break;
                     default: // Hai đường trên và dưới cổng sa thạch
-                        Land(-12,0,0,0,3,1.8f,6,1.8f,9,0,25,0,29,2.5f,36,2.5f);
+                        Land(-12,0,1.9f,0,4.5f,1.2f,7,1.2f,9.5f,0,24,0,27.25f,1.6f,36,1.6f);
                         Tunnel(10,23,5.4f,3.5f);
                         garden=-3; flight=19; chest=20;
                         Tree(-7,4,15,28,33); Underbrush(-4,1,7,13,22,26,31);
-                        At(0,-1,5,10,17,30); At(1,22); OnRoof(1,12,20);
+                        At(0,1,5.75f,10.5f,16,28); At(1,23); OnRoof(1,12,20);
                         Shelf(-1,7,3.4f); Shelf(-1,25.7f,3.5f); break;
                 }
                 float goldY = Region switch
@@ -324,15 +357,15 @@ namespace MaPhap.Editor
                 switch (Region)
                 {
                     case ElementType.Kim:
-                        Land(-12,1,-6,1,-2,3,8,3,12,0,22,0,26,2,30,2,34,4.8f,42,4.8f);
+                        Land(-12,0.5f,-6,0.5f,-2,2,8,2,11.5f,0.3f,22.5f,0.3f,26,1.9f,29,1.9f,32,3.3f,42,3.3f);
                         hidden=27; den=17;
                         Tree(-8,-1,7,23,29,39); Underbrush(-5,4,11,19,25,33,38);
-                        At(2,1,13.5f,20); At(3,5,28.5f,36); Shelf(3,14,4.2f); Shelf(3,31,8,true);
-                        Shelf(-1,9,6); break;
+                        At(2,0,12.6f,21.35f); At(3,6,33.5f); Shelf(3,14,4.5f); Shelf(3,31,8,true);
+                        Shelf(3,8,6.2f); break;
                     case ElementType.Moc:
-                        Land(-12,0,15,0,18,-1,21,-1,24,1,34,1,38,3.4f,42,3.4f);
+                        Land(-12,0,15,0,18,-0.8f,21,-0.8f,24,0.6f,35,0.6f,39,2.35f,42,2.35f);
                         hidden=6; den=29;
-                        Pool(14,24,-0.28f); Bridge(_decor,14.9f,22.6f,0.05f);
+                        Pool(14,24,-0.28f); var creek = Bridge(_decor,14.9f,22.6f,0.05f);
                         Tree(-9,-3,16,24,35,40); Underbrush(-6,1,5,12,15,22,25,32,38);
                         BigDecor("CayCoThu",_decor,hidden-232*Px,TreeBase,-11);
                         foreach (var ledge in new[] {TreeLeft,TreeRight,TreeTop})
@@ -341,33 +374,34 @@ namespace MaPhap.Editor
                             LedgeCollider("Cành "+ledge.Y,_decor,branch);
                             SpawnOnFlat(3,(branch.MinX+branch.MaxX)*0.5f,branch,rare:ledge.Y==TreeTop.Y);
                         }
-                        At(2,-2,9,25.5f); At(3,13,32.5f); Shelf(-1,18.4f,3.2f);
+                        At(2,-2,10.5f,25); SpawnOnFlat(3,18.5f,creek); At(3,33.5f); Shelf(-1,18.4f,3.6f);
                         break;
                     case ElementType.Thuy:
-                        Land(-12,2,3,2,7,-0.8f,13,-0.8f,17,1.6f,20,1.6f,23,-0.9f,30,-0.9f,34,1.3f,42,1.3f);
+                        Land(-12,1,3.5f,1,7.5f,-0.8f,13,-0.8f,17,1,20,1,23.5f,-0.7f,29.5f,-0.7f,33.5f,1,42,1);
                         hidden=36; den=-2;
                         Pool(3,17,-0.18f); Pool(20,34,-0.14f);
                         var west = Bridge(_decor,5.5f,15,0.38f);
                         var east = Bridge(_decor,21.5f,32.5f,0.4f);
                         Tree(-8,4,18,33,39); Underbrush(-6,3,16,20,35,39);
-                        SpawnOnFlat(2,10,west); At(2,18.5f,37.5f); At(3,1); SpawnOnFlat(3,27,east);
-                        Shelf(3,9,3); Shelf(3,25,3.3f); Shelf(3,30,6.4f,true);
+                        SpawnOnFlat(2,10,west); At(2,18.5f); SpawnOnFlat(2,31,east);
+                        At(3,2.25f); SpawnOnFlat(3,25,east);
+                        Shelf(3,8,4.2f); Shelf(3,22,4.6f); Shelf(3,29,7,true);
                         break;
                     case ElementType.Hoa:
-                        Land(-12,0,-5,0,0,3.2f,3,3.2f,8,0,9,0,14,3.6f,16,3.6f,22,0,33,0,38,3.7f,42,3.7f);
+                        Land(-12,0,-5,0,0,2.15f,3,2.15f,7,0.25f,10,0.25f,14,2.1f,16,2.1f,21,0,35,0,39,1.8f,42,1.8f);
                         hidden=15; den=27;
                         Tree(-7,3,18,34); Underbrush(-5,2,7,13,16,21,31,37);
-                        At(2,1.5f,15,25.5f); At(3,23.25f,31); Shelf(3,8,6.3f,true);
-                        Shelf(3,18,6); Shelf(3,23,3.4f);
+                        At(2,1.5f,8.5f,22.45f); At(3,31.75f); Shelf(3,8,5.4f,true);
+                        Shelf(3,18,6); Shelf(3,24,4); Shelf(3,2,8);
                         break;
                     default:
-                        Land(-12,0,11,0,16,3.4f,22,3.4f,27,0,36,0,39,2,42,2);
+                        Land(-12,0,11,0,16,2.25f,22.5f,2.25f,26.5f,0.35f,36,0.35f,39,1.65f,42,1.65f);
                         hidden=4; den=32;
                         Tunnel(-2,9,5.1f,3.2f);
                         Tree(-8,2,10,20,27,39); Underbrush(-5,1,8,15,21,26,35);
-                        At(2,-3,7,17.5f); At(3,1,20.5f,28.5f,34.5f);
+                        At(2,-3.5f,8.5f,17); At(3,21.25f,27.75f);
                         OnGround(3,4,_map.SurfaceFrom,true);
-                        Shelf(-1,12,5); Shelf(-1,23,6.4f); break;
+                        Shelf(3,12,5); Shelf(3,23,6.4f); break;
                 }
                 if (Region!=ElementType.Moc)
                 {
@@ -388,48 +422,46 @@ namespace MaPhap.Editor
                 switch (Region)
                 {
                     case ElementType.Kim:
-                        Land(-12,0,-6,0,-2,2.5f,0,2.5f,4,5,7,5,11,7.6f,14,7.6f,18,4.6f,21,4.6f,26,1.3f,34,1.3f);
+                        Land(-12,0,-7,0,-3.8f,1.5f,-1,1.5f,2.5f,3,5.5f,3,9,4.6f,15,4.6f,18.5f,3.1f,21.5f,3.1f,24.5f,1.8f,34,1.8f);
                         crack=20; gold=12; flight=4;
                         Tree(-8,5,14,23); Underbrush(-4,1,7,16,21,28);
-                        At(7,-1,5.5f,12.5f,27); At(8,19.5f,29.5f);
-                        Shelf(-1,12,10.2f);
-                        var lookout = Shelf(-1,19,8);
-                        SpawnOnFlat(8,17.75f,new Ledge(lookout.MinX,19,lookout.Y));
-                        SpawnOnFlat(8,20.25f,new Ledge(19,lookout.MaxX,lookout.Y));
+                        At(7,-2.4f,4,10,14); At(8,25.6f);
+                        Shelf(-1,12,10.2f); Shelf(8,19,7);
+                        Shelf(8,0,6.2f); Shelf(8,25,5.5f);
                         break;
                     case ElementType.Moc:
-                        Land(-12,3,-5,3,-1,0,4,0,7,-1,13,-1,16,0,22,0,27,3.3f,34,3.3f);
+                        Land(-12,1.8f,-5,1.8f,-1,0,4,0,7,-1,13,-1,16,0,22,0,24.5f,1.2f,34,1.2f);
                         crack=21; gold=8; flight=20;
                         Pool(4,16,-0.3f); var creek = Bridge(_decor,4,16,0.05f);
                         Tree(-7,3,17,24,31); Underbrush(-3,1,4,16,23,28);
-                        At(7,1); SpawnOnFlat(7,6,creek); SpawnOnFlat(7,13,creek); At(7,17.5f);
-                        At(8,20,28.5f);
-                        Shelf(8,5,3.3f); Shelf(8,13.5f,5.5f);
+                        At(7,0); SpawnOnFlat(7,6,creek); SpawnOnFlat(7,12,creek); At(7,16.95f);
+                        At(8,25.75f); Shelf(8,3,4); Shelf(8,14,5.5f); Shelf(8,22,4.6f);
                         Shelf(-1,8,8); break;
                     case ElementType.Thuy:
-                        Land(-12,0,-3,0,0,-1,6,-1,10,1.4f,15,1.4f,20,-1.1f,25,-1.1f,28.5f,1,34,1);
+                        Land(-12,0,-3,0,0,-1,6,-1,10,0.9f,15,0.9f,20,-1.1f,25,-1.1f,28.5f,0.55f,34,0.55f);
                         crack=13; gold=22; flight=2;
                         Pool(-3,9,-0.28f); Pool(15,29,-0.28f);
                         var west = Bridge(_decor,-3,8,0.1f);
                         var east = Bridge(_decor,17.7f,27.6f,0.14f);
                         Tree(-6,10,16,30); Underbrush(-4,9,14,17,29);
-                        At(7,-4.5f); SpawnOnFlat(7,4,west); SpawnOnFlat(7,19,east); SpawnOnFlat(7,25,east); At(8,11.5f);
-                        Shelf(8,2,3); Shelf(8,7,6); Shelf(8,20,3.1f);
+                        SpawnOnFlat(7,-1.75f,west); SpawnOnFlat(7,2.6f,west); SpawnOnFlat(7,7,west);
+                        SpawnOnFlat(7,19.5f,east); SpawnOnFlat(8,25,east);
+                        Shelf(8,1,3.9f); Shelf(8,9,6); Shelf(8,18,4.2f);
                         Shelf(-1,25,5.5f); Shelf(-1,22,8); break;
                     case ElementType.Hoa:
-                        Land(-12,4,-5,4,0,0,17,0,22,3.7f,24,3.7f,28.5f,0,34,0);
+                        Land(-12,1.2f,-6,1.2f,-3.5f,0,17,0,22,2.2f,24.5f,2.2f,28.5f,0.4f,34,0.4f);
                         crack=7; gold=6; flight=23;
                         Tunnel(2,15,5.7f,3.45f);
                         Tree(-9,1,14,26); Underbrush(-6,4,12,17,23,25);
-                        At(7,1,4.5f,12,23); At(8,8.5f,15.5f);
+                        At(7,-2.5f,2.5f,11.5f,23); At(8,15.8f);
                         OnRoof(8,5,12);
-                        Shelf(-1,6,8.5f); Shelf(-1,18,5); break;
+                        Shelf(-1,6,8.5f); Shelf(8,18.5f,5.2f); break;
                     default:
-                        Land(-12,0,6,0,9,1.6f,13,1.6f,16,0,26,0,28.5f,2,34,2);
+                        Land(-12,0,7.5f,0,10,1.1f,13,1.1f,15.5f,0,27,0,29.5f,1.15f,34,1.15f);
                         crack=11; gold=21; flight=8;
                         Tunnel(-4,5,5.1f,3.2f); Tunnel(16,26,6.5f,3.7f);
                         Tree(-8,0,12,22,27); Underbrush(-5,4,10,16,24,26);
-                        At(7,-2,10,17.5f,25); At(8,3,21);
+                        At(7,-2.5f,6.4f,16.7f,25.5f); At(8,2,21);
                         OnRoof(8,0,19);
                         Shelf(-1,21,9.2f); Shelf(-1,12,5.1f); break;
                 }
@@ -450,39 +482,39 @@ namespace MaPhap.Editor
                 switch (Region)
                 {
                     case ElementType.Kim: // Đường xuống hang từ phía trên
-                        Land(-12,6,-6,6,-1,3,4,3,9,0,23,0,27,2.5f,32,2.5f);
+                        Land(-12,3.7f,-8,3.7f,-4.5f,2.1f,4,2.1f,9,0,23,0,27,1.8f,32,1.8f);
                         roof=new float[]{-12,12,-4,12,3,10,9,8,16,10,25,9,32,11};
                         hidden=1; boss=18; vault=25; vaultY=5.4f;
-                        At(7,0); At(4,2.75f,11); Shelf(4,12,4); Shelf(4,18,6.5f);
+                        At(7,-3.35f); At(4,11); Shelf(4,5,6.4f); Shelf(4,12,4.4f); Shelf(4,18,6.5f);
                         break;
                     case ElementType.Moc: // Buồng hang cao dần, sảnh dưới vòm rễ
-                        Land(-12,0,-4,0,0,2.4f,3,2.4f,7,0,16,0,21,3.4f,32,3.4f);
+                        Land(-12,0,-3,0,0.5f,1.6f,3,1.6f,6.5f,0,16,0,21,2.25f,32,2.25f);
                         roof=new float[]{-12,7,-1,10,6,8,13,11,21,12,28,10,32,11};
-                        hidden=22; boss=12; vault=4; vaultY=6.2f;
-                        At(7,-5); At(4,1.5f,23.5f); Shelf(4,9,4.2f); Shelf(4,15,6.4f);
+                        hidden=22; boss=13.5f; vault=4; vaultY=6.2f;
+                        At(7,-4); At(4,1.75f,8); Shelf(4,9,4.2f); Shelf(4,16,6.4f);
                         break;
                     case ElementType.Thuy: // Hai bờ nước, sảnh boss ở đảo giữa
-                        Land(-12,1,-6,1,-2,-1,4,-1,8,1.2f,20,1.2f,23,-0.8f,25,-0.8f,28,1,32,1);
+                        Land(-12,0.75f,-6,0.75f,-2.5f,-0.8f,4,-0.8f,8,1,20.5f,1,24,-0.65f,25,-0.65f,28.5f,0.9f,32,0.9f);
                         roof=new float[]{-12,8,1,7.4f,9,11,17,11,24,8,32,10};
                         Pool(-6,8,-0.22f); Pool(20,29,-0.22f);
                         var west = Bridge(_decor,-4.6f,6.7f,0.38f);
-                        var east = Bridge(_decor,21,27,0.58f);
-                        hidden=8; boss=15; vault=23; vaultY=4;
-                        SpawnOnFlat(7,-1,west); At(4,10); SpawnOnFlat(4,24,east);
-                        Shelf(4,2,3.6f); Shelf(4,12,5.7f);
+                        Bridge(_decor,21,27,0.58f);
+                        hidden=10; boss=18.6f; vault=23; vaultY=4;
+                        SpawnOnFlat(7,-3.4f,west); SpawnOnFlat(4,1.3f,west);
+                        Shelf(4,3,4.2f); Shelf(4,11,5.7f); Shelf(4,18,5);
                         break;
                     case ElementType.Hoa: // Đường gấp xuống lòng núi lửa
-                        Land(-12,3,-6,3,-2,0,1,0,6,3.8f,8,3.8f,14,0,24,0,29,3,32,3);
+                        Land(-12,1,-7,1,-5,0,1,0,5.5f,2,10,2,13.5f,0.4f,24,0.4f,29,2.5f,32,2.5f);
                         roof=new float[]{-12,10,-2,8,7,12,13,9,20,11,24,8,32,10};
-                        hidden=0; boss=19; vault=9; vaultY=7.2f;
-                        At(7,7); At(4,-0.5f,15.5f); Shelf(4,1,4.4f); Shelf(4,17,4);
+                        hidden=0; boss=19.8f; vault=9; vaultY=7.2f;
+                        At(7,-4); At(4,8.5f,14.8f); Shelf(4,2,4.6f); Shelf(4,17,5);
                         break;
                     default: // Lối hầm ngắn trước điện voi
-                        Land(-12,0,7,0,11,2.2f,20,2.2f,24,0,32,0);
+                        Land(-12,0,7,0,10,1.4f,20,1.4f,24,0,32,0);
                         roof=new float[]{-12,9,-6,11,5,11,10,9,17,12,26,9,32,8};
                         Tunnel(-3,5,5,3.4f);
-                        hidden=2; boss=15; vault=22; vaultY=5;
-                        At(7,-4); At(4,2,5.5f); OnRoof(4,2); Shelf(4,14,6.2f);
+                        hidden=2; boss=16.65f; vault=22; vaultY=5;
+                        At(7,-3); At(4,11.3f); Shelf(4,8,5.4f); OnRoof(4,1); Shelf(4,15,6.5f);
                         break;
                 }
                 Span(new float[]{-12,17,32,17},roof);
@@ -505,17 +537,17 @@ namespace MaPhap.Editor
                 switch (Region)
                 {
                     case ElementType.Kim:
-                        Land(-12,0,-5,0,-1,2.8f,2,2.8f,7,5.8f,16,5.8f,20,3,23,3,27,0,34,0);
-                        gold=24; boss=11;
-                        Tree(-7,4,22,31); At(7,0.5f); At(8,8.25f,14.5f,21.5f,28.5f);
-                        Shelf(8,4,8); Shelf(7,14,10.5f); Shelf(-1,24,7.5f);
+                        Land(-12,0,-6,0,-2,1.8f,1,1.8f,5,3.65f,18.5f,3.65f,22,2.1f,25,2.1f,29,0.35f,34,0.35f);
+                        gold=24; boss=11.6f;
+                        Tree(-7,4,22,31); At(7,-0.5f); At(8,6.25f,17,23.5f);
+                        Shelf(8,3,7.3f); Shelf(7,14,8); Shelf(-1,24,7.5f); Shelf(8,-3,5.6f);
                         break;
                     case ElementType.Moc:
-                        Land(-12,2,4,2,9,0,20,0,24,-1,26,-1,30,1.6f,34,1.6f);
+                        Land(-12,2,4,2,8.5f,0,20.5f,0,24,-1,26,-1,30,0.95f,34,0.95f);
                         Pool(19,30,-0.34f); var creek = Bridge(_decor,20,28,0.18f);
-                        gold=-1; boss=14;
+                        gold=-1; boss=14.5f;
                         Tree(-8,2,9,20,29); Monument(-6,2);
-                        At(7,2); At(8,-3,10.5f,18); SpawnOnFlat(8,25,creek); Shelf(8,22,4); Shelf(7,15,6.2f);
+                        At(7,2); At(8,-3,9.65f,19.35f); SpawnOnFlat(8,25,creek); Shelf(8,22,4); Shelf(7,15,6.2f);
                         break;
                     case ElementType.Thuy:
                         Land(-12,0,-6,0,-3,-1,2,-1,6,1,18,1,22,-1,25,-1,29,0,34,0);
@@ -523,13 +555,13 @@ namespace MaPhap.Editor
                         var west = Bridge(_decor,-6,4.8f,0.1f);
                         var east = Bridge(_decor,19.8f,29,0.1f);
                         boss=12; gold=22;
-                        Tree(-8,6,18,30); SpawnOnFlat(7,2,west); At(8,8,16); SpawnOnFlat(8,26,east);
-                        Shelf(8,-2,3); Shelf(8,3,5.6f); Shelf(7,19,4.4f); Shelf(-1,22,7.4f);
+                        Tree(-8,6,18,30); SpawnOnFlat(7,2,west); At(8,7.2f,16.8f); SpawnOnFlat(8,25.5f,east);
+                        Shelf(8,-2,3.8f); Shelf(8,4,6); Shelf(7,19,4.8f); Shelf(-1,22,7.4f);
                         break;
                     case ElementType.Hoa:
-                        Land(-12,4,-4,4,1,0,6,0,10,-1,18,-1,23,2,26,2,30,4.7f,34,4.7f);
+                        Land(-12,2,-2,2,2,0.2f,8.5f,0.2f,11,-0.9f,20.5f,-0.9f,23.75f,0.7f,26.25f,0.7f,30,2.5f,34,2.5f);
                         gold=2; boss=14;
-                        Tree(-8,7,25); At(7,-5); At(8,2.25f,4.75f,16.75f,24.5f);
+                        Tree(-8,7,25); At(7,-3.5f); At(8,3.25f,7.25f,19.25f,25);
                         Shelf(8,22,5.4f); Shelf(7,13,4); Shelf(-1,2,6);
                         break;
                     default:
@@ -537,7 +569,7 @@ namespace MaPhap.Editor
                         boss=10; gold=25;
                         Tunnel(18,29,6.1f,4.4f);
                         Tree(-8,17,28); At(7,1); At(8,5,16,24);
-                        OnRoof(8,20,27); Shelf(7,9,5);
+                        OnRoof(8,20,25.8f); Shelf(7,9,5);
                         break;
                 }
                 float y = Region switch

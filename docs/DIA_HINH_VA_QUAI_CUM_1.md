@@ -14,6 +14,8 @@
 
 Hướng chính vẫn là Làng → Cánh Đồng → Bìa Rừng → Đường Mòn. Từ Cánh Đồng có thể bay lên Đường Mòn. Bìa Rừng và khe nứt ở Đường Mòn đều dẫn vào hang. Cả Bìa Rừng và hang đều có lối ẩn tới Tàn Tích. Trạm Vân Môn mở sau khi trả MQ-02. Cổng chung sang Thác Bạc cần trả MQ-06.
 
+Đường đi chính của năm tuyến, kể cả vườn Nhà, lên hoặc xuống tối đa 1 đơn vị trên 2 đơn vị ngang (khoảng 26,6°). Giới hạn này áp dụng cho mặt đất đi bộ. Mái hầm, vách và bệ trên cao vẫn theo địa hình riêng của từng map.
+
 ## Quái và nhiệm vụ
 
 | Làng | MQ-02 · hạ 30 | MQ-02 · hạ 20 | Quái rừng và đường núi | Tinh anh giữ hang | Boss hang | Boss ẩn |
@@ -34,12 +36,16 @@ Cả 190 điểm sinh quái trên 25 bản đồ chiến đấu đều nằm tr�
 
 Khi dựng lại tuyến, công cụ kiểm tra toàn bộ chiều ngang hình quái ở kích thước thường và chừa ít nhất một pixel mỗi bên. Nếu không đủ chỗ, công cụ báo tên map, tên quái và tọa độ cần chỉnh.
 
+- Hai quái có độ cao chân chênh dưới 3,2 đơn vị được tính cùng tầng. Trên bản đồ hiện tại, tâm các quái cùng tầng lúc xuất hiện cách nhau ít nhất 4 đơn vị theo chiều ngang. Khi tuần tra, hai mép hình vẫn cách nhau ít nhất 1,6 đơn vị.
+- Từ điểm đáp sau khi chuyển map đến mép thân quái, chừa ít nhất 3 đơn vị ngang ở hai đầu map và tại cửa cùng tầng. Với tinh anh và boss, vùng tuần tra còn phải nằm ngoài tầm phát hiện người vừa đáp nếu ở độ cao có thể tấn công.
+- Đây là khoảng trống khi xuất hiện, hồi sinh và tuần tra. Người chơi vẫn có thể kéo quái về phía cổng trong giao chiến.
+
 ## Dựng và kiểm tra
 
 Mỗi làng dùng [VillageLayout](../Assets/_Project/Scripts/World/VillageLayout.cs). Sáu địa điểm còn lại mỗi tuyến có prefab riêng trong [TuyenCum1](../Assets/_Project/Prefabs/Resources/TuyenCum1). [RegionalMap](../Assets/_Project/Scripts/World/RegionalMap.cs) thay địa hình, quái và cửa của cảnh khung trước khi đặt nhân vật. Mở trực tiếp cảnh khung sẽ thấy bản thử cũ.
 
 Sửa mặt cắt, vòm hầm, mặt nước, bệ, cửa và vị trí quái ở [RegionalMaps.cs](../Assets/_Project/Scripts/Editor/RegionalMaps.cs). Sau khi sửa, chọn **MaPhap → Dựng địa hình và quái năm tuyến Cụm 1**. Lệnh ghi lại prefab, hình địa hình và [45 dữ liệu quái](../Assets/_Project/Data/Enemies/NguThon). Hình quái là 5 bộ hình tạm `Fauna_*.png` trong [Art/Placeholder/Enemies](../Assets/_Project/Art/Placeholder/Enemies), mỗi bộ 7 loài × 4 tư thế. Mỗi tuyến có hai loài rừng dùng thêm bản chỉ số Đường Mòn.
 
-- **EditMode** chạy [RegionalMapTests](../Assets/_Project/Tests/EditMode/RegionalMapTests.cs) để so sánh mặt cắt va chạm, tên, hình, chỉ số, số quái MQ-02, vị trí chồng nhau và cửa hai chiều.
+- **EditMode** chạy [RegionalMapTests](../Assets/_Project/Tests/EditMode/RegionalMapTests.cs) để kiểm tra độ dốc, khoảng tuần tra, khoảng trống ở cửa, tên, hình, chỉ số, số quái MQ-02 và cửa hai chiều.
 - **PlayMode** chạy [OriginPlayTests](../Assets/_Project/Tests/PlayMode/OriginPlayTests.cs) để nạp 35 địa điểm, kiểm tra chân quái, điểm vào, HUD và điểm hạ quái của MQ-02. Thử đi thuyền giữa hai tuyến, quay lại kiểm tra hồi boss, rương và cổng Thác Bạc.
 - **Chơi thử** theo [hướng dẫn mở đầu](CHOI_THU_KHOI_DAU.md). Thử đi bộ tới hai đầu mỗi bản đồ, nhảy lên bệ và mở rương. Khi đứng gần lối ẩn, nhấn S hoặc bấm vào cửa.
