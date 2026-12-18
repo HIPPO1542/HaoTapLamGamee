@@ -21,7 +21,12 @@ namespace MaPhap.World
         public OriginSettings Data { get; private set; }
         public VillageLore Lore { get; private set; }
         public string Here => gameObject.scene.name;
-        public bool Village => Here == "Map_Lang";
+        public bool Station => Here == "Map_Lang" && Profile.AtStation;
+        public bool Village => Here == "Map_Lang" && !Profile.AtStation;
+        public long Gold => _wallet.Gold;
+        private OriginCounter _counter;
+        private int? _trip;
+        private long _nextRegen, _lastPotionTick;
         public bool Home => Here == "Map_Nha";
         public static long Now => DateTimeOffset.UtcNow.ToUnixTimeSeconds();
         public CharacterStats Stats { get; private set; }
@@ -43,6 +48,10 @@ namespace MaPhap.World
             Lore = VillageLore.For(profile.Element);
             _persistent = persistent;
             Stats = GetComponent<CharacterStatsComponent>().Stats;
+            profile.Inventory.Apply(profile.Element, Stats, data);
+            _nextRegen = Now + data.RegenSeconds;
+            _lastPotionTick = Now;
+            GetComponent<Damageable>().HitBy += RecordCombat;
             var element = GetComponent<PlayerElement>();
             element.Set(profile.Element);
             element.enabled = false;
@@ -58,6 +67,8 @@ namespace MaPhap.World
             _hud.SetCharacterName(profile.Name);
             _view = gameObject.AddComponent<OriginTracker>();
             _view.Bind(this, _hud);
+            _counter = gameObject.AddComponent<OriginCounter>();
+            _counter.Bind(this, _hud);
             _impact = OriginEffect.Create(transform, data.Impact, 0.52f);
             _collect = OriginEffect.Create(transform, data.Collect, 0.65f);
             WorldLabel.Create(transform, profile.Name, Vector3.up * 1.15f, Color.white, 27);
@@ -74,6 +85,25 @@ namespace MaPhap.World
         public void EnterMap()
         {
             _village = null;
+            if (Here != "Map_Lang" || Profile.Step != Lesson.Complete) Profile.AtStation = false;
+            if (Home || Profile.Step != Lesson.Complete) Profile.LastVillage = 0;
+            if (_trip.HasValue)
+            {
+                Profile.AtStation = _trip.Value == 0;
+                if (!Profile.AtStation) Profile.LastVillage = _trip.Value;
+                _trip = null;
+                Vector3 landing = new Vector3(Profile.AtStation ? -6f : 8.9f,0.85f,0);
+                transform.position = landing;
+                GetComponent<Rigidbody2D>().position = landing;
+            }
+            Lore = VillageLore.For(Profile.Local);
+            if (Station)
+            {
+                _hud.SetMapName("Trạm Vân Môn");
+                FindAnyObjectByType<MapInfo>().gameObject.AddComponent<OriginStation>().Build(Data);
+            }
+            foreach (var enemy in FindObjectsByType<EnemyController>())
+                enemy.GetComponent<Damageable>().HitBy += RecordAttack;
             if (Village)
             {
                 _hud.SetMapName(Lore.Name);
@@ -113,11 +143,18 @@ namespace MaPhap.World
             }
             foreach (MapExit exit in FindObjectsByType<MapExit>())
             {
+                if (Village && Profile.Local != Profile.Element && exit.TargetScene == "Map_Nha")
+                {
+                    exit.enabled = false;
+                    foreach (var sign in exit.GetComponentsInChildren<TextMesh>(true)) sign.gameObject.SetActive(false);
+                    WorldLabel.Create(exit.transform, "Về quê qua bến →", new Vector3(1.6f,2,0), Color.white, 23);
+                }
                 if (exit.TargetScene == "Map_Lang")
                     foreach (var label in exit.GetComponentsInChildren<TextMesh>(true))
                         label.text = label.text.Replace("Làng Tiền Tiêu", Lore.Name);
             }
             _view.Rebuild();
+            _counter.RefreshBag();
             Save();
         }
 
@@ -135,6 +172,7 @@ namespace MaPhap.World
 
         public float ObjectiveX()
         {
+            if (Station) return 6.5f;
             if (Home) return Profile.Step == Lesson.Harvest ? -6.1f : 18f;
             if (!Village) return -10f;
             return Profile.Step switch
@@ -149,6 +187,7 @@ namespace MaPhap.World
         {
             get
             {
+                if (Station) return "Gặp Lâm Phong bên phải để chọn làng";
                 if (Home) return Profile.Step == Lesson.Harvest ? "Thu hoạch cây Linh Thảo" : "Ra cửa phải về " + Lore.Name;
                 if (!Village)
                 {
@@ -168,18 +207,18 @@ namespace MaPhap.World
                     Lesson.Report => "Trả MQ-01 tại " + Lore.Mentor,
                     Lesson.Hunt => "Ra mép phải đến Cánh Đồng",
                     Lesson.Return => "Trả MQ-02 tại " + Lore.Mentor,
-                    _ => "Hoàn thành • Đã học chiêu 3"
+                    _ => "Gặp người coi bến hoặc đến Trạm Vân Môn"
                 };
             }
         }
 
-        public string Title => Profile.Step switch
+        public string Title => Station ? "Trạm Vân Môn" : Profile.Step switch
         {
             <= Lesson.Mentor => Lore.First,
             <= Lesson.Graduate => Lore.Second,
             <= Lesson.Report => "MQ-01   Dấu Ấn Thức Tỉnh",
             <= Lesson.Return => "MQ-02   Chuyến Tuần Tra Đầu",
-            _ => "Đường tuần tra đã an toàn"
+            _ => Lore.Name
         };
 
         private bool Near(float x, float ground) =>
@@ -187,6 +226,7 @@ namespace MaPhap.World
 
         public string ActionText()
         {
+            if (Station) return Near(6.5f,0) ? "Lâm Phong" : Near(-3.3f,0) ? "Vân Chi" : "";
             if (Home)
             {
                 if (Near(-6.1f, 0)) return "Hái Linh Thảo";
@@ -214,6 +254,13 @@ namespace MaPhap.World
             if (!Available) return;
             string action = ActionText();
             if (action.Length == 0) return;
+            if (_counter.Open) { _counter.Close(); return; }
+            if (Station || Village && (action == Lore.Shop || action == Lore.Smith ||
+                action == Lore.Courier || action == "Trạm Vân Môn"))
+            {
+                _counter.Show(action);
+                return;
+            }
             string message = Objective;
             Lesson step = Profile.Step;
             bool harvested = false;
@@ -233,6 +280,12 @@ namespace MaPhap.World
             else if (action == "Hồi KI luyện tập") { Stats.RestoreKi(Stats.MaxKi); message = Lore.Training; }
             else if (action == Lore.Mentor)
             {
+                if ((step == Lesson.Report && !Profile.Inventory.Fits(Profile,OriginBag.Fruit,Data.FirstFruit)) ||
+                    (step == Lesson.Return && !Profile.Inventory.Fits(Profile,OriginBag.Potion,Data.SecondPotions)))
+                {
+                    _view.Notify("Túi đầy. Hãy dọn một ô rồi quay lại nhận thưởng.");
+                    return;
+                }
                 if (Profile.Advance(Lesson.Mentor)) message = Lore.Training;
                 else if (Profile.Advance(Lesson.Graduate)) message = Profile.Harvested
                     ? "Đã học chiêu 2. Nói chuyện lần nữa để nhận thưởng."
@@ -250,17 +303,86 @@ namespace MaPhap.World
                     Stats.GainTinh(Data.SecondTinh);
                     _wallet.Add(Data.SecondGold);
                     Profile.Potions += Data.SecondPotions;
-                    message = $"Đã học chiêu 3! +{Data.SecondGold} Vàng, +{Data.SecondTinh} TL/TN, {Data.SecondPotions} Dược Thủy.";
+                    message = $"Mở Trạm Vân Môn và chiêu 3! +{Data.SecondGold} Vàng, +{Data.SecondTinh} TL/TN, {Data.SecondPotions} Dược Thủy.";
                 }
             }
-            else if (action == "Trạm Vân Môn") message = step == Lesson.Complete ? "Tuyến liên làng sẽ mở ở phần tiếp theo." : "Hoàn thành MQ-02 để thông đường tới bến.";
-            else if (action == Lore.Shop || action == Lore.Smith || action == Lore.Courier) message = action + " • " + Objective;
             if (Profile.Step != step && (step == Lesson.Collect || step == Lesson.Report || step == Lesson.Return)
                 || Home && harvested)
                 _collect.Play(transform.position + Vector3.up * 0.32f);
             SyncSlots();
             _view.Notify(message);
             Save();
+        }
+
+        private void RecordCombat(CharacterStats source, long amount)
+        {
+            if (amount > 0 && source != Stats) Profile.CombatUntil = Now + Data.CombatSeconds;
+        }
+
+        private void RecordAttack(CharacterStats source, long amount)
+        {
+            if (amount > 0 && source == Stats) Profile.CombatUntil = Now + Data.CombatSeconds;
+        }
+
+        public bool Board(ElementType? destination)
+        {
+            if (!Available || Profile.Step != Lesson.Complete || Now < Profile.CombatUntil) return false;
+            string npc = ActionText();
+            if (Station)
+            {
+                if (npc != "Lâm Phong" || !destination.HasValue || (uint)destination.Value >= 5) return false;
+            }
+            else if (!Village || npc != Lore.Courier && npc != "Trạm Vân Môn" ||
+                destination.HasValue && (destination != Profile.Element || Profile.Local == Profile.Element)) return false;
+            if (!MapTravel.Go(GetComponent<PlayerMotor2D>(), "Map_Lang")) return false;
+            _trip = destination.HasValue ? (int)destination.Value + 1 : 0;
+            _counter.Close();
+            return true;
+        }
+
+        public string Buy(int id, bool crystal = false)
+        {
+            if (!Available || !Village) return "Hãy tới quầy hàng.";
+            string npc = ActionText();
+            if (npc != Lore.Smith && npc != Lore.Shop) return "Bạn đã rời quầy.";
+            string error = Profile.Inventory.Buy(Profile, Data, _wallet, id, npc == Lore.Smith, crystal, Now);
+            if (error == null) Save();
+            return error;
+        }
+
+        public bool ToggleGear(int id, bool equip)
+        {
+            if (Stats.IsDead || MapTravel.Busy || Now < Profile.CombatUntil || !Profile.Inventory.Change(Profile,id,equip)) return false;
+            Profile.Inventory.Apply(Profile.Element, Stats, Data);
+            Save();
+            return true;
+        }
+
+        public void Drink()
+        {
+            if (Stats.IsDead || MapTravel.Busy || Profile.Potions <= 0 || Now < Profile.NextPotion) return;
+            Profile.Potions--;
+            _lastPotionTick = Now;
+            Profile.PotionEnd = Now + Data.PotionSeconds;
+            Profile.NextPotion = Now + Data.PotionCooldown;
+            Save();
+        }
+
+        private void Recover()
+        {
+            long now = Now;
+            if (Stats.IsDead) { Profile.PotionEnd = 0; return; }
+            long ticks = Math.Min(now, Profile.PotionEnd) - _lastPotionTick;
+            if (ticks > 0)
+            {
+                _lastPotionTick = now;
+                Stats.Heal(ticks * Data.PotionTick);
+                Stats.RestoreKi(ticks * Data.PotionTick);
+            }
+            if (now < _nextRegen) return;
+            _nextRegen = now + Data.RegenSeconds;
+            if (Profile.Inventory.Worn[1]) Stats.Heal(Data.Regen(OriginBag.GearId(Profile.Element,1)));
+            if (Profile.Inventory.Worn[3]) Stats.RestoreKi(Data.Regen(OriginBag.GearId(Profile.Element,3)));
         }
 
         public void Eat()
@@ -278,13 +400,14 @@ namespace MaPhap.World
         {
             if (!Available || !Home || !Near(9.6f, 1.4f)) return;
             if (deposit && Profile.Fruits > 0 && Profile.StoredFruit < 99) { Profile.Fruits--; Profile.StoredFruit++; }
-            else if (!deposit && Profile.StoredFruit > 0 && Profile.Fruits < 99) { Profile.StoredFruit--; Profile.Fruits++; }
+            else if (!deposit && Profile.StoredFruit > 0 && Profile.Fruits < 99 && Profile.Inventory.Fits(Profile,OriginBag.Fruit)) { Profile.StoredFruit--; Profile.Fruits++; }
             Save();
         }
 
         private void Update()
         {
             if (_leaving || Profile == null || MapTravel.Busy) return;
+            Recover();
             if (Keyboard.current != null)
             {
                 if (Keyboard.current.fKey.wasPressedThisFrame) Interact();
@@ -306,6 +429,7 @@ namespace MaPhap.World
             Profile.Hp = Stats.IsDead ? -1 : Stats.Hp;
             Profile.Ki = Stats.Ki;
             Profile.OpenedChests = MapMemory.SnapshotChests();
+            if (_counter != null) _counter.RefreshBag();
             if (_persistent) Profile.Save();
         }
 
@@ -319,6 +443,10 @@ namespace MaPhap.World
 
         private void OnApplicationPause(bool pause) { if (pause) Save(); }
         private void OnApplicationQuit() => Save();
-        private void OnDestroy() { if (_strike != null) _strike.DirectHit -= Strike; }
+        private void OnDestroy()
+        {
+            if (_strike != null) _strike.DirectHit -= Strike;
+            if (TryGetComponent<Damageable>(out var self)) self.HitBy -= RecordCombat;
+        }
     }
 }

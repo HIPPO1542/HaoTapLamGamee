@@ -1,0 +1,130 @@
+using System;
+using MaPhap.Elements;
+using MaPhap.Player;
+using MaPhap.Stats;
+
+namespace MaPhap.Core
+{
+    [Serializable]
+    public sealed class OriginBag
+    {
+        // 0–19: bốn món cho mỗi hệ theo thứ tự ElementType. 27–28: hàng khóa dùng Tinh Thạch.
+        public const int Capacity = 30, Orb = 20, Potion = 21, Guard = 25, Hammer = 26, Fruit = 29;
+        public int[] Counts = new int[Fruit];
+        public bool[] Worn = new bool[5];
+        public long Day;
+        public int Guards, Hammers;
+
+        public static string Set(ElementType type) => type switch
+        {
+            ElementType.Kim => "Vân Đồng", ElementType.Moc => "Diệp Bì", ElementType.Thuy => "Triều Lam",
+            ElementType.Hoa => "Hồng Nham", _ => "Sơn Giáp"
+        };
+
+        public static string Name(int id)
+        {
+            if (id < Orb)
+            {
+                string slot = (id % 4) switch { 0 => "Áo", 1 => "Quần", 2 => "Găng", _ => "Giày" };
+                return slot + " " + Set((ElementType)(id/4));
+            }
+            return id switch
+            {
+                Orb => "Ngọc Tinh Cầu", Potion => "Dược Thủy Sơ Cấp", 22 => "Đá Hộ Thể",
+                23 => "Đá Chiến Thần", 24 => "Đá Tinh Tú", Guard => "Đá Bảo Vệ", Hammer => "Búa Đục Lỗ",
+                27 => "Đá Bảo Vệ (khóa)", 28 => "Búa Đục Lỗ (khóa)", _ => "Linh Đan"
+            };
+        }
+
+        public static string Detail(int id, OriginSettings data)
+        {
+            if (id < Orb)
+            {
+                int value = data.Power(id);
+                return (id % 4) switch
+                {
+                    0 => $"+{value} Giáp", 1 => $"+{value} HP • hồi {data.Regen(id)} HP/10s",
+                    2 => $"+{value} Công Lực", _ => $"+{value} KI • hồi {data.Regen(id)} KI/10s"
+                };
+            }
+            return id switch
+            {
+                Orb => $"+{data.Power(id)}% Chí mạng", Potion => $"+{data.PotionTick} HP và KI/s trong {data.PotionSeconds}s",
+                22 => "Nâng áo, quần", 23 => "Nâng găng, giày", 24 => "Nâng Ngọc Tinh Cầu",
+                Guard or 27 => "Bảo vệ khi nâng +4, +5", Hammer or 28 => "Mở lỗ khảm",
+                _ => $"+{data.FruitHeal} HP và KI"
+            };
+        }
+
+        public int Count(OriginProfile p, int id) => id == Fruit ? p.Fruits : id == Potion ? p.Potions : Counts[id];
+
+        public int Used(OriginProfile p)
+        {
+            int used = 0;
+            for (int i=0; i<=Fruit; i++)
+            {
+                int n = Count(p,i);
+                used += i <= Orb ? n : (n+98)/99;
+            }
+            return used;
+        }
+
+        public bool Fits(OriginProfile p, int id, int amount = 1)
+        {
+            if (id <= Orb) return Used(p)+amount <= Capacity;
+            int count = Count(p,id);
+            return Used(p) + (count+amount+98)/99 - (count+98)/99 <= Capacity;
+        }
+
+        public static bool Served(OriginProfile p) => !p.AtStation && p.Local == p.Element;
+
+        public int BoughtToday(int id, long now) => Day != (now+7*3600)/86400 ? 0 : id == Guard ? Guards : Hammers;
+
+        public string Buy(OriginProfile p, OriginSettings data, PlayerWallet wallet, int id, bool smith, bool crystal, long now)
+        {
+            if (!Served(p)) return "Chỉ bán cho người trong làng.";
+            if (now < p.CombatUntil) return "Đang giao chiến.";
+            if (id < 0 || id > Hammer || smith != (id < Orb) || smith && id/4 != (int)p.Local ||
+                crystal && id < Guard) return "Quầy này không bán món đó.";
+            int item = crystal ? id+2 : id;
+            if (!Fits(p,item)) return "Túi đã đầy.";
+            if (crystal)
+            {
+                int cost = data.CrystalPrice(id);
+                if (p.Crystals < cost) return $"Thiếu {cost-p.Crystals} Tinh Thạch.";
+                p.Crystals -= cost;
+            }
+            else
+            {
+                if (id >= Guard && BoughtToday(id,now) >= data.Limit(id)) return "Hết lượt mua bằng Vàng hôm nay.";
+                int cost = data.Price(id);
+                if (!wallet.Spend(cost)) return $"Thiếu {cost-wallet.Gold:N0} Vàng để mua {Name(id)}.";
+                long today = (now+7*3600)/86400;
+                if (Day != today) { Day = today; Guards = Hammers = 0; }
+                if (id == Guard) Guards++;
+                if (id == Hammer) Hammers++;
+            }
+            if (item == Potion) p.Potions++;
+            else Counts[item]++;
+            return null;
+        }
+
+        public static int GearId(ElementType type, int slot) => slot == 4 ? Orb : (int)type*4+slot;
+
+        public bool Change(OriginProfile p, int id, bool equip)
+        {
+            if (id < 0 || id > Orb || id != Orb && id/4 != (int)p.Element) return false;
+            int slot = id == Orb ? 4 : id%4;
+            if (Worn[slot] == equip || (equip ? Counts[id] == 0 : !Fits(p,id))) return false;
+            Counts[id] += equip ? -1 : 1;
+            Worn[slot] = equip;
+            return true;
+        }
+
+        public void Apply(ElementType type, CharacterStats stats, OriginSettings data)
+        {
+            int Value(int slot) => Worn[slot] ? data.Power(GearId(type,slot)) : 0;
+            stats.SetGear(Value(0),Value(1),Value(2),Value(3),Value(4));
+        }
+    }
+}

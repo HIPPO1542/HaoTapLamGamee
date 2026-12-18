@@ -102,6 +102,7 @@ namespace MaPhap.UI
 
         private string _characterName;
         public Transform QuestPage => _tabPages[0].transform;
+        public Transform BagPage => _tabPages[1].transform;
         public void SetCharacterName(string value)
         {
             _characterName = value;

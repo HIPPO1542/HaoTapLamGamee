@@ -28,14 +28,28 @@ namespace MaPhap.Stats
         public StatBonus Bonus { get; private set; }
 
         // Chỉ số thực = gốc + cộng thêm. Dùng trong chiến đấu và hiển thị.
-        public long MaxHp => Math.Max(1, StatBonus.ApplyPercent(BaseHp, Bonus.HpPercent));
-        public long MaxKi => StatBonus.ApplyPercent(BaseKi, Bonus.KiPercent);
-        public long CongLuc => StatBonus.ApplyPercent(BaseCongLuc, Bonus.CongLucPercent);
-        public long Giap => StatBonus.ApplyPercent(BaseGiap, Bonus.GiapPercent);
+        private int _gearHp, _gearKi, _gearAttack, _gearArmor, _gearCrit;
+        public long MaxHp => Math.Max(1, StatBonus.ApplyPercent(BaseHp + _gearHp, Bonus.HpPercent));
+        public long MaxKi => StatBonus.ApplyPercent(BaseKi + _gearKi, Bonus.KiPercent);
+        public long CongLuc => StatBonus.ApplyPercent(BaseCongLuc + _gearAttack, Bonus.CongLucPercent);
+        public long Giap => StatBonus.ApplyPercent(BaseGiap + _gearArmor, Bonus.GiapPercent);
         /// <summary>Chí Mạng làm tròn xuống, để hiển thị. Tính đòn dùng <see cref="CritChance"/>.</summary>
         public long ChiMang => (long)Math.Floor(CritChance);
         /// <summary>% chí mạng thực, có phần lẻ.</summary>
-        public double CritChance => Math.Max(0, BaseChiMang + (double)Bonus.ChiMangFlat);
+        public double CritChance => Math.Max(0, BaseChiMang + (double)Bonus.ChiMangFlat + _gearCrit);
+
+        public void SetGear(int armor, int hp, int attack, int ki, int crit)
+        {
+            _gearArmor = armor;
+            _gearHp = hp;
+            _gearAttack = attack;
+            _gearKi = ki;
+            _gearCrit = crit;
+            Hp = Math.Min(Hp, MaxHp);
+            Ki = Math.Min(Ki, MaxKi);
+            HpChanged?.Invoke(Hp, MaxHp);
+            KiChanged?.Invoke(Ki, MaxKi);
+        }
 
         public long Hp { get; private set; }
         public long Ki { get; private set; }

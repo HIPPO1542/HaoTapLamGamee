@@ -24,12 +24,12 @@ namespace MaPhap.World
             _owner = owner;
             _p = owner.Profile;
             _lore = owner.Lore;
-            var el = owner.Data.Element(_p.Element);
+            var el = owner.Data.Element(_p.Local);
             Color tint = Color.Lerp(Color.white, el.EnergyColor, 0.34f);
             var art = gameObject.AddComponent<OriginArt>();
-            art.Paint(_p.Element, el.EnergyColor);
-            float height = _p.Element == ElementType.Thuy ? 2.78f : 3.16f;
-            OriginEffect.Create(transform, owner.Data.Landmark(_p.Element), 0.78f, true)
+            art.Paint(_p.Local, el.EnergyColor);
+            float height = _p.Local == ElementType.Thuy ? 2.78f : 3.16f;
+            OriginEffect.Create(transform, owner.Data.Landmark(_p.Local), 0.78f, true)
                 .Play(new Vector3(30f, height, 0));
             foreach (var label in GetComponentsInChildren<TextMesh>(true))
                 label.text = label.text switch
@@ -56,8 +56,8 @@ namespace MaPhap.World
             Label(_lore.Elder + " • Trưởng làng", 19.4f, 3.8f);
             Prop("Dấu tích", art.Relic, 22.8f, 0.96f, 0.86f, 4);
             _float = Prop("Vật chứng", art.Relic, 27.7f, 1.26f, 0.92f, 4).transform;
-            if (_p.Element == ElementType.Moc) Prop("Van tưới", art.Cart, 31f, 2.2f, 0.72f, 3);
-            if (_p.Element == ElementType.Tho) Prop("Xe hàng", art.Cart, 34.85f, 2.3f, 0.96f, 4);
+            if (_p.Local == ElementType.Moc) Prop("Van tưới", art.Cart, 31f, 2.2f, 0.72f, 3);
+            if (_p.Local == ElementType.Tho) Prop("Xe hàng", art.Cart, 34.85f, 2.3f, 0.96f, 4);
             _marker = Prop("Điểm nhiệm vụ", el.Icon, 0, 0, 1, 31).transform;
             if (el.Icon != null) _marker.localScale = Vector3.one * (0.72f / el.Icon.bounds.size.x);
             _posts = new Damageable[_lore.Goals.Length];
@@ -129,7 +129,7 @@ namespace MaPhap.World
             if (_owner == null || _posts == null) return;
             float t = Time.time;
             _open = Mathf.Repeat(t, 3.2f) < 2f;
-            if (_p.Element == ElementType.Thuy)
+            if (_p.Local == ElementType.Thuy)
             {
                 _posts[0].transform.position = new Vector3(37f + Mathf.Clamp(Mathf.Sin(t * 1.4f)*2.3f,-1.6f,1.6f),2.55f);
                 if (_p.Step == Lesson.Collect)

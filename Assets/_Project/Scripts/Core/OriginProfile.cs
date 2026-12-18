@@ -13,6 +13,13 @@ namespace MaPhap.Core
     {
         public string Name;
         public ElementType Element;
+        // 0 là quê mặc định của các bản lưu cũ. 1–5 là làng vừa ghé.
+        public int LastVillage;
+        public bool AtStation;
+        public ElementType Local => LastVillage is >= 1 and <= 5 ? (ElementType)(LastVillage - 1) : Element;
+        public OriginBag Bag = new OriginBag();
+        public OriginBag Inventory => Bag ??= new OriginBag();
+        public long CombatUntil, PotionEnd, NextPotion;
         public Lesson Step;
         public int[] Hits = new int[3];
         public int Scorpions, Wolves, Crystals, Fruits, StoredFruit, Potions;
@@ -85,6 +92,7 @@ namespace MaPhap.Core
         public int Harvest(long now, OriginSettings data)
         {
             Grow(now, data);
+            if (Fruits == 0 && Inventory.Used(this) >= OriginBag.Capacity) return 0;
             int count = Math.Min(Ripe, 99 - Fruits);
             if (count <= 0) return 0;
             if (Ripe == data.Capacity) GrowthFrom = now;

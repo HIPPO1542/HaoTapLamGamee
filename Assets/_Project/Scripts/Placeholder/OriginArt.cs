@@ -9,6 +9,34 @@ namespace MaPhap.Placeholder
         public Sprite Banner { get; private set; }
         public Sprite Relic { get; private set; }
         public Sprite Cart { get; private set; }
+        public Sprite Boat { get; private set; }
+        public Sprite Desk { get; private set; }
+
+        public void PaintStation()
+        {
+            var jade = new Color32(42,165,163,255);
+            Boat = Draw(jade, new[] {
+                "             #oo#            ",
+                "            ##==###          ",
+                "         ##oo#****=##        ",
+                "       ##ooo+#******=##      ",
+                "      #oooo++#*******==#     ",
+                "     #oooo+++#**ooo****#     ",
+                "     #ooo++++#**o=o****#     ",
+                "    #oooo+++=#********=#     ",
+                "    #ooo++++=#*******=#      ",
+                "    ####++++=#======##       ",
+                "        ######               ",
+                "  ##         #          #### ",
+                "  #=##       #        ##==#  ",
+                "   #==###############====#   ",
+                "    #**o====o====o****o*#    ",
+                "     #++++++++++++++++##     ",
+                "       ###############       "});
+            Desk = Draw(jade,new[] {
+                "  ######    ###  ", "  #oooo#    #o#  ", "#################",
+                "#===============#", "#################", " #*#         #*# ", " #+#         #+# ", " ###         ### "});
+        }
 
         public void Paint(ElementType type, Color tone)
         {
@@ -46,7 +74,7 @@ namespace MaPhap.Placeholder
 
         private void OnDestroy()
         {
-            foreach (Sprite s in new[]{Banner, Relic, Cart})
+            foreach (Sprite s in new[]{Banner, Relic, Cart, Boat, Desk})
                 if (s != null) { Destroy(s.texture); Destroy(s); }
         }
     }

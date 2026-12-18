@@ -34,6 +34,15 @@ MonoBehaviour:
   _secondTinh: 2000
   _secondPotions: 2
   _dummyHp: 1000000
+  _potionTick: 60
+  _potionSeconds: 10
+  _potionCooldown: 3
+  _combatSeconds: 10
+  _regenSeconds: 10
+  _guardLimit: 5
+  _hammerLimit: 2
+  _guardCrystals: 2
+  _hammerCrystals: 15
   _effects:
   - sheet: {fileID: 21300000, guid: 91598a34d56d47298c55ff4dd4b7dfce, type: 3}
     size: {x: 88, y: 84}

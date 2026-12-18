@@ -9,6 +9,14 @@ namespace MaPhap.Player
         public long Gold { get; private set; }
         public event Action<long> Changed;
 
+        public bool Spend(long amount)
+        {
+            if (amount <= 0 || Gold < amount) return false;
+            Gold -= amount;
+            Changed?.Invoke(Gold);
+            return true;
+        }
+
         public void Add(long amount)
         {
             if (amount <= 0) return;
