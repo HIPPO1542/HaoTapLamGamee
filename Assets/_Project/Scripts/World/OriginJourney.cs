@@ -20,7 +20,9 @@ namespace MaPhap.World
         public OriginProfile Profile { get; private set; }
         public OriginSettings Data { get; private set; }
         public VillageLore Lore { get; private set; }
-        public string Here => gameObject.scene.name;
+        public string Here { get; private set; }
+        public string LocationId { get; private set; }
+        public bool Town => Here == OriginRoute.Town;
         public bool Station => Here == "Map_Lang" && Profile.AtStation;
         public bool Village => Here == "Map_Lang" && !Profile.AtStation;
         public long Gold => _wallet.Gold;
@@ -74,7 +76,7 @@ namespace MaPhap.World
             _collect = OriginEffect.Create(transform, data.Collect, 0.65f);
             WorldLabel.Create(transform, profile.Name, Vector3.up * 1.15f, Color.white, 27);
             SyncSlots();
-            EnterMap(true);
+            EnterMap(profile.Map, true);
         }
 
         private void SyncSlots()
@@ -83,8 +85,9 @@ namespace MaPhap.World
             for (int n = 1; n <= SkillUnlocks.SlotCount; n++) slots.Set(n, n <= Profile.OpenSlots);
         }
 
-        public void EnterMap(bool starting = false)
+        public void EnterMap(string destination, bool starting = false)
         {
+            Here = destination;
             _village = null;
             if (Here != "Map_Lang" || Profile.Step != Lesson.Complete) Profile.AtStation = false;
             if (Home || Profile.Step != Lesson.Complete) Profile.LastVillage = 0;
@@ -99,17 +102,22 @@ namespace MaPhap.World
                 GetComponent<Rigidbody2D>().position = landing;
             }
             Lore = VillageLore.For(Profile.Local);
+            LocationId = OriginRoute.Id(Profile, Here);
+            var map = FindAnyObjectByType<MapInfo>();
             if (Station)
             {
-                _hud.SetMapName("Trạm Vân Môn");
-                FindAnyObjectByType<MapInfo>().gameObject.AddComponent<OriginStation>().Build(Data);
+                map.gameObject.AddComponent<OriginStation>().Build(Data);
             }
+            if (OriginRoute.IsField(Here) || Home || Town)
+                map.gameObject.AddComponent<OriginLandscape>().Build(this);
+            string place = Station ? "Trạm Vân Môn" : Home ? "Nhà của " + Profile.Name : OriginRoute.Name(Profile.Local, Here);
+            _hud.SetMapName(place);
+            map.Setup(place, map.SafeZone, map.StartPosition, map.HeightRange);
             foreach (var enemy in FindObjectsByType<EnemyController>())
                 enemy.GetComponent<Damageable>().HitBy += RecordAttack;
             if (Village)
             {
-                _hud.SetMapName(Lore.Name);
-                _village = FindAnyObjectByType<MapInfo>().gameObject.AddComponent<OriginVillage>();
+                _village = map.gameObject.AddComponent<OriginVillage>();
                 _village.Build(this);
                 float entry = Layout.Elder-2.45f;
                 float x = arrivedByBoat ? Layout.Dock : starting && Profile.Step == Lesson.Elder ? entry : transform.position.x;
@@ -122,8 +130,6 @@ namespace MaPhap.World
             }
             if (Home)
             {
-                _hud.SetMapName("Nhà của " + Profile.Name);
-                var map = FindAnyObjectByType<MapInfo>();
                 var art = map.gameObject.AddComponent<OriginArt>();
                 art.Paint(Profile.Element, Data.Element(Profile.Element).EnergyColor);
                 var flag = new GameObject("Cờ " + Lore.Name).AddComponent<SpriteRenderer>();
@@ -159,9 +165,20 @@ namespace MaPhap.World
                     foreach (var sign in exit.GetComponentsInChildren<TextMesh>(true)) sign.gameObject.SetActive(false);
                     WorldLabel.Create(exit.transform, "Về quê qua bến →", new Vector3(1.6f,2,0), Color.white, 23);
                 }
-                if (exit.TargetScene == "Map_Lang")
-                    foreach (var label in exit.GetComponentsInChildren<TextMesh>(true))
-                        label.text = label.text.Replace("Làng Tiền Tiêu", Lore.Name);
+                if (exit.name == "Exit_Cum2")
+                {
+                    if (Profile.CanEnterClusterTwo)
+                        exit.Redirect("Cụm 2 • Thị Trấn Thác Bạc", OriginRoute.Town, "Exit_Nha");
+                    else
+                        exit.Redirect("Thác Bạc • Trả MQ-06 để mở", "", "");
+                }
+                else if (exit.TargetScene == "Map_Lang")
+                    exit.Redirect(Lore.Name, exit.TargetScene, exit.TargetExit);
+                else if (OriginRoute.IsField(exit.TargetScene) && exit.TargetExit != "Exit_MapAn" && exit.name != "Exit_MapAn")
+                {
+                    string prompt = exit.Kind == MapExitKind.Top ? "Bay lên • " : exit.name == "Exit_KheNut" ? "Khe nứt • " : "";
+                    exit.Redirect(prompt + OriginRoute.Name(Profile.Local, exit.TargetScene), exit.TargetScene, exit.TargetExit);
+                }
             }
             _view.Rebuild();
             _counter.RefreshBag();
@@ -184,6 +201,7 @@ namespace MaPhap.World
         {
             if (Station) return 6.5f;
             if (Home) return Profile.Step == Lesson.Harvest ? -6.1f : 18f;
+            if (Here == "Map_DuongMon" && Profile.CanEnterClusterTwo) return 32f;
             if (!Village) return -10f;
             return Profile.Step switch
             {
@@ -198,12 +216,14 @@ namespace MaPhap.World
             get
             {
                 if (Station) return "Gặp Lâm Phong bên phải để chọn làng";
+                if (Town) return "Cổng bên trái trở về " + OriginRoute.Name(Profile.Local, "Map_DuongMon");
                 if (Home) return Profile.Step == Lesson.Harvest ? "Thu hoạch cây Linh Thảo" : "Ra cửa phải về " + Lore.Name;
                 if (!Village)
                 {
                     if (Here == "Map_CanhDong" && Profile.Step == Lesson.Hunt)
                         return $"Bọ Cạp Đất  {Profile.Scorpions}/{Data.ScorpionGoal}    Sói Non  {Profile.Wolves}/{Data.WolfGoal}";
-                    return Here == "Map_CanhDong" ? "Đi về làng ở mép trái" : "Quay về Cánh Đồng rồi vào làng";
+                    if (Here == "Map_DuongMon" && Profile.CanEnterClusterTwo) return "Qua cổng bên phải đến Thác Bạc";
+                    return Here == "Map_CanhDong" ? "Mép trái về " + Lore.Name : "Qua Cánh Đồng về " + Lore.Name;
                 }
                 return Profile.Step switch
                 {
@@ -215,14 +235,14 @@ namespace MaPhap.World
                     Lesson.Graduate => "Gặp " + Lore.Mentor + " học chiêu 2",
                     Lesson.Harvest => "Qua mép trái về Nhà hái Linh Thảo",
                     Lesson.Report => "Trả MQ-01 tại " + Lore.Mentor,
-                    Lesson.Hunt => "Ra mép phải đến Cánh Đồng",
+                    Lesson.Hunt => "Ra mép phải đến " + OriginRoute.Name(Profile.Local, "Map_CanhDong"),
                     Lesson.Return => "Trả MQ-02 tại " + Lore.Mentor,
                     _ => "Gặp người coi bến hoặc đến Trạm Vân Môn"
                 };
             }
         }
 
-        public string Title => Station ? "Trạm Vân Môn" : Profile.Step switch
+        public string Title => Station ? "Trạm Vân Môn" : Town ? "Cụm 2 • Thác Bạc" : Profile.Step switch
         {
             <= Lesson.Mentor => Lore.First,
             <= Lesson.Graduate => Lore.Second,

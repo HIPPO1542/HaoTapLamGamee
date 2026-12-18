@@ -18,7 +18,7 @@ namespace MaPhap.World
 
         public bool Opened { get; private set; }
         public long Gold => _gold;
-        private string Key => gameObject.scene.name + "/" + name;
+        private string _key;
 
         /// <summary>Tool Editor gán.</summary>
         public void Setup(long gold, SpriteRenderer visual, Sprite opened, TextMesh label)
@@ -29,9 +29,10 @@ namespace MaPhap.World
             _label = label;
         }
 
-        private void Awake()
+        private void Start()
         {
-            if (MapMemory.IsOpened(Key)) ShowOpened();
+            _key = MapMemory.Location(gameObject) + "/" + name;
+            if (MapMemory.IsOpened(_key)) ShowOpened();
         }
 
         private void OnEnable() => ActiveList.Add(this);
@@ -41,13 +42,13 @@ namespace MaPhap.World
         public static long OpenNear(Vector2 position)
         {
             foreach (TreasureChest c in ActiveList)
-                if (!c.Opened && Vector2.Distance(position, c.transform.position) <= Reach) return c.Open();
+                if (c._key != null && !c.Opened && Vector2.Distance(position, c.transform.position) <= Reach) return c.Open();
             return 0;
         }
 
         private long Open()
         {
-            MapMemory.MarkOpened(Key);
+            MapMemory.MarkOpened(_key);
             ShowOpened();
             return _gold;
         }

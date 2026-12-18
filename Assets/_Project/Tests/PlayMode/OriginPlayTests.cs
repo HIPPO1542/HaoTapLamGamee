@@ -34,6 +34,121 @@ namespace MaPhap.Tests
             yield return null;
         }
 
+        private static IEnumerator StartProfile(OriginProfile profile)
+        {
+            yield return SceneManager.LoadSceneAsync("Map_KhoiDau");
+            yield return null;
+            var screen = Object.FindAnyObjectByType<OriginScreen>();
+            screen.StartSession(profile, false);
+            float until = Time.realtimeSinceStartup + 15;
+            while (screen && Time.realtimeSinceStartup < until) yield return null;
+            Assert.IsFalse(screen);
+            yield return null;
+            yield return null;
+        }
+
+        [UnityTest]
+        public IEnumerator RouteResumesAllMapsAndAlignsHud()
+        {
+            var ids = new System.Collections.Generic.HashSet<string>();
+            for (int i=0; i<5; i++)
+            {
+                var p = new OriginProfile { Name="Hào", Element=(ElementType)i, Step=Lesson.Complete };
+                foreach (string map in new[] { "Map_Lang","Map_CanhDong","Map_BiaRung","Map_DuongMon",
+                    "Map_HangSoi","Map_TanTich","Map_Nha" })
+                {
+                    p.Map=map;
+                    yield return StartProfile(p);
+                    var j = Object.FindAnyObjectByType<OriginJourney>();
+                    Assert.AreEqual(map,j.Here);
+                    Assert.IsTrue(ids.Add(j.LocationId));
+                    var hud = Object.FindAnyObjectByType<HudController>();
+                    if (map!="Map_Nha") Assert.AreEqual(OriginRoute.Name(p.Element,map),hud.MapName);
+                    if (map=="Map_HangSoi" || map=="Map_TanTich")
+                        Assert.IsTrue(Object.FindObjectsByType<EnemyController>().Any(e=>e.Definition.Rank==EnemyRank.Boss));
+                    var frame = (RectTransform)hud.transform.Find("PlayerFrame");
+                    var quest = (RectTransform)GameObject.Find("Hành trình/Quest").transform;
+                    var eat = (RectTransform)GameObject.Find("Hành trình/Eat").transform;
+                    Vector3[] a = new Vector3[4], b = new Vector3[4], c = new Vector3[4];
+                    frame.GetWorldCorners(a);
+                    quest.GetWorldCorners(b);
+                    eat.GetWorldCorners(c);
+                    Assert.AreEqual(a[0].x,b[0].x,1);
+                    Assert.AreEqual(a[2].x,b[2].x,1);
+                    Assert.AreEqual(b[0].x,c[0].x,1);
+                    Assert.Greater(a[0].y,b[1].y);
+                    Assert.Greater(b[0].y,c[1].y);
+                    Assert.GreaterOrEqual(a[0].x,Screen.safeArea.xMin);
+                    Assert.LessOrEqual(a[2].y,Screen.safeArea.yMax);
+                    Assert.GreaterOrEqual(c[0].y,Screen.safeArea.yMin);
+                }
+            }
+            Assert.AreEqual(35,ids.Count);
+        }
+
+        [UnityTest]
+        public IEnumerator RouteKeepsBossAndChestSeparateAcrossFerryTrips()
+        {
+            MapMemory.Clear();
+            var p = new OriginProfile { Name="Hào", Element=ElementType.Hoa, Step=Lesson.Complete, Map="Map_HangSoi" };
+            yield return StartProfile(p);
+            var j = Object.FindAnyObjectByType<OriginJourney>();
+            EnemyController King() => Object.FindObjectsByType<EnemyController>().Single(e=>e.Definition.Rank==EnemyRank.Boss);
+            TreasureChest Chest() => Object.FindAnyObjectByType<TreasureChest>();
+            Assert.Greater(TreasureChest.OpenNear(Chest().transform.position),0);
+            King().GetComponent<Damageable>().ReceiveHit(50000,false,100,j.Stats);
+            // EnemyController chốt sổ sát thương rồi mới chuyển trạng thái trong Update.
+            yield return null;
+            yield return null;
+            Assert.AreEqual(EnemyState.Dead,King().State);
+            foreach (var target in new[]{ElementType.Thuy,ElementType.Hoa})
+            {
+                yield return Travel(j,"Map_Lang");
+                Move(j,j.Layout.Dock,j.Layout.Standing(j.Layout.Dock).y);
+                p.CombatUntil = 0;
+                Assert.IsTrue(j.Board(null));
+                yield return Arrive();
+                Assert.AreEqual("Transit/VanMon",j.LocationId);
+                Move(j,6.5f,0.8f);
+                Assert.IsTrue(j.Board(target));
+                yield return Arrive();
+                yield return Travel(j,"Map_CanhDong");
+                yield return Travel(j,"Map_BiaRung");
+                yield return Travel(j,"Map_HangSoi");
+                Assert.AreEqual($"C1/{target}/Map_HangSoi",j.LocationId);
+                Assert.AreEqual(target==p.Element,King().State==EnemyState.Dead);
+                Assert.AreEqual(target==p.Element,Chest().Opened);
+            }
+            MapMemory.Clear();
+        }
+
+        [UnityTest]
+        public IEnumerator RouteGateNeedsTurnInAndReturnsToVisitedTrail()
+        {
+            var p = new OriginProfile { Name="Hào", Element=ElementType.Kim, Step=Lesson.Complete, Tl=15000000,
+                LastVillage=(int)ElementType.Tho+1, Map="Map_DuongMon" };
+            yield return StartProfile(p);
+            var j = Object.FindAnyObjectByType<OriginJourney>();
+            MapExit Exit(string id) => Object.FindObjectsByType<MapExit>().Single(e=>e.name==id);
+            Assert.IsEmpty(Exit("Exit_Cum2").TargetScene);
+            Assert.IsFalse(MapTravel.Go(j.GetComponent<PlayerMotor2D>(),OriginRoute.Town));
+            p.Mq06TurnedIn = true; // Bản lưu thử sau khi đã trả MQ-06.
+            yield return Travel(j,"Map_BiaRung");
+            yield return Travel(j,"Map_DuongMon");
+            var gate=Exit("Exit_Cum2");
+            Assert.AreEqual(OriginRoute.Town,gate.TargetScene);
+            Assert.IsTrue(MapTravel.Go(j.GetComponent<PlayerMotor2D>(),gate.TargetScene,gate.TargetExit));
+            yield return Arrive();
+            Assert.IsTrue(j.Town);
+            Assert.AreEqual("C2/ThacBac",j.LocationId);
+            Assert.AreEqual(0,Object.FindObjectsByType<TreasureChest>().Length);
+            var back=Exit("Exit_Nha");
+            Assert.IsTrue(MapTravel.Go(j.GetComponent<PlayerMotor2D>(),back.TargetScene,back.TargetExit));
+            yield return Arrive();
+            Assert.AreEqual("C1/Tho/Map_DuongMon",j.LocationId);
+            Assert.AreEqual(ElementType.Kim,p.Element);
+        }
+
         [UnityTest]
         public IEnumerator EveryVillageHasItsOwnLandmarkAndPracticePosts()
         {

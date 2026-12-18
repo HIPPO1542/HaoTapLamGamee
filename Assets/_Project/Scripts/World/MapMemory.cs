@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace MaPhap.World
 {
-    /// <summary>Những gì phải nhớ khi rời map rồi quay lại trong cùng lần chơi: rương đã mở, giờ Boss hồi sinh. Chưa lưu game.</summary>
+    /// <summary>Rương theo nhân vật. Giờ boss hồi sinh theo địa điểm trong phiên chơi.</summary>
     [NoAutoStaticsCleanup]
     public static class MapMemory
     {
@@ -16,6 +16,15 @@ namespace MaPhap.World
         {
             OpenedChests.Clear();
             RespawnAt.Clear();
+        }
+
+        public static void BeginCharacter() => OpenedChests.Clear();
+
+        // Gọi trong Start sau khi sceneLoaded đã chọn đúng tuyến, kể cả chuyến sang làng khác.
+        public static string Location(GameObject owner)
+        {
+            var journey = Object.FindAnyObjectByType<OriginJourney>();
+            return journey != null && journey.gameObject.scene == owner.scene ? journey.LocationId : owner.scene.name;
         }
 
         public static bool IsOpened(string chest) => OpenedChests.Contains(chest);

@@ -16,6 +16,9 @@ namespace MaPhap.Core
         // 0 là quê mặc định của các bản lưu cũ. 1–5 là làng vừa ghé.
         public int LastVillage;
         public bool AtStation;
+        // Lesson.Complete chỉ xác nhận trả MQ-02. Quyền qua cổng do bước trả MQ-06 cấp.
+        public bool Mq06TurnedIn;
+        public bool CanEnterClusterTwo => Step == Lesson.Complete && Mq06TurnedIn;
         public ElementType Local => LastVillage is >= 1 and <= 5 ? (ElementType)(LastVillage - 1) : Element;
         public OriginBag Bag = new OriginBag();
         public OriginBag Inventory => Bag ??= new OriginBag();

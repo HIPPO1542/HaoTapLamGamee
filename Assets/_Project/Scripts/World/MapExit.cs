@@ -41,6 +41,14 @@ namespace MaPhap.World
         public string TargetExit => _targetExit;
         public Vector3 ArrivePosition => transform.position + (Vector3)_arriveOffset;
 
+        public void Redirect(string label, string scene, string exit)
+        {
+            _displayName = label;
+            if (_label) _label.text = label;
+            _targetScene = scene;
+            _targetExit = exit;
+        }
+
         /// <summary>Tool Editor gán.</summary>
         public void Setup(string displayName, float showRange, TextMesh label, MapExitKind kind, string targetScene, string targetExit, Vector2 arriveOffset)
         {

@@ -2,6 +2,19 @@
 
 Mở [Map_KhoiDau](../Assets/_Project/Scenes/Map_KhoiDau.unity) trong Unity và bấm Play. Mở thẳng Map_Lang vẫn vào bản thử map cũ. Các cảnh thử kỹ năng độc lập.
 
+Trong tab **Game**, kéo thanh **Scale** về mức nhỏ nhất để thấy toàn bộ khung hình. Khi phóng to, Unity cắt cả cảnh lẫn giao diện ở mép. Ở Free Aspect, thử thay đổi chiều rộng cửa sổ. Chân dung, thanh HP/KI và bảng nhiệm vụ phải thẳng lề trái, không chồng lên dòng buff hoặc nút Linh Đan.
+
+## Năm tuyến Cụm 1
+
+Mỗi tuyến có Nhà, Làng, Cánh Đồng, Bìa Rừng, Đường Mòn, Hang Sói và Tàn Tích. [OriginRoute](../Assets/_Project/Scripts/Core/OriginRoute.cs) phân biệt 35 địa điểm bằng hệ của làng và tên map. [OriginLandscape](../Assets/_Project/Scripts/World/OriginLandscape.cs) dùng lại các scene nền, thay cảnh quan, cây cối và vị trí một số bệ theo vùng. [OriginJourney](../Assets/_Project/Scripts/World/OriginJourney.cs) theo dõi tuyến hiện tại, độc lập với hệ gốc của nhân vật.
+
+1. Tạo nhân vật Hỏa, ra Cánh Đồng Xích Viêm. Sau MQ-02, đi qua Trạm Vân Môn đến Bích Hải. Cổng phải của làng dẫn tới Cánh Đồng Bích Hải. Đi sâu vào rừng, bay lên Đường Mòn, qua khe nứt vào Hang Sói hoặc tìm cửa ẩn ở gốc cây. Tên vùng trên HUD phải giữ nguyên. Đổi nhân vật rồi vào lại để kiểm tra cả bản đồ và tuyến.
+2. Mở một rương Vàng và hạ boss. Sang tuyến khác để kiểm tra rương và boss vẫn còn. Quay lại tuyến cũ trong cùng phiên chơi, rương đã mở và boss còn chờ hồi. Giờ hồi boss hiện lưu trong bộ nhớ đến khi thoát game. Rương lưu theo nhân vật. Rương trong bản lưu trước ngày tách tuyến được gán về quê.
+3. Từ làng khách, đi về qua bến, lối vườn ở đồng hoặc hồi sinh tại Nhà để trở lại tuyến quê. Cửa Nhà ở làng khách vẫn đóng. Trạm không cho đi thẳng Cụm 2.
+4. Tới mép phải Đường Mòn. Trước khi trả MQ-06, cổng phải báo khóa, kể cả khi đã đủ 15 triệu TL. Khi đã trả MQ-06, cả năm cổng cùng đến Thị Trấn Thác Bạc. Mép trái thị trấn đưa về Đường Mòn của tuyến vừa rời.
+
+**Giới hạn bản thử** — Đã có điểm đến đầu Cụm 2 và cổng hai chiều. Nhiệm vụ chơi trực tiếp hiện đến MQ-02. Khi triển khai MQ-06, đặt `OriginProfile.Mq06TurnedIn` lúc trả thành công cho Đạo Sư quê. Không cấp quyền này khi vừa đủ TL, khi hạ boss hoặc khi mở bến. Kiểm thử `RouteGateNeedsTurnInAndReturnsToVisitedTrail` dùng hồ sơ tạm để kiểm tra cả hai trạng thái. Chưa có hoạt động Cụm 2 hay máy chủ nhiều người.
+
 ## Một vòng chơi
 
 1. Chọn hệ, đặt tên 2–16 ký tự. Mỗi hệ dùng một ô lưu cục bộ. Bấm khung nhiệm vụ rồi chọn **Đổi nhân vật** để trở lại màn chọn. Hệ gắn với ô lưu.

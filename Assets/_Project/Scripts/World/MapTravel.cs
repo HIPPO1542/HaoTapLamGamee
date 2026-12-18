@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using MaPhap.Core;
 using MaPhap.Player;
 using MaPhap.Skills;
 using MaPhap.Stats;
@@ -28,12 +29,15 @@ namespace MaPhap.World
         private PlayerMotor2D _player;
         private Rigidbody2D _body;
         private string _exit;
+        private string _destination;
         private Image _curtain;
 
         /// <summary>Đi tới <paramref name="exit"/> của <paramref name="scene"/>. Không ghi lối thì đến điểm xuất phát của map.</summary>
         public static bool Go(PlayerMotor2D player, string scene, string exit = null, bool evenIfDead = false)
         {
-            if (Busy || player == null || !Application.CanStreamedLevelBeLoaded(scene)) return false;
+            if (Busy || player == null || !Application.CanStreamedLevelBeLoaded(OriginRoute.Template(scene))) return false;
+            if (scene == OriginRoute.Town && (!player.TryGetComponent<OriginJourney>(out var journey) ||
+                journey.Here != "Map_DuongMon" || !journey.Profile.CanEnterClusterTwo)) return false;
             if (player.IsDashing || !evenIfDead && player.GetComponent<CharacterStatsComponent>().Stats.IsDead) return false;
             var go = new GameObject("MapTravel");
             DontDestroyOnLoad(go);
@@ -41,7 +45,8 @@ namespace MaPhap.World
             _running._player = player;
             _running._body = player.GetComponent<Rigidbody2D>();
             _running._exit = exit;
-            _running.StartCoroutine(_running.Run(scene));
+            _running._destination = scene;
+            _running.StartCoroutine(_running.Run(OriginRoute.Template(scene)));
             return true;
         }
 
@@ -114,7 +119,7 @@ namespace MaPhap.World
             }
             var follow = FindAnyObjectByType<CameraFollow2D>();
             if (follow != null) follow.SetTarget(_player.transform);
-            if (_player.TryGetComponent<OriginJourney>(out var journey)) journey.EnterMap();
+            if (_player.TryGetComponent<OriginJourney>(out var journey)) journey.EnterMap(_destination);
         }
 
         private void BuildCurtain()

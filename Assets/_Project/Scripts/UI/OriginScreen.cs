@@ -122,14 +122,14 @@ namespace MaPhap.UI
             _loading = true;
             _persistent = persistent;
             _profile = profile;
-            MapMemory.Clear();
+            MapMemory.BeginCharacter();
             if (profile.OpenedChests != null)
-                foreach (string key in profile.OpenedChests) MapMemory.MarkOpened(key);
-            string map = _profile.Map;
-            if (map != "Map_Lang" && map != "Map_Nha" && map != "Map_CanhDong") map = "Map_Lang";
+                foreach (string key in profile.OpenedChests)
+                    if (!string.IsNullOrEmpty(key)) MapMemory.MarkOpened(OriginRoute.RestoreChest(profile.Element,key));
+            _profile.Map = OriginRoute.Resume(_profile);
             DontDestroyOnLoad(gameObject);
             SceneManager.sceneLoaded += Bind;
-            SceneManager.LoadSceneAsync(map);
+            SceneManager.LoadSceneAsync(OriginRoute.Template(_profile.Map));
         }
 
         private void OnDestroy() => SceneManager.sceneLoaded -= Bind;

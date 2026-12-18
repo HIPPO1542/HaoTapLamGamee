@@ -47,7 +47,7 @@ namespace MaPhap.Enemies
         private static readonly RaycastHit2D[] GroundHits = new RaycastHit2D[8];
 
         // Boss hồi sinh lâu: rời map rồi quay lại vẫn phải chờ đủ giờ.
-        private string MemoryKey => _definition.Rank == EnemyRank.Boss ? gameObject.scene.name + "/" + _definition.name : null;
+        private string _memoryKey;
 
         public EnemyDefinition Definition => _definition;
         public EnemyState State { get; private set; } = EnemyState.Patrol;
@@ -93,10 +93,16 @@ namespace MaPhap.Enemies
             _home = transform.position;
             if (_visual != null && _definition.Sprite != null) _visual.sprite = _definition.Sprite;
             Spawn(false);
-            if (MemoryKey == null || MapMemory.GetRespawn(MemoryKey) <= Time.time) return;
+        }
+
+        private void Start()
+        {
+            if (_definition.Rank != EnemyRank.Boss) return;
+            _memoryKey = MapMemory.Location(gameObject) + "/" + _definition.name;
+            _respawnAt = MapMemory.GetRespawn(_memoryKey);
+            if (_respawnAt <= Time.time) return;
             State = EnemyState.Dead;
             NotYetBack = true;
-            _respawnAt = MapMemory.GetRespawn(MemoryKey);
             SetVisible(false);
             if (_visual != null) _visual.enabled = false;
         }
@@ -376,7 +382,7 @@ namespace MaPhap.Enemies
             _hitAt = -1f;
             _velocityX = 0f;
             _respawnAt = now + _definition.RespawnDelay;
-            if (MemoryKey != null) MapMemory.SetRespawn(MemoryKey, _respawnAt);
+            if (_memoryKey != null) MapMemory.SetRespawn(_memoryKey, _respawnAt);
             long gold = EnemyRules.RollGold(_definition, _rng);
             if (gold > 0)
             {

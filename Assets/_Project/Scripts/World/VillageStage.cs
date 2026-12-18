@@ -30,7 +30,7 @@ namespace MaPhap.World
             transform.Find("Parallax").gameObject.SetActive(false);
             _camera=Camera.main;
             _sky=Place("Toàn cảnh",_art.panorama,15,1,-100);
-            PlaceSky();
+            PlaceSky(_camera,_sky);
             var floor = new GameObject("Đường làng");
             floor.transform.SetParent(transform,false);
             floor.AddComponent<VillageGround>().Draw(layout);
@@ -102,20 +102,23 @@ namespace MaPhap.World
             }
         }
 
-        private void PlaceSky()
+        internal static void PlaceSky(Camera camera, SpriteRenderer sky, float center = 15, float zoom = 1)
         {
-            Vector3 eye=_camera.transform.position;
-            float height=2*_camera.orthographicSize;
-            float width=height*_camera.aspect;
-            float scale=Mathf.Max((height+1.6f)/_sky.sprite.bounds.size.y,(width+2)/_sky.sprite.bounds.size.x);
-            _sky.transform.localScale=Vector3.one*scale;
-            float shift=Mathf.Max(0,(_sky.sprite.bounds.size.x*scale-width)/2-0.1f);
-            _sky.transform.position=new Vector3(eye.x-Mathf.Clamp((eye.x-15)*0.56f,-shift,shift),eye.y+(7-eye.y)*0.16f,0);
+            Vector3 eye=camera.transform.position;
+            float height=2*camera.orthographicSize;
+            float width=height*camera.aspect;
+            Vector2 bounds = sky.sprite.bounds.size;
+            float scale=Mathf.Max((height+1.6f)/bounds.y,(width+2)/bounds.x)*zoom;
+            sky.transform.localScale=Vector3.one*scale;
+            float shift=Mathf.Max(0,(bounds.x*scale-width)/2-0.1f);
+            float lift=Mathf.Max(0,(bounds.y*scale-height)/2-0.1f);
+            sky.transform.position=new Vector3(eye.x-Mathf.Clamp((eye.x-center)*0.56f,-shift,shift),
+                eye.y+Mathf.Clamp((7-eye.y)*0.16f,-lift,lift),0);
         }
 
         private void LateUpdate()
         {
-            PlaceSky();
+            PlaceSky(_camera,_sky);
             _ship.position=new Vector3(_map.Dock,_shipY+Mathf.Sin(Time.time*1.9f)*0.08f,0);
         }
 

@@ -7,6 +7,51 @@ namespace MaPhap.Tests
 {
     public class OriginTests
     {
+        [Test]
+        public void FiveRoutesHaveDistinctLocationsUntilTheSharedTown()
+        {
+            var ids = new System.Collections.Generic.HashSet<string>();
+            var titles = new System.Collections.Generic.HashSet<string>();
+            for (int i=0; i<5; i++)
+            {
+                var p = new OriginProfile { Element=(ElementType)i, Step=Lesson.Complete };
+                foreach (var map in new[] { "Map_Nha","Map_Lang","Map_CanhDong","Map_BiaRung",
+                    "Map_DuongMon","Map_HangSoi","Map_TanTich" })
+                {
+                    p.Map = map;
+                    Assert.AreEqual(map,OriginRoute.Resume(p));
+                    Assert.IsTrue(ids.Add(OriginRoute.Id(p,map)));
+                    Assert.IsTrue(titles.Add(OriginRoute.Name(p.Local,map)));
+                }
+                Assert.AreEqual("C2/ThacBac",OriginRoute.Id(p,OriginRoute.Town));
+                p.AtStation = true;
+                Assert.AreEqual("Transit/VanMon",OriginRoute.Id(p,"Map_Lang"));
+            }
+            Assert.AreEqual(35,ids.Count);
+        }
+
+        [Test]
+        public void OldSaveReturnsToHomeWithoutGrantingAccessToClusterTwo()
+        {
+            var p = new OriginProfile { Element=ElementType.Hoa, Map=OriginRoute.Town,
+                Step=Lesson.Complete, Tl=15000000, LastVillage=3 };
+            Assert.AreEqual("Map_Lang",OriginRoute.Resume(p));
+            Assert.AreEqual(ElementType.Thuy,p.Local);
+            p.Mq06TurnedIn = true;
+            Assert.AreEqual(OriginRoute.Town,OriginRoute.Resume(p));
+            p.Map = "Map_Nha";
+            Assert.AreEqual("Map_Nha",OriginRoute.Resume(p));
+            Assert.AreEqual(ElementType.Hoa,p.Local);
+            string key = OriginRoute.RestoreChest(p.Element,"Map_Lang/Ruong_Lang");
+            Assert.AreEqual("C1/Hoa/Map_Lang/Ruong_Lang",key);
+            Assert.AreEqual(key,OriginRoute.RestoreChest(p.Element,key));
+            p.LastVillage = 2;
+            p.Map = "Map_HangSoi";
+            p.Step = Lesson.Return;
+            Assert.AreEqual("Map_HangSoi",OriginRoute.Resume(p));
+            Assert.IsFalse(p.CanEnterClusterTwo);
+            Assert.AreEqual(p.Element,p.Local);
+        }
         [TestCase(ElementType.Kim,6)]
         [TestCase(ElementType.Moc,6)]
         [TestCase(ElementType.Thuy,4)]
