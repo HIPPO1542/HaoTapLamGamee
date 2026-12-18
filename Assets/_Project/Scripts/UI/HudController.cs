@@ -100,6 +100,21 @@ namespace MaPhap.UI
         private StatType _popupStat;
         private string _popupLabel = "";
 
+        private string _characterName;
+        public Transform QuestPage => _tabPages[0].transform;
+        public void SetCharacterName(string value)
+        {
+            _characterName = value;
+            var title = transform.Find("PlayerFrame/Name");
+            if (title != null) title.GetComponent<Text>().text = value;
+        }
+
+        private string CharacterHeader()
+        {
+            string title = HeaderText(_stats, _currentTab);
+            return _characterName != null && title.StartsWith("M1") ? _characterName + title.Substring(2) : title;
+        }
+
         public bool MenuOpen => _menuPanel != null && _menuPanel.activeSelf;
         public int CurrentTab => _currentTab;
         public string HpText => _hpText != null ? _hpText.text : "";
@@ -412,7 +427,7 @@ namespace MaPhap.UI
         private void RefreshBars()
         {
             if (_stats == null) return;
-            if (MenuOpen) _menuTinhText.text = HeaderText(_stats, _currentTab);
+            if (MenuOpen) _menuTinhText.text = CharacterHeader();
             if (_deathPanel != null) _deathPanel.SetActive(_stats.IsDead);
             if (_hpFill != null) _hpFill.fillAmount = _stats.MaxHp > 0 ? (float)_stats.Hp / _stats.MaxHp : 0f;
             if (_kiFill != null) _kiFill.fillAmount = _stats.MaxKi > 0 ? (float)_stats.Ki / _stats.MaxKi : 0f;
@@ -436,7 +451,7 @@ namespace MaPhap.UI
         private void RefreshMenu()
         {
             if (_stats == null || !MenuOpen) return;
-            _menuTinhText.text = HeaderText(_stats, _currentTab);
+            _menuTinhText.text = CharacterHeader();
             foreach (StatRowView row in _statRows) row.Refresh(_stats);
             if (PopupOpen) _popup.Refresh(_stats, _popupStat, _popupLabel);
         }

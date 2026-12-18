@@ -82,6 +82,22 @@ namespace MaPhap.Stats
             ResetBase(s);
         }
 
+        /// <summary>Khôi phục nhân vật từ bản lưu. HP âm biểu thị lần đầu vào game hoặc hồi sinh.</summary>
+        public void RestoreProgress(in StatSettings settings, long tl, long tn, long hp, long ki)
+        {
+            ResetBase(settings);
+            TinhLuc = Math.Max(0, tl);
+            TinhNang = Math.Max(0, tn);
+            if (hp >= 0)
+            {
+                Hp = Math.Max(1, Math.Min(hp, MaxHp));
+                Ki = Math.Max(0, Math.Min(ki, MaxKi));
+            }
+            HpChanged?.Invoke(Hp, MaxHp);
+            KiChanged?.Invoke(Ki, MaxKi);
+            TinhChanged?.Invoke(TinhLuc, TinhNang);
+        }
+
         /// <summary>Đặt lại chỉ số gốc và hồi đầy HP/KI (quái xuất hiện lại với chỉ số mới).</summary>
         public void ResetBase(in StatSettings s)
         {

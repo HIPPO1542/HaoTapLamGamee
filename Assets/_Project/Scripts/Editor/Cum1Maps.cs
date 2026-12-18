@@ -54,7 +54,7 @@ namespace MaPhap.Editor
             Dummy = true, Scenery = TestArenaScenery, Enemies = TestArenaEnemies,
         };
 
-        /// <summary>Bìa Rừng dựng sau cùng để là scene đang mở và đứng đầu Build Settings.</summary>
+        /// <summary>Bìa Rừng dựng sau cùng để là scene đang mở khi dựng lại map.</summary>
         private static MapSpec[] Cum1Maps() => new[]
         {
             new MapSpec

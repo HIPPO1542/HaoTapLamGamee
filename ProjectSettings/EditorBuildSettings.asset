@@ -6,6 +6,9 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/_Project/Scenes/Map_KhoiDau.unity
+    guid: 587cf81ef1034ff8b87dcccdadf4912a
+  - enabled: 1
     path: Assets/_Project/Scenes/Map_BiaRung.unity
     guid: ab440f0efa29d8046bc46f8ea52d3715
   - enabled: 1

@@ -114,6 +114,7 @@ namespace MaPhap.World
             }
             var follow = FindAnyObjectByType<CameraFollow2D>();
             if (follow != null) follow.SetTarget(_player.transform);
+            if (_player.TryGetComponent<OriginJourney>(out var journey)) journey.EnterMap();
         }
 
         private void BuildCurtain()

@@ -1,0 +1,65 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: e0d0c2d0418c401a9b0ab044e98e887c, type: 3}
+  m_Name: OriginSettings
+  m_EditorClassIdentifier: MaPhap.Runtime::MaPhap.Core.OriginSettings
+  _elements:
+  - {fileID: 11400000, guid: da86a6ec0efbe7941b3da97080bd0108, type: 2}
+  - {fileID: 11400000, guid: 7cf740198eddd2c49942ed3861549e91, type: 2}
+  - {fileID: 11400000, guid: 9e8499d25526cde4faa4e9c2c95f7d1a, type: 2}
+  - {fileID: 11400000, guid: 6e6d927d2d16f8d4bbce5feec47082c2, type: 2}
+  - {fileID: 11400000, guid: bf9ed8e74101a9e44b8bd660fda8edfa, type: 2}
+  _portrait: {fileID: 21300000, guid: c017812df635206409f0f4e4fa32f638, type: 3}
+  _hills: {fileID: 21300000, guid: 682d30906f5abae42951cbf57a5effda, type: 3}
+  _dummy: {fileID: 21300000, guid: 4ee3b31e7cfb08e4ab8f24adedc721d5, type: 3}
+  _elder: {fileID: 21300000, guid: 7c19fff4d54a3804a921877eecb477a0, type: 3}
+  _scorpion: {fileID: 11400000, guid: 30ffec41112d60b4687f2f1a146d075d, type: 2}
+  _wolf: {fileID: 11400000, guid: 97368caea52469c4caebd976c90c53e8, type: 2}
+  _scorpionGoal: 30
+  _wolfGoal: 20
+  _harvestSeconds: 120
+  _capacity: 5
+  _fruitHeal: 500
+  _fruitCooldown: 10
+  _firstGold: 200
+  _firstTinh: 500
+  _firstCrystals: 1
+  _firstFruit: 1
+  _secondGold: 400
+  _secondTinh: 2000
+  _secondPotions: 2
+  _dummyHp: 1000000
+  _effects:
+  - sheet: {fileID: 21300000, guid: 91598a34d56d47298c55ff4dd4b7dfce, type: 3}
+    size: {x: 88, y: 84}
+    frames: 26
+    fps: 16
+  - sheet: {fileID: 21300000, guid: 90e7e79a41a849a39ae06af52a41a08c, type: 3}
+    size: {x: 128, y: 88}
+    frames: 38
+    fps: 12
+  - sheet: {fileID: 21300000, guid: 67929a322fcd414b9e29b1e517488240, type: 3}
+    size: {x: 120, y: 104}
+    frames: 24
+    fps: 12
+  - sheet: {fileID: 21300000, guid: 8e7e18ac257843bca60fb3d5e5fea53a, type: 3}
+    size: {x: 72, y: 120}
+    frames: 32
+    fps: 16
+  - sheet: {fileID: 21300000, guid: c85f2da4e94a4e9daa995e7652369b02, type: 3}
+    size: {x: 64, y: 76}
+    frames: 38
+    fps: 12
+  - sheet: {fileID: 21300000, guid: d2583b29bd3e446eb437c9e2706d4e64, type: 3}
+    size: {x: 128, y: 88}
+    frames: 15
+    fps: 16
+  - sheet: {fileID: 21300000, guid: b5f4363d27be4941967fef4f0c25d071, type: 3}
+    size: {x: 112, y: 108}
+    frames: 23
+    fps: 16

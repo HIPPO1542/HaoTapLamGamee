@@ -20,6 +20,12 @@ namespace MaPhap.World
 
         public static bool IsOpened(string chest) => OpenedChests.Contains(chest);
         public static void MarkOpened(string chest) => OpenedChests.Add(chest);
+        public static string[] SnapshotChests()
+        {
+            var keys = new string[OpenedChests.Count];
+            OpenedChests.CopyTo(keys);
+            return keys;
+        }
 
         /// <summary>Thời điểm (Time.time) con này sống lại, 0 nếu chưa từng bị hạ.</summary>
         public static float GetRespawn(string key) => RespawnAt.TryGetValue(key, out float at) ? at : 0f;

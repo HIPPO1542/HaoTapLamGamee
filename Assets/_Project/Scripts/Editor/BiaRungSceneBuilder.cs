@@ -956,7 +956,8 @@ namespace MaPhap.Editor
         private static void AddToBuildSettings(string path)
         {
             var scenes = EditorBuildSettings.scenes.Where(s => s.path != path).ToList();
-            scenes.Insert(0, new EditorBuildSettingsScene(path, true));
+            int firstMap = scenes.Count > 0 && scenes[0].path.EndsWith("/Map_KhoiDau.unity") ? 1 : 0;
+            scenes.Insert(firstMap, new EditorBuildSettingsScene(path, true));
             EditorBuildSettings.scenes = scenes.ToArray();
         }
 
