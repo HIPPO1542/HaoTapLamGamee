@@ -45,7 +45,7 @@ namespace MaPhap.World
                 exit.transform.position=new Vector3(x,layout.Standing(exit.ArrivePosition.x).y);
             }
 
-            // Chỉ chuyển các NPC và rương. Không mang collider mái nhà cũ sang.
+            // Chỉ chuyển các NPC. Không mang collider mái nhà cũ sang.
             _plaque = Sprite.Create(Texture2D.whiteTexture,new Rect(0,0,1,1),Vector2.one*0.5f,1,0,SpriteMeshType.FullRect);
             Npc("Thợ Rèn",lore.Smith,"Thợ rèn",layout.Smith);
             Npc("Shop",lore.Shop,"Tiệm",layout.Shop);
@@ -67,7 +67,7 @@ namespace MaPhap.World
                 case ElementType.Kim:
                     Tree(-9,4.2f); Tree(-0.6f,5.8f,true); Tree(13.5f,4.6f); Tree(29.8f,4,true); Tree(41,4);
                     House("Lầu chuông",_art.landmark,18,6.3f,0.75f);
-                    House("Võ đường",_art.hall,33.5f,5.3f,0.72f,true);
+                    House("Võ đường",_art.hall,33.5f,5.3f,0.72f);
                     Detail(22.8f,2.45f); Detail(27.7f,1.85f);
                     break;
                 case ElementType.Moc:
@@ -75,26 +75,26 @@ namespace MaPhap.World
                     Place("Rặng trúc",data.Bamboo,7.8f,6.6f,-23,-1.1f);
                     Place("Trúc bờ suối",data.Bamboo,20.65f,3.1f,-21,-0.18f);
                     House("Cổ thụ",_art.landmark,11,7.5f,0.55f);
-                    House("Nhà sàn",_art.hall,33.4f,7.1f,0.53f,true);
+                    House("Nhà sàn",_art.hall,33.4f,7.1f,0.53f);
                     Detail(-7.5f,1); Detail(15.8f,0.95f); Detail(19,1.16f);
                     Place("Giếng tưới",data.Well,layout.Valve,1.6f,-2,-0.05f);
                     Detail(31.5f,0.7f); Detail(39.55f,0.8f);
                     break;
                 case ElementType.Thuy:
                     Tree(-9,6); Tree(0.5f,5.25f,true); Tree(9.8f,4.4f); Tree(18.4f,5.8f,true); Tree(40.6f,4.5f);
-                    House("Guồng nước",_art.hall,26.6f,5.35f,0.69f,true);
+                    House("Guồng nước",_art.hall,26.6f,5.35f,0.69f);
                     Detail(-1.9f,1.2f); Detail(7,1.28f); Detail(21.8f,1.5f);
                     break;
                 case ElementType.Hoa:
                     Tree(-8.9f,4.2f); Tree(3,5.5f,true); Tree(19.9f,4.5f); Tree(32.8f,5.4f,true); Tree(39,4);
                     House("Lò gốm",_art.landmark,16,5.65f,0.68f);
-                    House("Võ đường",_art.hall,-1,5.65f,0.72f,true);
+                    House("Võ đường",_art.hall,-1,5.65f,0.72f);
                     Detail(11,2.5f); Detail(13.1f,1.8f);
                     break;
                 default:
                     Tree(-9,5.8f); Tree(3.2f,4.2f,true); Tree(19,5.4f); Tree(26.2f,5.3f); Tree(40,4.5f,true);
                     House("Cổng thành",_art.landmark,7.5f,4.45f,0.78f);
-                    House("Tháp canh",_art.hall,31.8f,6,0.82f,true);
+                    House("Tháp canh",_art.hall,31.8f,6,0.82f);
                     Detail(10,2.25f); Detail(16,2.25f);
                     var cart=_old.Find("XeRau");
                     if (cart) Place("Xe hàng",cart.GetComponent<SpriteRenderer>().sprite,layout.Cart,1.1f,2);
@@ -164,7 +164,7 @@ namespace MaPhap.World
             Sign(name+" • "+role,x);
         }
 
-        private void House(string title,Sprite sprite,float x,float height,float roof,bool chest=false)
+        private void House(string title,Sprite sprite,float x,float height,float roof)
         {
             var sr=Place(title,sprite,x,height,-10,-0.11f);
             float y=_map.Height(x)+height*roof;
@@ -175,10 +175,6 @@ namespace MaPhap.World
             ledge.size=new Vector2(sr.bounds.size.x*0.68f,0.2f);
             ledge.usedByEffector=true;
             go.AddComponent<PlatformEffector2D>().surfaceArc=160f;
-            if (!chest) return;
-            var box=_old.GetComponentInChildren<TreasureChest>(true);
-            box.transform.SetParent(transform,false);
-            box.transform.position=new Vector3(x,y+box.GetComponent<SpriteRenderer>().bounds.extents.y-0.06f);
         }
 
         private void OnDestroy()

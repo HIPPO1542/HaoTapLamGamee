@@ -119,6 +119,7 @@ namespace MaPhap.Tests
                     Assert.IsTrue(Physics2D.OverlapPointAll(e.ArrivePosition).All(c => c.isTrigger || c.GetComponent<PlayerMotor2D>() != null), $"{map}/{e.name} đến nơi bị kẹt");
                     Assert.LessOrEqual(e.ArrivePosition.y, info.HeightRange.y);
                 }
+                Assert.IsEmpty(Object.FindObjectsByType<TreasureChest>(FindObjectsInactive.Include),map);
                 if (info.SafeZone) Assert.AreEqual(0, Object.FindObjectsByType<EnemyController>().Length, map);
                 else Assert.Greater(Object.FindObjectsByType<EnemyController>().Length, 5, map);
             }
@@ -209,17 +210,16 @@ namespace MaPhap.Tests
         }
 
         [UnityTest]
-        public IEnumerator Chest_GivesGoldOnce_EvenAfterLeavingTheMap()
+        public IEnumerator Meadow_ReplacesChestWithEnemy_AndDoesNotGiveFreeGold()
         {
             yield return Travel("Map_CanhDong", "Exit_BiaRung");
-            var chest = Object.FindAnyObjectByType<TreasureChest>();
-            long gold = chest.Gold;
-            yield return _rig.StandAt(chest.transform.position.x, chest.transform.position.y + 0.5f);
-            Assert.AreEqual(gold, _rig.Motor.GetComponent<PlayerLootPicker>().TryPickNearest());
+            Assert.AreEqual(9,Object.FindObjectsByType<EnemyController>().Length);
+            yield return _rig.StandAt(25.5f,0.8f);
             Assert.AreEqual(0, _rig.Motor.GetComponent<PlayerLootPicker>().TryPickNearest());
             yield return Travel("Map_BiaRung", "Exit_CanhDong");
             yield return Travel("Map_CanhDong", "Exit_BiaRung");
-            Assert.IsTrue(Object.FindAnyObjectByType<TreasureChest>().Opened);
+            Assert.IsEmpty(Object.FindObjectsByType<TreasureChest>(FindObjectsInactive.Include));
+            Assert.AreEqual(9,Object.FindObjectsByType<EnemyController>().Length);
         }
 
         [UnityTest]

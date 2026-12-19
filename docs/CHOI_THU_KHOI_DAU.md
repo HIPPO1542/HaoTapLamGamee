@@ -20,10 +20,10 @@ Khi mở menu, HUD thu gọn để nhường chỗ cho bảng bên trái. Nhấn
 
 ## Năm tuyến Cụm 1
 
-Mỗi tuyến có Nhà, Làng, Cánh Đồng, Bìa Rừng, Đường Mòn, hang boss và Tàn Tích. [OriginRoute](../Assets/_Project/Scripts/Core/OriginRoute.cs) phân biệt 35 địa điểm bằng hệ của làng và tên map. [RegionalMap](../Assets/_Project/Scripts/World/RegionalMap.cs) nạp địa hình, cửa, rương và quái theo vùng. [Xem các lối đi, hai mục tiêu đi săn và boss của từng làng](DIA_HINH_VA_QUAI_CUM_1.md).
+Mỗi tuyến có Nhà, Làng, Cánh Đồng, Bìa Rừng, Đường Mòn, hang boss và Tàn Tích. [OriginRoute](../Assets/_Project/Scripts/Core/OriginRoute.cs) phân biệt 35 địa điểm bằng hệ của làng và tên map. [RegionalMap](../Assets/_Project/Scripts/World/RegionalMap.cs) nạp địa hình, cửa và quái theo vùng. [Xem các lối đi, hai mục tiêu đi săn và boss của từng làng](DIA_HINH_VA_QUAI_CUM_1.md).
 
 1. Tạo nhân vật Hỏa, ra Cánh Đồng Xích Viêm. Sau MQ-02, đi qua Trạm Vân Môn đến Bích Hải. Cổng phải dẫn tới hai cầu gỗ ở Cánh Đồng Bích Hải, có Cua Càng Đỏ và Cá Thòi Lòi. Từ đồng, bay lên Đường Mòn rồi vào Động Giao Long qua khe nứt. Hoặc đi phải đến Bìa Rừng, tìm thùng gỗ ở bờ đông để vào Tàn Tích. Đổi nhân vật rồi vào lại để kiểm tra cả bản đồ và tuyến.
-2. Mở một rương Vàng và hạ boss. Sang tuyến khác để kiểm tra rương và boss vẫn còn. Quay lại tuyến cũ trong cùng phiên chơi, rương đã mở và boss còn chờ hồi. Giờ hồi boss hiện lưu trong bộ nhớ đến khi thoát game. Rương lưu theo nhân vật. Rương trong bản lưu trước ngày tách tuyến được gán về quê.
+2. Kiểm tra mái nhà trong làng và các bệ ngoài làng. Không còn rương vàng hay lời nhắc mở rương bằng phím E. Mỗi tuyến có 9 quái ở Cánh Đồng, 8 ở Bìa Rừng, 9 ở Đường Mòn, 7 trong hang và 9 ở Tàn Tích. Hạ boss trong hang, sang tuyến khác để kiểm tra boss bên đó vẫn còn. Quay lại tuyến cũ trong cùng phiên chơi, boss đã hạ vẫn chờ hồi.
 3. Từ làng khách, đi về qua bến, lối vườn ở đồng hoặc hồi sinh tại Nhà để trở lại tuyến quê. Cửa Nhà ở làng khách vẫn đóng. Trạm không cho đi thẳng Cụm 2.
 4. Tới mép phải Đường Mòn. Trước khi trả MQ-06, cổng phải báo khóa, kể cả khi đã đủ 15 triệu TL. Khi đã trả MQ-06, cả năm cổng cùng đến Thị Trấn Thác Bạc. Mép trái thị trấn đưa về Đường Mòn của tuyến vừa rời.
 

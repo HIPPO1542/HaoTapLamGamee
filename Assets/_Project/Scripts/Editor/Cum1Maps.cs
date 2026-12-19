@@ -272,18 +272,6 @@ namespace MaPhap.Editor
             NameTag(parent, x, NpcHeight, name);
         }
 
-        private static Sprite ChestSprite(bool open) =>
-            EnsurePlaceholder(open ? "Ruong_Mo" : "Ruong_Dong", PlaceholderEnemyArt.Chest(open), false, Cum1ArtDir);
-
-        private static void Chest(Transform parent, string name, float x, float y, long gold)
-        {
-            Sprite closed = ChestSprite(false);
-            SpriteRenderer sr = CreateSprite(name, closed, parent, 5);
-            sr.transform.position = new Vector3(x, y + closed.bounds.extents.y - 2 * Px, 0f);
-            TextMesh label = WorldLabel.Create(sr.transform, "Rương Vàng [E]", new Vector3(0f, 0.75f, 0f), new Color(1f, 0.88f, 0.42f), 21);
-            sr.gameObject.AddComponent<TreasureChest>().Setup(gold, sr, ChestSprite(true), label);
-        }
-
         /// <summary>Nhà đứng trên đất, mái đi được. walkRow và hai mép mái đo bằng pixel trên PNG.</summary>
         private static Ledge House(Transform parent, string sprite, float x, int walkRow, int roofLeft, int roofRight)
         {
@@ -327,7 +315,6 @@ namespace MaPhap.Editor
             Platform(t, "Buc_Dat_3", 22.6f, 3.6f, 13);
             Platform(t, "Buc_Dat_4", 26f, 5.6f, 7);
             Platform(t, "Buc_Dat_3", 29.6f, 7.4f, 13);
-            Chest(t, "Ruong_Lang", (top.MinX + top.MaxX) * 0.5f, top.Y, 50);
             Npc(t, "NPC_ThoRen", "Thợ Rèn", -4.4f);
             Npc(t, "NPC_Shop", "Shop", 3.4f);
             Npc(t, "NPC_ThuongHoi", "Thương Hội", 15f);
@@ -354,7 +341,6 @@ namespace MaPhap.Editor
             Scatter(t, -6, ("CuonRom", -5.8f), ("BuNhin", 2.6f), ("XeHong", 29.9f), ("Da_Reu", 33.4f));
             Scatter(t, -5, ("LuaMi", -4.4f), ("HoaDong", -2.4f), ("LuaMi", 1.9f), ("LuaMi", 3.4f), ("HoaDong", 5f), ("LauSay", 8.9f), ("LauSay", 16.3f), ("HoaDong", 19.6f),
                 ("CuonRom", 28.3f), ("ToOng", 17.6f));
-            Chest(t, "Ruong_CanhDong", 25.5f, 0f, 50); // trong hang đất dưới đồi
             Transform e = Group(map, "Exits");
             Decor("BienGo", e, 1f, -4, true);
             SideExit("Exit_Lang", e, false, "Làng Tiền Tiêu", "Map_Lang", "Exit_CongLang");
@@ -371,6 +357,7 @@ namespace MaPhap.Editor
             Place(young, white, 24.4f);
             PlaceOn(young, white, MeadowB);
             PlaceOn(young, white, MeadowC);
+            PlaceOn(young, white, MeadowA);
         }
 
         // ---------- 4. Bìa Rừng ----------
@@ -430,7 +417,6 @@ namespace MaPhap.Editor
             Scatter(t, -5, ("ThapDa", -6f), ("CoCao", 3.8f), ("DuongXi", 16f), ("ThapDa", 20.4f));
             ScatterBelow(t, -5, 2f, ("Da_Nho", 4.6f), ("Da_Chong", 17f), ("Xuong", 21f), ("DuongXi", 25.2f));
             ScatterBelow(t, -12, 2f, ("Cong_PhongAn", 30.1f));
-            Chest(t, "Ruong_DinhNui", 22f, 10.2f, 150);
             Transform e = Group(map, "Exits");
             SideExit("Exit_BiaRung", e, false, "Bìa Rừng", "Map_BiaRung", "Exit_DuongMon");
             SideExit("Exit_Cum2", e, true, "Phong ấn: Thị Trấn Thác Bạc\n(chưa mở)", "", "");
@@ -447,6 +433,7 @@ namespace MaPhap.Editor
             PlaceBelow(bear, white, 2f, 23.5f);
             Place(wolf, white, 5.6f, 14.8f);
             Place(bear, white, 10.5f, 20.6f);
+            PlaceBelow(wolf, white, 2f, 2f);
         }
 
         // ---------- 6. Hang Sói Hoang ----------
@@ -467,7 +454,6 @@ namespace MaPhap.Editor
             foreach ((float x, float y) in new[] { (-6.6f, 12.9f), (4f, 11.2f), (10.6f, 9.6f), (21.6f, 9.9f) }) Hanging(t, "ThachNhu", x, y);
             Scatter(t, -8, ("PhaLe_Lon", -7.6f), ("Da_VetCao", 4.6f), ("MangDa", 14f), ("PhaLe_Lon", 29f));
             Scatter(t, -5, ("Xuong", -4.2f), ("Nam", -1.8f), ("PhaLe_Nho", 1.2f), ("OSoi", 11.2f), ("Nam", 2.9f), ("PhaLe_Nho", 13.4f));
-            Chest(t, "Ruong_TranHang", 28.4f, HallHigh.y, 100);
             Transform e = Group(map, "Exits");
             SideExit("Exit_BiaRung", e, false, "Ra Bìa Rừng", "Map_BiaRung", "Exit_HangSoi");
             SideExit("Exit_KheNut", e, true, "Ra Đường Mòn Đá Cuội", "Map_DuongMon", "Exit_KheNut");
@@ -482,6 +468,7 @@ namespace MaPhap.Editor
             PlaceOn(alpha, white, Around(HallLow));
             PlaceOn(alpha, white, Around(HallMid));
             Place(BlackWolfKing(), white, 19f);
+            PlaceOn(wolf, white, Around(HallHigh));
         }
 
         // ---------- Ẩn. Tàn Tích Rêu Phong ----------
@@ -504,7 +491,6 @@ namespace MaPhap.Editor
             Platform(t, "Buc_Da_5", CourtHigh.x, CourtHigh.y, 10);
             Scatter(t, -5, ("DauCot", -7f), ("TruGay", 5.8f), ("DuongXi", 9f), ("DauCot", 15.6f), ("Hoa", 23f), ("TruGay", 30f));
             ScatterBelow(t, -5, 1f, ("Xuong", 22f), ("DauCot", 26f));
-            Chest(t, "Ruong_TanTich", 27.8f, 0f, 300); // cuối hầm mộ dưới thềm đá
             Transform e = Group(map, "Exits");
             SideExit("Exit_GocCay", e, false, "Gốc cây cổ thụ: Bìa Rừng", "Map_BiaRung", "Exit_MapAn");
             SideExit("Exit_HangSoi", e, true, "Lối mờ: Hang Sói Hoang", "Map_HangSoi", "Exit_MapAn");
@@ -521,6 +507,7 @@ namespace MaPhap.Editor
             PlaceOn(bear, white, RuinAt(GateRight, RuinFloor, GateTerrace));
             PlaceOn(wolf, white, Around(CourtHigh));
             Place(AncientBear(), white, 12.4f);
+            PlaceOn(wolf, white, Around(CourtLow));
         }
     }
 }

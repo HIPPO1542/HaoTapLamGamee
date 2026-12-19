@@ -63,6 +63,7 @@ namespace MaPhap.Tests
                     var j = Object.FindAnyObjectByType<OriginJourney>();
                     Assert.AreEqual(map,j.Here);
                     Assert.IsTrue(ids.Add(j.LocationId));
+                    Assert.IsEmpty(Object.FindObjectsByType<TreasureChest>(FindObjectsInactive.Include),j.LocationId);
                     if (OriginRoute.IsField(map) || map=="Map_Nha")
                     {
                         var level = Object.FindAnyObjectByType<RegionalMap>();
@@ -103,7 +104,9 @@ namespace MaPhap.Tests
                     if (map=="Map_CanhDong")
                     {
                         var prey=Object.FindObjectsByType<EnemyController>();
-                        Assert.AreEqual(8,prey.Length);
+                        Assert.AreEqual(9,prey.Length);
+                        Assert.AreEqual(5,prey.Count(e=>e.Definition.Archetype==j.Data.Scorpion));
+                        Assert.AreEqual(4,prey.Count(e=>e.Definition.Archetype==j.Data.Wolf));
                         foreach (var model in new[]{j.Data.Scorpion,j.Data.Wolf})
                         {
                             var target = prey.First(e=>e.Definition.Archetype==model);
@@ -138,15 +141,13 @@ namespace MaPhap.Tests
         }
 
         [UnityTest]
-        public IEnumerator RouteKeepsBossAndChestSeparateAcrossFerryTrips()
+        public IEnumerator RouteKeepsBossRespawnsSeparateAcrossFerryTrips()
         {
             MapMemory.Clear();
             var p = new OriginProfile { Name="Hào", Element=ElementType.Hoa, Step=Lesson.Complete, Map="Map_HangSoi" };
             yield return StartProfile(p);
             var j = Object.FindAnyObjectByType<OriginJourney>();
             EnemyController King() => Object.FindObjectsByType<EnemyController>().Single(e=>e.Definition.Rank==EnemyRank.Boss);
-            TreasureChest Chest() => Object.FindAnyObjectByType<TreasureChest>();
-            Assert.Greater(TreasureChest.OpenNear(Chest().transform.position),0);
             King().GetComponent<Damageable>().ReceiveHit(50000,false,100,j.Stats);
             // EnemyController chốt sổ sát thương rồi mới chuyển trạng thái trong Update.
             yield return null;
@@ -176,7 +177,7 @@ namespace MaPhap.Tests
                 Assert.AreEqual($"C1/{target}/Map_HangSoi",j.LocationId);
                 Assert.AreEqual($"Fauna_{target}",King().Definition.Sprite.texture.name);
                 Assert.AreEqual(target==p.Element,King().State==EnemyState.Dead);
-                Assert.AreEqual(target==p.Element,Chest().Opened);
+                Assert.AreEqual(2,Object.FindObjectsByType<EnemyController>().Count(e=>e.Definition.Rank==EnemyRank.Thuong));
             }
             MapMemory.Clear();
         }
@@ -236,7 +237,8 @@ namespace MaPhap.Tests
                 Assert.AreEqual(type,j.Layout.Type);
                 Assert.IsTrue(j.Village);
                 Assert.IsTrue(art.elder && art.mentor);
-                Assert.AreEqual(1,village.GetComponentsInChildren<TreasureChest>().Length);
+                Assert.IsEmpty(village.GetComponentsInChildren<TreasureChest>(true));
+                Assert.IsEmpty(Object.FindObjectsByType<EnemyController>());
                 Physics2D.SyncTransforms();
                 foreach(float x in new[]{j.Layout.Elder,j.Layout.First,j.Layout.Second,j.Layout.Mentor,
                     j.Layout.Smith,j.Layout.Shop,j.Layout.Dock,j.Layout.Courier,j.Layout.Yard})

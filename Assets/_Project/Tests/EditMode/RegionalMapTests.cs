@@ -12,11 +12,11 @@ namespace MaPhap.Tests
     public sealed class RegionalMapTests
     {
         [TestCase("Map_Nha", 0)]
-        [TestCase("Map_CanhDong", 8)]
+        [TestCase("Map_CanhDong", 9)]
         [TestCase("Map_BiaRung", 8)]
-        [TestCase("Map_DuongMon", 8)]
-        [TestCase("Map_HangSoi", 6)]
-        [TestCase("Map_TanTich", 8)]
+        [TestCase("Map_DuongMon", 9)]
+        [TestCase("Map_HangSoi", 7)]
+        [TestCase("Map_TanTich", 9)]
         public void EachRouteHasUniqueSolidGroundAndResidents(string map, int count)
         {
             var profiles = new HashSet<string>();
@@ -35,10 +35,15 @@ namespace MaPhap.Tests
                     Assert.LessOrEqual(Mathf.Abs(step.y),step.x*0.5f+0.001f,$"{path} dốc tại {surface[j]}");
                 }
                 var enemies = level.GetComponentsInChildren<EnemyController>();
+                Assert.IsEmpty(level.GetComponentsInChildren<TreasureChest>(true),path);
                 Assert.AreEqual(count,enemies.Length,path);
+                Assert.AreEqual(map=="Map_HangSoi" || map=="Map_TanTich" ? 1 : 0,
+                    enemies.Count(e=>e.Definition.Rank==EnemyRank.Boss),path);
+                Assert.AreEqual(map=="Map_HangSoi" ? 4 : 0,
+                    enemies.Count(e=>e.Definition.Rank==EnemyRank.TinhAnh),path);
                 CheckPatrols(path,enemies,level.GetComponentsInChildren<MapExit>());
                 if (map=="Map_CanhDong")
-                    CollectionAssert.AreEqual(new[] { 3, 5 }, enemies.GroupBy(e=>e.Definition.Archetype)
+                    CollectionAssert.AreEqual(new[] { 4, 5 }, enemies.GroupBy(e=>e.Definition.Archetype)
                         .Select(g=>g.Count()).OrderBy(n=>n).ToArray(),path+" MQ-02");
                 var occupied = new List<Bounds>();
                 foreach (var enemy in enemies)
