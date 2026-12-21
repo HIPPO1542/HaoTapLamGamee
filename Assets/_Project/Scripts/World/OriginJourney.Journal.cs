@@ -1,6 +1,7 @@
 using MaPhap.Core;
 using MaPhap.Elements;
 using UnityEngine;
+using static MaPhap.UI.NumberFormat;
 
 namespace MaPhap.World
 {
@@ -58,7 +59,7 @@ namespace MaPhap.World
                 if (Q.SideReady)
                 {
                     long left = Data.BridgeThreshold(Q.Side) - Stats.TinhLuc;
-                    if (left > 0) return $"Cần thêm {left:N0} TL để trả chặng.";
+                    if (left > 0) return $"Cần thêm {Full(left)} TL để trả chặng.";
                     return Q.Side switch
                     {
                         Bridge.Samples => "Đưa mẫu cho " + _homeLore.Mentor,
@@ -97,26 +98,58 @@ namespace MaPhap.World
             };
         }
 
-        public string Journal
+        public string QuestDetails
+        {
+            get
+            {
+                if (Profile.Step==Lesson.Complete)
+                {
+                    if (Q.Stage==Chapter.Den || Q.Stage==Chapter.Finished) return DenDetails;
+                    if (Q.Stage==Chapter.Forest)
+                        return $"{Clue} Mỗi {Data.FangInterval} {_targets.forest.DisplayName} cho một Nanh Nhiễm Độc.";
+                    if (Q.Stage==Chapter.Forge)
+                        return $"Bộ {OriginBag.Set(Profile.Element)} • {Q.Stones} Đá Chiến Thần khóa. Dùng phiếu tại lò {_homeLore.Smith}.";
+                    return $"{_homeLore.Smith} tìm thấy mạt đồng. Dẹp {_targets.road.DisplayName} trên Đường Mòn để thông tuyến tiếp tế.";
+                }
+                return Profile.Step switch
+                {
+                    Lesson.Elder => $"Đến gần {_homeLore.Elder} tại {_homeLore.Name}. Nhấn F hoặc bấm nút tương tác để nói chuyện.",
+                    <= Lesson.Mentor => $"{_homeLore.Story}\n{_homeLore.ClueA}  •  {_homeLore.ClueB}\nMang vật chứng tới {_homeLore.Mentor}.",
+                    <= Lesson.Graduate => $"{_homeLore.Training}\nHoàn tất bài tập rồi gặp {_homeLore.Mentor} để học chiêu 2.",
+                    <= Lesson.Report => $"Về Nhà hái Linh Thảo. Dùng H để hồi HP và KI. Gặp lại {_homeLore.Mentor} để nhận thưởng.",
+                    _ => $"Tuần tra tại {OriginRoute.Name(Profile.Element,"Map_CanhDong")}.\nĐã hạ {Profile.Scorpions}/{Data.ScorpionGoal} và {Profile.Wolves}/{Data.WolfGoal} quái. Về báo {_homeLore.Mentor} khi đủ cả hai nhóm."
+                };
+            }
+        }
+
+        public string QuestReward
+        {
+            get
+            {
+                if (Profile.Step<=Lesson.Report)
+                    return $"MQ-01  •  {Full(Data.FirstGold)} Vàng, {Full(Data.FirstTinh)} TL/TN\n{Data.FirstFruit} Linh Đan và {Data.FirstCrystals} Tinh Thạch";
+                if (Profile.Step!=Lesson.Complete)
+                    return $"{Full(Data.SecondGold)} Vàng, {Full(Data.SecondTinh)} TL/TN, {Data.SecondPotions} Dược Thủy\nHọc chiêu 3 và mở Trạm Vân Môn";
+                if (FollowingSide) return $"{Full(Data.BridgeTinh(Q.Side))} TL và TN";
+                if (Q.Stage==Chapter.Finished) return "Đã mở đường tới Thị Trấn Thác Bạc.";
+                return $"{Full(Data.QuestGold(Q.Stage))} Vàng  •  {Full(Data.QuestTinh(Q.Stage))} TL/TN\n{ExtraReward(Q.Stage)}";
+            }
+        }
+
+        private string DenDetails
         {
             get
             {
                 if (Q.Stage == Chapter.Finished) return Story(Chapter.Den) + (Q.SideOpen ? "\n" + SideTitle + " • " + SideGoal : "");
                 if (Q.Stage == Chapter.Den)
                 {
-                    string den = !Q.Accepted ? $"MQ-06 • {Stats.TinhLuc:N0} / {Data.DenThreshold:N0} TL • {_homeLore.Mentor}"
+                    string den = !Q.Accepted ? $"MQ-06 • {Full(Stats.TinhLuc)} / {Full(Data.DenThreshold)} TL • {_homeLore.Mentor}"
                         : $"{DenName} • {_targets.elite.DisplayName} {Q.Elites}/{Data.EliteGoal} • {_targets.boss.DisplayName} {(Q.Boss ? 1 : 0)}/1";
                     if (Q.Boss && !Q.SideReady) return den + "\nThẻ đồng trên cổ con đầu đàn mang dấu đoàn khảo sát Thác Bạc. Hãy mang mẩu ống đồng về làng.";
                     if (!Q.SideOpen) return den + "\n" + Story(Chapter.Road);
-                    return $"{den}\n{SideTitle} • Cần {Data.BridgeThreshold(Q.Side):N0} TL khi trả\n{SideGoal}";
+                    return $"{den}\n{SideTitle} • Cần {Full(Data.BridgeThreshold(Q.Side))} TL khi trả\n{SideGoal}";
                 }
-                string detail = Q.Stage switch
-                {
-                    Chapter.Forest => $"{Clue} Mỗi {Data.FangInterval} {_targets.forest.DisplayName} cho một Nanh Nhiễm Độc.",
-                    Chapter.Forge => $"Bộ {OriginBag.Set(Profile.Element)} • {Q.Stones} Đá Chiến Thần khóa. Dùng phiếu tại lò {_homeLore.Smith}.",
-                    _ => $"{_homeLore.Smith} tìm thấy mạt đồng. Dẹp {_targets.road.DisplayName} trên Đường Mòn để thông tuyến tiếp tế."
-                };
-                return $"{detail}\n{Data.QuestGold(Q.Stage):N0} Vàng • {Data.QuestTinh(Q.Stage):N0} TL/TN\n{ExtraReward(Q.Stage)}";
+                return "";
             }
         }
 

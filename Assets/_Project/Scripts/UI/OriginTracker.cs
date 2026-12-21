@@ -15,14 +15,16 @@ namespace MaPhap.UI
         private HudController _hud;
         private RectTransform _canvas;
         private RectTransform _frame, _buffs, _quest, _eat;
-        private Text _title, _task, _action, _fruit, _notice, _chestCount, _log, _crystals;
+        private Text _action, _fruit, _chestCount, _log, _crystals;
         private Text _chapter, _supplies, _place;
         private Button _interact, _capsule;
         private readonly Button[] _stones = new Button[3];
         private Text _tips;
-        private string _controls;
+        private QuestSpirit _spirit;
+        private Text _reward;
+        private bool _firstArrival=true;
         private GameObject _chest;
-        private float _noticeUntil, _nextRefresh;
+        private float _nextRefresh;
         private bool _ready;
         private GameObject _clue;
         private float _clueUntil;
@@ -38,28 +40,38 @@ namespace MaPhap.UI
             var page = hud.QuestPage;
             foreach (Transform child in page) child.gameObject.SetActive(false);
             var detail = Box(page, "Nhật ký", 0, 0, 448, 490, Paper).transform;
-            var band = Box(detail,"Chapter",0,205,436,66,Paper);
-            HudFrames.Paint(band,hud.Frames.Paper);
-            Box(band.transform,"Book",-183,0,46,46,Color.white,hud.Icons[HudIcon.Book]);
-            _chapter=Label(band.transform,"",26,0,350,48,20,Ink,TextAnchor.MiddleLeft);
-            _place=Label(detail,"",0,143,396,34,17,new Color32(130,67,26,255),TextAnchor.MiddleLeft);
-            _log=Label(detail,"",0,77,396,94,20,new Color32(21,95,55,255),TextAnchor.UpperLeft);
-            Box(detail,"Rule",0,18,402,2,new Color32(205,159,88,255));
-            _supplies=Label(detail,"",0,-22,396,70,17,Ink,TextAnchor.MiddleLeft);
-            var tips=Box(detail,"Tips",0,-119,410,112,Paper);
-            HudFrames.Paint(tips,hud.Frames.Well);
-            _tips = Label(tips.transform,"A / D    Di chuyển               F    Tương tác\nTab      Đổi mục tiêu           1    Tấn công\nH          Dùng Linh Đan        K    Mở menu",
-                0,0,372,94,16,Ink,TextAnchor.MiddleLeft);
-            _controls = _tips.text;
-            _capsule = Action(detail,"Capsule","Dùng viên nang   +5 ô",0,-34,330,40,Amber,()=>Redeem(-1));
+            var band = Box(detail,"Chapter",0,204,432,64,Paper);
+            HudFrames.Paint(band,hud.Frames.Wood);
+            Box(band.transform,"Book",-181,0,46,46,Color.white,hud.Icons[HudIcon.Book]);
+            _chapter=Label(band.transform,"",25,11,348,28,20,Amber,TextAnchor.MiddleLeft);
+            _place=Label(band.transform,"",25,-13,348,22,15,Mint,TextAnchor.MiddleLeft);
+            var target=Box(detail,"Objective",0,122,426,80,Paper);
+            HudFrames.Paint(target,hud.Frames.Well);
+            Box(target.transform,"Pin",-182,0,36,36,Color.white,hud.Icons[HudIcon.Quest]);
+            _log=Label(target.transform,"",20,0,353,69,19,new Color32(9,82,76,255),TextAnchor.MiddleLeft);
+            _tips=Label(detail,"",0,14,394,120,17,Ink,TextAnchor.MiddleLeft);
+            _tips.lineSpacing=1.12f;
+            Box(detail,"Rule",0,-54,396,2,new Color32(197,150,85,255));
+            _reward=Label(detail,"Phần thưởng",0,-74,396,26,17,new Color32(136,67,23,255),TextAnchor.MiddleLeft);
+            _supplies=Label(detail,"",0,-127,396,76,17,Ink,TextAnchor.UpperLeft);
+            _capsule=Action(detail,"Capsule","Dùng viên nang   +5 ô",0,-127,350,46,Amber,()=>Redeem(-1));
+            HudLayout.ButtonFace(_capsule.transform,hud.Frames.Amber);
             for (int i=0;i<_stones.Length;i++)
             {
                 int id = OriginBag.BoundArmor+i;
-                _stones[i] = Action(detail,"Stone"+i,OriginBag.Name(id-8),130*(i-1),-34,126,40,Amber,()=>Redeem(id));
+                _stones[i]=Action(detail,"Stone"+i,OriginBag.Name(id-8),136*(i-1),-127,134,46,Amber,()=>Redeem(id));
+                HudLayout.ButtonFace(_stones[i].transform,hud.Frames.Amber);
             }
-            var back=Action(detail,"CloseLog","Quay lại",-105,-208,198,48,Amber,()=>hud.SetMenuOpen(false));
-            var profiles=Action(detail,"Profiles","Đổi nhân vật",105,-208,198,48,Mint,journey.Leave);
-            HudLayout.ButtonFace(back.transform,hud.Frames.Amber);
+            var back=Action(detail,"CloseLog","Quay lại",-105,-205,195,51,Amber,()=>hud.SetMenuOpen(false));
+            var guide=Action(detail,"Guide","Chỉ đường",105,-205,195,51,Mint,()=>
+            {
+                hud.SetMenuOpen(false);
+                _spirit.Notify(Direction()+_journey.Objective);
+            });
+            HudLayout.ButtonFace(back.transform,hud.Frames.Paper);
+            HudLayout.ButtonFace(guide.transform,hud.Frames.Jade);
+            var options=hud.transform.Find("MenuPanel/Win_ChucNang");
+            var profiles=Action(options,"Profiles","Đổi nhân vật",0,-193,412,55,Mint,journey.Leave);
             HudLayout.ButtonFace(profiles.transform,hud.Frames.Jade);
             foreach (Text text in hud.GetComponentsInChildren<Text>(true))
                 if (text.name == "Crystals") _crystals = text;
@@ -75,17 +87,11 @@ namespace MaPhap.UI
         public void Rebuild()
         {
             _canvas = CanvasRoot("Hành trình", 15);
-            var panel = Box(_canvas, "Quest", 0, 0, _frame.rect.width, 72, Night);
-            HudFrames.Paint(panel,_hud.Frames.Glass);
-            _quest = panel.rectTransform;
+            _quest = Box(_canvas,"Quest",0,0,_frame.rect.width,86,Color.clear).rectTransform;
             _quest.anchorMin = _quest.anchorMax = _quest.pivot = Vector2.up;
-            Box(panel.transform, "QuestIcon", -132, 13, 32, 32, Color.white,_hud.Icons[HudIcon.Quest]);
-            _title = Label(panel.transform, "", 15, 18, 254, 24, 17, Amber, TextAnchor.MiddleLeft);
-            _task = Label(panel.transform, "", 15, -11, 254, 39, 16, Paper, TextAnchor.MiddleLeft);
-            panel.raycastTarget = true;
-            var open = panel.gameObject.AddComponent<Button>();
-            open.navigation = new Navigation { mode = Navigation.Mode.None };
-            open.onClick.AddListener(() => { _hud.SetMenuOpen(true); _hud.ShowTab(0); });
+            _spirit = _quest.gameObject.AddComponent<QuestSpirit>();
+            _spirit.Build(_journey,_hud,_firstArrival);
+            _firstArrival=false;
             _interact = Action(_canvas, "Talk", "", 0, -231, 288, 46, Amber, _journey.Interact);
             HudLayout.ButtonFace(_interact.transform,_hud.Frames.Amber);
             _action = _interact.GetComponentInChildren<Text>();
@@ -98,9 +104,6 @@ namespace MaPhap.UI
             _fruit.rectTransform.sizeDelta=new Vector2(120,28);
             _fruit.rectTransform.anchoredPosition=new Vector2(16,0);
             _fruit.resizeTextMaxSize=16;
-            var notice = Box(_canvas, "Message", 0, -109, 632, 68, Night);
-            _notice = Label(notice.transform, "", 0, 0, 606, 64, 18, Paper);
-            _noticeUntil = 0;
             var chest = Box(_canvas, "Kho", 0, 84, 436, 151, Night);
             _chest = chest.gameObject;
             _chestCount = Label(chest.transform, "", 0, 38, 420, 55, 18, Paper);
@@ -114,8 +117,7 @@ namespace MaPhap.UI
 
         public void Notify(string message)
         {
-            _notice.text = message;
-            _noticeUntil = Time.unscaledTime + 4.5f;
+            _spirit.Notify(message);
             _nextRefresh = 0;
         }
 
@@ -132,7 +134,6 @@ namespace MaPhap.UI
             Label(panel.transform,"Một con non kéo mẩu ống đồng tới chân bạn. Trên cổ con đầu đàn còn mắc thẻ của đoàn khảo sát Thác Bạc.",
                 40,-14,508,54,17,Paper,TextAnchor.MiddleLeft);
             _clueUntil = Time.unscaledTime + 6;
-            _noticeUntil = 0;
         }
 
         public void ToggleChest()
@@ -141,10 +142,12 @@ namespace MaPhap.UI
             _nextRefresh = 0;
         }
 
+        private bool Visible => _journey.Available && !(_hud.Counter && _hud.Counter.Open);
+
         private void Update()
         {
             if (!_ready || _canvas == null) return;
-            if (_canvas.gameObject.activeSelf == _journey.Available && Time.unscaledTime < _nextRefresh) return;
+            if (_canvas.gameObject.activeSelf == Visible && Time.unscaledTime < _nextRefresh) return;
             _nextRefresh = Time.unscaledTime + 0.1f;
             Refresh();
         }
@@ -160,13 +163,13 @@ namespace MaPhap.UI
             _buffs.anchoredPosition = corner + Vector2.right * 4;
             if (!string.IsNullOrEmpty(_hud.BuffText)) corner.y -= _buffs.rect.height + 4;
             _quest.anchoredPosition = corner;
-            _eat.anchoredPosition = corner - Vector2.up * (_quest.rect.height + 5);
+            _eat.anchoredPosition = new Vector2(corner.x,-_canvas.rect.height+62+safe.yMin/scale);
         }
 
         private void Refresh()
         {
             var p = _journey.Profile;
-            _canvas.gameObject.SetActive(_journey.Available);
+            _canvas.gameObject.SetActive(Visible);
             string objective = _journey.Objective;
             string prompt = _journey.ActionText();
             _interact.gameObject.SetActive(prompt.Length != 0);
@@ -176,30 +179,32 @@ namespace MaPhap.UI
                 p.Grow(OriginJourney.Now, _journey.Data);
                 _action.text += $"   {p.Ripe}/{_journey.Data.Capacity}";
             }
-            _title.text = _journey.Title;
-            float dx = _journey.ObjectiveX() - transform.position.x;
-            string direction = dx > 1.65f ? "→  " : dx < -1.65f ? "←  " : "";
-            if (p.Step == Lesson.Hunt && _journey.Here == "Map_CanhDong") direction = "";
-            _task.text = direction + objective;
+            if (_clue && Time.unscaledTime >= _clueUntil) Destroy(_clue);
+            _spirit.Tick(objective,Direction(),!Visible || _clue || _chest.activeSelf);
             long cooldown = Math.Max(0, p.CanEatAt - OriginJourney.Now);
             _fruit.text = cooldown > 0 ? $"Linh Đan   {cooldown}s" : $"H   Linh Đan ×{p.Fruits}";
-            if (_clue && Time.unscaledTime >= _clueUntil) Destroy(_clue);
-            _notice.transform.parent.gameObject.SetActive(!_clue && Time.unscaledTime < _noticeUntil);
             if (prompt != "Rương cá nhân") _chest.SetActive(false);
             _chestCount.text = $"Linh Đan     Túi  {p.Fruits}     •     Rương  {p.StoredFruit}";
             if (_crystals != null) _crystals.text = "Tinh Thạch: " + p.Crystals;
             _chapter.text=_journey.Title;
-            _place.text=_hud.MapName;
-            _log.text=objective;
+            _place.text="Đang ở "+_hud.MapName;
+            _log.text=Direction()+objective;
             bool reward = p.Quests.Capsule;
             bool full = p.Inventory.Size >= OriginBag.Maximum;
-            _tips.text = p.Step == Lesson.Complete ? _journey.Journal : _controls;
-            _tips.lineSpacing = p.Step == Lesson.Complete ? 1.02f : 1.35f;
+            _tips.text=_journey.QuestDetails;
+            _reward.text=reward ? "Viên Nang Không Gian" : "Phần thưởng";
             _capsule.gameObject.SetActive(reward && !full);
             foreach (var button in _stones) button.gameObject.SetActive(reward && full);
             _supplies.gameObject.SetActive(!reward);
             if (reward && full) _log.text += "\nTúi 80 ô. Đổi viên nang lấy một đá khóa.";
-            _supplies.text=$"Đã mở {p.OpenSlots} / 8 chiêu\nLinh Đan  {p.Fruits}      •      Dược Thủy  {p.Potions}";
+            _supplies.text=_journey.QuestReward;
+        }
+
+        private string Direction()
+        {
+            if (_journey.Profile.Step==Lesson.Hunt && _journey.Here=="Map_CanhDong") return "";
+            float dx=_journey.ObjectiveX()-transform.position.x;
+            return dx>1.65f ? "→  " : dx< -1.65f ? "←  " : "";
         }
     }
 }

@@ -532,6 +532,51 @@ namespace MaPhap.Tests
         }
 
         [UnityTest]
+        public IEnumerator SpiritOpensQuestAndCounterConfirmsOnlyOnce()
+        {
+            var p=new OriginProfile {Name="Linh",Element=ElementType.Hoa,Step=Lesson.Complete,Gold=3000,Potions=2,Fruits=3};
+            yield return StartProfile(p);
+            var hud=Object.FindAnyObjectByType<HudController>();
+            var j=Object.FindAnyObjectByType<OriginJourney>();
+            var counter=j.GetComponent<OriginCounter>();
+            void Press(string name,string parent=null) => Object.FindObjectsByType<Button>()
+                .Single(b=>b.name==name && (parent==null || b.transform.parent.name==parent)).onClick.Invoke();
+            var bubble=GameObject.Find("Hành trình/Quest/Bubble");
+            Assert.IsNotNull(bubble);
+            p.Quests.Forest=3;
+            yield return new WaitForSecondsRealtime(0.95f);
+            Assert.IsTrue(bubble.GetComponentsInChildren<Text>().Any(t=>t.text.Contains("3/50")));
+            Press("Đốm Ngọc");
+            Assert.IsTrue(hud.MenuOpen);
+            Assert.AreEqual(0,hud.CurrentTab);
+            Assert.IsTrue(hud.QuestPage.GetComponentsInChildren<Text>().Any(t=>t.text.Contains("Nanh")));
+            Press("Guide");
+            Assert.IsFalse(hud.MenuOpen);
+            Move(j,j.Layout.Shop,j.Layout.Standing(j.Layout.Shop).y);
+            j.Interact();
+            Press("Sell","Item21");
+            Press("Cancel");
+            Assert.AreEqual(2,p.Potions);
+            Press("Sell","Item21");
+            Press("Accept","Card");
+            Assert.AreEqual(1,p.Potions);
+            Assert.AreEqual(3020,j.Gold);
+            Assert.IsFalse(Object.FindObjectsByType<Button>().Any(b=>b.name=="Sell" && b.transform.parent.name=="Item29"));
+            counter.Close();
+            hud.SetMenuOpen(true);
+            hud.ShowTab(4);
+            Press("Trade");
+            Press("Give","Item21");
+            Press("Plus");
+            Press("Lock","Draft");
+            Assert.IsNotNull(GameObject.Find("Bến và chợ/Left/List/Content/Item21"));
+            Assert.AreEqual(3020,j.Gold);
+            Assert.AreEqual(1,p.Potions);
+            counter.Close();
+            Assert.IsTrue(hud.GetComponent<Canvas>().enabled);
+        }
+
+        [UnityTest]
         public IEnumerator BuyAndWearFromButtonsThenResumeAtGuestCounter()
         {
             yield return SceneManager.LoadSceneAsync("Map_KhoiDau");
@@ -548,6 +593,8 @@ namespace MaPhap.Tests
             Button[] offers = Object.FindObjectsByType<Button>().Where(b=>b.name=="Gold").ToArray();
             Assert.AreEqual(4,offers.Length);
             offers.Single(b=>b.transform.parent.name=="Product6").onClick.Invoke();
+            Assert.AreEqual(3000,j.Gold);
+            Object.FindObjectsByType<Button>().Single(b=>b.name=="Accept" && b.transform.parent.name=="Card").onClick.Invoke();
             Assert.AreEqual(0,j.Gold);
             j.GetComponent<OriginCounter>().Close();
             long attack = j.Stats.CongLuc;

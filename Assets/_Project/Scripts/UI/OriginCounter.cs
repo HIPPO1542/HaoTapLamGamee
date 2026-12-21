@@ -22,7 +22,7 @@ namespace MaPhap.UI
         private readonly bool[] _special = new bool[OriginBag.Maximum];
         private RectTransform _bag;
         private int _rows;
-        private readonly Text[] _limits = new Text[2];
+        private CounterPanels _panels;
         private OriginProfile P => _j.Profile;
         private OriginSettings Data => _j.Data;
         public bool Open => _window != null;
@@ -31,6 +31,14 @@ namespace MaPhap.UI
         {
             _j = journey;
             _hud = hud;
+            _hud.Counter=this;
+            var options=hud.transform.Find("MenuPanel/Win_ChucNang");
+            var preview=Action(options,"Trade","Giao dịch   •   Xem thử",0,-129,412,53,Paper,()=>
+            {
+                _hud.SetMenuOpen(false);
+                Show(null);
+            });
+            HudLayout.ButtonFace(preview.transform,hud.Frames.Paper);
             foreach (var child in hud.BagPage.GetComponentsInChildren<RectTransform>(true))
             {
                 string name = child.name;
@@ -146,7 +154,7 @@ namespace MaPhap.UI
             }
         }
 
-        private static HudIcon ItemIcon(int id) => id switch
+        internal static HudIcon ItemIcon(int id) => id switch
         {
             < OriginBag.Orb => HudIcon.Coat + id%4,
             OriginBag.Orb => HudIcon.Orb,
@@ -159,45 +167,55 @@ namespace MaPhap.UI
         public void Close()
         {
             if (!Open) return;
+            _hud.GetComponent<Canvas>().enabled=true;
+            _panels=null;
             _window.gameObject.SetActive(false);
             Destroy(_window.gameObject);
             _window = null;
         }
 
+        public void Back()
+        {
+            if (_panels==null || !_panels.Dismiss()) Close();
+        }
+
         private void Update()
         {
-            if (Open && (!_j.Available || _j.ActionText()!=_npc)) Close();
+            if (Open && (!_j.Available || _npc!=null && _j.ActionText()!=_npc)) Close();
         }
 
         public void Show(string npc)
         {
             Close();
             _npc = npc;
+            _hud.GetComponent<Canvas>().enabled=false;
             _window = CanvasRoot("Bến và chợ",45);
-            var shade = Box(_window,"Shade",0,0,0,0,new Color(0.02f,0.06f,0.1f,0.66f));
+            var shade = Box(_window,"Shade",0,0,0,0,new Color(0.02f,0.06f,0.1f,0.24f));
             shade.rectTransform.anchorMin = Vector2.zero;
             shade.rectTransform.anchorMax = Vector2.one;
             shade.raycastTarget = true;
-            Box(_window,"Border",0,0,816,616,Amber);
+            if (npc==null || ((npc==_j.Lore.Shop || npc==_j.Lore.Smith) && OriginBag.Served(P)))
+            {
+                _panels=new CounterPanels(_window,_j,_hud,npc,Close);
+                return;
+            }
             var card = Box(_window,"Panel",0,0,810,610,Night).transform;
+            MaPhap.Placeholder.HudFrames.Paint(card.GetComponent<Image>(),_hud.Frames.Wood);
             Label(card,npc,0,265,636,46,28,Amber);
             Action(card,"Close","Đóng",337,265,100,42,Paper,Close);
             _balance = Label(card,"",0,219,760,38,18,Mint);
             _feedback = Label(card,"",0,-265,755,58,18,Amber);
             if (npc == _j.Lore.Shop || npc == _j.Lore.Smith)
             {
-                if (!OriginBag.Served(P))
-                {
-                    string home = VillageLore.For(P.Element).Name;
-                    _balance.text = _j.Lore.Name;
-                    Label(card,$"Ta chỉ bán hàng cho người trong làng.\nCon hãy về {home} để mua nhé.",0,50,738,144,24,Paper);
-                    Label(card,"Đi đến bến Vân Môn rồi chọn Về quê.",0,-60,740,64,20,Mint);
-                    Action(card,"OK","Đã hiểu",0,-157,240,54,Amber,Close);
-                    return;
-                }
-                Shop(card,npc == _j.Lore.Smith);
+                string home = VillageLore.For(P.Element).Name;
+                _balance.text = _j.Lore.Name;
+                Label(card,$"Ta chỉ bán hàng cho người trong làng.\nCon hãy về {home} để mua nhé.",0,50,738,144,24,Paper);
+                Label(card,"Đi đến bến Vân Môn rồi chọn Về quê.",0,-60,740,64,20,Mint);
+                Action(card,"OK","Đã hiểu",0,-157,240,54,Amber,Close);
             }
             else Routes(card);
+            foreach(var button in card.GetComponentsInChildren<Button>())
+                HudLayout.ButtonFace(button.transform,button.name=="Close"?_hud.Frames.Paper:_hud.Frames.Amber);
         }
 
         private void Routes(Transform card)
@@ -233,58 +251,5 @@ namespace MaPhap.UI
             if (!_j.Board(type)) _feedback.text = "Chờ hết giao chiến hoặc dừng lướt rồi thử lại.";
         }
 
-        private void Shop(Transform card, bool smith)
-        {
-            int count = smith ? 4 : 7;
-            for (int i=0;i<count;i++)
-            {
-                int id = smith ? OriginBag.GearId(P.Element,i) : OriginBag.Orb+i;
-                var row = Box(card,"Product"+id,0,164-i*59,750,55,Paper).transform;
-                Label(row,OriginBag.Name(id),-251,0,222,48,17,Ink,TextAnchor.MiddleLeft);
-                var detail = Label(row,OriginBag.Detail(id,Data),-35,0,229,49,15,Ink,TextAnchor.MiddleLeft);
-                if (id>=OriginBag.Guard)
-                {
-                    _limits[id-OriginBag.Guard] = detail;
-                    Action(row,"Crystal",Data.CrystalPrice(id)+" TT",142,0,100,43,Mint,()=>Purchase(id,true));
-                }
-                Action(row,"Gold",$"{Data.Price(id):N0} Vàng",284,0,164,43,Amber,()=>Purchase(id,false));
-            }
-            if (smith && P.Step == Lesson.Complete && P.Quests.Stage == Chapter.Forge)
-            {
-                Label(card,$"MQ-04 • Mạt đồng dính trên nanh này! Ta sẽ giúp con rèn đồ.\nPhiếu bù món thiếu • {Data.PracticeStones} đá và {Data.PracticeFee:N0} Vàng được tài trợ • {Data.PracticeChance}% lên +1",
-                    0,-91,750,78,18,Mint);
-                Action(card,"PracticeSet","Mặc bộ thực hành",-240,-175,231,54,Amber,()=>Train(-1));
-                Action(card,"PracticeGloves","Rèn găng +1",0,-175,214,54,Mint,()=>Train(2));
-                Action(card,"PracticeBoots","Rèn giày +1",240,-175,214,54,Mint,()=>Train(3));
-            }
-            else if (smith)
-                Label(card,"Trang bị cấp 1   •   +0   •   0 sao\nMở Hành trang và bấm vào món vừa mua để mặc.",0,-131,720,88,19,Paper);
-            _feedback.text = smith ? "Bấm giá để mua một món." : "TT là Tinh Thạch. Mua bằng TT sẽ khóa vật phẩm.";
-            Balance();
-        }
-
-        private void Train(int slot)
-        {
-            _feedback.text = _j.Forge(slot);
-            Balance();
-        }
-
-        private void Balance()
-        {
-            _balance.text = $"{_j.Lore.Name}    •    {_j.Gold:N0} Vàng    •    {P.Crystals} TT    •    Túi {P.Inventory.Used(P)}/{P.Inventory.Size}";
-            for (int i=0;i<2;i++)
-            {
-                if (_limits[i] == null || _npc != _j.Lore.Shop) continue;
-                int id = OriginBag.Guard+i;
-                _limits[i].text = $"{OriginBag.Detail(id,Data)}\nVàng hôm nay {P.Inventory.BoughtToday(id,OriginJourney.Now)}/{Data.Limit(id)}";
-            }
-        }
-
-        private void Purchase(int id, bool crystal)
-        {
-            string error = _j.Buy(id,crystal);
-            _feedback.text = error ?? "Đã mua " + OriginBag.Name(crystal ? id+2 : id) + ".";
-            Balance();
-        }
     }
 }

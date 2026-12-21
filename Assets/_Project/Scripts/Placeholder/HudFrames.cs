@@ -20,15 +20,15 @@ namespace MaPhap.Placeholder
 
         public HudFrames()
         {
-            Glass = Make("Khói",0x251b19,0xaf7a44,0x49342c,0x2a2021,228);
-            Wood = Make("Gỗ",0x3a2019,0xbe773f,0x97532b,0x70391f);
-            Amber = Make("Mật",0x482519,0xffdb77,0xffbc44,0xe78b29);
-            Jade = Make("Ngọc",0x254032,0xc5f68d,0x94dc66,0x56b555);
-            Paper = Make("Giấy",0x744129,0xffeebf,0xffe6a1,0xe2b474);
-            Well = Make("Lót",0xb58856,0xf5d897,0xe3bf84,0xffe9b3);
-            Bar = Make("Rãnh",0x241715,0x5b3527,0x301c1a,0x301c1a,255,3);
-            Socket = Make("Ô",0x281d20,0xab885c,0x4e3e39,0x2f252a);
-            Active = Make("Viền vàng",0x452113,0xffe484,0xe59d37,0xa95324);
+            Glass = Make("Khói",0x10192c,0xdcb36c,0x28455a,0x12233c,238);
+            Wood = Make("Lam ngọc",0x0e1828,0xe4bd76,0x25495a,0x12273f);
+            Amber = Make("Mật",0x492c25,0xffedaa,0xffda72,0xf59e42);
+            Jade = Make("Ngọc",0x123b46,0xc1ffea,0x82ecd0,0x42b9aa);
+            Paper = Make("Giấy",0x885933,0xfff6d4,0xfff1ce,0xecc891);
+            Well = Make("Lót",0xb78d60,0xffe9b1,0xead0a5,0xfff0ca);
+            Bar = Make("Rãnh",0x0d1626,0x496177,0x182239,0x152338,255,3);
+            Socket = Make("Ô",0x0b1d30,0x94d0ce,0x356379,0x162841);
+            Active = Make("Viền vàng",0x282032,0xffdb76,0x367e88,0x183356);
         }
 
         private Sprite Make(string name, int rim, int edge, int top, int bottom, byte alpha = 255, int radius=8)
