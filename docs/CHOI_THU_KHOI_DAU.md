@@ -27,7 +27,28 @@ Mỗi tuyến có Nhà, Làng, Cánh Đồng, Bìa Rừng, Đường Mòn, hang 
 3. Từ làng khách, đi về qua bến, lối vườn ở đồng hoặc hồi sinh tại Nhà để trở lại tuyến quê. Cửa Nhà ở làng khách vẫn đóng. Trạm không cho đi thẳng Cụm 2.
 4. Tới mép phải Đường Mòn. Trước khi trả MQ-06, cổng phải báo khóa, kể cả khi đã đủ 15 triệu TL. Khi đã trả MQ-06, cả năm cổng cùng đến Thị Trấn Thác Bạc. Mép trái thị trấn đưa về Đường Mòn của tuyến vừa rời.
 
-**Giới hạn bản thử** — Đã có điểm đến đầu Cụm 2 và cổng hai chiều. Nhiệm vụ chơi trực tiếp hiện đến MQ-02. Khi triển khai MQ-06, đặt `OriginProfile.Mq06TurnedIn` lúc trả thành công cho Đạo Sư quê. Không cấp quyền này khi vừa đủ TL, khi hạ boss hoặc khi mở bến. Kiểm thử `RouteGateNeedsTurnInAndReturnsToVisitedTrail` dùng hồ sơ tạm để kiểm tra cả hai trạng thái. Chưa có hoạt động Cụm 2 hay máy chủ nhiều người.
+## Chơi từ MQ-03 đến MQ-06
+
+Hồ sơ đã trả MQ-02 bắt đầu ngay ở MQ-03. Bấm bảng nhiệm vụ để xem nhật ký. Dùng **F** hoặc nút tương tác ở đúng vị trí. Hãy về quê nếu đang thăm làng khác. Cả năm tuyến dùng chung định mức, có quái và NPC riêng.
+
+| Hệ | Đạo Sư / Thợ Rèn | MQ-03 ở Bìa Rừng | MQ-05 ở Đường Mòn | MQ-06 trong hang |
+|---|---|---|---|---|
+| Kim | Bạch Tâm / Thiết An | Dê Thiết Giáp | Lợn Máy Đồng | Ưng Sư và Bạch Hổ Kim Giáp |
+| Mộc | Thanh Y / Trúc Sinh | Gấu Trúc Đỏ | Thụ Nhân Rêu | Kỳ Đà Hoa và Báo Sừng Cổ Thụ |
+| Thủy | Lam Khê / Sa Vũ | Rái Cá Vỏ Ốc | Rùa San Hô | Tôm Hùm Tím và Giao Long Bích Hải |
+| Hỏa | Liệt Phong / Xích Đào | Cáo Bờm Lửa | Trâu Dung Nham | Hỏa Tích và Song Đầu Hỏa Khuyển |
+| Thổ | Thạch Bình / Nham Công | Tê Tê Ngọc | Tê Giác Đá | Bọ Cạp Vàng và Voi Ma Mút Cổ |
+
+1. **MQ-03**. Hạ 50 con ở Bìa Rừng. Mỗi 5 con ghi 1 nanh vào sổ, đủ 10 nanh thì về gặp Đạo Sư để mở ô 4. Kiểm tra 600 Vàng và 8.000 TL/TN.
+2. **MQ-04**. Ở lò quê, bấm **Mặc bộ thực hành**. Lò dùng đồ sẵn có, bù món thiếu bằng đồ khóa, tối đa 9.000 Vàng. Chọn **Rèn găng +1** hoặc **Rèn giày +1**. Lò tài trợ 2 đá khóa và phí 2.000 Vàng, xác suất thành công 90%. Nếu trượt, hạ thêm 10 con mục tiêu MQ-03 để thử lại. Khi mặc đủ bốn món có ít nhất một món +1, về Đạo Sư nhận ô 5, 800 Vàng, 25.000 TL/TN, 1 Đá Hộ Thể và 1 Tinh Thạch. Món đã nâng trước được tính, Ngọc không tính. Thử tháo, mặc lại và kiểm tra chỉ số.
+3. **MQ-05**. Hạ 80 con đúng loại trên Đường Mòn rồi về báo Đạo Sư. Nhận 1.000 Vàng, 60.000 TL/TN. Trong nhật ký, bấm **Dùng viên nang** để mở thêm 5 ô. Nếu đã có 80 ô, chọn một trong ba đá cường hóa khóa. Thử vào lại để xác nhận chỉ nhận một lần.
+4. **MQ-05A–C**. Các chặng tự nối tiếp. Mốc TL được xét khi trả. Có thể tiếp tục sau khi qua Cụm 2.
+   - A. Đo cọc tại Cánh Đồng, Bìa Rừng và Đường Mòn. Đủ 1 triệu TL thì trả tại Đạo Sư để nhận 900.000 TL/TN.
+   - B. Ở Đường Mòn, lần lượt bấm F tại ba xe hàng. Mỗi chốt chỉ tính 10 con mục tiêu MQ-05 sau khi kích hoạt. Đủ 4 triệu TL thì báo ở bến quê để nhận 1.500.000 TL/TN.
+   - C. Xem mẩu ống ở khe nứt Đường Mòn và phía trong cửa hang. Đủ 9 triệu TL thì gặp Vân Chi tại Trạm Vân Môn để nhận 2.500.000 TL/TN.
+5. **MQ-06**. Sau MQ-05, đủ 15 triệu TL thì gặp Đạo Sư quê **nhận** nhiệm vụ. Hạ 5 tinh anh và tham chiến hạ boss hang theo thứ tự tùy ý. Cần gây sát thương thực và ở cùng map khi quái chết. Boss Tàn Tích không tính. Về Đạo Sư **trả** để nhận 1.200 Vàng, 150.000 TL/TN, 1 Tinh Thạch và mở cổng phải Đường Mòn. Thử nói chuyện lần nữa để kiểm tra thưởng không lặp.
+
+**Kiểm tra tự động**. Chạy `OriginCampaignTests` trong EditMode và `OriginPlayTests` trong PlayMode. Nhóm PlayMode dùng nhân vật tạm, gọi quái hồi sinh và thêm TL trong test để đi nhanh qua các mốc. Game vẫn áp dụng điều kiện thật. Chưa có máy chủ nhiều người hoặc chuỗi MQ-07.
 
 **Kiểm tra chân vật trang trí.** Đến bên phải Đường Mòn Huyền Sơn và Xích Viêm. Hai trụ cổng cùng đặt trên thềm phẳng. Quan sát tảng nhọn ở dốc đầu Cánh Đồng Xích Viêm khi đi qua hai hướng. Ở hầm đá, kiểm tra riêng các vật trên nóc và dưới hầm. Dựng lại các tuyến bằng lệnh trong [hướng dẫn địa hình](DIA_HINH_VA_QUAI_CUM_1.md) khi sửa bố cục trong mã nguồn.
 
@@ -59,7 +80,7 @@ Mỗi tuyến có Nhà, Làng, Cánh Đồng, Bìa Rừng, Đường Mòn, hang 
 
 ## Phạm vi
 
-Mỗi làng có mặt cắt, đường đi, bến và nền riêng. Map_Lang là cảnh khung. [VillageLayout](../Assets/_Project/Scripts/World/VillageLayout.cs) đặt đường và vị trí tương tác. [VillageStage](../Assets/_Project/Scripts/World/VillageStage.cs) dựng cảnh từ bộ hình tạm [Ngũ Thôn](../Assets/_Project/Art/Placeholder/NguThon). Trạm dùng đoạn đất phẳng của cùng cảnh với sân ga, NPC và thuyền tạm riêng. Nhà có cờ quê và rương chỉ cất Linh Đan trong bản đầu. Chưa có bán lại cho NPC, cường hóa, đục lỗ hoặc nhiệm vụ liên làng. Bài đầu dùng hai điểm tương tác đại diện cho manh mối. Cây có sẵn trái đầu tiên để có thể thu hoạch ngay.
+Mỗi làng có mặt cắt, đường đi, bến và nền riêng. Map_Lang là cảnh khung. [VillageLayout](../Assets/_Project/Scripts/World/VillageLayout.cs) đặt đường và vị trí tương tác. [VillageStage](../Assets/_Project/Scripts/World/VillageStage.cs) dựng cảnh từ bộ hình tạm [Ngũ Thôn](../Assets/_Project/Art/Placeholder/NguThon). Trạm dùng đoạn đất phẳng của cùng cảnh với sân ga, NPC và thuyền tạm riêng. Nhà có cờ quê và rương chỉ cất Linh Đan trong bản đầu. Lò có bài thực hành +1 của MQ-04. Chưa có bán lại cho NPC, cường hóa tự do, đục lỗ hoặc nhiệm vụ liên làng. Bài đầu dùng hai điểm tương tác đại diện cho manh mối. Cây có sẵn trái đầu tiên để có thể thu hoạch ngay.
 
 ## Tài nguyên và kiểm tra
 

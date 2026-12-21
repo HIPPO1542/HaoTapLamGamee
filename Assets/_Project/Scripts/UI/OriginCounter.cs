@@ -14,11 +14,14 @@ namespace MaPhap.UI
         private RectTransform _window;
         private string _npc;
         private Text _feedback, _balance, _capacity;
-        private readonly Text[] _equipment = new Text[5], _items = new Text[OriginBag.Capacity];
-        private readonly Text[] _gearTitles = new Text[5], _numbers = new Text[OriginBag.Capacity];
-        private readonly Image[] _symbols = new Image[OriginBag.Capacity];
+        private readonly Text[] _equipment = new Text[5], _items = new Text[OriginBag.Maximum];
+        private readonly Text[] _gearTitles = new Text[5], _numbers = new Text[OriginBag.Maximum];
+        private readonly Image[] _symbols = new Image[OriginBag.Maximum];
         private static readonly string[] GearLabels = { "Áo", "Quần", "Găng", "Giày", "Ngọc Tinh Cầu" };
-        private readonly int[] _ids = new int[OriginBag.Capacity];
+        private readonly int[] _ids = new int[OriginBag.Maximum];
+        private readonly bool[] _special = new bool[OriginBag.Maximum];
+        private RectTransform _bag;
+        private int _rows;
         private readonly Text[] _limits = new Text[2];
         private OriginProfile P => _j.Profile;
         private OriginSettings Data => _j.Data;
@@ -34,12 +37,9 @@ namespace MaPhap.UI
                 if (name == "Capacity") _capacity = child.GetComponent<Text>();
                 if (name.StartsWith("BagSlot_") && int.TryParse(name.Substring(8),out int row) && row < _items.Length)
                 {
-                    var cell=child.Find("Cell");
-                    _numbers[row]=cell.Find("Index").GetComponent<Text>();
-                    _symbols[row]=Box(cell,"Symbol",0,0,43,43,Color.white);
-                    _symbols[row].preserveAspect=true;
-                    _items[row] = Label(child,"",30,0,364,54,16,Ink,TextAnchor.MiddleLeft);
-                    Click(child, () => Use(_ids[row],true));
+                    _bag = (RectTransform)child.parent;
+                    _rows = Mathf.Max(_rows,row+1);
+                    BindSlot(child,row);
                 }
                 if (name.StartsWith("Equipment_") && int.TryParse(name.Substring(10),out int slot) && slot < 5)
                 {
@@ -47,6 +47,36 @@ namespace MaPhap.UI
                     _gearTitles[slot] = child.Find("Item").GetComponent<Text>();
                     Click(child, () => Use(OriginBag.GearId(P.Element,slot),false));
                 }
+            }
+        }
+
+        private void BindSlot(RectTransform child,int row)
+        {
+            var cell=child.Find("Cell");
+            _numbers[row]=cell.Find("Index").GetComponent<Text>();
+            _symbols[row]=Box(cell,"Symbol",0,0,43,43,Color.white);
+            _symbols[row].preserveAspect=true;
+            _items[row] = Label(child,"",30,0,364,54,16,Ink,TextAnchor.MiddleLeft);
+            Click(child, () => Use(_ids[row],true,_special[row]));
+        }
+
+        private void ExpandBag(int size)
+        {
+            while (_rows < size)
+            {
+                var last = (RectTransform)_bag.Find("BagSlot_"+(_rows-1));
+                var row = Instantiate(last,_bag);
+                row.name = "BagSlot_"+_rows;
+                row.anchoredPosition = last.anchoredPosition+Vector2.down*62;
+                _bag.sizeDelta += Vector2.up*62;
+                int index = _rows++;
+                _numbers[index] = row.Find("Cell/Index").GetComponent<Text>();
+                _numbers[index].text = (index+1).ToString();
+                _symbols[index] = row.Find("Cell/Symbol").GetComponent<Image>();
+                _items[index] = row.Find("Label").GetComponent<Text>();
+                var button = row.GetComponent<Button>();
+                button.onClick.RemoveAllListeners();
+                button.onClick.AddListener(()=>Use(_ids[index],true,_special[index]));
             }
         }
 
@@ -60,14 +90,14 @@ namespace MaPhap.UI
             btn.onClick.AddListener(action);
         }
 
-        private void Use(int id, bool equip)
+        private void Use(int id, bool equip, bool special = false)
         {
             if (id < 0 || !_hud.MenuOpen) return;
             if (id <= OriginBag.Orb)
             {
                 int slot = id==OriginBag.Orb ? 4 : id%4;
                 if (!equip && !P.Inventory.Worn[slot]) return;
-                if (!_j.ToggleGear(id,equip))
+                if (!_j.ToggleGear(id,equip,special))
                     _capacity.text = OriginJourney.Now < P.CombatUntil ? "Đang giao chiến" : equip ? "Đã mặc món này" : "Túi đã đầy";
             }
             else if (id == OriginBag.Potion)
@@ -82,28 +112,32 @@ namespace MaPhap.UI
         {
             if (_capacity == null) return;
             var bag = P.Inventory;
+            ExpandBag(bag.Size);
             int row = 0;
             for (int slot=0;slot<5;slot++)
             {
                 int id = OriginBag.GearId(P.Element,slot);
-                _gearTitles[slot].text=bag.Worn[slot] ? OriginBag.Name(id) : GearLabels[slot];
-                _equipment[slot].text = bag.Worn[slot] ? OriginBag.Detail(id,Data)+" • Tháo" : "Chưa trang bị";
+                _gearTitles[slot].text=bag.Worn[slot] ? bag.Label(id,(bag.StoredMask & (1 << slot)) == 0) : GearLabels[slot];
+                _equipment[slot].text = bag.Worn[slot] ? OriginBag.Detail(id,Data,bag.Upgraded(slot))+" • Tháo" : "Chưa trang bị";
             }
-            for (int id=0;id<=OriginBag.Fruit;id++)
+            for (int id=0;id<=OriginBag.BoundOrb;id++)
             {
                 int stack = id<=OriginBag.Orb ? 1 : 99;
-                for (int n=bag.Count(P,id); n>0 && row<_ids.Length; n-=stack)
+                for (int n=bag.Count(P,id); n>0 && row<_rows; n-=stack)
                 {
                     string hint = id<=OriginBag.Orb ? " • Mặc" : id is OriginBag.Potion or OriginBag.Fruit ? " • Dùng" : "";
+                    bool special = id < OriginBag.Orb && id/4 == (int)P.Element &&
+                        (bag.StoredMask & (1 << (id%4))) != 0 && n == bag.Count(P,id);
+                    _special[row] = special;
                     _ids[row] = id;
                     _numbers[row].enabled=false;
                     _symbols[row].enabled=true;
                     _symbols[row].sprite=_hud.Icons[ItemIcon(id)];
-                    _items[row++].text = $"{OriginBag.Name(id)}  ×{Mathf.Min(n,stack)}{hint}\n{OriginBag.Detail(id,Data)}";
+                    _items[row++].text = $"{bag.Label(id,special)}  ×{Mathf.Min(n,stack)}{hint}\n{OriginBag.Detail(id,Data,special && (bag.UpgradedMask & (1 << (id%4))) != 0)}";
                 }
             }
-            _capacity.text = $"Túi đồ     {row} / {OriginBag.Capacity} ô";
-            while (row<_ids.Length)
+            _capacity.text = $"Túi đồ     {row} / {bag.Size} ô";
+            while (row<_rows)
             {
                 _ids[row] = -1;
                 _numbers[row].enabled=true;
@@ -215,15 +249,29 @@ namespace MaPhap.UI
                 }
                 Action(row,"Gold",$"{Data.Price(id):N0} Vàng",284,0,164,43,Amber,()=>Purchase(id,false));
             }
-            if (smith)
+            if (smith && P.Step == Lesson.Complete && P.Quests.Stage == Chapter.Forge)
+            {
+                Label(card,$"MQ-04 • Mạt đồng dính trên nanh này! Ta sẽ giúp con rèn đồ.\nPhiếu bù món thiếu • {Data.PracticeStones} đá và {Data.PracticeFee:N0} Vàng được tài trợ • {Data.PracticeChance}% lên +1",
+                    0,-91,750,78,18,Mint);
+                Action(card,"PracticeSet","Mặc bộ thực hành",-240,-175,231,54,Amber,()=>Train(-1));
+                Action(card,"PracticeGloves","Rèn găng +1",0,-175,214,54,Mint,()=>Train(2));
+                Action(card,"PracticeBoots","Rèn giày +1",240,-175,214,54,Mint,()=>Train(3));
+            }
+            else if (smith)
                 Label(card,"Trang bị cấp 1   •   +0   •   0 sao\nMở Hành trang và bấm vào món vừa mua để mặc.",0,-131,720,88,19,Paper);
             _feedback.text = smith ? "Bấm giá để mua một món." : "TT là Tinh Thạch. Mua bằng TT sẽ khóa vật phẩm.";
             Balance();
         }
 
+        private void Train(int slot)
+        {
+            _feedback.text = _j.Forge(slot);
+            Balance();
+        }
+
         private void Balance()
         {
-            _balance.text = $"{_j.Lore.Name}    •    {_j.Gold:N0} Vàng    •    {P.Crystals} TT    •    Túi {P.Inventory.Used(P)}/30";
+            _balance.text = $"{_j.Lore.Name}    •    {_j.Gold:N0} Vàng    •    {P.Crystals} TT    •    Túi {P.Inventory.Used(P)}/{P.Inventory.Size}";
             for (int i=0;i<2;i++)
             {
                 if (_limits[i] == null || _npc != _j.Lore.Shop) continue;

@@ -18,6 +18,8 @@ namespace MaPhap.Core
         public bool AtStation;
         // Lesson.Complete chỉ xác nhận trả MQ-02. Quyền qua cổng do bước trả MQ-06 cấp.
         public bool Mq06TurnedIn;
+        public OriginCampaign Campaign = new OriginCampaign();
+        public OriginCampaign Quests => Campaign ??= new OriginCampaign();
         public bool CanEnterClusterTwo => Step == Lesson.Complete && Mq06TurnedIn;
         public ElementType Local => LastVillage is >= 1 and <= 5 ? (ElementType)(LastVillage - 1) : Element;
         public OriginBag Bag = new OriginBag();
@@ -43,7 +45,8 @@ namespace MaPhap.Core
             return name;
         }
 
-        public int OpenSlots => Step >= Lesson.Complete ? 3 : Step >= Lesson.Harvest ? 2 : 1;
+        public int OpenSlots => Step != Lesson.Complete ? (Step >= Lesson.Harvest ? 2 : 1) :
+            Mq06TurnedIn || Quests.Stage >= Chapter.Road ? 5 : Quests.Stage == Chapter.Forge ? 4 : 3;
 
         public bool Advance(Lesson expected)
         {
@@ -95,7 +98,7 @@ namespace MaPhap.Core
         public int Harvest(long now, OriginSettings data)
         {
             Grow(now, data);
-            if (Fruits == 0 && Inventory.Used(this) >= OriginBag.Capacity) return 0;
+            if (Fruits == 0 && Inventory.Used(this) >= Inventory.Size) return 0;
             int count = Math.Min(Ripe, 99 - Fruits);
             if (count <= 0) return 0;
             if (Ripe == data.Capacity) GrowthFrom = now;

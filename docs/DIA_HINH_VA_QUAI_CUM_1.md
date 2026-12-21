@@ -36,7 +36,7 @@ Mỗi tuyến có 42 quái. Nhà và Làng là vùng an toàn. Đã bỏ các r�
 | Hang | 7 | 2 quái đường núi, 4 tinh anh và 1 boss. |
 | Tàn Tích | 9 | 8 quái đường núi và 1 boss ẩn. |
 
-Hai cột MQ-02 dùng hai bộ đếm cũ của Bọ Cạp Đất và Sói Non để giữ tiến độ nhân vật. Hai loài rừng dùng mẫu Sói Xám và Gấu Rừng. Tinh anh, boss hang và boss ẩn lần lượt dùng mẫu Sói Đầu Đàn, Hắc Lang Vương và Gấu Cổ Thụ. Các tên mẫu trong tài liệu cân bằng dùng để tra chỉ số, thưởng và thời gian hồi. Trên HUD, tên quái theo bảng trên. Phiên bản này giữ AI và chỉ số theo bậc. Chưa có chiêu riêng từng loài. MQ-03 đến MQ-06 chưa chơi được.
+Hai cột MQ-02 dùng hai bộ đếm cũ của Bọ Cạp Đất và Sói Non để giữ tiến độ nhân vật. Hai loài rừng dùng mẫu Sói Xám và Gấu Rừng. Tinh anh, boss hang và boss ẩn lần lượt dùng mẫu Sói Đầu Đàn, Hắc Lang Vương và Gấu Cổ Thụ. Các tên mẫu trong tài liệu cân bằng dùng để tra chỉ số, thưởng và thời gian hồi. Trên HUD, tên quái theo bảng trên. Phiên bản này giữ AI và chỉ số theo bậc. Chưa có chiêu riêng từng loài. Trong [MQ-03 đến MQ-06](CHOI_THU_KHOI_DAU.md#chơi-từ-mq-03-đến-mq-06), mỗi nhân vật chỉ ghi tiến độ săn trên tuyến quê. MQ-03 dùng loài thứ nhất ở Bìa Rừng. MQ-05 và chốt hộ tống dùng loài thứ hai ở Đường Mòn. MQ-06 dùng tinh anh và boss trong hang của hệ đó.
 
 ### Vị trí xuất hiện và hồi sinh
 

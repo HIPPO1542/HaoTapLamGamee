@@ -38,12 +38,13 @@ Hình tạm vẽ bằng code, dễ thay bằng sprite thật.
 - [ ] Hệ parallax đủ lớp L1, L2, L2.5, L3, L4, L5, L6, FX
 - [ ] Mặt đất và vật gắn đất giữ tọa độ thế giới, không trôi theo parallax
 - [ ] 7 map: Bìa rừng, Thác nước, Làng, Nhà, Cầu, Rừng sâu, Thành phố
+- [x] Hoàn thành [MQ-03 tới MQ-06 theo từng hệ](docs/CHOI_THU_KHOI_DAU.md#chơi-từ-mq-03-đến-mq-06), kèm MQ-05A–C. Trả MQ-06 cho Đạo Sư quê để mở cổng Thác Bạc.
 - [ ] Chuyển map
 
 ## Giai đoạn 4 — NPC và nhiệm vụ
 - [ ] Hệ hội thoại, hệ nhiệm vụ
 - [ ] NPC Đạo Sư: dạy và nâng cấp kỹ năng (không nâng chỉ số)
-- [ ] Chuỗi nhiệm vụ mở phím 2–5
+- [x] Chuỗi nhiệm vụ mở phím 2–5
 
 ## Giai đoạn 5 — Tinh Lực, Tinh Năng, đột phá
 - [ ] Tinh Năng, thức tỉnh

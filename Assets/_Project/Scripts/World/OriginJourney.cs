@@ -15,7 +15,7 @@ using UnityEngine.SceneManagement;
 namespace MaPhap.World
 {
     /// <summary>Chỉ gắn cho nhân vật đi từ màn khởi đầu. Các scene thử vẫn độc lập.</summary>
-    public sealed class OriginJourney : MonoBehaviour
+    public sealed partial class OriginJourney : MonoBehaviour
     {
         public OriginProfile Profile { get; private set; }
         public OriginSettings Data { get; private set; }
@@ -48,6 +48,9 @@ namespace MaPhap.World
         public void Begin(OriginProfile profile, OriginSettings data, bool persistent = true)
         {
             Profile = profile;
+            if (profile.Mq06TurnedIn) profile.Quests.Stage = Chapter.Finished;
+            _homeLore = VillageLore.For(profile.Element);
+            _targets = data.Targets(profile.Element);
             Data = data;
             Lore = VillageLore.For(profile.Element);
             _persistent = persistent;
@@ -119,8 +122,8 @@ namespace MaPhap.World
             string place = Station ? "Trạm Vân Môn" : Home ? "Nhà của " + Profile.Name : OriginRoute.Name(Profile.Local, Here);
             _hud.SetMapName(place);
             map.Setup(place, map.SafeZone, map.StartPosition, map.HeightRange);
-            foreach (var enemy in FindObjectsByType<EnemyController>())
-                enemy.GetComponent<Damageable>().HitBy += RecordAttack;
+            foreach (var enemy in FindObjectsByType<EnemyController>()) TrackEnemy(enemy);
+            SetQuestMarker(map.GetComponentInChildren<RegionalMap>());
             if (Village)
             {
                 _village = map.gameObject.AddComponent<OriginVillage>();
@@ -144,26 +147,6 @@ namespace MaPhap.World
                 flag.sprite = art.Banner;
                 flag.sortingOrder = 2;
                 Profile.Grow(Now, Data);
-            }
-            if (Here == "Map_CanhDong")
-            {
-                foreach (var enemy in FindObjectsByType<EnemyController>())
-                {
-                    bool scorpion = enemy.Definition.Archetype == Data.Scorpion;
-                    if (!scorpion && enemy.Definition.Archetype != Data.Wolf) continue;
-                    if (scorpion) _firstPrey = enemy.Definition.DisplayName;
-                    else _secondPrey = enemy.Definition.DisplayName;
-                    var victim = enemy.GetComponent<Damageable>();
-                    victim.HitBy += (source, amount) =>
-                    {
-                        if (source != Stats || amount <= 0 || !victim.Stats.IsDead) return;
-                        if (Profile.CountKill(scorpion, Data))
-                        {
-                            if (Profile.Step == Lesson.Return) _view.Notify("Đủ số quái. Về gặp " + Lore.Mentor + " nhận thưởng.");
-                            Save();
-                        }
-                    };
-                }
             }
             foreach (MapExit exit in FindObjectsByType<MapExit>())
             {
@@ -208,15 +191,15 @@ namespace MaPhap.World
 
         public float ObjectiveX()
         {
+            if (Profile.Step == Lesson.Complete) return CampaignX();
             if (Station) return 6.5f;
             if (Home) return Profile.Step == Lesson.Harvest ? -6.1f : 18f;
-            if (Here == "Map_DuongMon" && Profile.CanEnterClusterTwo) return 32f;
             if (!Village) return -10f;
             return Profile.Step switch
             {
                 Lesson.Elder => Layout.Elder, Lesson.Inspect => Layout.First, Lesson.Collect => Layout.Second,
                 Lesson.Practice => _village.PostX, Lesson.Valve => Layout.Valve, Lesson.Harvest => -10f,
-                Lesson.Hunt => 40f, Lesson.Complete => Layout.Dock, _ => Layout.Mentor
+                Lesson.Hunt => 40f, _ => Layout.Mentor
             };
         }
 
@@ -224,6 +207,7 @@ namespace MaPhap.World
         {
             get
             {
+                if (Profile.Step == Lesson.Complete) return CampaignObjective();
                 if (Station) return "Gặp Lâm Phong bên phải để chọn làng";
                 if (Town) return "Cổng bên trái trở về " + OriginRoute.Name(Profile.Local, "Map_DuongMon");
                 if (Home) return Profile.Step == Lesson.Harvest ? "Thu hoạch cây Linh Thảo" : "Ra cửa phải về " + Lore.Name;
@@ -231,7 +215,6 @@ namespace MaPhap.World
                 {
                     if (Here == "Map_CanhDong" && Profile.Step == Lesson.Hunt)
                         return $"{_firstPrey}  {Profile.Scorpions}/{Data.ScorpionGoal}\n{_secondPrey}  {Profile.Wolves}/{Data.WolfGoal}";
-                    if (Here == "Map_DuongMon" && Profile.CanEnterClusterTwo) return "Qua cổng bên phải đến Thác Bạc";
                     return Here == "Map_CanhDong" ? "Mép trái về " + Lore.Name : "Qua Cánh Đồng về " + Lore.Name;
                 }
                 return Profile.Step switch
@@ -251,7 +234,7 @@ namespace MaPhap.World
             }
         }
 
-        public string Title => Station ? "Trạm Vân Môn" : Town ? "Cụm 2 • Thác Bạc" : Profile.Step switch
+        public string Title => Profile.Step == Lesson.Complete ? CampaignTitle : Station ? "Trạm Vân Môn" : Town ? "Cụm 2 • Thác Bạc" : Profile.Step switch
         {
             <= Lesson.Mentor => Lore.First,
             <= Lesson.Graduate => Lore.Second,
@@ -265,6 +248,7 @@ namespace MaPhap.World
 
         public string ActionText()
         {
+            if (_mark != null && !Q.Defending && Near(_mark.position.x, _mark.position.y)) return _markName;
             if (Station) return Near(6.5f,0) ? "Lâm Phong" : Near(-3.3f,0) ? "Vân Chi" : "";
             if (Home)
             {
@@ -295,6 +279,7 @@ namespace MaPhap.World
             string action = ActionText();
             if (action.Length == 0) return;
             if (_counter.Open) { _counter.Close(); return; }
+            if (Profile.Step == Lesson.Complete && CampaignInteraction(action)) return;
             if (Station || Village && (action == Lore.Shop || action == Lore.Smith ||
                 action == Lore.Courier || action == "Trạm Vân Môn"))
             {
@@ -390,9 +375,9 @@ namespace MaPhap.World
             return error;
         }
 
-        public bool ToggleGear(int id, bool equip)
+        public bool ToggleGear(int id, bool equip, bool? special = null)
         {
-            if (Stats.IsDead || MapTravel.Busy || Now < Profile.CombatUntil || !Profile.Inventory.Change(Profile,id,equip)) return false;
+            if (Stats.IsDead || MapTravel.Busy || Now < Profile.CombatUntil || !Profile.Inventory.Change(Profile,id,equip,special)) return false;
             Profile.Inventory.Apply(Profile.Element, Stats, Data);
             Save();
             return true;

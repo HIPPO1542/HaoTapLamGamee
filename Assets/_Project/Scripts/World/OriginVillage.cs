@@ -122,7 +122,7 @@ namespace MaPhap.World
                 _counts[i].text = fire ? (_open ? "MỞ" : "ĐÓNG") : needed ? $"{_p.Hits[i]}/{_lore.Goals[i]}" : "";
             }
             float x = _owner.ObjectiveX();
-            _marker.gameObject.SetActive(_p.Step != Lesson.Complete);
+            _marker.gameObject.SetActive(_p.Step != Lesson.Complete || _owner.MarkVillage);
             float y = Layout.Height(x) + (_p.Step == Lesson.Practice ? 2.9f : 2.66f);
             _marker.position = new Vector3(x,y + Mathf.Sin(t*3)*0.1f,0);
         }

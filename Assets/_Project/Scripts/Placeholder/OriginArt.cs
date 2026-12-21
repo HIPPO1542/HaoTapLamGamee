@@ -56,6 +56,22 @@ namespace MaPhap.Placeholder
             Cart = Draw(tone, new[] {"  ###  ###      "," #===##o==#     ","#****#====##    ","#++++++++++#    ","#==========#####","############    ","  #o#  #o#      ","  ###  ###      "});
         }
 
+        public Sprite SurveyPost(Color color)
+        {
+            Relic = Draw(color, new[] {
+                "    ###    ", "  ##*o*##  ", " ##*****## ", " #==ooo==# ", " ######### ",
+                "   #o=+#   ", "   #o=+#   ", "   #**+#   ", "   #o=+#   ", "  ##==+##  ", "  #######  " });
+            return Relic;
+        }
+
+        public Sprite BrokenPipe()
+        {
+            Relic = Draw(Color.cyan, new[] {
+                "  ###       ###  ", " ##o########o=## ", " #=o=oooo#==o==# ",
+                " #===####=+====# ", " #+++#  #++++++# ", "  ###    ######  " });
+            return Relic;
+        }
+
         private static Sprite Draw(Color tone, string[] rows)
         {
             int w = rows[0].Length, h = rows.Length;

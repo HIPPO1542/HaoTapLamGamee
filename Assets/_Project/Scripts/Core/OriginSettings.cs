@@ -62,6 +62,38 @@ namespace MaPhap.Core
         public int DummyHp => _dummyHp;
         public EnemyDefinition Scorpion => _scorpion;
         public EnemyDefinition Wolf => _wolf;
+        [System.Serializable]
+        public struct Hunt
+        {
+            public EnemyDefinition forest, road, elite, boss;
+        }
+        [SerializeField] private Hunt[] _hunts;
+        [SerializeField] private int _forestGoal = 50, _fangInterval = 5, _roadGoal = 80, _eliteGoal = 5;
+        [SerializeField] private int _retryGoal = 10, _practiceStones = 2, _practiceFee = 2000;
+        [SerializeField] private int _practiceBudget = 9000, _practiceChance = 90, _upgradePercent = 8;
+        [SerializeField] private int _guardGoal = 10, _denThreshold = 15000000;
+        [SerializeField] private int[] _bridgeThreshold = { 1000000, 4000000, 9000000 };
+        [SerializeField] private int[] _bridgeTinh = { 900000, 1500000, 2500000 };
+        [SerializeField] private int[] _questGold = { 600, 800, 1000, 1200 };
+        [SerializeField] private int[] _questTinh = { 8000, 25000, 60000, 150000 };
+        public Hunt Targets(ElementType type) => _hunts[(int)type];
+        public int ForestGoal => _forestGoal;
+        public int FangInterval => _fangInterval;
+        public int RoadGoal => _roadGoal;
+        public int EliteGoal => _eliteGoal;
+        public int RetryGoal => _retryGoal;
+        public int PracticeStones => _practiceStones;
+        public int PracticeFee => _practiceFee;
+        public int PracticeBudget => _practiceBudget;
+        public int PracticeChance => _practiceChance;
+        public int UpgradePercent => _upgradePercent;
+        public int GuardGoal => _guardGoal;
+        public int DenThreshold => _denThreshold;
+        public int BridgeThreshold(Bridge stage) => _bridgeThreshold[(int)stage];
+        public int BridgeTinh(Bridge stage) => _bridgeTinh[(int)stage];
+        public int QuestGold(Chapter stage) => _questGold[(int)stage];
+        public int QuestTinh(Chapter stage) => _questTinh[(int)stage];
+
         public int ScorpionGoal => _scorpionGoal;
         public int WolfGoal => _wolfGoal;
         public int HarvestSeconds => Mathf.Max(1, _harvestSeconds);

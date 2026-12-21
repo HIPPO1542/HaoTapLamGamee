@@ -69,6 +69,43 @@ MonoBehaviour:
   _elder: {fileID: 21300000, guid: 7c19fff4d54a3804a921877eecb477a0, type: 3}
   _scorpion: {fileID: 11400000, guid: 30ffec41112d60b4687f2f1a146d075d, type: 2}
   _wolf: {fileID: 11400000, guid: 97368caea52469c4caebd976c90c53e8, type: 2}
+  _hunts:
+  - forest: {fileID: 11400000, guid: 4e66587d74bda2b4cbfbb2507fd64e81, type: 2}
+    road: {fileID: 11400000, guid: 50e7b02aacf4f0742b23d3fe498a7191, type: 2}
+    elite: {fileID: 11400000, guid: 6a0095aad5fe832469e0d301bcc6166a, type: 2}
+    boss: {fileID: 11400000, guid: 6d05b7d7863ff904787cc735fee6a54c, type: 2}
+  - forest: {fileID: 11400000, guid: a7d7a31dfd66688449909ca25ad6905f, type: 2}
+    road: {fileID: 11400000, guid: 8c48fb2893d37954b8774b2c29c82fdd, type: 2}
+    elite: {fileID: 11400000, guid: 006d32cd882d7fa4083dcf1140747218, type: 2}
+    boss: {fileID: 11400000, guid: e0f6aa6d77a5400408ccc94e6d8653aa, type: 2}
+  - forest: {fileID: 11400000, guid: fe23649e60453df4c961aa45f6092094, type: 2}
+    road: {fileID: 11400000, guid: 24a10a42c7df500429dfe1e3510ee128, type: 2}
+    elite: {fileID: 11400000, guid: 9da820feb2648b344b9220f7ae06c6c8, type: 2}
+    boss: {fileID: 11400000, guid: 53f6b936f0bd54e4896a3469c6f427d4, type: 2}
+  - forest: {fileID: 11400000, guid: fcc693c24f2ead948b35b7ffe93a8d13, type: 2}
+    road: {fileID: 11400000, guid: 2c231d8bbf770604f8b2fe7b932ccf38, type: 2}
+    elite: {fileID: 11400000, guid: 23a51cd7c5d004d42ab75489acdd97fc, type: 2}
+    boss: {fileID: 11400000, guid: 1539b183a0f236540b513d9839049be7, type: 2}
+  - forest: {fileID: 11400000, guid: 978519f8af5ec5e438ab085207c7772b, type: 2}
+    road: {fileID: 11400000, guid: c741b36ec1749d1428255f3b03efa371, type: 2}
+    elite: {fileID: 11400000, guid: e10ae842d49886a43bb093f942f1c0a8, type: 2}
+    boss: {fileID: 11400000, guid: 1c8f6bd8040b1db489360fb4cc4fdff2, type: 2}
+  _forestGoal: 50
+  _fangInterval: 5
+  _roadGoal: 80
+  _eliteGoal: 5
+  _retryGoal: 10
+  _practiceStones: 2
+  _practiceFee: 2000
+  _practiceBudget: 9000
+  _practiceChance: 90
+  _upgradePercent: 8
+  _guardGoal: 10
+  _denThreshold: 15000000
+  _bridgeThreshold: 40420f0000093d0040548900
+  _bridgeTinh: a0bb0d0060e31600a0252600
+  _questGold: 5802000020030000e8030000b0040000
+  _questTinh: 401f0000a861000060ea0000f0490200
   _scorpionGoal: 30
   _wolfGoal: 20
   _harvestSeconds: 120

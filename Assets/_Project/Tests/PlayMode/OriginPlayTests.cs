@@ -47,6 +47,175 @@ namespace MaPhap.Tests
             yield return null;
         }
 
+        private static void Hunt(OriginJourney j, EnemyDefinition form, int count, bool assist = false)
+        {
+            var enemy = Object.FindObjectsByType<EnemyController>().First(e=>e.Definition==form);
+            var victim = enemy.GetComponent<Damageable>();
+            var other = new Stats.CharacterStats(Stats.StatSettings.Default);
+            for (int i=0;i<count;i++)
+            {
+                enemy.Spawn(false);
+                if (assist) victim.ReceiveHit(1,false,100,j.Stats);
+                victim.ReceiveHit(999999,false,100,assist ? other : j.Stats);
+            }
+        }
+
+        [UnityTest]
+        public IEnumerator CampaignFiveRoutesFromForestToGate()
+        {
+            for (int i=0;i<5;i++)
+            {
+                var p = new OriginProfile { Name="Mây", Element=(ElementType)i, Step=Lesson.Complete, Map="Map_BiaRung" };
+                yield return StartProfile(p);
+                var j = Object.FindAnyObjectByType<OriginJourney>();
+                var targets = j.Data.Targets(p.Element);
+                StringAssert.Contains(targets.forest.DisplayName,j.Objective);
+                Hunt(j,targets.forest,50,true);
+                Assert.AreEqual(10,p.Quests.Fangs(j.Data));
+                yield return Travel(j,"Map_Lang");
+                Move(j,j.Layout.Mentor,j.Layout.Standing(j.Layout.Mentor).y);
+                long before = j.Stats.TinhLuc;
+                long gold = j.Gold;
+                j.Interact();
+                Assert.AreEqual(before+8000,j.Stats.TinhLuc);
+                Assert.AreEqual(gold+600,j.Gold);
+                Assert.IsTrue(j.GetComponent<SkillUnlocks>().IsUnlocked(4));
+                Move(j,j.Layout.Smith,j.Layout.Standing(j.Layout.Smith).y);
+                p.CombatUntil = 0;
+                j.Interact();
+                Button ButtonNamed(string name) => Object.FindObjectsByType<Button>().Single(b=>b.name==name);
+                ButtonNamed("PracticeSet").onClick.Invoke();
+                ButtonNamed("PracticeGloves").onClick.Invoke();
+                if (p.Quests.Retrying)
+                {
+                    for (int n=0;n<10;n++) p.Quests.Record("Map_BiaRung",targets.forest,targets,j.Data);
+                    p.Quests.Practice(p,j.Data,2,0);
+                }
+                Assert.IsTrue(p.Inventory.ReadyForForge);
+                j.GetComponent<OriginCounter>().Close();
+                Move(j,j.Layout.Mentor,j.Layout.Standing(j.Layout.Mentor).y);
+                j.Interact();
+                Assert.IsTrue(j.GetComponent<SkillUnlocks>().IsUnlocked(5));
+                Assert.AreEqual(1,p.Crystals);
+                Assert.AreEqual(1,p.Inventory.Counts[22]);
+                yield return Travel(j,"Map_DuongMon");
+                Hunt(j,targets.road,80);
+                yield return Travel(j,"Map_Lang");
+                Move(j,j.Layout.Mentor,j.Layout.Standing(j.Layout.Mentor).y);
+                j.Interact();
+                Assert.AreEqual(Chapter.Den,p.Quests.Stage);
+                var hud = Object.FindAnyObjectByType<HudController>();
+                hud.SetMenuOpen(true);
+                hud.ShowTab(0);
+                yield return new WaitForSecondsRealtime(0.15f);
+                ButtonNamed("Capsule").onClick.Invoke();
+                Assert.IsFalse(p.Quests.Capsule);
+                hud.SetMenuOpen(false);
+                Assert.IsNotNull(Object.FindAnyObjectByType<HudController>().BagPage.Find("Viewport/Content/BagSlot_34"));
+                j.Interact();
+                Assert.IsFalse(p.Quests.Accepted);
+                j.Stats.GainTinh(15000000-j.Stats.TinhLuc);
+                j.Interact();
+                Assert.IsTrue(p.Quests.Accepted);
+                yield return Travel(j,"Map_HangSoi");
+                var king = Object.FindObjectsByType<EnemyController>().Single(e=>e.Definition==targets.boss);
+                king.GetComponent<Damageable>().ReceiveHit(999999,false,100,new Stats.CharacterStats(Stats.StatSettings.Default));
+                Assert.IsFalse(p.Quests.Boss);
+                if (i%2==0) Hunt(j,targets.boss,1,true);
+                Hunt(j,targets.elite,5);
+                if (i%2!=0) Hunt(j,targets.boss,1,true);
+                Assert.IsNotNull(GameObject.Find("Dấu răng trong đá/Cub"));
+                Assert.IsTrue(p.Quests.Ready(p.Inventory,j.Data));
+                Assert.IsFalse(p.CanEnterClusterTwo);
+                j.Save();
+                p = JsonUtility.FromJson<OriginProfile>(JsonUtility.ToJson(p));
+                p.Map = "Map_Lang";
+                yield return StartProfile(p);
+                j = Object.FindAnyObjectByType<OriginJourney>();
+                Assert.AreEqual(35,p.Inventory.Size);
+                Move(j,j.Layout.Mentor,j.Layout.Standing(j.Layout.Mentor).y);
+                gold = j.Gold;
+                before = j.Stats.TinhLuc;
+                j.Interact();
+                j.Interact();
+                Assert.AreEqual(2,p.Crystals);
+                Assert.AreEqual(gold+1200,j.Gold);
+                Assert.AreEqual(before+150000,j.Stats.TinhLuc);
+                Assert.IsTrue(p.CanEnterClusterTwo);
+                yield return Travel(j,"Map_DuongMon");
+                Assert.AreEqual(OriginRoute.Town,Object.FindObjectsByType<MapExit>().Single(e=>e.name=="Exit_Cum2").TargetScene);
+            }
+        }
+
+        [UnityTest]
+        public IEnumerator CampaignSideMarkersAndTurnIns()
+        {
+            var p = new OriginProfile { Name="San", Element=ElementType.Thuy, Step=Lesson.Complete, Tl=9000000, Map="Map_CanhDong" };
+            p.Quests.Stage = Chapter.Den;
+            yield return StartProfile(p);
+            var j = Object.FindAnyObjectByType<OriginJourney>();
+            void Inspect()
+            {
+                var marker = GameObject.Find("QuestMarker");
+                Assert.IsNotNull(marker,j.LocationId);
+                Assert.IsNotNull(marker.transform.Find("Prop").GetComponent<SpriteRenderer>().sprite);
+                var at = marker.transform.position;
+                Move(j,at.x,at.y+0.8f);
+                j.Interact();
+            }
+            Inspect();
+            yield return Travel(j,"Map_BiaRung");
+            Inspect();
+            yield return Travel(j,"Map_DuongMon");
+            Inspect();
+            Assert.IsTrue(p.Quests.SideReady);
+            yield return Travel(j,"Map_Lang");
+            Move(j,j.Layout.Mentor,j.Layout.Standing(j.Layout.Mentor).y);
+            j.Interact();
+            Assert.AreEqual(Bridge.Caravan,p.Quests.Side);
+            yield return Travel(j,"Map_DuongMon");
+            for (int n=0;n<3;n++)
+            {
+                Inspect();
+                Hunt(j,j.Data.Targets(p.Element).road,10);
+                Assert.AreEqual(n+1,p.Quests.Posts);
+            }
+            yield return Travel(j,"Map_Lang");
+            Move(j,j.Layout.Dock,j.Layout.Standing(j.Layout.Dock).y);
+            j.Interact();
+            Assert.AreEqual(Bridge.Pipe,p.Quests.Side);
+            yield return Travel(j,"Map_DuongMon");
+            Inspect();
+            yield return Travel(j,"Map_HangSoi");
+            Inspect();
+            yield return Travel(j,"Map_Lang");
+            Move(j,j.Layout.Dock,j.Layout.Standing(j.Layout.Dock).y);
+            p.CombatUntil = 0;
+            Assert.IsTrue(j.Board(null));
+            yield return Arrive();
+            Move(j,-3.3f,0.8f);
+            j.Interact();
+            Assert.AreEqual(Bridge.Finished,p.Quests.Side);
+            Assert.GreaterOrEqual(j.Stats.TinhLuc,13900000);
+            Assert.IsFalse(p.CanEnterClusterTwo);
+        }
+
+        [UnityTest]
+        public IEnumerator CampaignVisitDoesNotGiveCredit()
+        {
+            var p = new OriginProfile { Name="Mây",Element=ElementType.Hoa,Step=Lesson.Complete,LastVillage=1,Map="Map_BiaRung" };
+            yield return StartProfile(p);
+            var j = Object.FindAnyObjectByType<OriginJourney>();
+            Hunt(j,j.Data.Targets(ElementType.Kim).forest,5);
+            Assert.AreEqual(0,p.Quests.Forest);
+            p.Quests.Forest = 50;
+            yield return Travel(j,"Map_Lang");
+            Move(j,j.Layout.Mentor,j.Layout.Standing(j.Layout.Mentor).y);
+            j.Interact();
+            Assert.AreEqual(Chapter.Forest,p.Quests.Stage);
+            Assert.AreEqual(3,p.OpenSlots);
+        }
+
         [UnityTest]
         public IEnumerator RouteResumesAllMapsAndAlignsHud()
         {

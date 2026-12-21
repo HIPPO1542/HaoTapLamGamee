@@ -166,6 +166,8 @@ namespace MaPhap.Enemies
             }
         }
 
+        public bool HasContribution(CharacterStats actor) => _ledger.Of(actor) > 0;
+
         private void OnHitBy(CharacterStats attacker, long dealt)
         {
             _ledger.Add(attacker, dealt);

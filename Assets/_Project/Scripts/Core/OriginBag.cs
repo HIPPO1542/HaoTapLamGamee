@@ -9,9 +9,27 @@ namespace MaPhap.Core
     public sealed class OriginBag
     {
         // 0–19: bốn món cho mỗi hệ theo thứ tự ElementType. 27–28: hàng khóa dùng Tinh Thạch.
-        public const int Capacity = 30, Orb = 20, Potion = 21, Guard = 25, Hammer = 26, Fruit = 29;
+        public const int Capacity = 30, Maximum = 80, Orb = 20, Potion = 21, Guard = 25, Hammer = 26, Fruit = 29;
         public int[] Counts = new int[Fruit];
         public bool[] Worn = new bool[5];
+        public const int BoundArmor = 30, BoundAttack = 31, BoundOrb = 32;
+        public int AdditionalSlots;
+        public int Size => Math.Min(Maximum, Capacity + AdditionalSlots);
+        [UnityEngine.SerializeField] private int[] _boundStones;
+        public int[] BoundStones
+        {
+            get
+            {
+                if (_boundStones == null || _boundStones.Length != 3) Array.Resize(ref _boundStones,3);
+                return _boundStones;
+            }
+        }
+        // Mỗi ô có tối đa một món thực hành. Các bản mua thêm luôn là +0, tự do.
+        public int BoundMask, UpgradedMask, StoredMask;
+        public bool Special(int slot) => ((BoundMask | UpgradedMask) & (1 << slot)) != 0;
+        public bool Upgraded(int slot) => (UpgradedMask & ~StoredMask & (1 << slot)) != 0;
+        public bool ReadyForForge => Worn[0] && Worn[1] && Worn[2] && Worn[3] &&
+            (UpgradedMask & ~StoredMask & 15) != 0;
         public long Day;
         public int Guards, Hammers;
 
@@ -23,6 +41,7 @@ namespace MaPhap.Core
 
         public static string Name(int id)
         {
+            if (id >= BoundArmor) return Name(id-8) + " (khóa)";
             if (id < Orb)
             {
                 string slot = (id % 4) switch { 0 => "Áo", 1 => "Quần", 2 => "Găng", _ => "Giày" };
@@ -36,11 +55,12 @@ namespace MaPhap.Core
             };
         }
 
-        public static string Detail(int id, OriginSettings data)
+        public static string Detail(int id, OriginSettings data, bool upgraded = false)
         {
+            if (id >= BoundArmor) return Detail(id-8, data);
             if (id < Orb)
             {
-                int value = data.Power(id);
+                int value = Power(id, data, upgraded);
                 return (id % 4) switch
                 {
                     0 => $"+{value} Giáp", 1 => $"+{value} HP • hồi {data.Regen(id)} HP/10s",
@@ -56,12 +76,22 @@ namespace MaPhap.Core
             };
         }
 
-        public int Count(OriginProfile p, int id) => id == Fruit ? p.Fruits : id == Potion ? p.Potions : Counts[id];
+        private static int Power(int id, OriginSettings data, bool upgraded) =>
+            (data.Power(id) * (upgraded ? 100 + data.UpgradePercent : 100) + 50) / 100;
+
+        public string Label(int id, bool special)
+        {
+            if (!special || id >= Orb) return Name(id);
+            int bit = 1 << (id%4);
+            return Name(id) + ((UpgradedMask & bit) != 0 ? " +1" : "") + ((BoundMask & bit) != 0 ? " (khóa)" : "");
+        }
+
+        public int Count(OriginProfile p, int id) => id >= BoundArmor ? BoundStones[id-BoundArmor] : id == Fruit ? p.Fruits : id == Potion ? p.Potions : Counts[id];
 
         public int Used(OriginProfile p)
         {
             int used = 0;
-            for (int i=0; i<=Fruit; i++)
+            for (int i=0; i<=BoundOrb; i++)
             {
                 int n = Count(p,i);
                 used += i <= Orb ? n : (n+98)/99;
@@ -71,9 +101,9 @@ namespace MaPhap.Core
 
         public bool Fits(OriginProfile p, int id, int amount = 1)
         {
-            if (id <= Orb) return Used(p)+amount <= Capacity;
+            if (id <= Orb) return Used(p)+amount <= Size;
             int count = Count(p,id);
-            return Used(p) + (count+amount+98)/99 - (count+98)/99 <= Capacity;
+            return Used(p) + (count+amount+98)/99 - (count+98)/99 <= Size;
         }
 
         public static bool Served(OriginProfile p) => !p.AtStation && p.Local == p.Element;
@@ -111,11 +141,23 @@ namespace MaPhap.Core
 
         public static int GearId(ElementType type, int slot) => slot == 4 ? Orb : (int)type*4+slot;
 
-        public bool Change(OriginProfile p, int id, bool equip)
+        public bool Change(OriginProfile p, int id, bool equip, bool? special = null)
         {
             if (id < 0 || id > Orb || id != Orb && id/4 != (int)p.Element) return false;
             int slot = id == Orb ? 4 : id%4;
             if (Worn[slot] == equip || (equip ? Counts[id] == 0 : !Fits(p,id))) return false;
+            int bit = 1 << slot;
+            if (Special(slot))
+            {
+                bool stored = (StoredMask & bit) != 0;
+                if (equip)
+                {
+                    bool takeSpecial = special ?? stored;
+                    if (takeSpecial && !stored || !takeSpecial && Counts[id] <= (stored ? 1 : 0)) return false;
+                    if (takeSpecial) StoredMask &= ~bit;
+                }
+                else StoredMask |= bit;
+            }
             Counts[id] += equip ? -1 : 1;
             Worn[slot] = equip;
             return true;
@@ -123,7 +165,7 @@ namespace MaPhap.Core
 
         public void Apply(ElementType type, CharacterStats stats, OriginSettings data)
         {
-            int Value(int slot) => Worn[slot] ? data.Power(GearId(type,slot)) : 0;
+            int Value(int slot) => Worn[slot] ? Power(GearId(type,slot),data,Upgraded(slot)) : 0;
             stats.SetGear(Value(0),Value(1),Value(2),Value(3),Value(4));
         }
     }
