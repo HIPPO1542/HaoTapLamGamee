@@ -33,8 +33,8 @@ namespace MaPhap.Skills
             var v = new GameObject("Skill4_Swords").AddComponent<SwordVolley>();
             v._targets = targets;
             v._level = level;
-            v._perWave = BasePerWave + SkillLook.Tier(level);
-            v._size = Size * SkillLook.Size(level);
+            v._perWave = BasePerWave + (level >= 5 ? 1 : 0);
+            v._size = Size * SkillLook.Compact(level);
             v._origin = origin;
             v._dir = dir;
             v._swords = swords;
@@ -75,7 +75,7 @@ namespace MaPhap.Skills
                     s.Body.rotation = Quaternion.Euler(0, 0, Mathf.Atan2(step.y, step.x) * Mathf.Rad2Deg);
                 s.Body.position = next;
                 if (((Vector2)s.Body.position - to).sqrMagnitude > 0.01f) continue;
-                FrameFx.Burst("Skill4_SwordHit", _hit, null, Color.white, to, 0.48f * SkillLook.Size(_level), 18);
+                SkillLook.Snap("Skill4_SwordHit", _hit, null, Color.white, to, 0.42f, 18, _level);
                 Destroy(s.Body.gameObject);
                 _flying.RemoveAt(i);
             }
@@ -85,7 +85,7 @@ namespace MaPhap.Skills
         /// <summary>Một loạt kiếm xòe thành hàng sau lưng, cao dần, rồi cùng lao tới.</summary>
         private void Summon(int lane)
         {
-            Vector2 from = _origin + new Vector2(-_dir * (1.9f - lane * 0.3f), 0.65f + lane * 0.58f * BasePerWave / _perWave * SkillLook.Size(_level));
+            Vector2 from = _origin + new Vector2(-_dir * (1.9f - lane * 0.3f), 0.65f + lane * 0.58f * BasePerWave / _perWave * SkillLook.Compact(_level));
             if (_targets.Count == 0) return;
             Damageable victim = _targets[_count % _targets.Count];
             if (!SkillTargets.IsFoe(victim)) return;
@@ -98,6 +98,7 @@ namespace MaPhap.Skills
             sr.transform.rotation = Quaternion.Euler(0f, 0f, Mathf.Atan2(d.y, d.x) * Mathf.Rad2Deg);
             sr.sprite = _swords[_count % _swords.Length];
             sr.sortingOrder = 4;
+            SkillLook.Tone(sr);
             _flying.Add(new Sword { Body = sr.transform, Start = from, Target = victim, Offset = offset, Launch = Time.time + Hang + lane * Stagger });
             _count++;
         }

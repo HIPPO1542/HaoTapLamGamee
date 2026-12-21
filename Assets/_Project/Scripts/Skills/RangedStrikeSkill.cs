@@ -91,7 +91,6 @@ namespace MaPhap.Skills
             public readonly ElementDefinition Element;
             public readonly int Level;
             public bool ProcRolled;
-            public bool SpiritShown;
             public readonly Damageable Locked;
 
             public Cast(ElementDefinition element, int level, Damageable locked)

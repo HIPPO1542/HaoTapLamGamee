@@ -23,7 +23,7 @@ namespace MaPhap.Skills
         }
 
         /// <summary>Chớp nổ tại chỗ. Chưa có dải khung hình thì dùng một hình phóng to rồi mờ dần.</summary>
-        public static GameObject Burst(string name, Sprite[] frames, Sprite fallback, Color fallbackColor, Vector2 at, float scale, int order)
+        public static GameObject Burst(string name, Sprite[] frames, Sprite fallback, Color fallbackColor, Vector2 at, float scale, int order, float fps = 28f)
         {
             bool animated = frames != null && frames.Length > 0;
             if (!animated && fallback == null) return null;
@@ -34,7 +34,7 @@ namespace MaPhap.Skills
             sr.sortingOrder = order;
             if (animated)
             {
-                Attach(sr, frames, 28f, false);
+                Attach(sr, frames, fps, false);
                 return go;
             }
             sr.sprite = fallback;

@@ -51,6 +51,12 @@ Mỗi tuyến có Nhà, Làng, Cánh Đồng, Bìa Rừng, Đường Mòn, hang 
 3. Từ làng khách, đi về qua bến, lối vườn ở đồng hoặc hồi sinh tại Nhà để trở lại tuyến quê. Cửa Nhà ở làng khách vẫn đóng. Trạm không cho đi thẳng Cụm 2.
 4. Tới mép phải Đường Mòn. Trước khi trả MQ-06, cổng phải báo khóa, kể cả khi đã đủ 15 triệu TL. Khi đã trả MQ-06, cả năm cổng cùng đến Thị Trấn Thác Bạc. Mép trái thị trấn đưa về Đường Mòn của tuyến vừa rời.
 
+## Thử hiệu ứng chiến đấu
+
+- Trong phòng thử, so sánh ô 1–4 cấp 1 và cấp 7. Đòn tay chân có một chớp ngắn tại điểm chạm. Ô 2 có đạn rõ và vệt ngắn. Giữ hướng khi dùng ô 3 để thử dải lướt. Ô 4 vẫn phân biệt được năm hệ, kể cả khi nhiều quái trúng cùng lúc.
+- Mở từng lĩnh vực ở giữa dốc. Kiểm tra hai cột biên đặt trên mặt đất, phần hình bị đất che khuất và phần trên giữ thẳng. Đặt quái ở gần hai biên trên cùng triền dốc, rồi đưa ra ngoài biên. Khi khóa thủ công, vẫn chỉ xét quái đã khóa.
+- Chạy `SkillTerrainTests` trong PlayMode để kiểm tra phần bù sát mặt dốc và chớp đòn cấp 7. Phần bù chỉ áp dụng khi người sử dụng ở sát đất và không nối qua vực đứt đoạn.
+
 ## Chuyển động trong cảnh
 
 - Đứng cạnh Thợ Rèn, chủ tiệm, người coi bến, Trưởng làng hoặc Đạo Sư khoảng 10 giây. Quan sát nhịp hạ vai, gật đầu và cử động tay. Búa xoay nhẹ theo bàn tay thợ rèn. Kiểm tra chân, bảng tên và vị trí bấm **F** vẫn cố định. Thử lại ở Vân Chi và Lâm Phong tại trạm.

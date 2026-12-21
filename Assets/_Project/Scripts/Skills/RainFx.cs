@@ -29,8 +29,8 @@ namespace MaPhap.Skills
             if (drop == null) return null;
             var fx = new GameObject("Skill4_Rain").AddComponent<RainFx>();
             fx._anchor = anchor;
-            fx._size = SkillLook.Size(level);
-            fx._drops = new Drop[BaseDrops + 8 * SkillLook.Tier(level)];
+            fx._size = SkillLook.Compact(level);
+            fx._drops = new Drop[BaseDrops + 2 * SkillLook.Tier(level)];
             fx._ground = SkillGround.Below(center);
             fx.transform.position = fx._ground;
             fx._radius = radius;
@@ -63,6 +63,7 @@ namespace MaPhap.Skills
             var sr = new GameObject(label).AddComponent<SpriteRenderer>();
             sr.transform.SetParent(transform, false);
             sr.sprite = sprite;
+            SkillLook.Tone(sr);
             sr.sortingOrder = order;
             return sr;
         }
@@ -80,7 +81,7 @@ namespace MaPhap.Skills
             bool near = index % 4 == 0;
             d.Progress = progress;
             d.Rate = (near ? 17 : 12) / Mathf.Max(1f, delta.magnitude) * (0.9f + Sample() * 0.22f);
-            d.Alpha = near ? 0.96f : 0.62f;
+            d.Alpha = near ? 0.82f : 0.45f;
             d.Image.transform.localScale = new Vector3(near ? 1.2f : 0.88f, (near ? 1.46f : 0.75f) + Sample() * 0.32f, 1) * Mathf.Lerp(1f, _size, 0.5f);
             d.Image.transform.rotation = Quaternion.Euler(0, 0, Mathf.Atan2(delta.x, -delta.y) * Mathf.Rad2Deg);
             d.Offset = -delta.normalized * d.Image.sprite.bounds.extents.y * d.Image.transform.localScale.y;
@@ -99,7 +100,7 @@ namespace MaPhap.Skills
                     piece.sprite = _cloud[((int)(_age * 7) + i) % _cloud.Length];
                     float x = Mathf.Lerp(-half, half, i / (_sky.Length - 1f));
                     piece.transform.localPosition = new Vector3(x + 0.12f * Mathf.Sin(phase), Height + 0.53f + (i % 2) * 0.28f + 0.065f * Mathf.Cos(phase));
-                    piece.color = new Color(1, 1, 1, fade * (i % 2 == 0 ? 0.96f : 0.9f));
+                    piece.color = new Color(1, 1, 1, fade * (i % 2 == 0 ? 0.8f : 0.72f));
                 }
             }
             for (int i = 0; i < _drops.Length; i++)
@@ -131,7 +132,7 @@ namespace MaPhap.Skills
                 if (_age >= _nextSplash && _duration - _age > 0.18f)
                 {
                     _nextSplash = _age + 0.068f;
-                    StagedFx.Spawn("Splash", _splash, d.End, (0.62f + Sample() * 0.4f) * _size, 4, 30f);
+                    StagedFx.Spawn("Splash", _splash, d.End, (0.48f + Sample() * 0.24f) * _size, 4, 36f)?.Muted();
                 }
                 ResetDrop(i, Mathf.Repeat(d.Progress, 1));
             }

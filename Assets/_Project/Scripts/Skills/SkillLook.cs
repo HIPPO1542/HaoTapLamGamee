@@ -8,8 +8,35 @@ namespace MaPhap.Skills
     /// Cấp 3 thêm nhịp nổ phụ, cấp 5 có đạn mới và linh thể của hệ, cấp 7 linh thể cỡ lớn.
     /// Chỉ là hình: tầm và sát thương ở <see cref="SkillLevelRules"/>.
     /// </summary>
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
     public static class SkillLook
     {
+        private static Material _ink;
+
+        // Ô 1–4 dùng chung một vật liệu, giảm độ bão hòa nhưng giữ độ sáng của lõi.
+        internal static void Tone(SpriteRenderer renderer)
+        {
+            if (!_ink)
+            {
+                var shader = Resources.Load<Shader>("SkillInk");
+                if (!shader) return;
+                _ink = new Material(shader) { hideFlags = HideFlags.HideAndDontSave };
+            }
+            renderer.sharedMaterial = _ink;
+        }
+
+        internal static float Compact(int level) => 0.90f + 0.04f * SkillLevelRules.Clamp(level);
+
+        internal static void Snap(string name, Sprite[] frames, Sprite fallback, Color color,
+            Vector2 at, float scale, int order, int level)
+        {
+            var burst = FrameFx.Burst(name, frames, fallback, color, at, scale * Compact(level), order, 42f);
+            if (burst) Tone(burst.GetComponent<SpriteRenderer>());
+        }
+
+        internal static void Contact(ElementDefinition element, Vector2 at, float scale, int level) =>
+            Snap("Skill_Impact", element.HitFrames, element.StrikeSprite, Color.white, at, scale * 0.65f, 21, level);
+
         // Chỉ số [cấp - 1]
         private static readonly float[] Sizes = { 1.00f, 1.07f, 1.15f, 1.21f, 1.30f, 1.37f, 1.50f };
         private static readonly int[] MoteCounts = { 0, 2, 3, 4, 5, 6, 8 };

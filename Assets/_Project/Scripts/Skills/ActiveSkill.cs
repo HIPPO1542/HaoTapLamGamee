@@ -213,13 +213,14 @@ namespace MaPhap.Skills
             }
         }
 
-        protected static void ShowPulse(ElementDefinition element, Vector2 from, Vector2 to, int level)
+        protected static void ShowPulse(ElementDefinition element, Vector2 from, Vector2 to, int level, bool compact = false)
         {
             Vector2 delta = to - from;
             if (delta.sqrMagnitude < 0.02f || element.DashFrames == null || element.DashFrames.Length == 0 || element.DashFrames[0] == null) return;
-            var trail = FadeOut.Spawn("Skill_Pulse", element.DashFrames[0], (from + to) / 2f, Color.white, 0.17f, 8);
+            var trail = FadeOut.Spawn("Skill_Pulse", element.DashFrames[0], (from + to) / 2f, Color.white, compact ? 0.11f : 0.17f, 8);
+            if (compact) SkillLook.Tone(trail);
             trail.transform.rotation = Quaternion.Euler(0, 0, Mathf.Atan2(delta.y, delta.x) * Mathf.Rad2Deg);
-            trail.transform.localScale = new Vector3(delta.magnitude / trail.sprite.bounds.size.x, 0.52f * SkillLook.Size(level) * (1f + 0.15f * SkillLook.Tier(level)), 1f);
+            trail.transform.localScale = new Vector3(delta.magnitude / trail.sprite.bounds.size.x, compact ? 0.43f * SkillLook.Compact(level) : 0.52f * SkillLook.Size(level) * (1f + 0.15f * SkillLook.Tier(level)), 1f);
             FrameFx.Attach(trail, element.DashFrames, 24f, true);
         }
 

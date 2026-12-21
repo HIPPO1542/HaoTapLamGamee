@@ -23,9 +23,9 @@ namespace MaPhap.Skills
         private float _arcHeight, _duration, _time;
         private SpriteRenderer _renderer;
         private float _nextTrail;
-        private float _size = 1f, _emberSide = 1f;
+        private float _size = 1f;
         private int _tier;
-        private Sprite _mote;
+
 
         /// <param name="delta">Từ điểm bắn tới điểm cuối.</param>
         public static SkillProjectile Launch(RangedStrikeSkill owner, RangedStrikeSkill.Cast cast, in Skill2Trait trait,
@@ -38,9 +38,9 @@ namespace MaPhap.Skills
             sr.sortingOrder = 18;
             Sprite[] shot = SkillLook.Shot(element, cast.Level);
             var p = go.AddComponent<SkillProjectile>();
-            p._size = (trait.Count > 1 ? 0.68f : 0.83f) * SkillLook.Size(cast.Level) * SkillLook.ShotFit(shot);
+            p._size = (trait.Count > 1 ? 0.68f : 0.83f) * SkillLook.Compact(cast.Level) * SkillLook.ShotFit(shot);
             p._tier = SkillLook.Tier(cast.Level);
-            p._mote = element.Skill2Sprite;
+            SkillLook.Tone(sr);
             sr.transform.localScale = Vector3.one * p._size;
             p._renderer = sr;
             p._owner = owner;
@@ -109,27 +109,16 @@ namespace MaPhap.Skills
                 Face(step);
             }
             transform.position = to;
-            if ((_trait.Count == 1 || _tier >= 1) && Time.time >= _nextTrail)
+            if (_trait.Count == 1 && Time.time >= _nextTrail)
             {
-                _nextTrail = Time.time + (_tier >= 2 ? 0.045f : 0.07f);
-                var echo = FadeOut.Spawn("Skill2_Trail", _renderer.sprite, to, new Color(1f, 1f, 1f, 0.32f + 0.08f * _tier), 0.1f + 0.05f * _tier, 8);
+                _nextTrail = Time.time + 0.06f;
+                var echo = FadeOut.Spawn("Skill2_Trail", _renderer.sprite, to, new Color(1f, 1f, 1f, 0.26f), 0.095f, 8);
                 echo.transform.rotation = transform.rotation;
                 echo.flipY = _renderer.flipY;
                 echo.transform.localScale = Vector3.one * (_size * (0.66f + 0.06f * _tier));
-                if (_tier >= 1 && _mote != null) Ember(to, step);
+                SkillLook.Tone(echo);
             }
             if (t >= 1f) End(to, null);
-        }
-
-        /// <summary>Mảnh của hệ rơi lại dọc đường bay, lệch dần ra hai bên.</summary>
-        private void Ember(Vector2 at, Vector2 step)
-        {
-            _emberSide = -_emberSide;
-            Vector2 across = Vector2.Perpendicular(step.normalized) * _emberSide;
-            SpriteRenderer sr = FadeOut.Spawn("Skill2_Ember", _mote, at + across * 0.12f, Color.white, 0.2f + 0.05f * _tier, 8);
-            sr.transform.rotation = transform.rotation;
-            sr.transform.localScale = Vector3.one * ((0.16f + 0.05f * _tier) / Mathf.Max(0.1f, _mote.bounds.size.x));
-            sr.gameObject.AddComponent<Drift>().Velocity = across * (0.7f + 0.35f * _tier);
         }
 
         private void End(Vector2 point, Damageable target)
@@ -142,19 +131,9 @@ namespace MaPhap.Skills
                     target = _cast.Locked;
             }
             if (target != null) _owner.OnProjectileHit(_cast, target, 0);
-            SpawnImpact(point);
-            if (_tier >= 3 && target != null && !_cast.SpiritShown)
-            {
-                _cast.SpiritShown = true; // loạt nhiều viên cũng chỉ gọi một linh thể
-                SkillLook.Spirit(_cast.Element.Spirit, point, _cast.Level, _delta.x < 0f, 0.3f, 0.72f);
-            }
+            SkillLook.Snap("Skill2_Impact", _impactFrames, _impactSprite, Color.white, point,
+                _trait.ExplodePixels > 0f ? 1f : _trait.Count > 1 ? 0.5f : 0.72f, 19, _cast.Level);
             Destroy(gameObject);
-        }
-
-        private void SpawnImpact(Vector2 point)
-        {
-            SkillLook.Impact("Skill2_Impact", _impactFrames, _impactSprite, Color.white, point, _trait.ExplodePixels > 0f ? 1.15f : 0.73f, 19,
-                _cast.Level, _trait.Count > 1 ? null : _mote);
         }
     }
 }

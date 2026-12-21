@@ -14,6 +14,7 @@ namespace MaPhap.Skills
         public bool Allows(Damageable actor) => SkillTargets.Allows(_locked, actor);
         private Vector2 _size;
         private bool _circle;
+        internal DomainContour Floor { get; set; }
         private float _duration, _interval, _elapsed;
         private int _ticks, _done;
         private Action<SkillZone> _onTick;
@@ -72,14 +73,21 @@ namespace MaPhap.Skills
         /// <summary>Danh sách dùng lại giữa các lần gọi, đừng giữ lâu.</summary>
         public List<Damageable> Find(bool allies)
         {
-            if (_circle) SkillTargets.InCircle(Center, Radius, allies, _found);
+            if (Floor != null)
+            {
+                // Quét cả hai sườn dốc rồi lọc lại theo tâm mục tiêu.
+                SkillTargets.InBox(Center, _size, allies, _found);
+                for (int i = _found.Count - 1; i >= 0; i--)
+                    if (!Contains(_found[i].transform.position)) _found.RemoveAt(i);
+            }
+            else if (_circle) SkillTargets.InCircle(Center, Radius, allies, _found);
             else SkillTargets.InBox(Center, _size, allies, _found);
             if (!allies) SkillTargets.Restrict(_found, _locked);
             return _found;
         }
 
         public bool Contains(Vector2 point) => _circle
-            ? Vector2.Distance(point, Center) <= Radius
+            ? Vector2.Distance(point, Center) <= Radius || (Floor != null && Floor.OnSlope(point))
             : Mathf.Abs(point.x - Center.x) <= _size.x * 0.5f && Mathf.Abs(point.y - Center.y) <= _size.y * 0.5f;
 
         private void Update()

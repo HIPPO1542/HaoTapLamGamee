@@ -58,6 +58,13 @@ namespace MaPhap.Skills
             return this;
         }
 
+        internal StagedFx Muted()
+        {
+            SkillLook.Tone(_renderer);
+            _sustain = Mathf.Min(_sustain, 0.48f);
+            return this;
+        }
+
         public StagedFx Sustain(float opacity)
         {
             _sustain = Mathf.Clamp01(opacity);

@@ -31,6 +31,7 @@ namespace MaPhap.Skills
                 }
             var field = zone.gameObject.AddComponent<DomainField>();
             field._zone = zone;
+            zone.Floor = stage != null ? stage.Floor : new DomainContour(zone.Center, zone.Radius);
             field._trait = trait;
             field._friendly = friendly;
             field._stage = stage;
@@ -55,7 +56,7 @@ namespace MaPhap.Skills
             if (_trait.StunSeconds <= 0 && _trait.DrainCurrentPercent <= 0) return;
             foreach (Damageable foe in _zone.Find(!_friendly))
             {
-                if (!_zone.Contains(foe.transform.position) || !_zone.Rolled.Add(foe)) continue;
+                if (!_zone.Rolled.Add(foe)) continue;
                 foe.TryGetComponent(out StatusEffects status);
                 int scale = status != null && status.IsBoss ? _trait.BossEffectPercent : 100;
                 if (_trait.StunSeconds > 0 && status != null)
