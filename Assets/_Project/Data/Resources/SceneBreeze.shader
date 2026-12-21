@@ -76,10 +76,25 @@ Shader "MaPhap/SceneBreeze"
                 _MainTex.GetDimensions(width, height);
                 float2 size = float2(width, height);
                 float2 p = uv * size;
-                float2 footprint = clamp(fwidth(p), 0.001, 1.0);
+                float2 span = max(fwidth(p), 0.001);
+                // Tâm texel ngoài cùng của từng khung. Không lấy màu từ khung kế bên.
+                float2 lo = _Area.xy * size + 0.5;
+                float2 hi = (_Area.xy + _Area.zw) * size - 0.5;
+                float2 inv = rcp(size);
+                // Chỉ lấy thêm mẫu khi nhiều texel nằm trong một pixel (ảnh nền thu nhỏ).
+                UNITY_BRANCH if (max(span.x, span.y) > 1.25)
+                {
+                    float2 d = min(span * 0.25, 1.25);
+                    float4 taps = clamp(float4(p - d, p + d), lo.xyxy, hi.xyxy) * inv.xyxy;
+                    half4 a = SAMPLE_TEXTURE2D_LOD(_MainTex, sampler_LinearClamp, taps.xy, 0);
+                    half4 b = SAMPLE_TEXTURE2D_LOD(_MainTex, sampler_LinearClamp, taps.zy, 0);
+                    half4 c = SAMPLE_TEXTURE2D_LOD(_MainTex, sampler_LinearClamp, taps.xw, 0);
+                    half4 e = SAMPLE_TEXTURE2D_LOD(_MainTex, sampler_LinearClamp, taps.zw, 0);
+                    return (a+b+c+e)*0.25h;
+                }
                 float2 edge = floor(p + 0.5);
-                float2 at = edge + clamp((p - edge) / footprint, -0.5, 0.5);
-                return SAMPLE_TEXTURE2D(_MainTex, sampler_LinearClamp, at / size);
+                float2 at = edge + clamp((p - edge) / min(span * 1.12, 1.0), -0.5, 0.5);
+                return SAMPLE_TEXTURE2D_LOD(_MainTex, sampler_LinearClamp, clamp(at, lo, hi) * inv, 0);
             }
 
             half4 WindPixel(Varyings input) : SV_Target

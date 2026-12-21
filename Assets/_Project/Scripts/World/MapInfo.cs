@@ -18,12 +18,17 @@ namespace MaPhap.World
         public Vector3 StartPosition => _startPosition;
         public Vector2 HeightRange => _heightRange;
 
+        private MapSpriteFilter _filter;
+
+        private void OnDestroy() => _filter?.Dispose();
+
         private void Start()
         {
             // sceneLoaded đã dựng xong tuyến thật. Cũng chạy khi mở trực tiếp scene map trong Editor.
             string scene = gameObject.scene.name;
             if (scene == "Map_Nha" || scene == "Map_Lang" || OriginRoute.IsField(scene))
                 gameObject.AddComponent<MapAmbience>().Build(FindAnyObjectByType<OriginJourney>());
+            _filter = new MapSpriteFilter(gameObject);
         }
 
         /// <summary>Tool Editor gán.</summary>
