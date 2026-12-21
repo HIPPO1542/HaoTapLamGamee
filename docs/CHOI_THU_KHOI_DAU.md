@@ -8,7 +8,8 @@ Trong tab **Game**, kéo thanh **Scale** về mức nhỏ nhất để thấy to
 
 **Thử chạy bằng chuột hoặc chạm màn hình**
 
-- Bấm một điểm trống ở xa. Nhân vật chạy theo địa hình đến vị trí ngang vừa bấm. Bấm điểm khác để đổi hướng, hoặc dùng phím di chuyển, nhảy, lướt để hủy.
+- Bấm sát mặt đất để chạy. Khi gặp vách cao, nhân vật tự bay vượt mép rồi đáp xuống và chạy tiếp. Bấm điểm khác để đổi hướng, hoặc dùng phím di chuyển, nhảy, lướt để hủy.
+- Bấm một điểm trống trên trời, thử cả ngay trên đầu và chéo sang hai bên. Nhân vật bay đến điểm vừa bấm, lơ lửng rồi rơi theo thời gian bay hiện có. Kiểm tra KI giảm khi bay và nhân vật không liên tục thử cất cánh khi hết KI.
 - Bấm lối bên phải làng để sang Cánh Đồng. Từ xa, bấm biển lối vườn sau ở Cánh Đồng. Nhân vật phải tới gần cửa mới về Nhà, không cần bấm S. Thử lại bằng cách đi bộ và nhấn S như cũ.
 - Thử cổng Thác Bạc trước và sau khi trả MQ-06. Khi còn khóa, nhân vật chỉ chạy tới cổng. Bấm NPC, quái hoặc nút HUD vẫn thực hiện đúng tương tác riêng.
 

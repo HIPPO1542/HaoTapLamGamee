@@ -3,6 +3,7 @@ using System.Linq;
 using MaPhap.Core;
 using MaPhap.Elements;
 using MaPhap.Player;
+using MaPhap.Stats;
 using MaPhap.UI;
 using MaPhap.World;
 using NUnit.Framework;
@@ -43,17 +44,78 @@ namespace MaPhap.Tests
         {
             yield return StartAt("Map_Nha");
             float x = _motor.transform.position.x;
-            _focus.ClickAt(new Vector2(x+5, 8));
+            _focus.ClickAt(new Vector2(x+5, 2f));
             yield return new WaitForSeconds(0.3f);
             Assert.Greater(_motor.transform.position.x, x);
-            _focus.ClickAt(new Vector2(x-2, 8));
+            _focus.ClickAt(new Vector2(x-2, 2f));
             yield return new WaitForSeconds(1.6f);
             Assert.AreEqual(x-2, _motor.transform.position.x, 0.18f);
             Assert.AreEqual(Vector2.zero, _motor.AutoMove);
-            _focus.ClickAt(new Vector2(x+4, 8));
+            _focus.ClickAt(new Vector2(x+4, 2f));
             _input.MoveValue = Vector2.left;
             yield return null;
             yield return null;
+            Assert.AreEqual(Vector2.zero, _motor.AutoMove);
+        }
+
+        [UnityTest]
+        public IEnumerator FlyToSkyPointAndHover()
+        {
+            yield return StartAt("Map_Nha");
+            yield return new WaitForSeconds(0.3f);
+            var stats = _motor.GetComponent<CharacterStatsComponent>().Stats;
+            long before = stats.Ki;
+            Vector2 goal = (Vector2)_motor.transform.position + new Vector2(3, 5);
+            _focus.ClickAt(goal);
+            yield return new WaitForSeconds(1.6f);
+            Assert.IsTrue(_motor.IsFlying);
+            Assert.Less(stats.Ki, before);
+            Assert.AreEqual(Vector2.zero, _motor.AutoMove);
+            Assert.Less(Vector2.Distance(goal, _motor.transform.position), 0.22f);
+            _focus.ClickAt(goal + Vector2.left * 4);
+            _input.MoveValue = Vector2.down;
+            yield return null;
+            yield return null;
+            Assert.AreEqual(Vector2.zero, _motor.AutoMove);
+        }
+
+        [UnityTest]
+        public IEnumerator EmptyKiStopsAutoFlight()
+        {
+            yield return StartAt("Map_Nha");
+            yield return new WaitForSeconds(0.3f);
+            var stats = _motor.GetComponent<CharacterStatsComponent>().Stats;
+            Assert.IsTrue(stats.TrySpendKi(stats.Ki));
+            _focus.ClickAt((Vector2)_motor.transform.position + Vector2.up * 5);
+            yield return new WaitForSeconds(1.2f);
+            Assert.IsFalse(_motor.IsFlying);
+            Assert.IsTrue(_motor.IsGrounded);
+            Assert.AreEqual(Vector2.zero, _motor.AutoMove);
+        }
+
+        [UnityTest]
+        public IEnumerator FlyOverTallWallAndFinishOnFoot()
+        {
+            yield return StartAt("Map_Nha");
+            yield return new WaitForSeconds(0.3f);
+            Vector2 start = _motor.transform.position;
+            var wall = new GameObject("TestWall");
+            wall.transform.position = start + new Vector2(2.4f, 1.5f);
+            wall.AddComponent<BoxCollider2D>().size = new Vector2(1, 6);
+            Physics2D.SyncTransforms();
+            _focus.ClickAt(new Vector2(start.x + 6, 0));
+            bool flew = false;
+            float until = Time.time + 4;
+            while (Time.time < until && _motor.AutoMove != Vector2.zero)
+            {
+                flew |= _motor.IsFlying;
+                yield return null;
+            }
+            Object.Destroy(wall);
+            yield return new WaitForSeconds(0.5f);
+            Assert.IsTrue(flew);
+            Assert.IsTrue(_motor.IsGrounded);
+            Assert.AreEqual(start.x + 6, _motor.transform.position.x, 0.25f);
             Assert.AreEqual(Vector2.zero, _motor.AutoMove);
         }
 
