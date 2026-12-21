@@ -532,6 +532,45 @@ namespace MaPhap.Tests
         }
 
         [UnityTest]
+        public IEnumerator DistantNpcWalksThenTalksAndYieldsToInput()
+        {
+            var p=new OriginProfile{Name="Linh",Element=ElementType.Moc};
+            yield return StartProfile(p);
+            var j=Object.FindAnyObjectByType<OriginJourney>();
+            var motor=j.GetComponent<PlayerMotor2D>();
+            var input=new SkillTestRig.TestInput();
+            motor.SetInput(input);
+            void Tap(string who)=>GameObject.Find("Hành trình/TalkTo_"+who).GetComponent<Button>().onClick.Invoke();
+            float x=j.transform.position.x;
+            Tap(j.Lore.Smith);
+            yield return new WaitForSeconds(0.25f);
+            Assert.Less(j.transform.position.x,x);
+            Assert.IsNull(GameObject.Find("Đối thoại"));
+            input.MoveValue=Vector2.right;
+            yield return null;
+            yield return null;
+            input.MoveValue=Vector2.zero;
+            Assert.AreEqual(Vector2.zero,motor.AutoMove);
+            Tap(j.Lore.Smith);
+            input.Jump=true;
+            yield return null;
+            yield return null;
+            Assert.AreEqual(Vector2.zero,motor.AutoMove);
+            yield return new WaitForSeconds(1);
+            Tap(j.Lore.Elder);
+            yield return new WaitForSeconds(0.12f);
+            Tap(j.Lore.Smith);
+            float end=Time.time+5;
+            while(!GameObject.Find("Đối thoại") && Time.time<end) yield return null;
+            Assert.IsNotNull(GameObject.Find("Đối thoại"));
+            Assert.AreEqual(j.Lore.Smith,j.ActionText());
+            Assert.IsTrue(motor.IsGrounded);
+            Assert.IsFalse(motor.FacingRight);
+            Assert.AreEqual(Vector2.zero,motor.AutoMove);
+            Assert.AreEqual(Lesson.Elder,p.Step);
+        }
+
+        [UnityTest]
         public IEnumerator NpcDialogRequiresChoiceAndSeparatesSpeechFromQuest()
         {
             var p=new OriginProfile{Name="Linh",Element=ElementType.Moc};

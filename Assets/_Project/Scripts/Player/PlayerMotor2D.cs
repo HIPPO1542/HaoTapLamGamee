@@ -41,6 +41,7 @@ namespace MaPhap.Player
         public event System.Action TookOff;
         /// <summary>Hướng tự đi (tự đánh). Người chơi bấm phím di chuyển thì phím được ưu tiên.</summary>
         public Vector2 AutoMove { get; set; }
+        internal int JumpSequence { get; private set; }
 
         private Vector2 MoveInput => _input != null && _input.Move.sqrMagnitude > 0.0001f ? _input.Move : AutoMove;
 
@@ -101,7 +102,7 @@ namespace MaPhap.Player
         private void Update()
         {
             if (_input == null) return;
-            if (_input.ConsumeJump()) _jumpQueued = true;
+            if (_input.ConsumeJump()) { _jumpQueued = true; JumpSequence++; }
             if (IsDead || IsDashing) return;
 
             float x = MoveInput.x;

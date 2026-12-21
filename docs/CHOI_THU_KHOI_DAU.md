@@ -20,7 +20,8 @@ Khi mở menu, HUD thu gọn để nhường chỗ cho bảng bên trái. Nhấn
 
 ### Nói chuyện với NPC
 
-- Bấm trực tiếp lên người NPC. Khi đứng gần, phím **F** và nút mang tên NPC cũng mở hộp thoại ở cạnh dưới. Kiểm tra chân dung, tên, vai trò và lời thoại. Nếu còn xa, đi lại gần để mở lựa chọn.
+- Bấm một lần vào NPC ở xa trong làng hoặc tại Trạm Vân Môn. Nhân vật tự chạy tới, dừng gần NPC và quay mặt về phía họ trước khi mở hội thoại. Thử chạy qua dốc tới thợ rèn làng Mộc. Kiểm tra chân dung, tên và các lựa chọn. Khi đứng gần, phím **F** và nút tên NPC cũng mở hội thoại.
+- Bấm NPC khác giữa đường để đổi đích. Thử tự di chuyển, nhảy hoặc mở menu để hủy. Khi đóng menu, nhân vật phải đứng yên. Tự chạy tới nơi chưa nhận nhiệm vụ hay mua đồ cho đến khi chọn trong khung thoại.
 - Gặp trưởng làng, bấm **Tạm biệt** rồi mở lại. Nhiệm vụ chỉ bắt đầu sau khi chọn **Nhận nhiệm vụ**. **Xem nhật ký** mở thẳng tab Nhiệm vụ. Nhấn Esc hoặc F để đóng, hoặc đi ra khỏi tầm trò chuyện.
 - Đạo Sư có các lựa chọn luyện tập, hồi KI, học chiêu, nhận hoặc trả nhiệm vụ theo tiến độ. Thợ rèn và chủ tiệm mở quầy khi chọn **Mua bán**. Khách ngoài làng chỉ nhận lời hướng dẫn về quê. Thử nói chuyện với người coi bến, Vân Chi và Lâm Phong.
 - Kiểm tra lời của NPC nằm trong khung thoại. Hái Linh Đan và thông báo HP/KI đầy dùng dòng trạng thái riêng. [NpcDialogue](../Assets/_Project/Scripts/UI/NpcDialogue.cs) xử lý các lựa chọn và vùng bấm theo hình NPC.

@@ -1,5 +1,6 @@
 using MaPhap.Core;
 using MaPhap.Placeholder;
+using MaPhap.Player;
 using MaPhap.World;
 using UnityEngine;
 using UnityEngine.Events;
@@ -22,7 +23,11 @@ namespace MaPhap.UI
         private Text _line;
         private Button _primary, _journal, _close;
         private string _action;
-        private bool _near;
+        private readonly PlayerMotor2D _motor;
+        private readonly PlayerAutoAttack _attack;
+        private int _jumpSequence;
+        private float _deadline, _roofDirection;
+        private bool _walking;
 
         public bool Open => _panel && _panel.activeSelf;
         private VillageLore Lore => _j.Lore;
@@ -31,6 +36,8 @@ namespace MaPhap.UI
         internal NpcDialogue(OriginJourney j,HudController hud,RectTransform canvas)
         {
             _j=j;
+            _motor=j.GetComponent<PlayerMotor2D>();
+            _attack=j.GetComponent<PlayerAutoAttack>();
             _hud=hud;
             _canvas=canvas;
             _camera=Camera.main;
@@ -47,7 +54,7 @@ namespace MaPhap.UI
                 var button=hit.gameObject.AddComponent<Button>();
                 button.navigation=new Navigation {mode=Navigation.Mode.None};
                 button.targetGraphic=hit;
-                button.onClick.AddListener(()=>Speak(actor));
+                button.onClick.AddListener(()=>Approach(actor));
                 _hits[i]=hit.rectTransform;
             }
         }
@@ -71,6 +78,7 @@ namespace MaPhap.UI
 
         internal void Begin()
         {
+            StopWalking();
             if (Open) { Close(); return; }
             if (!_j.Available || _hud.Counter.Open) { _j.Interact(); return; }
             string id=_j.ActionText();
@@ -82,13 +90,76 @@ namespace MaPhap.UI
         private bool Matches(string name,string id) => name==id ||
             (name==Lore.Mentor && id=="Hồi KI luyện tập");
 
+        private void Approach(SpriteRenderer actor)
+        {
+            if (!actor || !_j.Available || _hud.Counter.Open || _motor.IsDashing) return;
+            StopWalking();
+            if (_attack) _attack.Stop();
+            if (Matches(actor.name,_j.ActionText()))
+            {
+                float dx=actor.transform.position.x-_motor.transform.position.x;
+                if (Mathf.Abs(dx)>0.01f) _motor.Face(dx>0);
+                Speak(actor);
+                return;
+            }
+            _actor=actor;
+            _walking=true;
+            _roofDirection=0;
+            _jumpSequence=_motor.JumpSequence;
+            _deadline=Time.time+15f;
+            if (_motor.IsFlying) _motor.SetFlying(false);
+            Walk();
+        }
+
+        private void StopWalking()
+        {
+            if (!_walking) return;
+            _walking=false;
+            if (!_attack || !_attack.Active) _motor.AutoMove=Vector2.zero;
+        }
+
+        private void Walk()
+        {
+            if (!_actor || !_j.Available || _hud.Counter.Open || _motor.IsDashing ||
+                (_attack && _attack.Active) || Time.time>=_deadline || _jumpSequence!=_motor.JumpSequence ||
+                (_motor.Input!=null && _motor.Input.Move.sqrMagnitude>0.01f))
+            {
+                StopWalking();
+                return;
+            }
+
+            var here=_motor.transform.position;
+            float dx=_actor.transform.position.x-here.x;
+            // Đi hết mép mái một chiều rồi mới quay lại phía NPC ở dưới.
+            if (_j.Village && here.y>_j.Layout.Standing(here.x).y+1f)
+            {
+                if (_motor.IsGrounded && _roofDirection==0)
+                    _roofDirection=Mathf.Abs(dx)>1 ? Mathf.Sign(dx) : here.x>15 ? -1 : 1;
+                if (_roofDirection!=0)
+                {
+                    _motor.AutoMove=Vector2.right*_roofDirection;
+                    return;
+                }
+            }
+            else _roofDirection=0;
+
+            bool inRange=Matches(_actor.name,_j.ActionText());
+            if (inRange && Mathf.Abs(dx)<=1.55f)
+            {
+                _motor.AutoMove=Vector2.zero;
+                if (!_motor.IsGrounded || Mathf.Abs(_motor.Velocity.x)>0.1f) return;
+                StopWalking();
+                if (Mathf.Abs(dx)>0.01f) _motor.Face(dx>0);
+                Speak(_actor);
+                return;
+            }
+            _motor.AutoMove=Vector2.right*Mathf.Clamp(dx*2f,-1,1);
+        }
+
         internal void CheckRange()
         {
-            if (!Open) return;
-            if (!_actor || !_j.Available || _hud.Counter.Open) { Close(); return; }
-            var action=_j.ActionText();
-            if (_near && action!=_action) Close();
-            else if (!_near && Matches(_actor.name,action)) Speak(_actor);
+            if (_walking) Walk();
+            if (Open && (!_actor || !_j.Available || _hud.Counter.Open || _j.ActionText()!=_action)) Close();
         }
 
         private void Speak(SpriteRenderer actor)
@@ -98,7 +169,7 @@ namespace MaPhap.UI
             _actor=actor;
             _action=_j.ActionText();
             string who=actor.name;
-            _near=Matches(who,_action);
+            if (!Matches(who,_action)) return;
             var frame=CanvasRoot("Đối thoại",28);
             _panel=frame.gameObject;
             var card=Box(frame,"Speech",0,12,936,179,Night);
@@ -123,8 +194,7 @@ namespace MaPhap.UI
             });
             _close=Choice("Close","Tạm biệt",348,_hud.Frames.Amber,Close);
             _primary.gameObject.SetActive(info.choice.Length>0);
-            if (!_near) Reply("Đến gần ta một chút rồi mình nói chuyện nhé.");
-            else if (info.choice.Length==0) Reply(info.line);
+            if (info.choice.Length==0) Reply(info.line);
         }
 
         private Button Choice(string id,string caption,float x,Sprite face,UnityAction callback)
@@ -176,7 +246,7 @@ namespace MaPhap.UI
 
         private void Choose()
         {
-            if (!Open || !_near || !_j.Available || _j.ActionText()!=_action) { Close(); return; }
+            if (!Open || !_j.Available || _j.ActionText()!=_action) { Close(); return; }
             _primary.gameObject.SetActive(false);
             _j.Interact();
             if (_hud.Counter.Open) Close();
@@ -194,6 +264,7 @@ namespace MaPhap.UI
 
         internal void Close()
         {
+            StopWalking();
             if (!_panel) return;
             _panel.SetActive(false);
             Object.Destroy(_panel);
