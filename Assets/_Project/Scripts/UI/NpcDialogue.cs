@@ -1,0 +1,203 @@
+using MaPhap.Core;
+using MaPhap.Placeholder;
+using MaPhap.World;
+using UnityEngine;
+using UnityEngine.Events;
+using UnityEngine.UI;
+using static MaPhap.UI.OriginUi;
+
+namespace MaPhap.UI
+{
+    // Các nút trong suốt theo sát hình NPC, không thêm collider vào bản đồ.
+    internal sealed class NpcDialogue
+    {
+        private readonly OriginJourney _j;
+        private readonly HudController _hud;
+        private readonly RectTransform _canvas;
+        private readonly Camera _camera;
+        private readonly SpriteRenderer[] _actors;
+        private readonly RectTransform[] _hits;
+        private SpriteRenderer _actor;
+        private GameObject _panel;
+        private Text _line;
+        private Button _primary, _journal, _close;
+        private string _action;
+        private bool _near;
+
+        public bool Open => _panel && _panel.activeSelf;
+        private VillageLore Lore => _j.Lore;
+        private OriginProfile P => _j.Profile;
+
+        internal NpcDialogue(OriginJourney j,HudController hud,RectTransform canvas)
+        {
+            _j=j;
+            _hud=hud;
+            _canvas=canvas;
+            _camera=Camera.main;
+            var people=Object.FindObjectsByType<NpcIdle>();
+            _actors=new SpriteRenderer[people.Length];
+            _hits=new RectTransform[people.Length];
+            for(int i=0;i<people.Length;i++)
+            {
+                var actor=people[i].GetComponent<SpriteRenderer>();
+                _actors[i]=actor;
+                var hit=Box(canvas,"TalkTo_"+actor.name,0,0,0,0,Color.clear);
+                hit.transform.SetAsFirstSibling();
+                hit.raycastTarget=true;
+                var button=hit.gameObject.AddComponent<Button>();
+                button.navigation=new Navigation {mode=Navigation.Mode.None};
+                button.targetGraphic=hit;
+                button.onClick.AddListener(()=>Speak(actor));
+                _hits[i]=hit.rectTransform;
+            }
+        }
+
+        internal void Position()
+        {
+            if (!_camera) return;
+            for(int i=0;i<_actors.Length;i++)
+            {
+                if (!_actors[i]) continue;
+                var bounds=_actors[i].bounds;
+                Vector2 min=_camera.WorldToScreenPoint(bounds.min);
+                Vector2 max=_camera.WorldToScreenPoint(bounds.max);
+                RectTransformUtility.ScreenPointToLocalPointInRectangle(_canvas,(min+max)*0.5f,null,out var center);
+                var rect=_hits[i];
+                rect.anchoredPosition=center;
+                float h=(max.y-min.y)*_canvas.rect.height/Screen.height;
+                rect.sizeDelta=new Vector2(Mathf.Max(55,h*0.84f),Mathf.Max(60,h));
+            }
+        }
+
+        internal void Begin()
+        {
+            if (Open) { Close(); return; }
+            if (!_j.Available || _hud.Counter.Open) { _j.Interact(); return; }
+            string id=_j.ActionText();
+            foreach(var actor in _actors)
+                if (actor && Matches(actor.name,id)) { Speak(actor); return; }
+            _j.Interact();
+        }
+
+        private bool Matches(string name,string id) => name==id ||
+            (name==Lore.Mentor && id=="Hồi KI luyện tập");
+
+        internal void CheckRange()
+        {
+            if (!Open) return;
+            if (!_actor || !_j.Available || _hud.Counter.Open) { Close(); return; }
+            var action=_j.ActionText();
+            if (_near && action!=_action) Close();
+            else if (!_near && Matches(_actor.name,action)) Speak(_actor);
+        }
+
+        private void Speak(SpriteRenderer actor)
+        {
+            if (!actor || !_j.Available || _hud.Counter.Open) return;
+            Close();
+            _actor=actor;
+            _action=_j.ActionText();
+            string who=actor.name;
+            _near=Matches(who,_action);
+            var frame=CanvasRoot("Đối thoại",28);
+            _panel=frame.gameObject;
+            var card=Box(frame,"Speech",0,12,936,179,Night);
+            card.rectTransform.anchorMin=card.rectTransform.anchorMax=card.rectTransform.pivot=new Vector2(.5f,0);
+            HudFrames.Paint(card,_hud.Frames.Wood);
+            card.raycastTarget=true;
+            var face=Box(card.transform,"Portrait",-375,0,157,153,Paper);
+            HudFrames.Paint(face,_hud.Frames.Active);
+            Box(face.transform,"NPC",0,0,149,143,Color.white,actor.sprite).preserveAspect=true;
+            var paper=Box(card.transform,"Parchment",81,27,744,104,Paper);
+            HudFrames.Paint(paper,_hud.Frames.Paper);
+            var info=Conversation(who);
+            Label(paper.transform,who+"   •   "+info.role,-6,30,686,29,20,
+                new Color32(12,87,87,255),TextAnchor.MiddleLeft);
+            _line=Label(paper.transform,info.line,0,-13,698,62,19,Ink,TextAnchor.MiddleLeft);
+            _primary=Choice("Choose",info.choice,-151,_hud.Frames.Jade,Choose);
+            _journal=Choice("Journal","Xem nhật ký",126,_hud.Frames.Paper,()=>
+            {
+                Close();
+                _hud.SetMenuOpen(true);
+                _hud.ShowTab(0);
+            });
+            _close=Choice("Close","Tạm biệt",348,_hud.Frames.Amber,Close);
+            _primary.gameObject.SetActive(info.choice.Length>0);
+            if (!_near) Reply("Đến gần ta một chút rồi mình nói chuyện nhé.");
+            else if (info.choice.Length==0) Reply(info.line);
+        }
+
+        private Button Choice(string id,string caption,float x,Sprite face,UnityAction callback)
+        {
+            var button=Action(_line.transform.parent.parent,id,caption,x,-54,id=="Choose"?280:209,49,Paper,callback);
+            HudLayout.ButtonFace(button.transform,face);
+            return button;
+        }
+
+        private (string role,string line,string choice) Conversation(string who)
+        {
+            bool home=OriginBag.Served(P);
+            if (_j.Station)
+            {
+                if (who=="Vân Chi")
+                    return ("Trạm trưởng","Ta giữ sổ các chuyến thuyền nối năm làng. Con muốn xem tuyến nào?",_j.SideTurnIn(who)?"Trả nhiệm vụ":"Xem các tuyến");
+                return ("Hoa tiêu","Thuyền đã sẵn sàng. Con định ghé làng nào?","Chọn điểm đến");
+            }
+            if (who==Lore.Smith || who==Lore.Shop)
+            {
+                bool smith=who==Lore.Smith;
+                string role=smith?"Thợ rèn":"Chủ tiệm";
+                if (!home) return (role,"Ta chỉ buôn bán với người trong làng. Con về "+VillageLore.For(P.Element).Name+" mua nhé.","");
+                if (smith && P.Step==Lesson.Complete && P.Quests.Stage==Chapter.Forge)
+                    return (role,"Đưa phiếu đây, ta sẽ chỉ con cách rèn găng hoặc giày lên +1.","Rèn và mua bán");
+                return (role,smith?"Ta có bộ "+OriginBag.Set(P.Element)+" cho người trong làng. Con muốn xem thử chứ?"
+                    :"Con cần thuốc hay vật liệu? Ta cũng thu mua những món con không dùng nữa.","Mua bán");
+            }
+            if (who==Lore.Courier)
+                return _j.SideTurnIn(who)
+                    ? ("Coi bến","Đoàn xe đã qua dốc an toàn rồi. Cảm ơn con đã giữ đường cho họ!","Trả nhiệm vụ")
+                    : ("Coi bến","Thuyền mây đi từ đây đến Trạm Vân Môn. Ở trạm, con có thể chọn chuyến đến làng khác.","Xem chuyến");
+            if (who==Lore.Elder)
+                return ("Trưởng làng",P.Step<=Lesson.Mentor ? Lore.Story : "Chào con. Nếu cần người chỉ dẫn, hãy gặp "+Lore.Mentor+".",P.Step==Lesson.Elder?"Nhận nhiệm vụ":"");
+            if (!home) return ("Đạo sư","Con hãy về gặp "+VillageLore.For(P.Element).Mentor+" để tiếp tục tu luyện.","");
+            return P.Step switch
+            {
+                Lesson.Mentor => ("Đạo sư",Lore.Training,"Bắt đầu luyện tập"),
+                Lesson.Practice => ("Đạo sư",Lore.Training,"Hồi KI"),
+                Lesson.Graduate => ("Đạo sư","Làm tốt lắm! Đã đến lúc học chiêu thứ hai.","Học chiêu 2"),
+                Lesson.Report or Lesson.Return => ("Đạo sư","Con đã hoàn thành thử thách. Đây là phần thưởng của con.","Trả nhiệm vụ"),
+                Lesson.Complete when _j.SideTurnIn(who) || P.Quests.Ready(P.Inventory,_j.Data)
+                    => ("Đạo sư","Ta đang đợi tin của con. Hãy kể ta nghe chuyện vừa xảy ra.","Trả nhiệm vụ"),
+                Lesson.Complete when P.Quests.Stage==Chapter.Den && !P.Quests.Accepted && _j.Stats.TinhLuc>=_j.Data.DenThreshold
+                    => ("Đạo sư","Đã đến lúc vào hang tìm con đầu đàn. Con sẵn sàng chưa?","Nhận MQ-06"),
+                _ => ("Đạo sư",_j.Objective,"")
+            };
+        }
+
+        private void Choose()
+        {
+            if (!Open || !_near || !_j.Available || _j.ActionText()!=_action) { Close(); return; }
+            _primary.gameObject.SetActive(false);
+            _j.Interact();
+            if (_hud.Counter.Open) Close();
+            else _action=_j.ActionText();
+        }
+
+        internal void Reply(string text)
+        {
+            if (!Open) return;
+            _line.text=text;
+            _primary.gameObject.SetActive(false);
+            ((RectTransform)_journal.transform).anchoredPosition=new Vector2(-36,-54);
+            ((RectTransform)_close.transform).anchoredPosition=new Vector2(198,-54);
+        }
+
+        internal void Close()
+        {
+            if (!_panel) return;
+            _panel.SetActive(false);
+            Object.Destroy(_panel);
+            _panel=null;
+        }
+    }
+}

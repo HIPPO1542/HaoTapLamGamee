@@ -80,7 +80,7 @@ namespace MaPhap.UI
             {
                 _greeting=false;
                 if (_event==null && _pending==null)
-                    Show("Chào "+_journey.Profile.Name+"!",objective,4f);
+                    Show(_chapter,direction+objective,4f);
             }
             if (_event!=null)
             {

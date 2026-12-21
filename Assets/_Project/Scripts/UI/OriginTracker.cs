@@ -21,6 +21,9 @@ namespace MaPhap.UI
         private readonly Button[] _stones = new Button[3];
         private Text _tips;
         private QuestSpirit _spirit;
+        private Text _status;
+        private float _statusUntil;
+        private NpcDialogue Dialogue => _hud.Dialogue;
         private Text _reward;
         private bool _firstArrival=true;
         private GameObject _chest;
@@ -87,12 +90,13 @@ namespace MaPhap.UI
         public void Rebuild()
         {
             _canvas = CanvasRoot("Hành trình", 15);
+            _hud.Dialogue=new NpcDialogue(_journey,_hud,_canvas);
             _quest = Box(_canvas,"Quest",0,0,_frame.rect.width,86,Color.clear).rectTransform;
             _quest.anchorMin = _quest.anchorMax = _quest.pivot = Vector2.up;
             _spirit = _quest.gameObject.AddComponent<QuestSpirit>();
             _spirit.Build(_journey,_hud,_firstArrival);
             _firstArrival=false;
-            _interact = Action(_canvas, "Talk", "", 0, -231, 288, 46, Amber, _journey.Interact);
+            _interact = Action(_canvas, "Talk", "", 0, -231, 288, 46, Amber, BeginInteraction);
             HudLayout.ButtonFace(_interact.transform,_hud.Frames.Amber);
             _action = _interact.GetComponentInChildren<Text>();
             var eat = Action(_canvas, "Eat", "", 0, 0, 166, 38, Mint, _journey.Eat);
@@ -104,6 +108,10 @@ namespace MaPhap.UI
             _fruit.rectTransform.sizeDelta=new Vector2(120,28);
             _fruit.rectTransform.anchoredPosition=new Vector2(16,0);
             _fruit.resizeTextMaxSize=16;
+            var status=Box(_canvas,"Status",0,-155,446,44,Night);
+            HudFrames.Paint(status,_hud.Frames.Glass);
+            _status=Label(status.transform,"",0,0,420,38,17,Paper);
+            _statusUntil=0;
             var chest = Box(_canvas, "Kho", 0, 84, 436, 151, Night);
             _chest = chest.gameObject;
             _chestCount = Label(chest.transform, "", 0, 38, 420, 55, 18, Paper);
@@ -113,6 +121,21 @@ namespace MaPhap.UI
             _ready = true;
             _nextRefresh = 0;
             Refresh();
+        }
+
+        public void BeginInteraction() => Dialogue.Begin();
+
+        public void Reply(string message)
+        {
+            if (Dialogue.Open) Dialogue.Reply(message);
+            else Status(message);
+        }
+
+        public void Status(string message)
+        {
+            _status.text=message;
+            _statusUntil=Time.unscaledTime+3;
+            _nextRefresh=0;
         }
 
         public void Notify(string message)
@@ -142,11 +165,12 @@ namespace MaPhap.UI
             _nextRefresh = 0;
         }
 
-        private bool Visible => _journey.Available && !(_hud.Counter && _hud.Counter.Open);
+        private bool Visible => !Dialogue.Open && _journey.Available && !(_hud.Counter && _hud.Counter.Open);
 
         private void Update()
         {
             if (!_ready || _canvas == null) return;
+            Dialogue.CheckRange();
             if (_canvas.gameObject.activeSelf == Visible && Time.unscaledTime < _nextRefresh) return;
             _nextRefresh = Time.unscaledTime + 0.1f;
             Refresh();
@@ -155,6 +179,7 @@ namespace MaPhap.UI
         private void LateUpdate()
         {
             if (!_ready || !_canvas || !_canvas.gameObject.activeInHierarchy) return;
+            Dialogue.Position();
             Rect safe = Screen.safeArea;
             float scale = Mathf.Max(0.01f, Screen.height / _canvas.rect.height);
             var corner = new Vector2(12 + safe.xMin / scale, -12 - (Screen.height - safe.yMax) / scale);
@@ -170,6 +195,7 @@ namespace MaPhap.UI
         {
             var p = _journey.Profile;
             _canvas.gameObject.SetActive(Visible);
+            _status.transform.parent.gameObject.SetActive(Time.unscaledTime<_statusUntil);
             string objective = _journey.Objective;
             string prompt = _journey.ActionText();
             _interact.gameObject.SetActive(prompt.Length != 0);

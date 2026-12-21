@@ -532,6 +532,38 @@ namespace MaPhap.Tests
         }
 
         [UnityTest]
+        public IEnumerator NpcDialogRequiresChoiceAndSeparatesSpeechFromQuest()
+        {
+            var p=new OriginProfile{Name="Linh",Element=ElementType.Moc};
+            yield return StartProfile(p);
+            var j=Object.FindAnyObjectByType<OriginJourney>();
+            var tracker=j.GetComponent<OriginTracker>();
+            void Press(string path) => GameObject.Find(path).GetComponent<Button>().onClick.Invoke();
+            Move(j,j.Layout.Elder,j.Layout.Standing(j.Layout.Elder).y);
+            Press("Hành trình/TalkTo_"+j.Lore.Elder);
+            yield return null;
+            Assert.AreEqual(Lesson.Elder,p.Step);
+            Assert.IsNotNull(GameObject.Find("Đối thoại/Speech/Portrait/NPC").GetComponent<Image>().sprite);
+            Assert.IsTrue(GameObject.Find("Đối thoại/Speech").GetComponentsInChildren<Text>().Any(t=>t.text==j.Lore.Story));
+            Press("Đối thoại/Speech/Close");
+            Assert.AreEqual(Lesson.Elder,p.Step);
+            tracker.BeginInteraction();
+            Press("Đối thoại/Speech/Choose");
+            Assert.AreEqual(Lesson.Inspect,p.Step);
+            Press("Đối thoại/Speech/Close");
+            yield return new WaitForSecondsRealtime(0.9f);
+            var bubble=GameObject.Find("Hành trình/Quest/Bubble");
+            Assert.IsTrue(bubble.GetComponentsInChildren<Text>().Any(t=>t.text.Contains(j.Lore.ClueA)));
+            Assert.IsFalse(bubble.GetComponentsInChildren<Text>().Any(t=>t.text.Contains(j.Lore.Story)));
+            Move(j,j.Layout.Shop,j.Layout.Standing(j.Layout.Shop).y);
+            tracker.BeginInteraction();
+            Assert.IsFalse(j.GetComponent<OriginCounter>().Open);
+            Press("Đối thoại/Speech/Choose");
+            Assert.IsTrue(j.GetComponent<OriginCounter>().Open);
+            j.GetComponent<OriginCounter>().Close();
+        }
+
+        [UnityTest]
         public IEnumerator SpiritFliesOnlyForMessagesAndLeavesNoClickTarget()
         {
             var p=new OriginProfile { Name="Mây",Element=ElementType.Moc,Step=Lesson.Complete };

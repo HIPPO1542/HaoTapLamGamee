@@ -84,6 +84,14 @@ namespace MaPhap.World
             return true;
         }
 
+        internal bool SideTurnIn(string action) => Q.SideReady && Stats.TinhLuc>=Data.BridgeThreshold(Q.Side) && Q.Side switch
+        {
+            Bridge.Samples => Village && LocalRoute && action==Lore.Mentor && !AtMentor,
+            Bridge.Caravan => Village && LocalRoute && (action==Lore.Courier || action=="Trạm Vân Môn"),
+            Bridge.Pipe => Station && action=="Vân Chi",
+            _ => false
+        };
+
         private bool CampaignInteraction(string action)
         {
             if (_mark != null && !Q.Defending && action == _markName)
@@ -97,21 +105,14 @@ namespace MaPhap.World
             }
 
             bool mentor = Village && LocalRoute && action == Lore.Mentor;
-            bool returnSide = Q.SideReady && Q.Side switch
-            {
-                Bridge.Samples => mentor && !AtMentor,
-                Bridge.Caravan => Village && LocalRoute && (action == Lore.Courier || action == "Trạm Vân Môn"),
-                Bridge.Pipe => Station && action == "Vân Chi",
-                _ => false
-            };
-            if (returnSide)
+            if (SideTurnIn(action))
             {
                 string name = SideTitle;
                 int reward = Q.ReportSide(Stats.TinhLuc, Data);
                 if (reward > 0)
                 {
                     Stats.GainTinh(reward);
-                    _view.Notify($"{name} • +{reward:N0} TL và TN.");
+                    _view.Reply($"{name} • +{reward:N0} TL và TN.");
                     Save();
                     return true;
                 }
@@ -119,19 +120,19 @@ namespace MaPhap.World
             if (!mentor) return false;
             if (CanAccept && Q.AcceptDen(Stats.TinhLuc,Data))
             {
-                _view.Notify($"Đã nhận MQ-06. Vào {DenName} hạ {Data.EliteGoal} {_targets.elite.DisplayName} và {_targets.boss.DisplayName}.");
+                _view.Reply($"Đã nhận MQ-06. Vào {DenName} hạ {Data.EliteGoal} {_targets.elite.DisplayName} và {_targets.boss.DisplayName}.");
                 Save();
                 return true;
             }
             if (!CompleteGoal)
             {
-                _view.Notify(Q.SideReady && Q.Side == Bridge.Samples ? SideGoal : CampaignObjective());
+                _view.Reply(Q.SideReady && Q.Side == Bridge.Samples ? SideGoal : CampaignObjective());
                 return true;
             }
             Chapter chapter = Q.Stage;
             if (!Q.Report(Profile,Data))
             {
-                _view.Notify("Dọn một ô để nhận Đá Hộ Thể rồi gặp lại Đạo Sư.");
+                _view.Reply("Dọn một ô để nhận Đá Hộ Thể rồi gặp lại Đạo Sư.");
                 return true;
             }
             int gold = Data.QuestGold(chapter), tinh = Data.QuestTinh(chapter);
@@ -139,7 +140,7 @@ namespace MaPhap.World
             Stats.GainTinh(tinh);
             SyncSlots();
             _collect.Play(transform.position + Vector3.up * 0.32f);
-            _view.Notify($"{Story(chapter)}\n+{gold:N0} Vàng • +{tinh:N0} TL và TN • {ExtraReward(chapter)}");
+            _view.Reply($"{Story(chapter)}\n+{gold:N0} Vàng • +{tinh:N0} TL và TN • {ExtraReward(chapter)}");
             Save();
             return true;
         }

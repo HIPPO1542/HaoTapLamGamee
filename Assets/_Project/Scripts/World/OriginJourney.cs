@@ -308,7 +308,7 @@ namespace MaPhap.World
                 if ((step == Lesson.Report && !Profile.Inventory.Fits(Profile,OriginBag.Fruit,Data.FirstFruit)) ||
                     (step == Lesson.Return && !Profile.Inventory.Fits(Profile,OriginBag.Potion,Data.SecondPotions)))
                 {
-                    _view.Notify("Túi đầy. Hãy dọn một ô rồi quay lại nhận thưởng.");
+                    _view.Reply("Túi đầy. Hãy dọn một ô rồi quay lại nhận thưởng.");
                     return;
                 }
                 if (Profile.Advance(Lesson.Mentor)) message = Lore.Training;
@@ -335,7 +335,10 @@ namespace MaPhap.World
                 || Home && harvested)
                 _collect.Play(transform.position + Vector3.up * 0.32f);
             SyncSlots();
-            _view.Notify(message);
+            if (Home) _view.Status(message);
+            else if (action==Lore.Elder || action==Lore.Mentor || action=="Hồi KI luyện tập")
+                _view.Reply(step==Lesson.Elder && Profile.Step!=step ? "Con hãy bắt đầu bằng việc này nhé. "+Lore.ClueA : message);
+            else _view.Notify(message);
             Save();
         }
 
@@ -423,7 +426,7 @@ namespace MaPhap.World
         public void Eat()
         {
             if (!Available || Profile.Fruits <= 0 || Now < Profile.CanEatAt) return;
-            if (Stats.Hp == Stats.MaxHp && Stats.Ki == Stats.MaxKi) { _view.Notify("HP và KI đã đầy."); return; }
+            if (Stats.Hp == Stats.MaxHp && Stats.Ki == Stats.MaxKi) { _view.Status("HP và KI đã đầy."); return; }
             Profile.Fruits--;
             Profile.CanEatAt = Now + Data.FruitCooldown;
             Stats.Heal(Data.FruitHeal);
@@ -445,7 +448,7 @@ namespace MaPhap.World
             Recover();
             if (Keyboard.current != null)
             {
-                if (Keyboard.current.fKey.wasPressedThisFrame) Interact();
+                if (Keyboard.current.fKey.wasPressedThisFrame) _view.BeginInteraction();
                 if (Keyboard.current.hKey.wasPressedThisFrame) Eat();
             }
             if (Time.unscaledTime >= _nextSave) Save();

@@ -105,6 +105,7 @@ namespace MaPhap.UI
         private string _popupLabel = "";
 
         private string _characterName;
+        internal NpcDialogue Dialogue { get; set; }
         internal OriginCounter Counter { get; set; }
         public Transform QuestPage => _tabPages[0].transform;
         public Transform BagPage => _tabPages[1].transform;
@@ -288,7 +289,8 @@ namespace MaPhap.UI
         {
             if (_menuAction.WasPressedThisFrame())
             {
-                if (Counter && Counter.Open) Counter.Back();
+                if (Dialogue?.Open==true) Dialogue.Close();
+                else if (Counter && Counter.Open) Counter.Back();
                 else if (PopupOpen) CloseUpgrade(); // K/Esc đóng bảng cộng điểm trước, rồi mới đóng menu
                 else if (MenuOpen && _selectedSkill >= 0) ShowSkill(-1);
                 else ToggleMenu();

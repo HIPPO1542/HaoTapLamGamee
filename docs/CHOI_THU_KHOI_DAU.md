@@ -18,11 +18,18 @@ Khi chơi, bên trái có chân dung, HP, KI, Tinh Lực và hệ. Tinh linh **�
 
 Khi mở menu, HUD thu gọn để nhường chỗ cho bảng bên trái. Nhấn Esc để đóng bảng con trước rồi đóng menu. [HudLayout](../Assets/_Project/Scripts/UI/HudLayout.cs) sắp xếp các nút và khung khi vào game. Bộ hình tạm [HudIcons](../Assets/_Project/Data/Resources/HudIcons.asset) tham chiếu 25 biểu tượng trong cùng một ảnh.
 
+### Nói chuyện với NPC
+
+- Bấm trực tiếp lên người NPC. Khi đứng gần, phím **F** và nút mang tên NPC cũng mở hộp thoại ở cạnh dưới. Kiểm tra chân dung, tên, vai trò và lời thoại. Nếu còn xa, đi lại gần để mở lựa chọn.
+- Gặp trưởng làng, bấm **Tạm biệt** rồi mở lại. Nhiệm vụ chỉ bắt đầu sau khi chọn **Nhận nhiệm vụ**. **Xem nhật ký** mở thẳng tab Nhiệm vụ. Nhấn Esc hoặc F để đóng, hoặc đi ra khỏi tầm trò chuyện.
+- Đạo Sư có các lựa chọn luyện tập, hồi KI, học chiêu, nhận hoặc trả nhiệm vụ theo tiến độ. Thợ rèn và chủ tiệm mở quầy khi chọn **Mua bán**. Khách ngoài làng chỉ nhận lời hướng dẫn về quê. Thử nói chuyện với người coi bến, Vân Chi và Lâm Phong.
+- Kiểm tra lời của NPC nằm trong khung thoại. Hái Linh Đan và thông báo HP/KI đầy dùng dòng trạng thái riêng. [NpcDialogue](../Assets/_Project/Scripts/UI/NpcDialogue.cs) xử lý các lựa chọn và vùng bấm theo hình NPC.
+
 ### Tinh linh hướng dẫn
 
-- Bắt đầu ở làng. Đốm Ngọc bay vào từ mép trái, chào và nhắc mục tiêu. Sau khoảng 5 giây, bóng thoại khép lại và tinh linh bay khỏi màn hình. Kiểm tra vùng trống không chặn bấm chọn mục tiêu. Chuyển map khi không có tin mới, tinh linh vẫn ẩn.
+- Bắt đầu ở làng. Đốm Ngọc bay vào từ mép trái, hiện tên nhiệm vụ và nhắc mục tiêu. Sau khoảng 5 giây, bóng thoại khép lại và tinh linh bay khỏi màn hình. Kiểm tra vùng trống không chặn bấm chọn mục tiêu. Chuyển map khi không có tin mới, tinh linh vẫn ẩn.
 - Khi đang có lời thoại, bấm tinh linh hoặc bóng thoại để vào **Nhiệm vụ**. Khi đã ẩn, dùng **K → Nhiệm vụ → Chỉ đường** để gọi lại.
-- Gặp trưởng làng, làm bài tập và hạ quái đúng nhiệm vụ. Lời thoại của NPC, số lần đánh cọc, tiến độ săn, yêu cầu về báo và thưởng hiện ngắn gọn. Khi đánh liên tiếp, xem số mới nhất trong menu. Kiểm tra lại sau khi đổi map và mở lại hồ sơ.
+- Gặp trưởng làng, làm bài tập và hạ quái đúng nhiệm vụ. Khi khung thoại đóng, tinh linh nhắc mục tiêu, số lần đánh cọc, tiến độ săn và yêu cầu về báo. Khi đánh liên tiếp, xem số mới nhất trong menu. Kiểm tra lại sau khi đổi map và mở lại hồ sơ.
 - Việc nhận, trả nhiệm vụ và phát thưởng vẫn do các NPC và tiến trình của từng hệ quyết định. Đốm Ngọc chỉ thông báo và dẫn đến nhật ký. Chức năng chỉ đường dùng mũi tên khi có hướng di chuyển cụ thể.
 
 ## Năm tuyến Cụm 1
@@ -88,10 +95,10 @@ Hồ sơ đã trả MQ-02 bắt đầu ngay ở MQ-03. Mở **K → Nhiệm vụ
 
 ## Trạm Vân Môn và chợ làng
 
-1. Thử mua đồ ngay ở quê. Tìm biển Thợ rèn hoặc Tiệm. Xem [vị trí các quầy và bến](NGU_THON_CUM_1.md#3-trạm-vân-môn-và-luật-chơi-chung). Bấm F hoặc nút tên NPC. Hàng bán ở trái, túi đồ và trang bị ở phải. Bấm giá rồi xác nhận **Mua ×1**. Thử Hủy, Esc và xác nhận để đối chiếu số dư. Không đủ tiền thì quầy báo số còn thiếu. F lần nữa, bấm Đóng hoặc đi xa để rời quầy.
+1. Thử mua đồ ngay ở quê. Tìm biển Thợ rèn hoặc Tiệm. Xem [vị trí các quầy và bến](NGU_THON_CUM_1.md#3-trạm-vân-môn-và-luật-chơi-chung). Bấm vào NPC hoặc nhấn F rồi chọn **Mua bán**. Hàng bán ở trái, túi đồ và trang bị ở phải. Bấm giá rồi xác nhận **Mua ×1**. Thử Hủy, Esc và xác nhận để đối chiếu số dư. Không đủ tiền thì quầy báo số còn thiếu. F lần nữa, bấm Đóng hoặc đi xa để rời quầy.
 2. Lò bán áo, quần và giày giá 2.000 Vàng mỗi món, găng 3.000 Vàng. Tiệm có Ngọc Tinh Cầu, Dược Thủy Sơ Cấp, ba loại đá nâng, Đá Bảo Vệ và Búa Đục Lỗ. Đá Bảo Vệ và búa mua bằng Vàng có giới hạn 5 và 2 mỗi ngày theo giờ Việt Nam. Hàng mua bằng Tinh Thạch được khóa, xếp riêng.
 3. Bấm K, chọn Hành trang. Bấm món trong túi để mặc hoặc dùng thuốc. Bấm ô đang mặc để tháo. Mỗi lần mua một trang bị chiếm một ô, vật tư xếp 99 mỗi chồng. Túi hiện có 30 ô.
-4. Tại thuyền ở bến hoặc người coi bến, bấm F. Trước khi trả MQ-02 chỉ xem được tuyến. Sau khi trả, chọn **Đến Trạm Vân Môn**. Vân Chi hướng dẫn đường đi. Đi sang phải gặp Lâm Phong, bấm F và chọn **Lên thuyền** ở dòng làng muốn đến. Mọi chuyến đều miễn phí.
+4. Tại thuyền ở bến, bấm F. Nếu gặp người coi bến thì chọn **Xem chuyến**. Trước khi trả MQ-02 chỉ xem được tuyến. Sau khi trả, chọn **Đến Trạm Vân Môn**. Vân Chi hướng dẫn đường đi. Đi sang phải gặp Lâm Phong, bấm F, chọn **Chọn điểm đến** rồi **Lên thuyền** ở dòng làng muốn đến. Mọi chuyến đều miễn phí.
 5. Thử cho nhân vật Hỏa tới Bích Hải. Cả Sa Vũ lẫn dì San phải từ chối bán, kể cả thuốc, Ngọc và vật tư. **Chỉ được mua hàng ở quê mình.** Vật phẩm chung có cùng công dụng ở cả năm hệ. Từ làng khách, ra Cánh Đồng và quay lại sẽ về đúng làng vừa ghé. Chọn **Về quê** ở bến để về Xích Viêm. Lối vườn sau dẫn tới Nhà riêng.
 6. Sau khi gây hoặc nhận sát thương thù địch, chờ 10 giây trước khi đổi đồ, mua hàng hoặc đi thuyền. Tắt game và vào lại để kiểm tra số dư, hành trang, trang bị, làng đang ghé và số lượt mua.
 7. Chọn **Bán** bên phải ở một trong hai quầy tại quê. Xem giá, thử **Hủy**, sau đó xác nhận bán một món. Kiểm tra mức hoàn 20% giá gốc, ví và túi sau khi vào lại. Linh Đan, đồ khóa, đồ đang mặc và vật chứng không được bán. Món đang rèn +1 cần trả MQ-04 trước. Thử tháo món thực hành khóa, mua thêm món giống nó và chỉ bán bản thường.
