@@ -27,6 +27,13 @@ Mỗi tuyến có Nhà, Làng, Cánh Đồng, Bìa Rừng, Đường Mòn, hang 
 3. Từ làng khách, đi về qua bến, lối vườn ở đồng hoặc hồi sinh tại Nhà để trở lại tuyến quê. Cửa Nhà ở làng khách vẫn đóng. Trạm không cho đi thẳng Cụm 2.
 4. Tới mép phải Đường Mòn. Trước khi trả MQ-06, cổng phải báo khóa, kể cả khi đã đủ 15 triệu TL. Khi đã trả MQ-06, cả năm cổng cùng đến Thị Trấn Thác Bạc. Mép trái thị trấn đưa về Đường Mòn của tuyến vừa rời.
 
+## Chuyển động trong cảnh
+
+- Đứng cạnh Thợ Rèn, chủ tiệm, người coi bến, Trưởng làng hoặc Đạo Sư trong khoảng 10 giây. Các NPC thở và nhún lệch nhịp. Kiểm tra chân, tên và vị trí bấm **F**. Thử lại ở Vân Chi và Lâm Phong tại trạm.
+- Quan sát lá bay từ tán cây. Kim có lá thông vàng, Mộc có lá rộng và lá trúc, Thủy có lá dừa, Hỏa có lá đỏ, Thổ có lá thông xanh xám. Lò rèn có đốm lửa ở cửa lò và khói ở ống khói. Dưới cầu có vệt sáng trên nước. Trong hang có giọt nước và ánh tinh thể.
+- Đi qua lại giữa các map. Hiệu ứng cũ phải biến mất cùng cảnh, không che bảng tên hoặc chặn đòn đánh. [MapAmbience](../Assets/_Project/Scripts/World/MapAmbience.cs) dùng tối đa 48 hình tạm trên một texture cho mỗi map. Hình tạo một lần khi vào cảnh, chuyển động ngoài khung hình được lược bỏ. [NpcIdle](../Assets/_Project/Scripts/World/NpcIdle.cs) chỉ gắn vào hình NPC.
+- Trong PlayMode, chạy `StationAndVillageMotionKeepsFeetAndInteractionsFixed` và `RouteResumesAllMapsAndAlignsHud` để kiểm tra chuyển động, tương tác và các tuyến.
+
 ## Chơi từ MQ-03 đến MQ-06
 
 Hồ sơ đã trả MQ-02 bắt đầu ngay ở MQ-03. Bấm bảng nhiệm vụ để xem nhật ký. Dùng **F** hoặc nút tương tác ở đúng vị trí. Hãy về quê nếu đang thăm làng khác. Cả năm tuyến dùng chung định mức, có quái và NPC riêng.

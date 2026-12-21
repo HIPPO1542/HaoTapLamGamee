@@ -225,9 +225,11 @@ namespace MaPhap.Placeholder
             }
         }
 
+        internal const float WaterLevel = -22f/Unit;
+
         private void Ripples()
         {
-            int surface=Base-22;
+            int surface=Base+Mathf.RoundToInt(WaterLevel*Unit);
             for(int x=_left;x<_right;x++)
             {
                 int h=surface+(int)(Mathf.Sin(x*0.09f)*1.4f+Mathf.Sin(x*0.3f));

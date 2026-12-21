@@ -1,3 +1,4 @@
+using MaPhap.Core;
 using UnityEngine;
 
 namespace MaPhap.World
@@ -16,6 +17,14 @@ namespace MaPhap.World
         public bool SafeZone => _safeZone;
         public Vector3 StartPosition => _startPosition;
         public Vector2 HeightRange => _heightRange;
+
+        private void Start()
+        {
+            // sceneLoaded đã dựng xong tuyến thật. Cũng chạy khi mở trực tiếp scene map trong Editor.
+            string scene = gameObject.scene.name;
+            if (scene == "Map_Nha" || scene == "Map_Lang" || OriginRoute.IsField(scene))
+                gameObject.AddComponent<MapAmbience>().Build(FindAnyObjectByType<OriginJourney>());
+        }
 
         /// <summary>Tool Editor gán.</summary>
         public void Setup(string displayName, bool safeZone, Vector3 start, Vector2 heightRange)

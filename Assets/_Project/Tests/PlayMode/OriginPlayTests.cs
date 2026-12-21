@@ -216,6 +216,68 @@ namespace MaPhap.Tests
             Assert.AreEqual(3,p.OpenSlots);
         }
 
+        private static Transform CheckAmbience(string id,int npcCount,string expected)
+        {
+            var active = Object.FindObjectsByType<MapAmbience>();
+            Assert.AreEqual(1,active.Length,id);
+            var root = active[0].transform.Find("Không khí");
+            Assert.IsTrue(root,id);
+            Assert.That(root.childCount,Is.InRange(1,48),id);
+            Assert.IsNotNull(root.Find(expected),id+" "+expected);
+            Assert.AreEqual(npcCount,Object.FindObjectsByType<NpcIdle>().Length,id);
+            Assert.IsEmpty(root.GetComponentsInChildren<Collider2D>(),id);
+            var sprites = root.GetComponentsInChildren<SpriteRenderer>();
+            foreach (var sr in sprites)
+            {
+                Assert.AreSame(sprites[0].sprite.texture,sr.sprite.texture,id);
+                Assert.AreEqual(FilterMode.Point,sr.sprite.texture.filterMode);
+                Assert.AreEqual(32,sr.sprite.pixelsPerUnit);
+            }
+            return root;
+        }
+
+        [UnityTest]
+        public IEnumerator StationAndVillageMotionKeepsFeetAndInteractionsFixed()
+        {
+            var p = new OriginProfile { Name="Cỏ",Element=ElementType.Moc,Step=Lesson.Complete };
+            yield return StartProfile(p);
+            var j = Object.FindAnyObjectByType<OriginJourney>();
+            foreach (bool station in new[] {false,true})
+            {
+                if (station)
+                {
+                    Move(j,j.Layout.Dock,j.Layout.Standing(j.Layout.Dock).y);
+                    Assert.IsTrue(j.Board(null));
+                    yield return Arrive();
+                }
+                var root = CheckAmbience(j.LocationId,station ? 2 : 5,station ? "Orbit" : "Leaf");
+                var particles = root.GetComponentsInChildren<SpriteRenderer>();
+                var npc = Object.FindObjectsByType<NpcIdle>().Select(n=>n.GetComponent<SpriteRenderer>()).ToArray();
+                var baseline = npc.Select(n=>n.bounds.min.y).ToArray();
+                var x = npc.Select(n=>n.transform.position.x).ToArray();
+                var height = npc.Select(n=>n.bounds.size.y).ToArray();
+                var moved = new bool[npc.Length];
+                var initial = particles.Select(n=>n.transform.position).ToArray();
+                if (station) Move(j,6.5f,0.8f);
+                else Move(j,j.Layout.Smith,j.Layout.Standing(j.Layout.Smith).y);
+                string action = station ? "Lâm Phong" : j.Lore.Smith;
+                for (int frame=0;frame<9;frame++)
+                {
+                    yield return new WaitForSeconds(0.14f);
+                    Assert.AreEqual(action,j.ActionText());
+                    for (int i=0;i<npc.Length;i++)
+                    {
+                        Assert.AreEqual(baseline[i],npc[i].bounds.min.y,0.001f,npc[i].name);
+                        Assert.AreEqual(x[i],npc[i].transform.position.x,0.001f,npc[i].name);
+                        moved[i] |= Mathf.Abs(npc[i].bounds.size.y-height[i])>0.003f;
+                    }
+                }
+                Assert.IsTrue(moved.All(changed=>changed),j.LocationId);
+                Assert.IsTrue(particles.Where((n,i)=>n.enabled && (n.transform.position-initial[i]).sqrMagnitude>0.002f).Any());
+                Assert.AreEqual(particles.Length,root.childCount);
+            }
+        }
+
         [UnityTest]
         public IEnumerator RouteResumesAllMapsAndAlignsHud()
         {
@@ -232,6 +294,10 @@ namespace MaPhap.Tests
                     var j = Object.FindAnyObjectByType<OriginJourney>();
                     Assert.AreEqual(map,j.Here);
                     Assert.IsTrue(ids.Add(j.LocationId));
+                    var effects = CheckAmbience(j.LocationId,j.Village ? 5 : 0,map == "Map_HangSoi" ? "Glint" : "Leaf");
+                    if (j.Village) Assert.IsNotNull(effects.Find("Ember"));
+                    if (map == "Map_HangSoi") Assert.IsNotNull(effects.Find("Drop"),j.LocationId);
+                    if (p.Element == ElementType.Thuy) Assert.IsNotNull(effects.Find("Reflection"),j.LocationId);
                     Assert.IsEmpty(Object.FindObjectsByType<TreasureChest>(FindObjectsInactive.Include),j.LocationId);
                     if (OriginRoute.IsField(map) || map=="Map_Nha")
                     {
@@ -370,6 +436,7 @@ namespace MaPhap.Tests
             yield return Arrive();
             Assert.IsTrue(j.Town);
             Assert.AreEqual("C2/ThacBac",j.LocationId);
+            CheckAmbience(j.LocationId,0,"Leaf");
             Assert.AreEqual(0,Object.FindObjectsByType<TreasureChest>().Length);
             var back=Exit("Exit_Nha");
             Assert.IsTrue(MapTravel.Go(j.GetComponent<PlayerMotor2D>(),back.TargetScene,back.TargetExit));
