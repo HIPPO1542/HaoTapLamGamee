@@ -532,6 +532,48 @@ namespace MaPhap.Tests
         }
 
         [UnityTest]
+        public IEnumerator SpiritFliesOnlyForMessagesAndLeavesNoClickTarget()
+        {
+            var p=new OriginProfile { Name="Mây",Element=ElementType.Moc,Step=Lesson.Complete };
+            yield return StartProfile(p);
+            var j=Object.FindAnyObjectByType<OriginJourney>();
+            var root=GameObject.Find("Hành trình/Quest").transform;
+            var spirit=(RectTransform)root.Find("Đốm Ngọc");
+            var bubble=root.Find("Bubble").gameObject;
+            yield return new WaitForSecondsRealtime(0.65f);
+            Assert.IsTrue(bubble.activeInHierarchy);
+            float rest=spirit.anchoredPosition.x;
+            yield return new WaitForSecondsRealtime(4.5f);
+            Assert.IsFalse(bubble.activeSelf);
+            Assert.IsFalse(spirit.gameObject.activeSelf);
+            Assert.IsFalse(root.GetComponentsInChildren<Graphic>().Any(g=>g.raycastTarget));
+
+            j.GetComponent<OriginTracker>().Notify("Tin từ trưởng làng");
+            yield return new WaitForSecondsRealtime(0.16f);
+            Assert.IsTrue(spirit.gameObject.activeSelf);
+            Assert.Less(spirit.anchoredPosition.x,rest);
+            Assert.IsFalse(bubble.activeSelf);
+            yield return new WaitForSecondsRealtime(0.5f);
+            Assert.IsTrue(bubble.activeSelf);
+            Assert.IsTrue(bubble.GetComponentsInChildren<Text>().Any(t=>t.text=="Tin từ trưởng làng"));
+            yield return new WaitForSecondsRealtime(3.65f);
+            Assert.IsFalse(spirit.gameObject.activeSelf);
+
+            var hud=Object.FindAnyObjectByType<HudController>();
+            hud.SetMenuOpen(true);
+            hud.ShowTab(0);
+            hud.QuestPage.Find("Nhật ký/Guide").GetComponent<Button>().onClick.Invoke();
+            yield return new WaitForSecondsRealtime(0.7f);
+            Assert.IsTrue(bubble.activeInHierarchy);
+            yield return Travel(j,"Map_CanhDong");
+            yield return new WaitForSecondsRealtime(0.6f);
+            var newRoot=GameObject.Find("Hành trình/Quest").transform;
+            Assert.IsFalse(newRoot.Find("Đốm Ngọc").gameObject.activeSelf,
+                string.Join(" ",newRoot.GetComponentsInChildren<Text>().Select(t=>t.text)));
+            Assert.IsFalse(newRoot.Find("Bubble").gameObject.activeSelf);
+        }
+
+        [UnityTest]
         public IEnumerator SpiritOpensQuestAndCounterConfirmsOnlyOnce()
         {
             var p=new OriginProfile {Name="Linh",Element=ElementType.Hoa,Step=Lesson.Complete,Gold=3000,Potions=2,Fruits=3};
@@ -541,6 +583,7 @@ namespace MaPhap.Tests
             var counter=j.GetComponent<OriginCounter>();
             void Press(string name,string parent=null) => Object.FindObjectsByType<Button>()
                 .Single(b=>b.name==name && (parent==null || b.transform.parent.name==parent)).onClick.Invoke();
+            yield return new WaitForSecondsRealtime(0.65f);
             var bubble=GameObject.Find("Hành trình/Quest/Bubble");
             Assert.IsNotNull(bubble);
             p.Quests.Forest=3;

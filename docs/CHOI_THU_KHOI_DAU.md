@@ -2,11 +2,11 @@
 
 Mở [Map_KhoiDau](../Assets/_Project/Scenes/Map_KhoiDau.unity) trong Unity và bấm Play. Mở thẳng Map_Lang vẫn vào bản thử map cũ. Các cảnh thử kỹ năng độc lập.
 
-Trong tab **Game**, kéo thanh **Scale** về mức nhỏ nhất để thấy toàn bộ khung hình. Khi phóng to, Unity cắt cả cảnh lẫn giao diện ở mép. Ở Free Aspect, thử thay đổi chiều rộng cửa sổ. Chân dung, thanh HP/KI và tinh linh phải nằm gọn ở góc trái, không chồng lên dòng buff hoặc nút Linh Đan.
+Trong tab **Game**, kéo thanh **Scale** về mức nhỏ nhất để thấy toàn bộ khung hình. Khi phóng to, Unity cắt cả cảnh lẫn giao diện ở mép. Ở Free Aspect, thử thay đổi chiều rộng cửa sổ. Chân dung, thanh HP/KI và lời nhắc của tinh linh phải nằm gọn ở góc trái, không chồng lên dòng buff hoặc nút Linh Đan.
 
 ## HUD và menu nhân vật
 
-Khi chơi, bên trái có chân dung, HP, KI, Tinh Lực, hệ và tinh linh **Đốm Ngọc**. Nút Linh Đan ở góc dưới bên trái. Khi chọn quái hoặc cọc, kiểm tra khung mục tiêu ở giữa mép trên. Tên địa điểm, Vàng và nút Menu ở góc phải. Dưới cùng là 8 ô chiêu và nút đổi mục tiêu. Bấm chân dung để vào Kỹ năng, bấm tinh linh hoặc bóng thoại để xem nhật ký hoặc bấm **K** để vào Hành trang.
+Khi chơi, bên trái có chân dung, HP, KI, Tinh Lực và hệ. Tinh linh **Đốm Ngọc** chỉ bay ra khi có lời nhắc. Nút Linh Đan ở góc dưới bên trái. Khi chọn quái hoặc cọc, kiểm tra khung mục tiêu ở giữa mép trên. Tên địa điểm, Vàng và nút Menu ở góc phải. Dưới cùng là 8 ô chiêu và nút đổi mục tiêu. Bấm chân dung để vào Kỹ năng, bấm **K** để vào Hành trang. Chọn **Nhiệm vụ** để xem nhật ký bất cứ lúc nào.
 
 | Tab | Thao tác kiểm tra |
 |---|---|
@@ -20,7 +20,8 @@ Khi mở menu, HUD thu gọn để nhường chỗ cho bảng bên trái. Nhấn
 
 ### Tinh linh hướng dẫn
 
-- Bắt đầu ở làng, đứng yên hơn 5 giây. Đốm Ngọc tự khép bóng thoại và tiếp tục vỗ cánh. Nhấn vào tinh linh khi không có bóng thoại để vào **Nhiệm vụ**.
+- Bắt đầu ở làng. Đốm Ngọc bay vào từ mép trái, chào và nhắc mục tiêu. Sau khoảng 5 giây, bóng thoại khép lại và tinh linh bay khỏi màn hình. Kiểm tra vùng trống không chặn bấm chọn mục tiêu. Chuyển map khi không có tin mới, tinh linh vẫn ẩn.
+- Khi đang có lời thoại, bấm tinh linh hoặc bóng thoại để vào **Nhiệm vụ**. Khi đã ẩn, dùng **K → Nhiệm vụ → Chỉ đường** để gọi lại.
 - Gặp trưởng làng, làm bài tập và hạ quái đúng nhiệm vụ. Lời thoại của NPC, số lần đánh cọc, tiến độ săn, yêu cầu về báo và thưởng hiện ngắn gọn. Khi đánh liên tiếp, xem số mới nhất trong menu. Kiểm tra lại sau khi đổi map và mở lại hồ sơ.
 - Việc nhận, trả nhiệm vụ và phát thưởng vẫn do các NPC và tiến trình của từng hệ quyết định. Đốm Ngọc chỉ thông báo và dẫn đến nhật ký. Chức năng chỉ đường dùng mũi tên khi có hướng di chuyển cụ thể.
 
@@ -45,7 +46,7 @@ Mỗi tuyến có Nhà, Làng, Cánh Đồng, Bìa Rừng, Đường Mòn, hang 
 
 ## Chơi từ MQ-03 đến MQ-06
 
-Hồ sơ đã trả MQ-02 bắt đầu ngay ở MQ-03. Bấm tinh linh để xem nhật ký. Dùng **F** hoặc nút tương tác ở đúng vị trí. Hãy về quê nếu đang thăm làng khác. Cả năm tuyến dùng chung định mức, có quái và NPC riêng.
+Hồ sơ đã trả MQ-02 bắt đầu ngay ở MQ-03. Mở **K → Nhiệm vụ** để xem nhật ký. Dùng **F** hoặc nút tương tác ở đúng vị trí. Hãy về quê nếu đang thăm làng khác. Cả năm tuyến dùng chung định mức, có quái và NPC riêng.
 
 | Hệ | Đạo Sư / Thợ Rèn | MQ-03 ở Bìa Rừng | MQ-05 ở Đường Mòn | MQ-06 trong hang |
 |---|---|---|---|---|
