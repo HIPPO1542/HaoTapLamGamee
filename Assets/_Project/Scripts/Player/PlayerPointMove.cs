@@ -18,13 +18,15 @@ namespace MaPhap.Player
         private MapExit _exit;
         private Vector2 _goal;
         private int _jump;
-        private float _blocked, _deadline, _best;
-        private bool _walking, _hasExit, _airPoint, _requestedFlight, _climbing;
-        private float _wallX, _highest, _takeoffStep;
+        private readonly AutoFlight _flight;
+        private float _deadline, _best;
+        private bool _walking, _hasExit, _airPoint;
+        private float _highest;
 
         internal PlayerPointMove(PlayerMotor2D motor, PlayerAutoAttack attack)
         {
             _motor = motor;
+            _flight = new AutoFlight(motor);
             _attack = attack;
             if (motor) _stats = motor.GetComponent<CharacterStatsComponent>();
         }
@@ -61,9 +63,9 @@ namespace MaPhap.Player
             _goal = _airPoint && !top ? point : floor;
             if (top) _goal.x = _motor.transform.position.x;
             _walking = true;
-            _requestedFlight = _climbing = false;
+            _flight.Reset();
             _jump = _motor.JumpSequence;
-            _blocked = 0;
+            _highest = _motor.transform.position.y;
             _best = float.PositiveInfinity;
             Tick();
         }
@@ -111,32 +113,19 @@ namespace MaPhap.Player
                 return;
             }
 
-            // Chỉ leo khi bị chặn ngang, kể cả đang bay tới một điểm sau vách.
-            bool stuck = dx > 0.25f && Mathf.Abs(_motor.AutoMove.x) > 0.2f &&
-                Mathf.Abs(_motor.Velocity.x) < 0.3f;
-            _blocked = stuck ? _blocked + Time.deltaTime : 0f;
-            if (!_climbing && _blocked > 0.12f)
-            {
-                _climbing = true;
-                _wallX = _motor.transform.position.x;
-                _highest = _motor.transform.position.y;
-            }
-            if (_climbing)
+            var wall = _flight.ClearWall(delta.x);
+            if (wall == AutoFlight.WallStep.Failed) { Stop(); return; }
+            if (wall == AutoFlight.WallStep.Climbing)
             {
                 if (_motor.transform.position.y > _highest + 0.2f)
                 {
                     _highest = _motor.transform.position.y;
                     _deadline = Time.time + 2f;
                 }
-                if (Mathf.Abs(_motor.transform.position.x - _wallX) < 0.9f && dx > 0.1f)
-                {
-                    Fly(new Vector2(Mathf.Sign(delta.x) * 0.65f, 1f));
-                    return;
-                }
-                _climbing = false;
-                _blocked = 0;
-                _best = float.PositiveInfinity;
+                return;
             }
+            _highest = _motor.transform.position.y;
+            if (wall == AutoFlight.WallStep.Crossed) _best = float.PositiveInfinity;
 
             if (top) { Fly(Vector2.up); return; }
             if (_airPoint)
@@ -152,28 +141,14 @@ namespace MaPhap.Player
                 Fly(new Vector2(delta.x, delta.y + 0.25f));
                 return;
             }
-            if (_motor.IsFlying) _motor.SetFlying(false);
-            _requestedFlight = false;
+            _flight.Land();
             if (!_exit && dx < 0.07f) { Stop(); return; }
             _motor.AutoMove = Vector2.right * Mathf.Clamp(delta.x * 1.6f, -1f, 1f);
         }
 
         private void Fly(Vector2 direction)
         {
-            // Dùng hai nhịp nhảy của motor để kiểm tra KI và khống chế như điều khiển tay.
-            if (!_motor.IsFlying)
-            {
-                if (_requestedFlight)
-                {
-                    if (Time.fixedTime != _takeoffStep) Stop();
-                    return;
-                }
-                _takeoffStep = Time.fixedTime;
-                _motor.QueueJump();
-                _requestedFlight = !_motor.IsGrounded;
-            }
-            else _requestedFlight = true;
-            _motor.AutoMove = Vector2.ClampMagnitude(direction, 1f);
+            if (!_flight.Fly(direction)) Stop();
         }
     }
 }

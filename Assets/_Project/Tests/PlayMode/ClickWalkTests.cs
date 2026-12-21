@@ -119,6 +119,35 @@ namespace MaPhap.Tests
             Assert.AreEqual(Vector2.zero, _motor.AutoMove);
         }
 
+        [UnityTest]
+        public IEnumerator CrossWallAndLandBeforeNpcDialogue()
+        {
+            yield return StartAt("Map_Lang");
+            Vector2 start = _journey.Layout.Standing(14f);
+            _motor.transform.position = start;
+            _motor.GetComponent<Rigidbody2D>().position = start;
+            var wall = new GameObject("NpcWall");
+            wall.transform.position = new Vector2(10, 4);
+            wall.AddComponent<BoxCollider2D>().size = new Vector2(1, 6);
+            Physics2D.SyncTransforms();
+            yield return new WaitForSeconds(0.35f);
+            GameObject.Find("Hành trình/TalkTo_" + _journey.Lore.Smith)
+                .GetComponent<UnityEngine.UI.Button>().onClick.Invoke();
+            float until = Time.time + 7;
+            bool flew = false;
+            while (!GameObject.Find("Đối thoại") && Time.time < until)
+            {
+                flew |= _motor.IsFlying;
+                yield return null;
+            }
+            Object.Destroy(wall);
+            Assert.IsTrue(flew);
+            Assert.IsNotNull(GameObject.Find("Đối thoại"), $"player {_motor.transform.position}");
+            Assert.AreEqual(_journey.Lore.Smith, _journey.ActionText());
+            Assert.IsTrue(_motor.IsGrounded);
+            Assert.AreEqual(Vector2.zero, _motor.AutoMove);
+        }
+
         private IEnumerator WalkThrough(string id, float offset, string destination)
         {
             var gate = Object.FindObjectsByType<MapExit>().Single(g => g.name == id);

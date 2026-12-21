@@ -25,6 +25,7 @@ namespace MaPhap.UI
         private string _action;
         private readonly PlayerMotor2D _motor;
         private readonly PlayerAutoAttack _attack;
+        private readonly AutoFlight _flight;
         private int _jumpSequence;
         private float _deadline, _roofDirection;
         private bool _walking;
@@ -38,6 +39,7 @@ namespace MaPhap.UI
             _j=j;
             _motor=j.GetComponent<PlayerMotor2D>();
             _attack=j.GetComponent<PlayerAutoAttack>();
+            _flight=new AutoFlight(_motor);
             _hud=hud;
             _canvas=canvas;
             _camera=Camera.main;
@@ -109,7 +111,8 @@ namespace MaPhap.UI
             _roofDirection=0;
             _jumpSequence=_motor.JumpSequence;
             _deadline=Time.time+15f;
-            if (_motor.IsFlying) _motor.SetFlying(false);
+            _flight.Reset();
+            _flight.Land();
             Walk();
         }
 
@@ -132,6 +135,14 @@ namespace MaPhap.UI
 
             var here=_motor.transform.position;
             float dx=_actor.transform.position.x-here.x;
+            var wall=_flight.ClearWall(dx);
+            if (wall==AutoFlight.WallStep.Failed) { StopWalking(); return; }
+            if (wall==AutoFlight.WallStep.Climbing) return;
+            if (wall==AutoFlight.WallStep.Crossed)
+            {
+                _flight.Land();
+                _roofDirection=0;
+            }
             // Đi hết mép mái một chiều rồi mới quay lại phía NPC ở dưới.
             if (_j.Village && here.y>_j.Layout.Standing(here.x).y+1f)
             {

@@ -76,6 +76,65 @@ namespace MaPhap.Tests
         }
 
         [UnityTest]
+        public IEnumerator FliesToHighEnemyAndKeepsAttacking()
+        {
+            _wolf.transform.position += Vector3.up * 4.5f;
+            Physics2D.SyncTransforms();
+            ClickWolf();
+            ClickWolf();
+            yield return new WaitForSeconds(2.5f);
+            Assert.IsTrue(_rig.Motor.IsFlying);
+            Assert.Greater(_rig.Hits.FindAll(h => h.target == _wolf.Damageable).Count, 1);
+            _rig.Input.MoveValue = Vector2.left;
+            yield return null;
+            yield return null;
+            Assert.IsFalse(_auto.Active);
+        }
+
+        [UnityTest]
+        public IEnumerator FliesOverWallBeforeStriking()
+        {
+            var wall = new GameObject("AttackWall");
+            wall.transform.position = new Vector2(11.5f, 2.5f);
+            wall.AddComponent<BoxCollider2D>().size = new Vector2(1, 5);
+            Physics2D.SyncTransforms();
+            ClickWolf();
+            ClickWolf();
+            bool flew = false;
+            string trace = "";
+            float next = Time.time;
+            float until = Time.time + 4;
+            while (_rig.Hits.Count == 0 && Time.time < until)
+            {
+                if (Time.time >= next)
+                {
+                    trace += $" {_rig.Body.position} {_rig.Motor.AutoMove} {_auto.Active}";
+                    next += 0.35f;
+                }
+                flew |= _rig.Motor.IsFlying;
+                yield return null;
+            }
+            Object.Destroy(wall);
+            Assert.IsTrue(flew);
+            Assert.Greater(_rig.Body.position.x, 12f);
+            Assert.IsTrue(_rig.Hits.Exists(h => h.target == _wolf.Damageable), trace);
+        }
+
+        [UnityTest]
+        public IEnumerator HighEnemyWithoutKiCancelsChase()
+        {
+            _wolf.transform.position += Vector3.up * 4;
+            Physics2D.SyncTransforms();
+            _rig.Me.TrySpendKi(_rig.Me.Ki);
+            ClickWolf();
+            ClickWolf();
+            Assert.IsTrue(_auto.Active);
+            yield return new WaitForSeconds(0.5f);
+            Assert.IsFalse(_auto.Active);
+            Assert.AreEqual(Vector2.zero, _rig.Motor.AutoMove);
+        }
+
+        [UnityTest]
         public IEnumerator FromPlatform_DropsDownToTarget()
         {
             _rig.Enemies[0].transform.position = new Vector3(8f, _wolf.transform.position.y, 0f); // ngay dưới bục 1
