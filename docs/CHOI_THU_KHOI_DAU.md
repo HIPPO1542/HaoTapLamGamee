@@ -6,6 +6,12 @@ Trong tab **Game**, kéo thanh **Scale** về mức nhỏ nhất để thấy to
 
 ## HUD và menu nhân vật
 
+**Thử chạy bằng chuột hoặc chạm màn hình**
+
+- Bấm một điểm trống ở xa. Nhân vật chạy theo địa hình đến vị trí ngang vừa bấm. Bấm điểm khác để đổi hướng, hoặc dùng phím di chuyển, nhảy, lướt để hủy.
+- Bấm lối bên phải làng để sang Cánh Đồng. Từ xa, bấm biển lối vườn sau ở Cánh Đồng. Nhân vật phải tới gần cửa mới về Nhà, không cần bấm S. Thử lại bằng cách đi bộ và nhấn S như cũ.
+- Thử cổng Thác Bạc trước và sau khi trả MQ-06. Khi còn khóa, nhân vật chỉ chạy tới cổng. Bấm NPC, quái hoặc nút HUD vẫn thực hiện đúng tương tác riêng.
+
 Khi chơi, bên trái có chân dung, HP, KI, Tinh Lực và hệ. Tinh linh **Đốm Ngọc** chỉ bay ra khi có lời nhắc. Nút Linh Đan ở góc dưới bên trái. Khi chọn quái hoặc cọc, kiểm tra khung mục tiêu ở giữa mép trên. Tên địa điểm, Vàng và nút Menu ở góc phải. Dưới cùng là 8 ô chiêu và nút đổi mục tiêu. Bấm chân dung để vào Kỹ năng, bấm **K** để vào Hành trang. Chọn **Nhiệm vụ** để xem nhật ký bất cứ lúc nào.
 
 | Tab | Thao tác kiểm tra |

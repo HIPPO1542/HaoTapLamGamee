@@ -34,6 +34,8 @@ namespace MaPhap.Player
 
         private Source _source;
         private PlayerAutoAttack _auto;
+        private PlayerPointMove _walk;
+        internal void StopWalking() => _walk?.Stop();
         private FocusTarget _clicked;
 
         public FocusTarget Current { get; private set; }
@@ -47,6 +49,7 @@ namespace MaPhap.Player
         {
             _skills = GetComponents<ActiveSkill>();
             _auto = GetComponent<PlayerAutoAttack>();
+            _walk = new PlayerPointMove(GetComponent<PlayerMotor2D>(), _auto);
             _next = new InputAction("NextTarget", InputActionType.Button);
             _next.AddBinding("<Keyboard>/tab");
         }
@@ -59,6 +62,7 @@ namespace MaPhap.Player
 
         private void OnDisable()
         {
+            StopWalking();
             _next.Disable();
             foreach (ActiveSkill s in _skills) s.DirectHit -= OnDirectHit;
         }
@@ -69,6 +73,7 @@ namespace MaPhap.Player
 
         private void Update()
         {
+            _walk.Tick();
             if (_next.WasPressedThisFrame()) FocusNext();
             Pointer pointer = Pointer.current;
             if (pointer == null || !pointer.press.wasPressedThisFrame || Camera.main == null) return;
@@ -76,9 +81,10 @@ namespace MaPhap.Player
             ClickAt(Camera.main.ScreenToWorldPoint(pointer.position.ReadValue()));
         }
 
-        /// <summary>Bấm lần 1 vào quái: chọn. Bấm lần 2 vào đúng con đó: tự đánh. Bấm chỗ trống: thôi tự đánh, vẫn giữ mục tiêu.</summary>
+        /// <summary>Bấm lần 1 vào quái: chọn. Bấm lần 2 vào đúng con đó: tự đánh. Bấm chỗ trống: thôi tự đánh và chạy đến điểm bấm.</summary>
         public void ClickAt(Vector2 point)
         {
+            if (!_walk.AcceptClick()) return;
             FocusTarget hit = PickAt(point);
             if (hit != null && hit == _clicked && hit == Current)
             {
@@ -88,6 +94,7 @@ namespace MaPhap.Player
             if (_auto != null) _auto.Stop();
             if (hit == null)
             {
+                _walk.Begin(point);
                 _source = Source.Nearest;
                 _clicked = null; // Giữ khung thông tin, bỏ khóa và quay lại tự chọn.
             }

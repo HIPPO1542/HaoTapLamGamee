@@ -1,7 +1,5 @@
 using MaPhap.Player;
 using UnityEngine;
-using UnityEngine.EventSystems;
-using UnityEngine.InputSystem;
 
 namespace MaPhap.World
 {
@@ -32,6 +30,7 @@ namespace MaPhap.World
         [SerializeField] private Vector2 _arriveOffset;
 
         private PlayerMotor2D _player;
+        private SpriteRenderer _gateArt;
         private bool _armed, _wasDown;
 
         public string DisplayName => _displayName;
@@ -64,6 +63,9 @@ namespace MaPhap.World
         private void Start()
         {
             _player = FindAnyObjectByType<PlayerMotor2D>();
+            if (name == "Exit_Cum2")
+                foreach (var sprite in transform.root.GetComponentsInChildren<SpriteRenderer>())
+                    if (sprite.name == "Cong_PhongAn") { _gateArt = sprite; break; }
             Show(false);
         }
 
@@ -83,7 +85,7 @@ namespace MaPhap.World
 
             bool inside = Inside(to);
             if (!inside) _armed = true; // vừa đến bằng lối này thì phải bước ra rồi quay lại mới đi tiếp
-            if (_kind == MapExitKind.Door ? near && (pressed && _player.IsGrounded || Clicked()) : inside && _armed)
+            if (_kind == MapExitKind.Door ? near && pressed && _player.IsGrounded : inside && _armed)
                 MapTravel.Go(_player, _targetScene, _targetExit);
         }
 
@@ -97,14 +99,25 @@ namespace MaPhap.World
             }
         }
 
-        private bool Clicked()
+        internal bool Hit(Vector2 point)
         {
-            Pointer pointer = Pointer.current;
-            if (pointer == null || !pointer.press.wasPressedThisFrame || Camera.main == null) return false;
-            if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject()) return false;
-            Vector2 at = Camera.main.ScreenToWorldPoint(pointer.position.ReadValue());
-            Vector2 d = at - (Vector2)transform.position;
+            if (LabelVisible && Contains(_label.GetComponent<MeshRenderer>().bounds, point)) return true;
+            if (_gateArt && Contains(_gateArt.bounds, point)) return true;
+            Vector2 d = point - (Vector2)transform.position;
+            if (_kind == MapExitKind.Top) return LabelVisible && d.y >= -0.5f;
             return Mathf.Abs(d.x) <= 1.6f && d.y > -1.2f && d.y < 2.4f;
+        }
+
+        private static bool Contains(Bounds bounds, Vector2 point) =>
+            bounds.Contains(new Vector3(point.x, point.y, bounds.center.z));
+
+        internal bool TryEnter(PlayerMotor2D player)
+        {
+            Vector2 to = player.transform.position - transform.position;
+            if (_kind == MapExitKind.Door ? to.sqrMagnitude > _showRange * _showRange : !Inside(to))
+                return false;
+            if (!string.IsNullOrEmpty(_targetScene)) MapTravel.Go(player, _targetScene, _targetExit);
+            return true;
         }
 
         private void Show(bool visible)

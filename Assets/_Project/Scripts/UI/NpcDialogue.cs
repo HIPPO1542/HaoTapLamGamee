@@ -78,6 +78,7 @@ namespace MaPhap.UI
 
         internal void Begin()
         {
+            _motor.GetComponent<PlayerFocus>()?.StopWalking();
             StopWalking();
             if (Open) { Close(); return; }
             if (!_j.Available || _hud.Counter.Open) { _j.Interact(); return; }
@@ -93,6 +94,7 @@ namespace MaPhap.UI
         private void Approach(SpriteRenderer actor)
         {
             if (!actor || !_j.Available || _hud.Counter.Open || _motor.IsDashing) return;
+            _motor.GetComponent<PlayerFocus>()?.StopWalking();
             StopWalking();
             if (_attack) _attack.Stop();
             if (Matches(actor.name,_j.ActionText()))
@@ -111,7 +113,7 @@ namespace MaPhap.UI
             Walk();
         }
 
-        private void StopWalking()
+        internal void StopWalking()
         {
             if (!_walking) return;
             _walking=false;
