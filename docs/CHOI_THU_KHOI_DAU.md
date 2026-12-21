@@ -59,6 +59,9 @@ Mỗi tuyến có Nhà, Làng, Cánh Đồng, Bìa Rừng, Đường Mòn, hang 
 
 ## Chuyển động trong cảnh
 
+- Ở làng Mộc, chạy từ lò rèn qua trưởng làng và cầu. Thử đi chậm, dừng, quay đầu và bay. Theo dõi viền mái nhà, đám lá, chân dốc và biển tên NPC. Kiểm tra khi cửa sổ Game ở 960 × 540 và 1280 × 720, ưu tiên Scale 1× nếu đủ chỗ để tránh Unity thu nhỏ ảnh lần nữa.
+- Trong lúc chạy, khung HP/KI và các nút phải đứng yên. Bấm NPC khi camera còn cuộn để kiểm tra vùng bấm. Bấm Đốm Ngọc để kiểm tra nhật ký có nội dung ngay khi mở. Đi qua cổng và đổi kích thước cửa sổ để kiểm tra camera không trượt từ vị trí cũ.
+
 - Đứng cạnh Thợ Rèn, chủ tiệm, người coi bến, Trưởng làng hoặc Đạo Sư khoảng 10 giây. Quan sát nhịp hạ vai, gật đầu và cử động tay. Búa xoay nhẹ theo bàn tay thợ rèn. Kiểm tra chân, bảng tên và vị trí bấm **F** vẫn cố định. Thử lại ở Vân Chi và Lâm Phong tại trạm.
 - Mở Inspector của NPC khi chơi. Trường Sprite phải đổi theo từng tư thế, còn Local Scale và Local Position giữ nguyên. Bộ hình tạm có 14 mẫu, mỗi mẫu 10 khung. Khi đổi hình nguồn, kiểm tra lại khớp trong [NpcPoseBaker](../Assets/_Project/Scripts/Editor/NpcPoseBaker.cs) rồi chọn **MaPhap > Dựng khung đứng NPC** để tạo lại bộ hình.
 - Đứng yên cạnh trúc ở làng Mộc, dừa ở làng Thủy và bụi cỏ ngoài Bìa Rừng. Gió làm ngọn và lá đung đưa lệch nhịp, gốc bám đất. Kiểm tra mái nhà trên cổ thụ và mặt đường đứng yên.

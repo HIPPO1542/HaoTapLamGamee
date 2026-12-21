@@ -18,9 +18,10 @@ Shader "MaPhap/SceneBreeze"
         Pass
         {
             HLSLPROGRAM
+            #pragma target 3.5
             #pragma vertex WindVertex
             #pragma fragment WindPixel
-            #pragma multi_compile_local _ CLOUD_BAND
+            #pragma multi_compile_local _ CLOUD_BAND STILL_SPRITE
             #pragma multi_compile_instancing
             #include "Packages/com.unity.render-pipelines.universal/Shaders/2D/Include/Core2D.hlsl"
 
@@ -50,7 +51,7 @@ Shader "MaPhap/SceneBreeze"
                 UNITY_SETUP_INSTANCE_ID(input);
                 input.positionOS = UnityFlipSprite(input.positionOS, unity_SpriteProps.xy);
                 float2 motion = 0;
-                #ifndef CLOUD_BAND
+                #if !defined(CLOUD_BAND) && !defined(STILL_SPRITE)
                     // Cùng một cơn gió truyền từ trái sang phải, cỏ đáp ứng nhanh hơn cây.
                     float t = _Time.y;
                     float phase = _Wind.x;
@@ -67,11 +68,27 @@ Shader "MaPhap/SceneBreeze"
                 return output;
             }
 
+            // Giữ phần giữa texel phẳng, chỉ nội suy dải biên rộng một pixel màn hình.
+            // Cả nền lẫn vật thể dùng cùng quy tắc khi camera đi qua vị trí lẻ.
+            half4 SamplePixelArt(float2 uv)
+            {
+                uint width, height;
+                _MainTex.GetDimensions(width, height);
+                float2 size = float2(width, height);
+                float2 p = uv * size;
+                float2 footprint = clamp(fwidth(p), 0.001, 1.0);
+                float2 edge = floor(p + 0.5);
+                float2 at = edge + clamp((p - edge) / footprint, -0.5, 0.5);
+                return SAMPLE_TEXTURE2D(_MainTex, sampler_LinearClamp, at / size);
+            }
+
             half4 WindPixel(Varyings input) : SV_Target
             {
                 float2 uv = input.uv;
-                #ifdef CLOUD_BAND
-                    half4 scene = SAMPLE_TEXTURE2D(_MainTex,sampler_MainTex,uv);
+                #ifdef STILL_SPRITE
+                    return SamplePixelArt(uv)*input.color;
+                #elif defined(CLOUD_BAND)
+                    half4 scene = SamplePixelArt(uv);
                     // Hai dải mây khác tốc độ, không cuộn cả ảnh làng.
                     float high = (uv.y-_Wind.x)*_Wind.y;
                     if (high > 0 && high < 1)
@@ -98,7 +115,7 @@ Shader "MaPhap/SceneBreeze"
                     float wave = input.bend.x*(height-curve) - input.bend.y*curve*(1-curve)*0.48;
                     uv.x += wave*_Area.z;
                     uv.x = clamp(uv.x, _Area.x, _Area.x+_Area.z);
-                    return SAMPLE_TEXTURE2D(_MainTex,sampler_MainTex,uv)*input.color;
+                    return SamplePixelArt(uv)*input.color;
                 #endif
             }
             ENDHLSL

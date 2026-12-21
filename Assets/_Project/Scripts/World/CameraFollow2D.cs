@@ -18,6 +18,7 @@ namespace MaPhap.World
         private Vector2 _velocity;
         private Vector3 _lastDesired;
         private bool _following;
+        private Rect _view;
 
         public void Setup(Transform target, Vector2 boundsX, Vector2 limitsY)
         {
@@ -30,6 +31,7 @@ namespace MaPhap.World
         public void SetTarget(Transform target)
         {
             _target = target;
+            _velocity = Vector2.zero;
             _following = false;
         }
 
@@ -47,7 +49,14 @@ namespace MaPhap.World
         {
             if (_target == null) return;
             Vector3 want = Desired(), p = transform.position;
-            if (!_following) _lastDesired = want;
+            // Sau chuyển cảnh hoặc đổi kích thước cửa sổ, bỏ vận tốc từ khung cũ.
+            if (!_following || _view != _camera.pixelRect)
+            {
+                _view = _camera.pixelRect;
+                _velocity = Vector2.zero;
+                _lastDesired = want;
+                p = want;
+            }
             _following = true;
             p.x = SmoothFollow.Step(p.x, ref _velocity.x, _lastDesired.x, want.x, _smoothTime, Time.deltaTime);
             p.y = SmoothFollow.Step(p.y, ref _velocity.y, _lastDesired.y, want.y, _smoothTime, Time.deltaTime);

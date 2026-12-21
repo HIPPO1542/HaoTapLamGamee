@@ -107,6 +107,7 @@ namespace MaPhap.UI
         private string _characterName;
         internal NpcDialogue Dialogue { get; set; }
         internal OriginCounter Counter { get; set; }
+        internal event System.Action QuestOpened;
         public Transform QuestPage => _tabPages[0].transform;
         public Transform BagPage => _tabPages[1].transform;
         public void SetCharacterName(string value)
@@ -285,6 +286,9 @@ namespace MaPhap.UI
             RefreshBars();
         }
 
+        private int _shownBuffCount;
+        private float _nextBuffText;
+
         private void Update()
         {
             if (_menuAction.WasPressedThisFrame())
@@ -296,7 +300,13 @@ namespace MaPhap.UI
                 else ToggleMenu();
             }
 
-            if (_buffs != null && _buffText != null && (_buffs.Active.Count > 0 || _buffText.text.Length > 0)) _buffText.text = _buffs.Describe();
+            if (_buffs && _buffText && (_shownBuffCount != _buffs.Active.Count ||
+                (_shownBuffCount > 0 && Time.time >= _nextBuffText)))
+            {
+                _shownBuffCount = _buffs.Active.Count;
+                _nextBuffText = Time.time + 0.1f;
+                _buffText.text = _buffs.Describe();
+            }
             ShowCooldown(_skill1);
             foreach (ActiveSkill s in _skills) ShowCooldown(s);
         }
@@ -354,6 +364,7 @@ namespace MaPhap.UI
             if (_currentTab == SkillTab) RefreshSkills();
             for (int i = 0; i < _tabPages.Count; i++) _tabPages[i].SetActive(i == _currentTab);
             for (int i = 0; i < _tabButtons.Count; i++) _tabButtons[i].interactable = i != _currentTab;
+            if (_currentTab == 0 && MenuOpen) QuestOpened?.Invoke();
             var list = _currentTab == SkillTab ? _skillScroll : _currentTab == BagTab ? _bagScroll : null;
             if (list != null)
             {

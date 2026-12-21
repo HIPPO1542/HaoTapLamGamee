@@ -6,6 +6,7 @@ using UnityEngine;
 namespace MaPhap.World
 {
     /// <summary>Đặt hiệu ứng theo cảnh vật thật một lần khi vào map. Không đụng tới bộ số ngẫu nhiên của chiến đấu.</summary>
+    [DefaultExecutionOrder(110)]
     [DisallowMultipleComponent]
     public sealed class MapAmbience : MonoBehaviour
     {
@@ -28,7 +29,7 @@ namespace MaPhap.World
         private Transform _root;
         private Camera _camera;
         private ElementType _region;
-        private float _nextFrame;
+        private Material _still;
 
         internal void Build(OriginJourney journey)
         {
@@ -38,6 +39,19 @@ namespace MaPhap.World
             _root = new GameObject("Không khí").transform;
             _root.SetParent(transform,false);
             var scenery = GetComponentsInChildren<SpriteRenderer>();
+            // Dùng một vật liệu chung cho cảnh tĩnh, kể cả hang không có gió.
+            _still = new Material(Resources.Load<Shader>("SceneBreeze")) { name = "Cảnh cuộn" };
+            _still.EnableKeyword("STILL_SPRITE");
+            foreach (var sr in scenery)
+            {
+                // Khung NPC và sprite cắt từ atlas giữ vật liệu gốc để không lẫn ô bên cạnh.
+                var sprite = sr.sprite;
+                if (!sprite || !sr.sharedMaterial || sr.TryGetComponent<NpcIdle>(out _) ||
+                    sprite.rect.width != sprite.texture.width || sprite.rect.height != sprite.texture.height) continue;
+                if (sr.sharedMaterial.shader.name is "Sprites/Default" or "Universal Render Pipeline/2D/Sprite-Lit-Default"
+                    or "Universal Render Pipeline/2D/Sprite-Unlit-Default")
+                    sr.sharedMaterial = _still;
+            }
             if (gameObject.scene.name != "Map_HangSoi")
                 _wind = new SceneryWind(scenery,_region,journey == null || journey.Station);
             bool river = false;
@@ -163,8 +177,7 @@ namespace MaPhap.World
 
         private void LateUpdate()
         {
-            if (Time.time < _nextFrame) return;
-            _nextFrame = Time.time + 1f/30;
+            if (Time.deltaTime <= 0f) return;
             Draw(Time.time);
         }
 
@@ -265,6 +278,7 @@ namespace MaPhap.World
         {
             _art?.Dispose();
             _wind?.Dispose();
+            if (_still) Destroy(_still);
         }
     }
 }

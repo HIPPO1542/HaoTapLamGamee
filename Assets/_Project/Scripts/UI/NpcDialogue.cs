@@ -72,9 +72,11 @@ namespace MaPhap.UI
                 Vector2 max=_camera.WorldToScreenPoint(bounds.max);
                 RectTransformUtility.ScreenPointToLocalPointInRectangle(_canvas,(min+max)*0.5f,null,out var center);
                 var rect=_hits[i];
-                rect.anchoredPosition=center;
+                if ((rect.anchoredPosition-center).sqrMagnitude>0.0001f)
+                    rect.anchoredPosition=center;
                 float h=(max.y-min.y)*_canvas.rect.height/Screen.height;
-                rect.sizeDelta=new Vector2(Mathf.Max(55,h*0.84f),Mathf.Max(60,h));
+                var size=new Vector2(Mathf.Max(55,h*0.84f),Mathf.Max(60,h));
+                if ((rect.sizeDelta-size).sqrMagnitude>0.0001f) rect.sizeDelta=size;
             }
         }
 
