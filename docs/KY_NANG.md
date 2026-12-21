@@ -25,19 +25,12 @@ Bảng hiệu ứng 5 hệ: xem `CAN_BANG_HE.md`.
 Trần cấp: khởi đầu ô 1–5 tối đa cấp 4; Đột phá lần 1 ô 1–5 cấp 6, ô 6–7 cấp 5; Đột phá lần 2 mở cấp 7 tất cả.
 Khống chế cứng (đóng băng, choáng): cùng mục tiêu không dính lại trong 6 giây.
 
-## KI cố định cho ô 1–5 (bảng Hào duyệt 15/12)
-| Ô | C1 | C2 | C3 | C4 | C5 | C6 | C7 | Hồi chiêu C1 → C7 |
-|---|---|---|---|---|---|---|---|---|
-| 1 Cận chiến | 2 | 15 | 130 | 700 | 1.800 | 3.100 | 8.400 | 0,6s → 0,48s |
-| 2 Đơn mục tiêu | 5 | 50 | 440 | 2.300 | 6.100 | 10.000 | 28.000 | 3,5s → 2,8s |
-| 3 Cơ động | 6 | 60 | 530 | 2.800 | 7.300 | 12.000 | 34.000 | 2s → 1,6s |
-| 4 Chuyên biệt | 12 | 130 | 1.100 | 5.500 | 15.000 | 25.000 | 67.000 | 5s → 4s |
-| 5 Hỗ trợ | 15 | 160 | 1.300 | 6.900 | 18.000 | 31.000 | 84.000 | 10s → 8s |
+## KI và cấp kỹ năng · 17/12/2026
 
-Ô 4 hệ Mộc tốn ×1,2. Ô 6–8 theo % KI tối đa (cấp 1): ô 6 16%, ô 7 20%, ô 8 35%; Lôi tốn thêm 20%. Hệ Kim giảm 15% KI ô 1–2 (làm khi có ô 2).
+Dùng [phí KI của 8 ô](KI_CHIEU.md), [hiệu ứng ô 5](BUFF_O_5.md) và [mốc học của Cụm 1](CUM_1.md). Hồi chiêu cấp 1 của ô 1–5 lần lượt 0,6 / 3,5 / 2 / 5 / 10 giây, nhân hệ số cấp. Không nhân thêm sát thương vào hồi máu và khiên ô 5.
 
 ## Cập nhật 15/12/2026
-Hào duyệt bảng số liệu kỹ năng (thư viện: de-xuat/De_Xuat_So_Lieu_Ky_Nang.md). Bảng KI ô 1–5 trong file đó thay bảng KI ở trên (ô 1 đã làm). Chiêu 1: chuỗi 3 đòn 100/100/150%, nối 1s; Kim đòn 3 +10% cơ hội hiệu ứng, KI ô 1 ×0,85; Mộc hút máu 3%; Thủy chậm 10% 1s; Hỏa lan 24px 50%; Thổ đòn 3 đẩy 16px (các hệ khác 8px).
+Hào duyệt bảng số liệu kỹ năng (thư viện: de-xuat/De_Xuat_So_Lieu_Ky_Nang.md). Phần chi phí KI đã được thay ngày 17/12. Chiêu 1: chuỗi 3 đòn 100/100/150%, nối 1s; Kim đòn 3 +10% cơ hội hiệu ứng, KI ô 1 ×0,85; Mộc hút máu 3%; Thủy chậm 10% 1s; Hỏa lan 24px 50%; Thổ đòn 3 đẩy 16px (các hệ khác 8px).
 
 Ô 2 (đã làm, `Skill2Trait` trong asset Element_*): KI 5/50/440/2.300/6.100/10.000/28.000, hồi 3,5s → 2,8s. Kim 300% tầm 320px, +10% chí mạng, chí mạng ×2,5, KI ×0,85; Mộc 3 × 90% tầm 224px quạt 15°, +30% khi địch Trúng độc; Thủy 280% tầm 288px, +40% khi địch bị chậm/đóng băng; Hỏa 340% tầm 256px, nổ 32px, trúng 1 mục tiêu; Thổ 200% + 30 × Giáp, tầm 192px, ném vòng cung.
 Claude chọn, bảng chưa ghi: tốc độ đạn Mộc 700, Hỏa 600, Thổ 480 px/s; một lần bắn chỉ gieo hiệu ứng hệ một lần (kể cả 3 gai của Mộc); tầm cấp 6 = +15% (cộng dồn cấp 2 và 6).
@@ -53,17 +46,17 @@ Ngắm ô 2 khi không khóa (sửa 15/12, trước đó đạn chỉ bay ngang 
 
 ## Phối hợp ngũ hành từ ô 3 đến ô 5 (16/12/2026)
 
-Các số dưới đây tính ở cấp 1. Tầm chọn mục tiêu chung là 192 px (6 đơn vị), tăng theo cấp. Ô 1 và 2 giữ bộ chiêu cũ. Khi không khóa, ô 3 và 4 ưu tiên mục tiêu tự chọn ở phía trước, rồi tới địch gần nhất phía trước. Khi khóa, nhân vật có thể quay lại để đánh mục tiêu phía sau.
+Ô 3–4 minh họa cấp 1, cột ô 5 minh họa cấp 7. Cụm 1 dùng tối đa cấp 4. Tầm chọn mục tiêu chung là 192 px (6 đơn vị), tăng theo cấp. Ô 1 và 2 giữ bộ chiêu cũ. Khi không khóa, ô 3 và 4 ưu tiên mục tiêu tự chọn ở phía trước, rồi tới địch gần nhất phía trước. Khi khóa, nhân vật có thể quay lại để đánh mục tiêu phía sau.
 
-| Hệ | Ô 3 đánh tại chỗ, hồi 2 giây | Ô 4 chọn nhóm quanh mục tiêu, hồi 5 giây | Ô 5 hỗ trợ, hồi 10 giây |
+| Hệ | Ô 3 đánh tại chỗ, hồi 2 giây | Ô 4 chọn nhóm quanh mục tiêu, hồi 5 giây | Ô 5 cấp 7 theo [bản chốt 17/12](BUFF_O_5.md), hồi 8 giây |
 |---|---|---|---|
 | Thổ | 105% Công Lực, khiêu khích 2 giây | Gom địch quanh tâm, khiêu khích và tự giảm 20% sát thương nhận trong 3 giây | Tự tạo khiên, tăng Giáp và phản đòn. Đồng đội giảm 12% sát thương nhận |
 | Mộc | 90%, hồi 4% HP tối đa cho người có tỉ lệ HP thấp nhất trong tầm, kể cả mình | Quấn địch và hồi 1% HP mỗi 0,5 giây cho đồng đội đã chọn | Giải một hiệu ứng, hồi máu tức thì và theo thời gian cho đồng đội trong 96 px lúc dùng |
-| Thủy | 95%, chậm 35% trong 2 giây | Mưa làm chậm, đóng băng nếu ở lại | Tự tạo khiên. Đồng đội hết chậm và tăng 15% tốc chạy |
-| Kim | 135%, giảm 15% Giáp trong 3 giây | 8 nhịp × 60% trong 2 giây | Tự tăng chí mạng và tốc đánh. Đồng đội tăng 12% tốc đánh ô 1–2 |
-| Hỏa | 165%, nhân 1,25 nếu địch bị chậm, mất khả năng hành động hoặc giảm Giáp | Nổ 350%, thêm 3 nhịp × 30% | Dùng HP hồi KI và tăng công. Đồng đội tăng 10% sát thương |
+| Thủy | 95%, chậm 35% trong 2 giây | Mưa làm chậm, đóng băng nếu ở lại | Khiên và giảm sát thương cho mình. Cả bản thân và đồng đội hết chậm, tăng 20% tốc chạy |
+| Kim | 135%, giảm 15% Giáp trong 3 giây | 8 nhịp × 60% trong 2 giây | Tự tăng chí mạng và tốc đánh. Đồng đội tăng 10% tốc đánh ô 1–2 |
+| Hỏa | 165%, nhân 1,25 nếu địch bị chậm, mất khả năng hành động hoặc giảm Giáp | Nổ 350%, thêm 3 nhịp × 30% | Trả 10% HP hiện tại, hồi 3% KI tối đa, tăng 20% sát thương. Đồng đội tăng 8% sát thương |
 
-Buff chia cho đồng đội trong 192 px lúc tung chiêu, cùng thời hạn với buff cá nhân. Mộc chốt danh sách nhận hồi máu riêng. Buff đội cùng tên làm mới thời gian. Bản thử phân biệt phe bằng `Friendly`, chưa có mã tổ đội online.
+Buff chia cho đồng đội trong 192 px lúc tung chiêu, cùng thời hạn với buff cá nhân. Mộc chốt danh sách nhận hồi máu riêng. Buff cùng tên tuân theo giới hạn ở mục 4 của BUFF_O_5.md, gồm ngoại lệ hồi tức thời của Mộc. Bản thử phân biệt phe bằng `Friendly`, chưa có mã tổ đội online.
 
 Thử ở cọc tập cách 160 px. Đứng yên bấm 3 rồi 4, trong lúc chờ dùng 2, sau 2 giây có thể bấm lại 3 nếu đủ KI. Giữ hướng và bấm 3 để thoát. Khi có đội, Thổ gom trước, Thủy giữ chân, Mộc canh lúc tuyến trước áp sát để vừa quấn địch vừa hồi máu. Kim phá giáp rồi đánh nhiều nhịp. Hỏa chờ địch dính giảm Giáp hoặc chậm để bắn 3 rồi nổ 4. Khi solo, Hỏa vẫn có sát thương gốc và có thể tự tạo điều kiện qua hiệu ứng làm chậm của Không Gian.
 
@@ -83,10 +76,10 @@ Tầm chọn chỉ xét một lần. Kim chọn dải hướng về mục tiêu,
 - Tương khắc đã có: Thổ dùng ô 4–5 thì hết chậm; Thủy dùng ô 4–5 thì tắt thiêu đốt; người đang Chảy máu chỉ nhận nửa máu hồi từ Mộc.
 - Chờ PvP: Thủy làm vùng nổ của Hỏa nhỏ đi 30%, Mộc xuyên khiên Thổ, thiêu đốt làm yếu ô 5 hệ Kim.
 
-## Ô 5 (đã làm, `SupportSkill`, `Skill5Trait`, buff ở `CombatBuffs`)
-Số theo bảng duyệt. Claude chọn phần bảng chưa ghi:
-- Khiên và hồi máu nhân hệ số cấp; % chí mạng, tốc đánh, Giáp, sát thương của buff giữ nguyên ở mọi cấp.
-- +20% tốc đánh của Kim chỉ áp cho ô 1–2. Nếu áp cho mọi ô thì mở Lĩnh Vực trong lúc có buff sẽ bớt được 8 giây hồi chiêu.
+## Ô 5 — thiết kế đã chốt 17/12/2026
+
+Áp dụng [bảng buff ô 5 cấp 1–7](BUFF_O_5.md) thay cho thông số cũ trong bản thử. Hồi chiêu cơ bản 10 giây, cấp 7 còn 8 giây. Hồi máu và khiên dùng trực tiếp tỷ lệ theo cấp. Tốc đánh của Kim chỉ áp dụng cho ô 1–2. Phí KI theo bảng riêng. Cụm 1 chỉ hưởng phần cá nhân.
+
 - Khiên đỡ phần sát thương còn lại sau Giáp, khắc hệ và giảm sát thương; hết giờ thì mất.
 - Dội sát thương bỏ qua Giáp và không dội qua lại.
 - Kết Giới Mộc Linh chốt đồng đội khi tung chiêu và tiếp tục hồi máu cho họ khi di chuyển. Xóa hiệu ứng xấu theo thứ tự: khống chế, thiêu đốt, chảy máu, trúng độc, chậm.

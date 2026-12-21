@@ -1,3 +1,5 @@
+Bản lưu lịch sử. Khi triển khai Cụm 1, ưu tiên [điều phối ngày 17/12](CUM_1.md). Mỗi ô có 7 cấp, ô 6–7 mở ở lần đột phá thứ nhất, ô 8 ở lần thứ hai.
+
 # BÀN GIAO NGỮ CẢNH — Ma Pháp Huyễn Giới 2D
 
 > Dán toàn bộ file này vào tin nhắn đầu tiên trong Project **Game** (app Claude desktop) để Claude tiếp tục đúng hướng.

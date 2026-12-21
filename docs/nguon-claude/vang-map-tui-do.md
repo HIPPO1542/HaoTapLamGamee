@@ -1,6 +1,6 @@
 # Vàng rơi, Map theo cấp, Quyền nhặt đồ, Túi đồ — ĐÃ CHỐT 15/12/2026
 
-Ma Pháp Huyễn Giới 2D. Hào chỉnh và chốt bản này ngày 15/12/2026 (thay bản đề xuất đầu). Mốc tiến trình tính bằng **Tinh Lực (TL)**. Các mục ghi **"CÒN MỞ"** là đề xuất của Claude, Hào chưa duyệt.
+Ma Pháp Huyễn Giới 2D. Hào chỉnh và chốt bản này ngày 15/12/2026 (thay bản đề xuất đầu). Mốc tiến trình tính bằng **Tinh Lực (TL)**. Cụm 1 dùng [bản điều phối ngày 17/12](../CUM_1.md).
 
 ---
 
@@ -22,12 +22,12 @@ Mục tiêu: ở map cuối (Thành phố) kiếm khoảng **1,5 – 2,5 triệu
 
 ## 2. Cấu trúc map và khu chức năng — ĐÃ CHỐT
 
-Mỗi map luyện công có 15 khu.
+Mỗi map luyện công có 15 khu. Bảng 5 map dưới đây mô tả bậc vùng. Cụm 1 dùng [35 địa điểm theo tuyến và Trạm Vân Môn](../CUM_1.md), có tinh anh từ Hang Sói Hoang. Chỉ mở Thác Bạc khi trả MQ-06.
 
 **Vùng an toàn**
 - **Nhà riêng (Gia Viên):** Cây Linh Thảo (thu hoạch, nâng cấp) và Rương Đồ cá nhân.
 - **Làng (Thị Trấn Trung Tâm):**
-  - NPC **Shop**: bán đồ Cấp 1–5, Ngọc 1–10, Dược Thủy, Đá Cường Hóa.
+  - NPC **Shop** và lò chỉ bán cho người trong làng, kể cả vật phẩm chung. Cụm 1 có Ngọc và thuốc cấp 1. Lò từng làng bán bộ cấp 1 của hệ sở tại theo [chợ làng](../NGU_THON_CUM_1.md).
   - NPC **Đạo Sư**: nhiệm vụ chính tuyến, học và nâng 8 kỹ năng, nhiệm vụ Đột phá.
   - NPC **Thợ Rèn**: cường hóa +1 đến +5, đục lỗ, khảm và tháo đá.
   - NPC **Thương Hội**: mở Chợ Ký Gửi.
@@ -36,30 +36,27 @@ Mỗi map luyện công có 15 khu.
 | Map | Đồ rơi | Điều kiện vào | Ghi chú |
 |---|:-:|---|---|
 | Bìa rừng | Cấp 1 | Tự do | Quái sơ cấp, tân thủ làm quen combo |
-| Thác nước | Cấp 2 | Mở từ 15 triệu TL | Bắt đầu có Quái Tinh Anh |
+| Thác nước | Cấp 2 | Trả MQ-06 sau khi đạt 15 triệu TL | Tinh anh bậc 2 |
 | Cầu | Cấp 3 | Mở từ 200 triệu TL | Có điểm dịch chuyển nhanh về Làng |
 | Rừng sâu | Cấp 4 | **Đã hoàn thành Đột phá lần 1** (1 tỷ TL) | Chặn người yếu vào nhặt ké |
 | Thành phố | Cấp 5 | **Đã hoàn thành Đột phá lần 2** (10 tỷ TL) | Có Boss Khu Vực / Thế Giới cấp cao nhất |
 
 Cần quy định rõ điểm dịch chuyển giữa các map để tránh kẹt map.
 
-**CÒN MỞ (đề xuất Claude, chưa duyệt):**
-- Mốc TL 3 loại quái mỗi map (đầu/giữa/cuối), dùng cho luật Tinh Thạch rơi lần đầu ngày: Bìa rừng 0/1tr/5tr; Thác nước 15/50/120tr; Cầu 200/450/750tr; Rừng sâu 1/3/6 tỷ; Thành phố 10/15/20 tỷ.
+**Tinh Thạch đầu ngày** xét theo cụm cao nhất đã mở, không dùng ba mốc TL rời rạc. Xem [nguồn tiền](kinh-te.md).
 
-**Ngọc Tinh Cầu Boss rơi theo map — ĐÃ CHỐT 15/12/2026:** Boss ở 3 map đầu rơi Ngọc **cấp 2–5** (Bìa rừng 2–3, Thác nước 3–4, Cầu 4–5). Rừng sâu và Thành phố giữ trong khoảng 5–10 của file kinh tế (đề xuất chia: Rừng sâu 6–7, Thành phố 8–10, CÒN MỞ). Quái thường ≤ cấp 4, Tinh Anh ≤ cấp 6 như file kinh tế.
+**Ngọc Tinh Cầu Cụm 1** — Quái thường và Gấu cấp 1. Tinh anh và Lang cấp 1–2. Xem [bảng boss](../THUONG_BOSS_CUM_1.md). Bảng lịch sử cho cụm sau giữ riêng để rà khi triển khai (Thác nước 3–4, Cầu 4–5, Rừng sâu 6–7, Thành phố 8–10).
 
 ## 3. Quyền nhặt đồ và chia thưởng Boss (chống cướp quái) — ĐÃ CHỐT
 
 **Quái thường và Quái Tinh Anh**
 - Người gây nhiều sát thương nhất (Top 1) được ưu tiên nhặt đồ rơi trong **15 giây**.
-- Sau 15 giây đồ thành công cộng, ai cũng nhặt được. **Biến mất sau 45 giây** nếu không ai nhặt.
+- Sau 15 giây đồ thành công cộng, ai cũng nhặt được. Công cộng 45 giây, **biến mất ở giây 60 kể từ lúc rơi** nếu không ai nhặt.
 
 **Boss Khu Vực và Boss Thế Giới**
-- **Quyền nhặt đồ rơi trên đất (30 giây):** thuộc người gây **tổng sát thương cao nhất (Top 1)** lên Boss, không phải người kết liễu.
-- **Người kết liễu (Last Hit):** nhận thêm 1 gói thưởng phụ (Vàng + Đá Cường Hóa) gửi thẳng vào túi.
-- **Thưởng tham gia (Rương Boss / Tinh Thạch):** phải gây **tối thiểu 5% tổng HP Boss** VÀ **còn ở trong map Boss lúc Boss bị hạ**.
+Theo [quy định chốt ngày 17/12/2026](../NGU_THON_CUM_1.md), Last Hit độc quyền nhặt toàn bộ đồ boss rơi trong 30 giây, kể cả khi gây dưới 5% HP boss. Sau đó ai cũng nhặt được. Top 1 tổng sát thương nhận riêng Rương Chiến Công vào hành trang. Người gây ít nhất 5% HP gốc và còn ở map khi boss chết nhận thưởng tham gia. Các quyền lợi cộng dồn.
 
-**CÒN MỞ:** số lượng cụ thể trong gói Last Hit và thưởng tham gia; đồ Boss biến mất sau bao lâu; quyền nhặt trong tổ đội; túi đầy thì thưởng vào Hòm thư (đề xuất giữ 7 ngày).
+Xem [thưởng từng boss](../THUONG_BOSS_CUM_1.md) và [luật thử Cụm 1](../CUM_1.md). Đồ boss công khai ở giây 30 và biến mất ở giây 60. Túi đầy thì quà cấp trực tiếp gửi thư 7 ngày. Quyền trong tổ đội thuộc Cụm 2.
 
 ## 4. Túi đồ và Rương đồ (công cụ hút Vàng và Tinh Thạch) — ĐÃ CHỐT
 

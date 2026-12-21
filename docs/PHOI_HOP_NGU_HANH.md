@@ -68,7 +68,7 @@ Giữ chiều **Kim → Mộc → Thổ → Thủy → Hỏa → Kim**. [Element
 ## Hai việc cần giải quyết trước khi thử tổ đội thật
 
 - **Chọn mục tiêu theo người dùng chiêu.** [SkillTargets](../Assets/_Project/Scripts/Skills/SkillTargets.cs) đang dùng cờ Friendly chung. Cần xác định quan hệ theo người tung chiêu, tổ đội, cờ PK và khu an toàn. Cùng một người có thể là đồng minh của A và đối thủ của B. Khiêu khích phải có thời hạn, hết giờ thì AI xét lại mức đe dọa. Không đổi mục tiêu của đòn boss đã khóa hướng.
-- **Công sức hỗ trợ.** Theo [quy định thưởng boss](nguon-claude/vang-map-tui-do.md), người tham gia cần gây ít nhất 5% HP boss và còn ở map khi boss chết. [Damageable](../Assets/_Project/Scripts/Combat/Damageable.cs) cũng cấp TL/TN theo sát thương thực. Người chuyên hồi và đỡ đòn có thể tụt tiến độ. **[ĐỀ XUẤT]** Đo thử điều kiện phụ cho rương tham gia dựa trên hồi HP thực mất do boss, sát thương boss được che và đóng góp phá thế. Loại hồi dư, tự trả máu của Hỏa, đứng yên và đánh mục tiêu ngoài trận. Giữ riêng phần Top 1, kết liễu và TL/TN hiện hành tới khi Hào duyệt.
+- **Công sức hỗ trợ.** Theo [quy định thưởng boss](nguon-claude/vang-map-tui-do.md), người tham gia cần gây ít nhất 5% HP boss và còn ở map khi boss chết. [Damageable](../Assets/_Project/Scripts/Combat/Damageable.cs) cũng cấp TL/TN theo sát thương thực. Người chuyên hồi và đỡ đòn có thể tụt tiến độ. **[ĐỀ XUẤT]** Đo thử điều kiện phụ cho rương tham gia dựa trên hồi HP thực mất do boss, sát thương boss được che và đóng góp phá thế. Loại hồi dư, tự trả máu của Hỏa, đứng yên và đánh mục tiêu ngoài trận. Giữ quyền nhặt của Last Hit và Rương Chiến Công của Top 1 theo [quy định đã chốt](NGU_THON_CUM_1.md).
 
 ## [ĐỀ XUẤT] Kiểm thử trước khi chốt số
 

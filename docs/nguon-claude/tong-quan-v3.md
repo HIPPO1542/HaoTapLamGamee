@@ -145,7 +145,7 @@ Mục tiêu là giữ đủ các công năng và trình tự sử dụng đã qu
 
 •  Lối dùng quen thuộc: chọn trang bị → chọn vật liệu/đá cường hóa → xem chi phí, xác suất hoặc hậu quả nếu có → xác nhận → nhận kết quả.
 
-•  Từng đợt cường hóa phải cho thấy thay đổi chỉ số dễ hiểu; hệ quả thất bại, bảo vệ đồ và cấp tối đa chưa chốt, không tự sao chép nguyên bảng tỷ lệ của game khác.
+•  Từng đợt cường hóa phải cho thấy thay đổi chỉ số dễ hiểu. Mức tối đa +5, tỷ lệ thành công, chi phí, quy tắc tụt cấp và Đá Bảo Vệ đã chốt ngày 17/12/2026 tại [mục III của thiết kế trang bị](trang-bi.md).
 
 •  Đồ rơi có thể cùng mẫu với đồ shop nhưng chênh lệch chỉ số nền 0–10% theo hướng đã chốt; không dùng hệ phẩm cấp Cam/Đỏ làm quy tắc bắt buộc.
 
@@ -223,8 +223,6 @@ Mục tiêu dài hạn:  Đột phá hệ, hoàn thiện bộ kỹ năng, tối 
 Những thông số vẫn cần chốt ở tài liệu gameplay chi tiết
 
 •  Tỷ lệ rơi vật phẩm, giá shop, phí giao dịch và nhịp kiếm Vàng trong game hoàn chỉnh.
-
-•  Tỷ lệ thành công/thất bại cường hóa và mọi hình phạt hoặc biện pháp bảo vệ trang bị.
 
 •  Chi tiết kỹ năng từng nguyên tố, phản ứng nguyên tố, quy tắc PK và cân bằng Lĩnh Vực.
 

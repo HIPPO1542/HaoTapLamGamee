@@ -12,5 +12,5 @@ Thay bảng KI cũ trong `KY_NANG.md` và `nguon-claude/so-lieu-ky-nang.md` (m�
 
 - Ô 6, 7, 8: 4%, 5%, 12% KI tối đa ở cấp 1, nhân hệ số KI theo cấp, thành 5,6%, 7%, 16,8% ở cấp 7.
 - Giữ nguyên: Kim ô 1–2 ×0,85, Mộc ô 4 ×1,2, Lôi ×1,2.
-- Ô 5 hệ Hỏa hồi 5% KI tối đa (trước là 35%).
-- Với 500.000 KI ở cấp 7: chỉ ô 1 đánh được 10 phút, xoay vòng ô 1–5 được 88 giây, cả 8 ô được 40 giây.
+- Hồi KI của Hỏa theo [buff ô 5](BUFF_O_5.md), một lần sau trả phí. Cấp 1–7 lần lượt 1,5% / 1,75% / 2% / 2,25% / 2,5% / 2,75% / 3% KI tối đa. Xem [giá nâng chiêu thử](CUM_1.md).
+- Ước tính trước hồi KI với 500.000 KI ở cấp 7: chỉ ô 1 đánh được 10 phút, xoay vòng ô 1–5 được 88 giây, cả 8 ô được 40 giây.

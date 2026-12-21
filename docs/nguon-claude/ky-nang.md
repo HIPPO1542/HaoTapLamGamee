@@ -1,5 +1,7 @@
 # TÀI LIỆU THIẾT KẾ HỆ THỐNG KỸ NĂNG & NÂNG CẤP
 
+**Bản tham khảo.** [Cụm 1](../CUM_1.md) dùng [chiêu hiện hành](../KY_NANG.md), [phí KI](../KI_CHIEU.md) và [buff ô 5](../BUFF_O_5.md). Các mô tả vùng cũ, chi phí cũ và đột biến cũ không thay thế ba bảng này.
+
 Dự án: Ma Pháp Huyễn Giới 2D • Phiên bản chuẩn hóa cân bằng 8 Ô Kỹ Năng & 7 Cấp Độ
 
 I. HỆ THỐNG NGŨ HÀNH & HIỆU ỨNG NGUYÊN TỐ CƠ BẢN
@@ -26,7 +28,7 @@ Mỗi hệ đảm nhận một vai trò chiến thuật riêng biệt thông qua
 | Ô 2: Đơn mục tiêu | Xuyên Tâm Chỉ Bắn luồng kim khí tốc độ cao, sát thương chí mạng cực lớn. | Độc Châm Liên Xạ Bắn 3 gai độc tầm xa, cộng dồn sát thương nếu địch đang Trúng độc. | Thủy Tiễn Xoáy Bắn mũi tên nước xoáy sâu, tăng sát thương lên địch bị làm chậm. | Hỏa Cầu Nén Phóng cầu lửa phát nổ tại điểm chạm, sát thương bùng nổ đơn mục tiêu. | Phi Thạch Kích Ném tảng đá lớn vào 1 kẻ địch, sát thương tính theo % Giáp hiện tại. |
 | Ô 3: Cơ động | Ảnh Kim Độn Lướt cực nhanh xuyên qua kẻ địch, để lại tàn ảnh chém phụ phía sau. | Lướt Dây Leo Phóng dây leo kéo bản thân tới vị trí chỉ định hoặc bật lùi giữ khoảng cách. | Thủy Lưu Bộ Hóa thành dòng nước lướt đi, miễn nhiễm làm chậm trong lúc di chuyển. | Hỏa Diệm Xung Bùng nổ lửa dưới chân để lướt tới, để lại vệt lửa đốt nhẹ trên đường qua. | Địa Long Độn Lặn xuống mặt đất lao tới mục tiêu và húc văng nhẹ kẻ địch khi trồi lên. |
 | Ô 4: Chuyên biệt vai trò | Loạn Vũ Kim Châm Trút mưa kim châm dồn dập vào vùng hẹp (chuyên dồn sát thương Boss). | Vùng Bào Tử Sinh Mệnh Tạo bãi cỏ độc rút máu quái và hồi máu liên tục cho đồng đội. | Hàn Băng Trận Tạo vùng sương giá diện rộng làm chậm quái và tích nhanh Đóng băng. | Liệt Hỏa Bạo Oanh Triệu hồi cột lửa khổng lồ diện rộng (AOE lớn nhất để dọn bãi quái). | Địa Chấn Khiêu Khích Dậm mạnh xuống đất tạo sóng xung kích kéo quái lại gần và hút sát thương. |
-| Ô 5: Hỗ trợ / Sinh tồn | Sát Ý Bộc Phát Tăng mạnh sát thương chí mạng và tốc độ đánh trong 5s, giảm 15% giáp. | Kết Giới Mộc Linh Tạo vòng bảo hộ hồi lượng máu lớn và xóa hiệu ứng xấu cho đồng đội. | Thủy Giáp Hộ Thể Tạo giáp nước hấp thụ sát thương và giảm 20% sát thương nhận vào. | Cuồng Viêm Nội Tức Hy sinh 10% máu hiện tại để hồi ngay 35% năng lượng và tăng 20% sát thương. | Bất Hoại Kim Thân Tạo khiên đá dày theo % máu tối đa, tăng mạnh giáp và phản sát thương. |
+| Ô 5 theo [bảng 7 cấp](../BUFF_O_5.md) | Sát Ý Bộc Phát | Kết Giới Mộc Linh | Thủy Giáp Hộ Thể | Cuồng Viêm Nội Tức | Bất Hoại Kim Thân |
 
 2. Bảng 2: Đột phá lần 1 (Mốc 1 tỷ TL) – Hệ Dị Biến (Mở Ô 6 và Ô 7)
 
@@ -84,7 +86,7 @@ Mọi kỹ năng (kể cả Ô 1) đều tiêu hao Mana. Nâng cấp không tăn
 | Ô 2: Đơn mục tiêu | Tăng tốc độ bay của đạn/chiêu thức thêm 30%, giảm tỷ lệ bị né tránh. | Nếu kết liễu mục tiêu hoặc đánh chí mạng, giảm ngay 1.5s hồi chiêu của chính Ô 2. |
 | Ô 3: Cơ động | Sau khi lướt xong, nhận trạng thái tăng 20% tốc chạy trong 1.5s. | Cho phép tích trữ tối đa 2 lần sử dụng (2 charges), hoặc để lại vệt nguyên tố tại điểm xuất phát. |
 | Ô 4: Chuyên biệt | Tăng 20% bán kính vùng tác dụng (vùng độc, vùng băng, cột lửa, địa chấn, mưa châm). | Kẻ địch đứng trong tâm vùng kỹ năng chịu thêm 15% sát thương từ mọi nguồn (hệ Mộc tăng 15% hiệu quả hồi phục cho đồng minh). |
-| Ô 5: Hỗ trợ / Sinh tồn | Thời gian duy trì hiệu ứng buff / khiên tăng thêm 1 giây. | Khi kích hoạt tự động xóa bỏ 1 hiệu ứng làm chậm/trói trên bản thân (hệ Hỏa giảm máu hy sinh từ 10% xuống 6%). |
+| Ô 5 | Giữ thời gian theo BUFF_O_5.md | Giữ mức trả HP của Hỏa và giải hiệu ứng theo BUFF_O_5.md |
 | Ô 6: Dị Biến (Công) | Tăng số mục tiêu ảnh hưởng (Lôi nảy thêm 1 mục tiêu, Phong hút rộng hơn, Linh thú tăng 20% máu). | Đòn đánh bỏ qua 15% kháng phép / giáp của mục tiêu (Triệu Hoán: linh thú kế thừa hiệu ứng nguyên tố hệ gốc). |
 | Ô 7: Dị Biến (Khống chế) | Tăng tầm thi triển của kỹ năng khống chế thêm 25%. | Kéo dài thời gian hiệu ứng phụ sau khống chế (giảm tốc đánh/chạy sau khi hết Tê liệt/Đẩy lùi/Trói/Giam) thêm 1s (không tăng thời gian khóa cứng). |
 | Ô 8: Lĩnh Vực | Tăng bán kính Lĩnh Vực thêm 15% và giảm thời gian vận chiêu (cast time) xuống còn 0.3s. | Khi bật Lĩnh Vực, nhân vật nhận miễn nhiễm khống chế cứng trong 1.5s đầu tiên (chống ngắt chiêu giữa chừng). |
@@ -97,7 +99,7 @@ Mục đích: Ngăn người chơi dồn tài nguyên nâng tối đa Cấp 7 ng
 
 | Giai đoạn nhân vật | Điều kiện mở khóa | Giới hạn Ô 1 – Ô 5 | Giới hạn Ô 6 – Ô 7 | Giới hạn Ô 8 | Yêu cầu tài nguyên nâng cấp |
 | --- | --- | --- | --- | --- | --- |
-| Giai đoạn 1: Khởi đầu | Tạo nhân vật (< 1 tỷ TL) | Tối đa Cấp 4 | Chưa mở khóa | Chưa mở khóa | Tiềm năng sức mạnh + Vàng / Bí kíp cơ bản. |
+| Giai đoạn 1: Khởi đầu | Tạo nhân vật (< 1 tỷ TL) | Tối đa Cấp 4 | Chưa mở khóa | Chưa mở khóa | Theo [bảng nâng thử Cụm 1](../CUM_1.md), dùng TN, không yêu cầu bí kíp hoặc Vàng. |
 | Giai đoạn 2: Đột phá lần 1 | Đạt mốc 1 tỷ TL + Hoàn thành NV Tinh Chất Dị Biến | Tối đa Cấp 6 | Tối đa Cấp 5 | Chưa mở khóa | Tiềm năng + Tinh Chất Nguyên Tố Dị Biến tương ứng. |
 | Giai đoạn 3: Đột phá lần 2 | Đạt mốc 10 tỷ TL + Vượt ải Đền Thờ Quy Tắc | Mở khóa Cấp 7 (Max) | Mở khóa Cấp 7 (Max) | Mở khóa Cấp 7 (Max) | Bí Kíp Thất Truyền / Tinh Thạch Quy Tắc (săn Boss hoặc phó bản cấp cao). |
 

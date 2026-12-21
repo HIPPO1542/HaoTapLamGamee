@@ -13,6 +13,8 @@
 
 ---
 
+**Cụm 1 · 17/12/2026.** Xem [Ngũ Thôn](../NGU_THON_CUM_1.md) và [mục 2, 6 của bản điều phối](../CUM_1.md). Bài quê 01–02 diễn ra trước MQ-01. Chỉ nhận nhiệm vụ đúng cụm cao nhất đã mở khi rèn luyện. Trong bản thử, nhiệm vụ ngày tính theo bậc đã mở khi nhận. Ở Cụm 1, dùng 15 triệu TL làm nền tính thưởng phần trăm. Không chia tiến độ theo đội.
+
 ## I. CHUỖI NHIỆM VỤ CHÍNH TUYẾN (30 NHIỆM VỤ – MAIN QUEST)
 
 ### 1. Hồi 1: Thức Tỉnh Nơi Tiền Tiêu *(Cảnh giới Tinh Trần | 0 $\rightarrow$ 1 tỷ TL | Map 1 – Map 17)*
@@ -21,9 +23,12 @@
 | :--- | :--- | :--- | :---: | :---: | :---: | :--- |
 | **MQ-01** | **Dấu Ấn Thức Tỉnh** | Đối thoại với **Đạo Sư** tại **Làng Tiền Tiêu (Map 2)** để kiểm tra căn cơ Ngũ Hành, sau đó về **Khu Cư Trú Cá Nhân (Map 1)** nhận hạt giống và thu hoạch **Cây Linh Thảo** lần đầu. | Mặc định (0 TL) | 200 | +500 TL<br>+500 TN | 1 Linh Đan + 1 Tinh Thạch |
 | **MQ-02** | **Chuyến Tuần Tra Đầu** | Đạo Sư cử đi dọn dẹp rìa làng. Ra **Cánh Đồng Cỏ Hoang (Map 3)** tiêu diệt **30 Bọ Cạp Đất** và **20 Sói Non** để làm quen bộ kỹ năng. | Xong MQ-01 | 400 | +2.000 TL<br>+2.000 TN | 2 Dược Thủy Cấp 1 |
-| **MQ-03** | **Bóng Đêm Bìa Rừng** | Dấu chân quái vật dẫn sâu vào rừng. Tiến sang **Bìa Rừng Ngoại Ô (Map 4)**, hạ gục **50 Sói Xám Mắt Đỏ** và thu thập **10 Nanh Sói Nhiễm Độc** về cho Đạo Sư phân tích. | Xong MQ-02 | 600 | +8.000 TL<br>+8.000 TN | 1 Đá Chiến Thần |
-| **MQ-04** | **Rèn Đúc Khí Giới** | Đạo Sư nhận định ma khí đang mạnh lên, yêu cầu gặp **Thợ Rèn** tại Làng Tiền Tiêu, mua hoặc mặc đủ 4 món đồ Cấp 1 và **cường hóa thành công 1 món lên +1**. | Xong MQ-03 | 800 | +25.000 TL<br>+25.000 TN | 1 Đá Hộ Thể + 1 Tinh Thạch |
+| **MQ-03** | **Bóng Đêm Bìa Rừng** | Dấu chân quái vật dẫn sâu vào rừng. Tiến sang **Bìa Rừng Ngoại Ô (Map 4)**, hạ gục **50 Sói Xám Mắt Đỏ** và thu thập **10 Nanh Sói Nhiễm Độc** (1 nanh riêng mỗi 5 con hợp lệ) về cho Đạo Sư phân tích. | Xong MQ-02 | 600 | +8.000 TL<br>+8.000 TN | 2 Đá Chiến Thần khóa dùng cho bài rèn |
+| **MQ-04** | **Rèn Đúc Khí Giới** | Đạo Sư nhận định ma khí đang mạnh lên, yêu cầu gặp **Thợ Rèn** tại Làng Tiền Tiêu, mặc đủ bốn món đúng hệ từ cấp 1, trong đó có một món đạt ít nhất +1 (kể cả đã nâng trước). Xem phiếu thực hành và bài cấp lại đá trong [Cụm 1](../CUM_1.md). | Xong MQ-03 | 800 | +25.000 TL<br>+25.000 TN | 1 Đá Hộ Thể + 1 Tinh Thạch |
 | **MQ-05** | **Đường Mòn Nguy Hiểm** | Tiến lên **Đường Mòn Đá Cuội (Map 5)** dọn sạch **80 Gấu Rừng Độc Giáp** đang chặn tuyến đường tiếp tế lên vùng núi. | Xong MQ-04 | 1.000 | +60.000 TL<br>+60.000 TN | 1 Viên Nang Không Gian Thường |
+| **MQ-05A** | Lần dấu mạch đen | [ĐỀ XUẤT] Đo ba cọc | MQ-05 và 1 triệu TL | 0 | +900.000 TL và TN | Một lần |
+| **MQ-05B** | Đoàn xe qua dốc | [ĐỀ XUẤT] Giữ 3 chốt | MQ-05A và 4 triệu TL | 0 | +1.500.000 TL và TN | Một lần |
+| **MQ-05C** | Dấu răng trong đá | [ĐỀ XUẤT] So hai đầu ống với bản vẽ | MQ-05B và 9 triệu TL | 0 | +2.500.000 TL và TN | Một lần |
 | **MQ-06** | **Săn Lùng Đầu Đàn** | Xác định kẻ cầm đầu bầy sói ẩn trong hang. Vào **Hang Sói Hoang (Map 6)** đánh bại **5 Sói Đầu Đàn (Tinh Anh)** và **1 Hắc Lang Vương (Boss Cấp 1)** để mở phong ấn sang vùng Thác Nước. | Xong MQ-05 + Đạt **15M TL** | 1.200 | +150.000 TL<br>+150.000 TN | 1 Tinh Thạch + Mở khóa Cụm 2 |
 | **MQ-07** | **Trạm Dừng Thác Bạc** | Vượt qua hẻm núi tới **Thị Trấn Thác Bạc (Map 7)**, trình diện Chỉ huy Trạm và nâng cấp **Cây Linh Thảo lên Cấp 3** để chuẩn bị cho hành trình dài. | Xong MQ-06 | 2.500 | +500.000 TL<br>+500.000 TN | 3 Dược Thủy Cấp 2 |
 | **MQ-08** | **Dòng Nước Ô Nhiễm** | Nguồn nước sinh hoạt của thị trấn bị biến chất. Ra **Hạ Lưu Suối Nguồn (Map 8)** tiêu diệt **100 Thủy Quái Đầm Lầy** và lấy **15 Mẫu Nước Đen**. | Xong MQ-07 | 3.500 | +1.200.000 TL<br>+1.200.000 TN | 1 Đá Hộ Thể + 1 Tinh Thạch |
@@ -65,12 +70,12 @@
 ## II. BẢNG CHI TIẾT NHIỆM VỤ RÈN LUYỆN / HUẤN LUYỆN (CO GIÃN THEO TL)
 
 * **Cơ chế hoạt động:** Nhận tại **NPC Đạo Sư**, giới hạn tối đa **20 lượt/ngày** (reset lúc `00:00`). Trong đó tối đa **5 lượt/ngày** có thưởng thêm **Tinh Thạch**; 15 lượt còn lại thưởng Vàng + TL + TN + Đá Cường Hóa.
-* **Thuật toán chọn mục tiêu:** Hệ thống kiểm tra `Current_TL` (Tinh Lực hiện tại) của nhân vật để giao quái thuộc **Cụm Map ngang tầm sức mạnh** (không giao quái ở cụm thấp hơn để chống farm dễ).
+* **Chọn mục tiêu** theo cụm cao nhất đã mở tại thời điểm nhận. Các khoảng TL trong bảng chỉ mô tả tiến trình thông thường. Không giao mục tiêu ở bên kia cổng chưa mở.
 * **Hủy nhiệm vụ:** Miễn phí **2 lần/ngày**; từ lần thứ 3 tốn **5.000 Vàng/lần**.
 
 | Mốc Sức Mạnh *(Current\_TL)* | Cụm Map Giao Mục Tiêu | Bậc Dễ *(Quái thường)* | Bậc Trung Bình *(Quái Tinh Anh)* | Bậc Khó *(Vượt Ngưỡng)* | Thưởng Vàng *(Dễ / TB / Khó)* | Thưởng TL & TN *(Mỗi loại)* | Thưởng Vật Phẩm / Tinh Thạch |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
-| **0 – 15 triệu TL** | **Cụm 1:** Ngoại Ô *(Maps 3–6)* | Diệt **100** quái thường | Diệt **12** Quái Tinh Anh | Hạ/Gây 5% máu **Hắc Lang Vương** | 350 / 700 / 1.500 | 6k / 15k / 40k | • **Dễ:** 1 Đá Cường Hóa<br>• **TB/Khó:** 1 Tinh Thạch *(tối đa 5/ngày)* hoặc 2 Đá Cường Hóa |
+| **0 – 15 triệu TL** | **Cụm 1:** Ngoại Ô *(Maps 3–6)* | Diệt **100** quái thường | Diệt **12** Quái Tinh Anh | Last Hit hoặc gây ít nhất 5% HP **Hắc Lang Vương** | 350 / 700 / 1.500 | 6k / 15k / 40k | • **Dễ:** 1 Đá Cường Hóa<br>• **TB/Khó:** 1 Tinh Thạch *(tối đa 5/ngày)* hoặc 2 Đá Cường Hóa |
 | **15 – 200 triệu TL** | **Cụm 2:** Thác Nước *(Maps 8–12)* | Diệt **150** quái thường | Diệt **18** Quái Tinh Anh | Hạ/Gây 5% máu **Thủy Quái Chúa** | 1.800 / 3.500 / 7.500 | 350k / 850k / 2.2M | • **Dễ:** 1 Đá Cường Hóa<br>• **TB/Khó:** 1 Tinh Thạch *(tối đa 5/ngày)* hoặc 2 Đá Cường Hóa |
 | **200 triệu – 1 tỷ TL** | **Cụm 3:** Cầu Đá *(Maps 14–17)* | Diệt **200** quái thường | Diệt **25** Quái Tinh Anh | Hạ/Gây 5% máu **Thủ Vệ Cầu Đá** | 8.000 / 16.000 / 35.000 | 2.5M / 6M / 15M | • **Dễ:** 1 Đá Cường Hóa<br>• **TB/Khó:** 1 Tinh Thạch *(tối đa 5/ngày)* hoặc 1 Đá Khảm |
 | **1 – 10 tỷ TL** *(Đột phá 1)* | **Cụm 4:** Rừng Sâu *(Maps 19–23)* | Diệt **250** quái thường | Diệt **30** Quái Tinh Anh | Hạ/Gây 5% máu **Chúa Tể Rừng Sâu** | 35.000 / 70.000 / 150.000 | 15M / 35M / 90M | • **Dễ:** 2 Đá Cường Hóa<br>• **TB/Khó:** 1 Tinh Thạch *(tối đa 5/ngày)* hoặc 1 Đá Bảo Vệ |
@@ -86,7 +91,7 @@
 | :--- | :--- | :--- | :--- | :---: | :---: | :---: |
 | **DQ-01** | **Chăm Sóc Linh Thảo** | Thu hoạch **Linh Đan** từ **Cây Linh Thảo** tại Nhà Riêng **2 lần** trong ngày. | Phải thu hoạch trái thực tế (không tính khi rương trái đã đầy). | **500 × Cấp Cây** | **0.05%** mốc TL hiện tại | **2 Tinh Thạch** |
 | **DQ-02** | **Tu Luyện Nơi Hoang Dã** | Tiêu diệt **300 quái vật** ở bản đồ ngang tầm sức mạnh. | Khuyến khích bật treo máy (Auto-Farm) tối thiểu 20–30 phút/ngày. | **1.500 × Bậc Map** | **0.15%** mốc TL hiện tại | **2 Tinh Thạch** |
-| **DQ-03** | **Tinh Luyện Trang Bị** | Cường hóa thành công **1 lần** hoặc khảm **1 viên Đá Khảm** bất kỳ. | Tạo đầu ra tiêu thụ Vàng và Đá Cường Hóa hằng ngày. | **1.000 × Bậc Map** | **0.05%** mốc TL hiện tại | **2 Tinh Thạch** |
+| **DQ-03** | **Tinh Luyện Trang Bị** | [ĐỀ XUẤT] Cụm 1 có thể nộp 10 mảnh quặng nhiệm vụ thay cho yêu cầu sau. Cường hóa thành công **1 lần** hoặc khảm **1 viên Đá Khảm** bất kỳ. | Tạo đầu ra tiêu thụ Vàng và Đá Cường Hóa hằng ngày. | **1.000 × Bậc Map** | **0.05%** mốc TL hiện tại | **2 Tinh Thạch** |
 | **DQ-04** | **Săn Lùng Tinh Anh** | Hạ gục **15 Quái Tinh Anh** hoặc **1 Siêu Quái** trên bản đồ. | Buộc người chơi di chuyển tìm bãi quái thay vì đứng im 1 chỗ. | **2.500 × Bậc Map** | **0.20%** mốc TL hiện tại | **2 Tinh Thạch** |
-| **DQ-05** | **Chinh Phạt Thủ Lĩnh** | Tham gia đánh **Boss Khu Vực** hoặc **Boss Thế Giới** (gây từ **5% máu Boss** trở lên). | Phải còn đứng trong bản đồ Boss tại thời điểm Boss bị hạ gục. | **4.000 × Bậc Map** | **0.25%** mốc TL hiện tại | **2 Tinh Thạch** |
-| **DQ-06** | **Thử Thách Quyết Đấu (PK)** | Đánh bại **3 người chơi khác** thông qua **Thách Đấu (Cờ PK)** tại bản đồ luyện công hoặc **Đấu Trường**. | • Đối thủ phải thuộc cùng mốc đột phá (không tính đánh tân thủ).<br>• Mỗi ngày chỉ tính tối đa **1 điểm hạ gục trên cùng 1 người chơi** (chống kéo acc phụ vào cho giết). | **5.000 × Bậc Map** | **0.30%** mốc TL hiện tại | **2 Tinh Thạch** + **10 Điểm Danh Vọng PK** |
+| **DQ-05** | **Chinh Phạt Thủ Lĩnh** | Tham gia đánh **Boss Khu Vực** (Cụm 1 gồm cả Gấu Cổ Thụ và Hắc Lang Vương) hoặc **Boss Thế Giới** (gây từ **5% máu Boss** trở lên). | Phải còn đứng trong bản đồ Boss tại thời điểm Boss bị hạ gục. | **4.000 × Bậc Map** | **0.25%** mốc TL hiện tại | **2 Tinh Thạch** |
+| **DQ-06** | **Thử Thách Quyết Đấu** | [ĐỀ XUẤT] Cụm 1 được chọn bài cọc và 30 Gấu theo [mục 6](../CUM_1.md) thay cho PK, nhận thưởng cơ bản, không có danh vọng. Nhánh PK yêu cầu đánh bại **3 người chơi khác** thông qua **Thách Đấu (Cờ PK)** tại bản đồ luyện công hoặc **Đấu Trường**. | • Đối thủ phải thuộc cùng mốc đột phá (không tính đánh tân thủ).<br>• Mỗi ngày chỉ tính tối đa **1 điểm hạ gục trên cùng 1 người chơi** (chống kéo acc phụ vào cho giết). | **5.000 × Bậc Map** | **0.30%** mốc TL hiện tại | **2 Tinh Thạch** + **10 Điểm Danh Vọng PK** |

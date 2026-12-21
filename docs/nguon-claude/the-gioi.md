@@ -31,6 +31,8 @@
 * **Quy tắc tính mở rộng:** Tại Map 28 (*Quảng Trường Tháp Trung Tâm*) có đặt **Cổng Không Gian Viễn Chinh** để mở thêm các vùng đất mới trong các bản cập nhật sau mà không ảnh hưởng cốt truyện hiện tại.
 
 ### Cụm 1: Vùng Ngoại Ô Khởi Nguyên *(Đồ Cấp 1 | 0 – 15 triệu TL | 6 Maps)*
+Áp dụng [Ngũ Thôn](../NGU_THON_CUM_1.md) cho Cụm 1. Mỗi làng có riêng các map 1–6 và map ẩn Tàn Tích Rêu Phong. Vân Môn nối năm tuyến sau khi trả MQ-02. Thác Bạc vẫn là map 7, bắt đầu Cụm 2 dùng chung sau khi trả MQ-06. [Quy tắc triển khai](../CUM_1.md) thay khung chung về cổng, khu, boss và ngọc. Dùng thông số quái từng loài, không nhân thêm hệ số tăng tiến khi loài đã có số riêng.
+
 * **1. Khu Cư Trú Cá Nhân (Nhà):** Đặt **Cây Linh Thảo** và **Rương Đồ Cá Nhân** (40 – 120 ô).
 * **2. Làng Tiền Tiêu *(Safe Zone – Trạm Dịch Chuyển 1)*:** Đặt **Đạo Sư**, **Shop NPC**, **Thợ Rèn**, **Thương Hội (Chợ Ký Gửi)**.
 * **3. Cánh Đồng Cỏ Hoang:** Quái cấp 1 yếu nhất (*Bọ Cạp Đất*, *Sói Non*), dùng làm quen di chuyển và kỹ năng Ô 1.
@@ -90,12 +92,12 @@
   * **Cụm 3 (Cầu Đá):** **350 – 500 Vàng**
   * **Cụm 4 (Rừng Sâu):** **1.400 – 2.000 Vàng**
   * **Cụm 5 (Thành Phố):** **4.500 – 6.500 Vàng**
-  *(Quái Tinh Anh nhân **×3** lượng Vàng; Boss nhân **×20** lượng Vàng).*
+  *(Chỉ dùng khi không có lượng riêng. Quái Tinh Anh nhân **×3** lượng Vàng; Boss nhân **×20** lượng Vàng).*
 * **Phân bổ cấp Ngọc Tinh Cầu rơi theo Boss từng Cụm:**
-  * Boss Cụm 1: **Cấp 1 – 2** | Boss Cụm 2: **Cấp 2 – 3** | Boss Cụm 3: **Cấp 4 – 5** | Boss Cụm 4: **Cấp 6 – 7** | Boss Cụm 5: **Cấp 8 – 10**.
+  * Boss Cụm 1 theo bảng riêng (Gấu cấp 1, Lang cấp 1–2) | Boss Cụm 2: **Cấp 2 – 3** | Boss Cụm 3: **Cấp 4 – 5** | Boss Cụm 4: **Cấp 6 – 7** | Boss Cụm 5: **Cấp 8 – 10**.
 * **Quyền nhặt đồ & Chống KS:**
   * *Quái thường / Tinh Anh:* Người gây nhiều sát thương nhất (Top 1 Damage) giữ quyền nhặt trong **15 giây**, sau đó công cộng trong **45 giây**.
-  * *Boss Khu Vực / Thế Giới:* Người gây tổng sát thương cao nhất (Top 1 Damage) giữ quyền nhặt vật phẩm rơi trên đất trong **30 giây**. Người tung **đòn kết liễu (Last Hit)** nhận thêm 1 gói thưởng phụ (Vàng + Đá Cường Hóa) gửi thẳng vào túi. Mọi người chơi gây tối thiểu **5% tổng HP Boss** và **còn đứng trong bản đồ Boss** lúc Boss chết đều nhận rương thưởng tham gia vào túi.
+  * *Boss Khu Vực / Thế Giới:* Theo [quy định chốt ngày 17/12/2026](../NGU_THON_CUM_1.md), Last Hit độc quyền nhặt toàn bộ đồ boss rơi trong 30 giây, kể cả khi gây dưới 5% HP boss. Sau đó ai cũng nhặt được. Top 1 tổng sát thương nhận riêng Rương Chiến Công vào hành trang. Người gây ít nhất 5% HP gốc và còn ở map khi boss chết nhận thưởng tham gia. Các quyền lợi cộng dồn.
 
 ### 3. Bảng Thông Số Quái Vật Tiêu Biểu Theo 5 Cụm Vùng
 

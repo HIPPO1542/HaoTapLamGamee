@@ -8,8 +8,8 @@
 - Đơn vị tầm: **px, 32 px = 1 ô (unit)**. Tốc chạy hiện tại 160 px/s. Ô 1 hiện tầm 48 px.
 - Hồi chiêu cấp 1 và giảm theo cấp (trần 80%) **[Gốc]**: ô1 0,6s · ô2 3,5s · ô3 6s · ô4 11s · ô5 16s · ô6 14s · ô7 19s · ô8 50s.
 - Khống chế cứng không tăng theo cấp, ICD 6s cùng mục tiêu, nối khống chế trong 6s giảm 50% **[Gốc]**.
-- Cấp 2 +5% tầm, cấp 6 +10% tầm; cấp 3/5 +2%/+5% cơ hội hiệu ứng; đột biến cấp 4/7 theo Bảng 6 **[Gốc]**.
-- "Hiệu quả" (máu hồi, khiên) cũng nhân hệ số cấp. **Thời lượng** buff/khiên chỉ +1s ở cấp 4 **[Gốc]**.
+- Cấp 2 +5% tầm, cấp 6 +10% tầm; cấp 3/5 +2%/+5% cơ hội hiệu ứng; đột biến cấp 4/7 ở Bảng 6 tạm hoãn khi thử Cụm 1.
+- Ô 5 dùng trực tiếp [bảng buff đã chốt](../BUFF_O_5.md). Không nhân thêm hệ số hồi hoặc khiên và không cộng thời gian ở cấp 4.
 
 ---
 
@@ -35,24 +35,9 @@
 
 ---
 
-## 2. KI cố định ô 1–5 theo cấp (Hào đã chốt cố định)
-Cách tính: lấy % KI tối đa trong tài liệu (mức thấp) × một mức KI "điển hình" lúc người chơi lên được cấp đó (100 · 1.000 · 8.000 · 40.000 · 100.000 · 160.000 · 400.000). Ai cộng KI cao hơn mức điển hình thì đánh được lâu hơn, nên cộng điểm KI có ý nghĩa.
+## 2. Chi phí KI
 
-| Ô | C1 | C2 | C3 | C4 | C5 | C6 | C7 |
-|---|---|---|---|---|---|---|---|
-| 1 Cận chiến | 2 | 15 | 130 | 700 | 1.800 | 3.100 | 8.400 |
-| 2 Đơn mục tiêu | 5 | 50 | 440 | 2.300 | 6.100 | 10.000 | 28.000 |
-| 3 Cơ động | 6 | 60 | 530 | 2.800 | 7.300 | 12.000 | 34.000 |
-| 4 Chuyên biệt | 12 | 130 | 1.100 | 5.500 | 15.000 | 25.000 | 67.000 |
-| 5 Hỗ trợ | 15 | 160 | 1.300 | 6.900 | 18.000 | 31.000 | 84.000 |
-
-- Kim: ô 1–2 ×0,85 **[Gốc]**. Mộc: ô 4 ×1,2 (tài liệu 18% so với 15%) **[Gốc]**.
-- Kiểm tra: KI đầu 100 đánh ô 1 cấp 1 được 50 đòn. Trần khởi đầu 60.000 với ô 1 cấp 4: 1,2%/đòn (khoảng 85 đòn); ô 5 cấp 4: 11,5%. Trần 500.000 với ô 5 cấp 7: 16,8% (khớp tài liệu 15–25%).
-- **Thay đổi so với code:** bảng cũ ô 1 (1 · 2 · 5 · 12 · 30 · 75 · 180) quá rẻ, ở KI 60.000 gần như không tốn. Bảng này thay bảng cũ nếu Hào duyệt.
-- Rủi ro: người nâng cấp kỹ năng nhanh mà không cộng KI sẽ hụt KI. Giá Tinh Năng ở mục 5 giữ nhịp này.
-- Ô 6–8 vẫn theo % KI tối đa như tài liệu **[Gốc]**: 16% · 20% · 35% (cấp 1), nhân hệ số KI theo cấp, Lôi +20%.
-
----
+Xem [bảng phí thay thế ngày 17/12](../KI_CHIEU.md).
 
 ## 3. Sát thương, tầm, thời lượng ô 2–5 (cấp 1, trước hệ số cấp)
 
@@ -83,17 +68,9 @@ Cách tính: lấy % KI tối đa trong tài liệu (mức thấp) × một mứ
 | Hỏa | Liệt Hỏa Bạo Oanh | Bán kính 128 px (lớn nhất) | Tức thì + 1,5s | 350% rồi 30%/0,5s |
 | Thổ | Địa Chấn Khiêu Khích | Bán kính 112 px | 3s | 180%, kéo quái lại 48 px, quái nhắm vào mình 3s, bản thân giảm 20% sát thương nhận 3s |
 
-### Ô 5 — Hỗ trợ / sinh tồn
-| Hệ | Chiêu | Thời lượng | Độ mạnh |
-|---|---|---|---|
-| Kim | Sát Ý Bộc Phát | 5s | Chí mạng ×2 → ×2,5; +8% tỷ lệ chí mạng; +20% tốc đánh; −15% Giáp bản thân **[Gốc]** |
-| Mộc | Kết Giới Mộc Linh | Tức thì + 4s, bán kính 96 px | Hồi 15% HP tối đa ngay + 2%/s; xóa 1 hiệu ứng xấu |
-| Thủy | Thủy Giáp Hộ Thể | 5s | Khiên 15% HP tối đa; giảm 20% sát thương nhận **[Gốc]** |
-| Hỏa | Cuồng Viêm Nội Tức | 6s | Mất 10% HP hiện tại, hồi 35% KI tối đa, +20% sát thương **[Gốc]** |
-| Thổ | Bất Hoại Kim Thân | 6s | Khiên 20% HP tối đa; +50% Giáp; phản 15% sát thương nhận |
+### Ô 5 — Hỗ trợ / sinh tồn · Đã chốt 17/12/2026
 
-> ✔ Hào chốt 15/12: giữ chiêu hồi máu của Mộc (ô 4, ô 5) và hồi KI của Hỏa (ô 5) như **ngoại lệ** của luật "HP/KI chỉ hồi bằng vật phẩm".
-
+Dùng [bảng buff ô 5 của năm hệ, cấp 1–7](../BUFF_O_5.md) thay cho bảng cũ của mục này. Tỷ lệ hồi máu và khiên dùng trực tiếp. Mộc hồi HP, Hỏa hồi KI một lần sau khi trả phí (3% KI tối đa ở cấp 7), Thổ hồi KI có giới hạn khi khiên đỡ đòn. Phí KI được quản lý riêng.
 ---
 
 ## 4. Ô 6–8 (cấp 1)
@@ -124,6 +101,8 @@ Cách tính: lấy % KI tối đa trong tài liệu (mức thấp) × một mứ
 ---
 
 ## 5. Giá nâng cấp kỹ năng (giá để lên cấp đó)
+**Bản lưu để so sánh.** Khi thử Cụm 1, dùng [mục 3 bản điều phối](../CUM_1.md) cho ô 1–5 lên cấp 2–4 thay ba hàng tương ứng bên dưới. Giữ các mức sau đột phá để tra cứu.
+
 Tài nguyên theo Bảng 7: khởi đầu dùng Tinh Năng + Vàng + Bí kíp; Đột phá lần 1 thêm Tinh Chất Dị Biến; Đột phá lần 2 dùng Bí Kíp Thất Truyền / Tinh Thạch Quy Tắc **[Gốc]**. Số Vàng là tương đối, chỉnh lại khi có nhịp kiếm Vàng.
 
 **Ô 1–5 (mỗi ô)**
@@ -156,12 +135,12 @@ Tài nguyên theo Bảng 7: khởi đầu dùng Tinh Năng + Vàng + Bí kíp; �
 | 6 | 10 tỷ | 100 triệu | 25 Tinh Thạch Quy Tắc |
 | 7 | 15 tỷ | 150 triệu | 30 Tinh Thạch Quy Tắc + 1 Bí Kíp Thất Truyền |
 
-- Tổng nâng 5 ô lên cấp 4 ở giai đoạn khởi đầu: khoảng 305 triệu Tinh Năng, bằng 1/3 chi phí cộng đầy trần chỉ số (0,95 tỷ), nên vẫn phải chọn ưu tiên.
+- Theo giá lịch sử, tổng nâng 5 ô lên cấp 4 ở giai đoạn khởi đầu là khoảng 305 triệu Tinh Năng, bằng 1/3 chi phí cộng đầy trần chỉ số (0,95 tỷ), nên vẫn phải chọn ưu tiên.
 - Trần cấp theo đột phá giữ như Bảng 7 **[Gốc]**.
 
 ---
 
-## 6. Hào cần chốt
+## 6. Danh sách lịch sử trước các bản chốt 15–17/12
 1. Combo ô 1: 3 đòn 100/100/150%, cửa sổ nối 1,0s.
 2. Bảng KI cố định mục 2 (thay bảng cũ trong code).
 3. Sát thương/tầm/thời lượng mục 3–4.

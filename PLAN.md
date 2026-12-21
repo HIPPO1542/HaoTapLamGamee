@@ -37,7 +37,7 @@ Hình tạm vẽ bằng code, dễ thay bằng sprite thật.
 ## Giai đoạn 3 — Map và parallax
 - [ ] Hệ parallax đủ lớp L1, L2, L2.5, L3, L4, L5, L6, FX
 - [ ] Mặt đất và vật gắn đất giữ tọa độ thế giới, không trôi theo parallax
-- [ ] 7 map: Bìa rừng, Thác nước, Làng, Nhà, Cầu, Rừng sâu, Thành phố
+- [x] [Cụm 1](docs/CUM_1.md) có 5 tuyến × 7 địa điểm (Nhà, Làng, Cánh Đồng, Bìa Rừng, Đường Mòn, Hang Sói, Tàn Tích). Trạm Vân Môn nối năm làng sau MQ-02. Thác Bạc dùng chung sau MQ-06.
 - [x] Hoàn thành [MQ-03 tới MQ-06 theo từng hệ](docs/CHOI_THU_KHOI_DAU.md#chơi-từ-mq-03-đến-mq-06), kèm MQ-05A–C. Trả MQ-06 cho Đạo Sư quê để mở cổng Thác Bạc.
 - [ ] Chuyển map
 

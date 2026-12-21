@@ -16,7 +16,7 @@ Số liệu nằm trong `Assets/_Project/Data/Elements/Element_*.asset` (chỉnh
 - **Thiêu đốt (4s):** mỗi giây mất 1,5% máu tối đa, bỏ qua Giáp; với Boss có giới hạn.
 - **Choáng (1,2s):** không cử động, không dùng kỹ năng; hết choáng thì không bay được trong 2,5s.
 
-## Số Claude tạm chọn (chờ Hào xác nhận)
+## Thông số dùng cho bản thử Cụm 1
 - Chảy máu mỗi giây: **10% Công Lực người đánh**.
 - Giới hạn thiêu đốt lên Boss: **mỗi giây tối đa 200% Công Lực người đánh**.
 

@@ -2,6 +2,20 @@
 
 Tổng hợp ngày 15/12/2026 từ thư mục Claude của H--Game, gồm ghi nhớ, trao đổi với Hào và tài liệu thiết kế. Mốc Git khi đối chiếu là `2975683`. Đây là bản lưu tại thời điểm bàn giao. Kiểm tra [PLAN](../PLAN.md), lịch sử Git và yêu cầu mới của Hào khi tiếp tục. Các đề xuất, lệnh cũ và việc còn dở trong tài liệu nguồn không tự động trở thành nhiệm vụ.
 
+## Điểm vào Cụm 1 · 17/12/2026
+
+**Claude và Codex đọc [Cụm 1](CUM_1.md) trước các bảng cũ.** Hào đã duyệt [Ngũ Thôn](NGU_THON_CUM_1.md), [thưởng boss](THUONG_BOSS_CUM_1.md) và hướng xử lý sau rà soát. [ĐỀ XUẤT] trong bản điều phối là các thông số thử mới. Dùng [KI_CHIEU](KI_CHIEU.md) cho chi phí và [BUFF_O_5](BUFF_O_5.md) cho hiệu ứng. Hỏa hồi 2,25% KI ở cấp 4 và 3% ở cấp 7. Kiểm tra bản Unity vì dữ liệu có thể còn ghi 5%. Không xem tài liệu là xác nhận triển khai.
+
+## Cập nhật thiết kế đã chốt ngày 17/12/2026
+
+**Claude đọc [mục IV, Bảng 5 và giới hạn của 9 bộ Đá Khảm](nguon-claude/trang-bi.md#kích-hoạt-bộ-đá-khảm) khi triển khai.** Chỉ kích hoạt bộ khi đủ 25/25 viên cùng loại trên 5 món đang mặc. Không có mốc phụ. Đá hỗn hợp vẫn cộng chỉ số từng viên. Quy tắc PK, tương tác với ô 5 và thời gian hồi nằm ngay dưới bảng. Mọi boss miễn sát thương phản (0%) từ mọi nguồn, kể cả đá lẻ, bộ Kinh Cức và ô 5 Thổ. Quái thường, tinh anh và PK giữ trần 20%. Bản này chỉ cập nhật thiết kế.
+
+**Claude đọc [bảng buff ô 5 đã chốt](BUFF_O_5.md) khi chỉnh kỹ năng.** Dùng trực tiếp bảng cấp 1–7 cho cả năm hệ. Hỏa cấp 7 hồi 3% KI tối đa một lần sau khi trả phí. Không nhân thêm hệ số sát thương vào hồi máu hoặc khiên. Phí KI do Claude quản lý riêng. Đây là thiết kế, chưa triển khai trong Unity.
+
+Đọc [mục III của thiết kế trang bị](nguon-claude/trang-bi.md) để tra cường hóa +1 đến +5, số đá làm tròn lên, phí Vàng và mức tụt cấp. Đá Bảo Vệ chỉ dùng khi nâng lên +4 hoặc +5 và tiêu hao kể cả khi thành công.
+
+Đọc [mục IV của thiết kế trang bị](nguon-claude/trang-bi.md) để tra tỷ lệ sao theo nguồn, bảng phí đục lỗ và hậu quả khi thất bại. Giá mua búa nằm trong [bảng kinh tế](nguon-claude/kinh-te.md). Chưa áp dụng Bùa Bảo Vệ Sao. Các quy định này đã chốt ở mức tài liệu, chưa triển khai trong Unity.
+
 ## Điểm dừng
 
 - Prototype một người có scene Bìa rừng và đủ 8 ô kỹ năng để thử. Mục 1.9 còn chờ chơi thử tổng thể và Hào duyệt. Đột biến kỹ năng cấp 4/7 và phần PvP còn hoãn.
@@ -13,7 +27,7 @@ Tổng hợp ngày 15/12/2026 từ thư mục Claude của H--Game, gồm ghi nh
 ## Quyết định thay thế các bản cũ
 
 - Không có cấp nhân vật. Mỗi HP thực mất của quái cho 1 Tinh Lực và 1 Tinh Năng, kể cả sát thương theo thời gian. Không thưởng thêm khi kết liễu. Cọc tập không cho điểm. Tinh Lực tích lũy, Tinh Năng dùng nâng chỉ số với giá theo chỉ số gốc hiện có. Giữ Chí Mạng.
-- Khởi đầu HP 200, KI 100, Công Lực 10, Giáp 0. Không tự hồi HP/KI. Có vật phẩm, ngoại lệ kỹ năng Mộc hồi HP và Hỏa ô 5 hồi KI. Chết hiện bia mộ, về nhà miễn phí đầy HP/KI, giữ TL/TN. Hồi sinh tại chỗ tốn Vàng để sau.
+- Khởi đầu HP 200, KI 100, Công Lực 10, Giáp 0. Hồi HP/KI tự nhiên bằng 0. Có hồi từ quần, giày, đá khảm, vật phẩm, ngoại lệ kỹ năng Mộc hồi HP, Hỏa ô 5 hồi KI và Thổ hồi KI khi khiên ô 5 đỡ đòn theo giới hạn. Chết hiện bia mộ, về nhà miễn phí đầy HP/KI, giữ TL/TN. Hồi sinh tại chỗ tốn Vàng để sau.
 - Trừ Giáp trước khi nhân khắc hệ, tối thiểu 1, phần lẻ làm tròn lên. Kim → Mộc → Thổ → Thủy → Hỏa → Kim. Khắc cộng 12% sát thương và 5 điểm phần trăm cơ hội hiệu ứng, bị khắc giảm 10% sát thương. Boss không chịu điều chỉnh khắc hệ.
 - Game chính chọn một hệ khi tạo nhân vật. Bản thử dùng Q/R/T đổi hệ, Dị Biến và Lĩnh Vực. Chiêu 1 có ba đòn 100/100/150%, nối trong 1 giây sau hồi chiêu. Tra [kỹ năng hiện hành](KY_NANG.md), [cân bằng hệ](CAN_BANG_HE.md) và [trần chỉ số](TRAN_CHI_SO.md) trước các bảng cũ.
 - Gọi hai mốc là **đột phá lần 1** (1 tỷ TL + 99 Tinh Chất Dị Biến, ô 6–7) và **lần 2** (10 tỷ TL + 99 Tinh Chất Cấm Chú, ô 8). Trần HP/KI lần 2 là 500.000 mỗi chỉ số.

@@ -20,6 +20,6 @@ Mục đích cân bằng: Mức chênh lệch ~10% – 12% đủ tạo lợi th�
 
 3. Hai Quy Tắc Giữ Cân Bằng Khi Đưa Khắc Hệ Vào Game
 
-Không áp dụng khắc chế lên Boss Thế Giới (hoặc giảm còn 5%): Tránh tình trạng một số hệ bị 'hắt hủi' không ai cho đi tổ đội săn Boss chỉ vì lệch hệ.
+Mọi boss miễn điều chỉnh tương khắc và sát thương phản. Quy tắc khống chế riêng theo [bản điều phối](../CUM_1.md).
 
 Đột phá 2 & 3 là công cụ 'lấp điểm yếu': Khi người chơi bị khắc hệ ở 5 chiêu đầu (ví dụ Hỏa gặp Thủy), họ có thể chủ động chọn hệ Dị Biến ở Đột phá 2 (như Lôi hoặc Phong) để bù đắp lại bất lợi, giúp vòng tròn khắc chế có chiều sâu chiến thuật thay vì cố định cứng nhắc từ đầu đến cuối.
