@@ -24,10 +24,10 @@ namespace MaPhap.World
             art.PaintStation();
             _boat = Place("Thuyền mây", art.Boat,-7.1f,1.35f,1.2f,1).transform;
             Place("Bàn thư",art.Desk,-3.3f,0.48f,1,6);
-            Place("Vân Chi",clerk,-3.3f,0.9f,1,4).gameObject.AddComponent<NpcIdle>();
+            NpcIdle.Attach(Place("Vân Chi",clerk,-3.3f,0.9f,1,4));
             var pilot = Place("Lâm Phong",data.Elder,6.5f,0.9f,1,4);
             pilot.flipX = true;
-            pilot.gameObject.AddComponent<NpcIdle>();
+            NpcIdle.Attach(pilot);
             Place("Thuyền xuất bến",art.Boat,8.4f,1.4f,1,1).flipX = true;
             WorldLabel.Create(transform,"Vân Chi • Trạm trưởng",new Vector3(-3.3f,2.55f),Color.white,28);
             WorldLabel.Create(transform,"Lâm Phong • Hoa tiêu",new Vector3(6.5f,2.55f),Color.white,28);

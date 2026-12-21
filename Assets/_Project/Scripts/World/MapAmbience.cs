@@ -24,6 +24,7 @@ namespace MaPhap.World
         private const float Tau = Mathf.PI*2;
         private readonly List<Particle> _pieces = new List<Particle>(Limit);
         private AmbientArt _art;
+        private SceneryWind _wind;
         private Transform _root;
         private Camera _camera;
         private ElementType _region;
@@ -37,6 +38,8 @@ namespace MaPhap.World
             _root = new GameObject("Không khí").transform;
             _root.SetParent(transform,false);
             var scenery = GetComponentsInChildren<SpriteRenderer>();
+            if (gameObject.scene.name != "Map_HangSoi")
+                _wind = new SceneryWind(scenery,_region,journey == null || journey.Station);
             bool river = false;
             foreach (var sr in scenery)
                 if (sr.name == "Nuoc") river = true;
@@ -45,7 +48,7 @@ namespace MaPhap.World
                 if (sr.sprite == null) continue;
                 string key = sr.name;
                 var b = sr.bounds;
-                if (key.StartsWith("NPC_")) sr.gameObject.AddComponent<NpcIdle>();
+                if (key.StartsWith("NPC_")) NpcIdle.Attach(sr);
                 else if (key.StartsWith("Cay_") || key is "Tán cây" or "Thông" or "CayCoThu" or "Cổ thụ")
                     Canopy(b,false);
                 else if (key is "Trúc" or "Rặng trúc" or "Trúc bờ suối") Canopy(b,true);
@@ -258,6 +261,10 @@ namespace MaPhap.World
             }
         }
 
-        private void OnDestroy() => _art?.Dispose();
+        private void OnDestroy()
+        {
+            _art?.Dispose();
+            _wind?.Dispose();
+        }
     }
 }

@@ -29,7 +29,10 @@ Mỗi tuyến có Nhà, Làng, Cánh Đồng, Bìa Rừng, Đường Mòn, hang 
 
 ## Chuyển động trong cảnh
 
-- Đứng cạnh Thợ Rèn, chủ tiệm, người coi bến, Trưởng làng hoặc Đạo Sư trong khoảng 10 giây. Các NPC thở và nhún lệch nhịp. Kiểm tra chân, tên và vị trí bấm **F**. Thử lại ở Vân Chi và Lâm Phong tại trạm.
+- Đứng cạnh Thợ Rèn, chủ tiệm, người coi bến, Trưởng làng hoặc Đạo Sư khoảng 10 giây. Quan sát nhịp hạ vai, gật đầu và cử động tay. Búa xoay nhẹ theo bàn tay thợ rèn. Kiểm tra chân, bảng tên và vị trí bấm **F** vẫn cố định. Thử lại ở Vân Chi và Lâm Phong tại trạm.
+- Mở Inspector của NPC khi chơi. Trường Sprite phải đổi theo từng tư thế, còn Local Scale và Local Position giữ nguyên. Bộ hình tạm có 14 mẫu, mỗi mẫu 10 khung. Khi đổi hình nguồn, kiểm tra lại khớp trong [NpcPoseBaker](../Assets/_Project/Scripts/Editor/NpcPoseBaker.cs) rồi chọn **MaPhap > Dựng khung đứng NPC** để tạo lại bộ hình.
+- Đứng yên cạnh trúc ở làng Mộc, dừa ở làng Thủy và bụi cỏ ngoài Bìa Rừng. Gió làm ngọn và lá đung đưa lệch nhịp, gốc bám đất. Kiểm tra mái nhà trên cổ thụ và mặt đường đứng yên.
+- Quan sát khoảng trời trống trong 10 giây. Hai lớp mây mỏng trôi cùng chiều với tốc độ khác nhau. Núi, công trình và mây xa vẽ liền trong ảnh nền giữ nguyên. Trong hang không có mây hoặc gió.
 - Quan sát lá bay từ tán cây. Kim có lá thông vàng, Mộc có lá rộng và lá trúc, Thủy có lá dừa, Hỏa có lá đỏ, Thổ có lá thông xanh xám. Lò rèn có đốm lửa ở cửa lò và khói ở ống khói. Dưới cầu có vệt sáng trên nước. Trong hang có giọt nước và ánh tinh thể.
 - Đi qua lại giữa các map. Hiệu ứng cũ phải biến mất cùng cảnh, không che bảng tên hoặc chặn đòn đánh. [MapAmbience](../Assets/_Project/Scripts/World/MapAmbience.cs) dùng tối đa 48 hình tạm trên một texture cho mỗi map. Hình tạo một lần khi vào cảnh, chuyển động ngoài khung hình được lược bỏ. [NpcIdle](../Assets/_Project/Scripts/World/NpcIdle.cs) chỉ gắn vào hình NPC.
 - Trong PlayMode, chạy `StationAndVillageMotionKeepsFeetAndInteractionsFixed` và `RouteResumesAllMapsAndAlignsHud` để kiểm tra chuyển động, tương tác và các tuyến.

@@ -1,0 +1,3877 @@
+fileFormatVersion: 2
+guid: df14417cc14f7eb4b953ae440eb6cbeb
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 2468940990166835329
+    second: NpcPoses_0
+  - first:
+      213: 2389753569027388318
+    second: NpcPoses_1
+  - first:
+      213: 176301837900628007
+    second: NpcPoses_2
+  - first:
+      213: 3518780014212722447
+    second: NpcPoses_3
+  - first:
+      213: -1007534077219056465
+    second: NpcPoses_4
+  - first:
+      213: 4923658037217087829
+    second: NpcPoses_5
+  - first:
+      213: 9209756232506739576
+    second: NpcPoses_6
+  - first:
+      213: 76124866841116281
+    second: NpcPoses_7
+  - first:
+      213: -359076605865498611
+    second: NpcPoses_8
+  - first:
+      213: -1707712409633443324
+    second: NpcPoses_9
+  - first:
+      213: 5323671287750242132
+    second: NpcPoses_10
+  - first:
+      213: -1457896282292297982
+    second: NpcPoses_11
+  - first:
+      213: 2618011959696283888
+    second: NpcPoses_12
+  - first:
+      213: -2673618473463956008
+    second: NpcPoses_13
+  - first:
+      213: 8332490110288746163
+    second: NpcPoses_14
+  - first:
+      213: -7153585571512850678
+    second: NpcPoses_15
+  - first:
+      213: -1484378343580095456
+    second: NpcPoses_16
+  - first:
+      213: 5364734540544484095
+    second: NpcPoses_17
+  - first:
+      213: 2456167738911012644
+    second: NpcPoses_18
+  - first:
+      213: 5086261651756333082
+    second: NpcPoses_19
+  - first:
+      213: -8090935110515118574
+    second: NpcPoses_20
+  - first:
+      213: 9035301868072293332
+    second: NpcPoses_21
+  - first:
+      213: -7658718693399710290
+    second: NpcPoses_22
+  - first:
+      213: -6631178374813648980
+    second: NpcPoses_23
+  - first:
+      213: 5554177330356149604
+    second: NpcPoses_24
+  - first:
+      213: -4888472671882349332
+    second: NpcPoses_25
+  - first:
+      213: 1213202750030134172
+    second: NpcPoses_26
+  - first:
+      213: -8123233047756164222
+    second: NpcPoses_27
+  - first:
+      213: 7488202540817961378
+    second: NpcPoses_28
+  - first:
+      213: -5379236801001504548
+    second: NpcPoses_29
+  - first:
+      213: 4971279379837404868
+    second: NpcPoses_30
+  - first:
+      213: 5259411550369999661
+    second: NpcPoses_31
+  - first:
+      213: -8002366968544773227
+    second: NpcPoses_32
+  - first:
+      213: 8404997958134038580
+    second: NpcPoses_33
+  - first:
+      213: 6436599347545525081
+    second: NpcPoses_34
+  - first:
+      213: -5322936460240487051
+    second: NpcPoses_35
+  - first:
+      213: 38833735343923518
+    second: NpcPoses_36
+  - first:
+      213: 2605395110438493507
+    second: NpcPoses_37
+  - first:
+      213: -3060460713023757899
+    second: NpcPoses_38
+  - first:
+      213: 4454719922753573695
+    second: NpcPoses_39
+  - first:
+      213: -8762831363936895466
+    second: NpcPoses_40
+  - first:
+      213: 466011708303320250
+    second: NpcPoses_41
+  - first:
+      213: -2938279140497975391
+    second: NpcPoses_42
+  - first:
+      213: -3457639360138496917
+    second: NpcPoses_43
+  - first:
+      213: 6703641358205917915
+    second: NpcPoses_44
+  - first:
+      213: -4956954369465337944
+    second: NpcPoses_45
+  - first:
+      213: 5118601366820476768
+    second: NpcPoses_46
+  - first:
+      213: -8629370543964294467
+    second: NpcPoses_47
+  - first:
+      213: 3194248629756774200
+    second: NpcPoses_48
+  - first:
+      213: 4895666672046018031
+    second: NpcPoses_49
+  - first:
+      213: -8978231324757335081
+    second: NpcPoses_50
+  - first:
+      213: -2044187077638209359
+    second: NpcPoses_51
+  - first:
+      213: 8548512975897839801
+    second: NpcPoses_52
+  - first:
+      213: 1113674255914725371
+    second: NpcPoses_53
+  - first:
+      213: -8363045723578413756
+    second: NpcPoses_54
+  - first:
+      213: 1857177200209666291
+    second: NpcPoses_55
+  - first:
+      213: 491099212843038237
+    second: NpcPoses_56
+  - first:
+      213: 1821206662656970672
+    second: NpcPoses_57
+  - first:
+      213: -1955356871471500060
+    second: NpcPoses_58
+  - first:
+      213: -9003640892737710627
+    second: NpcPoses_59
+  - first:
+      213: 8019643475856288628
+    second: NpcPoses_60
+  - first:
+      213: -301570304839055626
+    second: NpcPoses_61
+  - first:
+      213: 6946438405857560620
+    second: NpcPoses_62
+  - first:
+      213: 8651624343964765681
+    second: NpcPoses_63
+  - first:
+      213: 5979481628471562394
+    second: NpcPoses_64
+  - first:
+      213: -1656868012122859117
+    second: NpcPoses_65
+  - first:
+      213: -1324537189327608656
+    second: NpcPoses_66
+  - first:
+      213: -1678725619267454784
+    second: NpcPoses_67
+  - first:
+      213: 2021950215639124907
+    second: NpcPoses_68
+  - first:
+      213: 266579653900934125
+    second: NpcPoses_69
+  - first:
+      213: 6434950338160002027
+    second: NpcPoses_70
+  - first:
+      213: -4184618264839279558
+    second: NpcPoses_71
+  - first:
+      213: -3863228970200990033
+    second: NpcPoses_72
+  - first:
+      213: -271363114185646017
+    second: NpcPoses_73
+  - first:
+      213: -6835116895356436776
+    second: NpcPoses_74
+  - first:
+      213: 3060008541894043772
+    second: NpcPoses_75
+  - first:
+      213: -5803645482267486691
+    second: NpcPoses_76
+  - first:
+      213: 6355478326138649040
+    second: NpcPoses_77
+  - first:
+      213: 6476719304134889498
+    second: NpcPoses_78
+  - first:
+      213: 4519478496460244450
+    second: NpcPoses_79
+  - first:
+      213: 6713503646174260095
+    second: NpcPoses_80
+  - first:
+      213: -7667343534321189603
+    second: NpcPoses_81
+  - first:
+      213: 2031505272655247644
+    second: NpcPoses_82
+  - first:
+      213: -2716175464960067308
+    second: NpcPoses_83
+  - first:
+      213: 147739859030992505
+    second: NpcPoses_84
+  - first:
+      213: 7317328006055082211
+    second: NpcPoses_85
+  - first:
+      213: 2309978586889813850
+    second: NpcPoses_86
+  - first:
+      213: -6920846879998311671
+    second: NpcPoses_87
+  - first:
+      213: -1203808914392182382
+    second: NpcPoses_88
+  - first:
+      213: 7516171368034358107
+    second: NpcPoses_89
+  - first:
+      213: 2641321797444769782
+    second: NpcPoses_90
+  - first:
+      213: -6475607074703431617
+    second: NpcPoses_91
+  - first:
+      213: -5072651285263621161
+    second: NpcPoses_92
+  - first:
+      213: 1508238205396504081
+    second: NpcPoses_93
+  - first:
+      213: -4439297224975605967
+    second: NpcPoses_94
+  - first:
+      213: 210887313771966883
+    second: NpcPoses_95
+  - first:
+      213: 7046608654540882366
+    second: NpcPoses_96
+  - first:
+      213: 6223721671370706089
+    second: NpcPoses_97
+  - first:
+      213: 6347803542345848884
+    second: NpcPoses_98
+  - first:
+      213: -335993153810143667
+    second: NpcPoses_99
+  - first:
+      213: 7315989224454116887
+    second: NpcPoses_100
+  - first:
+      213: -3534143777105410639
+    second: NpcPoses_101
+  - first:
+      213: 7712718989305872323
+    second: NpcPoses_102
+  - first:
+      213: -1914211040909003335
+    second: NpcPoses_103
+  - first:
+      213: -8443781565914773245
+    second: NpcPoses_104
+  - first:
+      213: -8324345662847623515
+    second: NpcPoses_105
+  - first:
+      213: -6769489687592553930
+    second: NpcPoses_106
+  - first:
+      213: 7222380664161534731
+    second: NpcPoses_107
+  - first:
+      213: -6043611176048410778
+    second: NpcPoses_108
+  - first:
+      213: 3795946574507074534
+    second: NpcPoses_109
+  - first:
+      213: -1795595924458701714
+    second: NpcPoses_110
+  - first:
+      213: -6797834062965106282
+    second: NpcPoses_111
+  - first:
+      213: -8074597515758717907
+    second: NpcPoses_112
+  - first:
+      213: 6217433765514739177
+    second: NpcPoses_113
+  - first:
+      213: -8867279756155365831
+    second: NpcPoses_114
+  - first:
+      213: -5817287151119309623
+    second: NpcPoses_115
+  - first:
+      213: -2066537148495124074
+    second: NpcPoses_116
+  - first:
+      213: 2479335378405894757
+    second: NpcPoses_117
+  - first:
+      213: -1055782177234989946
+    second: NpcPoses_118
+  - first:
+      213: -2282035396538114085
+    second: NpcPoses_119
+  - first:
+      213: 617383446807876557
+    second: NpcPoses_120
+  - first:
+      213: -748011852439647786
+    second: NpcPoses_121
+  - first:
+      213: -3701896261549494800
+    second: NpcPoses_122
+  - first:
+      213: -1286168128389423490
+    second: NpcPoses_123
+  - first:
+      213: 4878496206920448180
+    second: NpcPoses_124
+  - first:
+      213: 3300618200582587429
+    second: NpcPoses_125
+  - first:
+      213: -4237043373105701766
+    second: NpcPoses_126
+  - first:
+      213: 4249211221229961461
+    second: NpcPoses_127
+  - first:
+      213: -386296107555124122
+    second: NpcPoses_128
+  - first:
+      213: -7180617451762162443
+    second: NpcPoses_129
+  - first:
+      213: -4455493836281227721
+    second: NpcPoses_130
+  - first:
+      213: -237815226285206060
+    second: NpcPoses_131
+  - first:
+      213: 6412989503657565455
+    second: NpcPoses_132
+  - first:
+      213: 989421216983877386
+    second: NpcPoses_133
+  - first:
+      213: -203177113601493837
+    second: NpcPoses_134
+  - first:
+      213: 3514462563109791678
+    second: NpcPoses_135
+  - first:
+      213: 8402657021056999870
+    second: NpcPoses_136
+  - first:
+      213: 492538324311290760
+    second: NpcPoses_137
+  - first:
+      213: 3428337487233651280
+    second: NpcPoses_138
+  - first:
+      213: 1678252075248771286
+    second: NpcPoses_139
+  - first:
+      213: 4735712003329526328
+    second: NpcPoses_140
+  - first:
+      213: 5787343798198175318
+    second: NpcPoses_141
+  - first:
+      213: -4070440655863049400
+    second: NpcPoses_142
+  - first:
+      213: 5418694887500713512
+    second: NpcPoses_143
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: NpcPoses_0
+      rect:
+        serializedVersion: 2
+        x: 35
+        y: 1663
+        width: 95
+        height: 129
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 180ab42efb0734220800000000000000
+      internalID: 2468940990166835329
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcPoses_1
+      rect:
+        serializedVersion: 2
+        x: 179
+        y: 1663
+        width: 95
+        height: 129
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e937996a53c1a2120800000000000000
+      internalID: 2389753569027388318
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcPoses_2
+      rect:
+        serializedVersion: 2
+        x: 323
+        y: 1663
+        width: 95
+        height: 129
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 720c0556699527200800000000000000
+      internalID: 176301837900628007
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcPoses_3
+      rect:
+        serializedVersion: 2
+        x: 467
+        y: 1663
+        width: 95
+        height: 128
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f0fa4e597c735d030800000000000000
+      internalID: 3518780014212722447
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcPoses_4
+      rect:
+        serializedVersion: 2
+        x: 611
+        y: 1663
+        width: 95
+        height: 129
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa4d14c48158402f0800000000000000
+      internalID: -1007534077219056465
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcPoses_5
+      rect:
+        serializedVersion: 2
+        x: 755
+        y: 1663
+        width: 95
+        height: 128
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 55152dfe5e8545440800000000000000
+      internalID: 4923658037217087829
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcPoses_6
+      rect:
+        serializedVersion: 2
+        x: 900
+        y: 1663
+        width: 94
+        height: 126
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87b01828f70afcf70800000000000000
+      internalID: 9209756232506739576
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcPoses_7
+      rect:
+        serializedVersion: 2
+        x: 1044
+        y: 1663
+        width: 94
+        height: 126
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 97e73aeb9237e0100800000000000000
+      internalID: 76124866841116281
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcPoses_8
+      rect:
+        serializedVersion: 2
+        x: 1188
+        y: 1663
+        width: 94
+        height: 127
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d08eb3cbabd440bf0800000000000000
+      internalID: -359076605865498611
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcPoses_9
+      rect:
+        serializedVersion: 2
+        x: 1332
+        y: 1663
+        width: 94
+        height: 127
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 402b54d7c9cfc48e0800000000000000
+      internalID: -1707712409633443324
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcPoses_10
+      rect:
+        serializedVersion: 2
+        x: 6
+        y: 1535
+        width: 130
+        height: 125
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 45fac4784da71e940800000000000000
+      internalID: 5323671287750242132
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcPoses_11
+      rect:
+        serializedVersion: 2
+        x: 150
+        y: 1535
+        width: 130
+        height: 124
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 20fda963e0384cbe0800000000000000
+      internalID: -1457896282292297982
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcPoses_12
+      rect:
+        serializedVersion: 2
+        x: 294
+        y: 1535
+        width: 130
+        height: 124
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f8db6ba10c055420800000000000000
+      internalID: 2618011959696283888
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcPoses_13
+      rect:
+        serializedVersion: 2
+        x: 438
+        y: 1535
+        width: 130
+        height: 123
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8dd3240f92665ead0800000000000000
+      internalID: -2673618473463956008
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcPoses_14
+      rect:
+        serializedVersion: 2
+        x: 581
+        y: 1535
+        width: 114
+        height: 123
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b6573e9b93f2a370800000000000000
+      internalID: 8332490110288746163
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcPoses_15
+      rect:
+        serializedVersion: 2
+        x: 709
+        y: 1535
+        width: 130
+        height: 122
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a07ed93f2db59bc90800000000000000
+      internalID: -7153585571512850678
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcPoses_16
+      rect:
+        serializedVersion: 2
+        x: 853
+        y: 1535
+        width: 130
+        height: 120
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 02c20a6d2cd666be0800000000000000
+      internalID: -1484378343580095456
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcPoses_17
+      rect:
+        serializedVersion: 2
+        x: 997
+        y: 1535
+        width: 130
+        height: 120
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff22c6b14ad537a40800000000000000
+      internalID: 5364734540544484095
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcPoses_18
+      rect:
+        serializedVersion: 2
+        x: 1141
+        y: 1535
+        width: 130
+        height: 121
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 427b0929b8f061220800000000000000
+      internalID: 2456167738911012644
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcPoses_19
+      rect:
+        serializedVersion: 2
+        x: 1285
+        y: 1535
+        width: 146
+        height: 121
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a18b0ab2608069640800000000000000
+      internalID: 5086261651756333082
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcPoses_20
+      rect:
+        serializedVersion: 2
+        x: 5
+        y: 1149
+        width: 132
+        height: 382
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 21ea205726937bf80800000000000000
+      internalID: -8090935110515118574
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcPoses_21
+      rect:
+        serializedVersion: 2
+        x: 114
+        y: 1485
+        width: 40
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d35fdc8d27d36d70800000000000000
+      internalID: 9035301868072293332
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcPoses_22
+      rect:
+        serializedVersion: 2
+        x: 168
+        y: 1407
+        width: 91
+        height: 123
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea5344d0de3c6b590800000000000000
+      internalID: -7658718693399710290
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcPoses_23
+      rect:
+        serializedVersion: 2
+        x: 258
+        y: 1484
+        width: 40
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca7fafec66259f3a0800000000000000
+      internalID: -6631178374813648980
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcPoses_24
+      rect:
+        serializedVersion: 2
+        x: 312
+        y: 1407
+        width: 91
+        height: 123
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 46dd76bcad6641d40800000000000000
+      internalID: 5554177330356149604
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcPoses_25
+      rect:
+        serializedVersion: 2
+        x: 402
+        y: 1484
+        width: 40
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce47f325108a82cb0800000000000000
+      internalID: -4888472671882349332
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcPoses_26
+      rect:
+        serializedVersion: 2
+        x: 456
+        y: 1407
+        width: 91
+        height: 122
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9bb21c297926d010800000000000000
+      internalID: 1213202750030134172
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcPoses_27
+      rect:
+        serializedVersion: 2
+        x: 546
+        y: 1483
+        width: 40
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 283b7c0f49a744f80800000000000000
+      internalID: -8123233047756164222
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcPoses_28
+      rect:
+        serializedVersion: 2
+        x: 600
+        y: 1407
+        width: 91
+        height: 122
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a1d1a369807be760800000000000000
+      internalID: 7488202540817961378
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcPoses_29
+      rect:
+        serializedVersion: 2
+        x: 690
+        y: 1483
+        width: 40
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd0c89141ac1955b0800000000000000
+      internalID: -5379236801001504548
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcPoses_30
+      rect:
+        serializedVersion: 2
+        x: 744
+        y: 1407
+        width: 91
+        height: 121
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c6ce6ac1488df440800000000000000
+      internalID: 4971279379837404868
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcPoses_31
+      rect:
+        serializedVersion: 2
+        x: 834
+        y: 1482
+        width: 38
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d2be36380fe2df840800000000000000
+      internalID: 5259411550369999661
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcPoses_32
+      rect:
+        serializedVersion: 2
+        x: 888
+        y: 1407
+        width: 91
+        height: 119
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59bb195f3a1e1f090800000000000000
+      internalID: -8002366968544773227
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcPoses_33
+      rect:
+        serializedVersion: 2
+        x: 978
+        y: 1481
+        width: 38
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 43086708c1d84a470800000000000000
+      internalID: 8404997958134038580
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcPoses_34
+      rect:
+        serializedVersion: 2
+        x: 1031
+        y: 1407
+        width: 92
+        height: 119
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95b46f70105635950800000000000000
+      internalID: 6436599347545525081
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcPoses_35
+      rect:
+        serializedVersion: 2
+        x: 1122
+        y: 1481
+        width: 24
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57df365dd712126b0800000000000000
+      internalID: -5322936460240487051
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcPoses_36
+      rect:
+        serializedVersion: 2
+        x: 1175
+        y: 1407
+        width: 92
+        height: 120
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e31e9789317f98000800000000000000
+      internalID: 38833735343923518
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcPoses_37
+      rect:
+        serializedVersion: 2
+        x: 1266
+        y: 1482
+        width: 24
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 34dd9398c09382420800000000000000
+      internalID: 2605395110438493507
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcPoses_38
+      rect:
+        serializedVersion: 2
+        x: 1319
+        y: 1407
+        width: 95
+        height: 121
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b12e2f423f0785d0800000000000000
+      internalID: -3060460713023757899
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcPoses_39
+      rect:
+        serializedVersion: 2
+        x: 1410
+        y: 1482
+        width: 24
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f331599ea2852dd30800000000000000
+      internalID: 4454719922753573695
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcPoses_40
+      rect:
+        serializedVersion: 2
+        x: 149
+        y: 1279
+        width: 107
+        height: 131
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61eb3ed4d4b246680800000000000000
+      internalID: -8762831363936895466
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcPoses_41
+      rect:
+        serializedVersion: 2
+        x: 152
+        y: 1148
+        width: 114
+        height: 132
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab4a79efd2b977600800000000000000
+      internalID: 466011708303320250
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcPoses_42
+      rect:
+        serializedVersion: 2
+        x: 277
+        y: 1148
+        width: 147
+        height: 132
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a79dab70b22937d0800000000000000
+      internalID: -2938279140497975391
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcPoses_43
+      rect:
+        serializedVersion: 2
+        x: 293
+        y: 1279
+        width: 107
+        height: 131
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b643981425ff300d0800000000000000
+      internalID: -3457639360138496917
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcPoses_44
+      rect:
+        serializedVersion: 2
+        x: 437
+        y: 1279
+        width: 107
+        height: 131
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bda1b714c4e180d50800000000000000
+      internalID: 6703641358205917915
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcPoses_45
+      rect:
+        serializedVersion: 2
+        x: 440
+        y: 1147
+        width: 128
+        height: 132
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a7b238934c553bb0800000000000000
+      internalID: -4956954369465337944
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcPoses_46
+      rect:
+        serializedVersion: 2
+        x: 581
+        y: 1279
+        width: 107
+        height: 131
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 067d928d2dce80740800000000000000
+      internalID: 5118601366820476768
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcPoses_47
+      rect:
+        serializedVersion: 2
+        x: 584
+        y: 1148
+        width: 128
+        height: 131
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db2f9cbe5315e3880800000000000000
+      internalID: -8629370543964294467
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcPoses_48
+      rect:
+        serializedVersion: 2
+        x: 725
+        y: 1279
+        width: 107
+        height: 131
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8374ee47430445c20800000000000000
+      internalID: 3194248629756774200
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcPoses_49
+      rect:
+        serializedVersion: 2
+        x: 869
+        y: 1279
+        width: 106
+        height: 131
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fed850e56e6e0f340800000000000000
+      internalID: 4895666672046018031
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcPoses_50
+      rect:
+        serializedVersion: 2
+        x: 1013
+        y: 1279
+        width: 106
+        height: 131
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d3ed88cd2ae66380800000000000000
+      internalID: -8978231324757335081
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcPoses_51
+      rect:
+        serializedVersion: 2
+        x: 1157
+        y: 1279
+        width: 106
+        height: 131
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b04ee6fea691a3e0800000000000000
+      internalID: -2044187077638209359
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcPoses_52
+      rect:
+        serializedVersion: 2
+        x: 1301
+        y: 1279
+        width: 106
+        height: 131
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b84536724b62a670800000000000000
+      internalID: 8548512975897839801
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcPoses_53
+      rect:
+        serializedVersion: 2
+        x: 27
+        y: 1015
+        width: 110
+        height: 137
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bff6b43d5d0947f00800000000000000
+      internalID: 1113674255914725371
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcPoses_54
+      rect:
+        serializedVersion: 2
+        x: 171
+        y: 1014
+        width: 110
+        height: 137
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44d42c5493e70fb80800000000000000
+      internalID: -8363045723578413756
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcPoses_55
+      rect:
+        serializedVersion: 2
+        x: 315
+        y: 1015
+        width: 110
+        height: 136
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f0a377e2d406c910800000000000000
+      internalID: 1857177200209666291
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcPoses_56
+      rect:
+        serializedVersion: 2
+        x: 459
+        y: 1014
+        width: 110
+        height: 136
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d16bbf2d12cb0d600800000000000000
+      internalID: 491099212843038237
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcPoses_57
+      rect:
+        serializedVersion: 2
+        x: 604
+        y: 1014
+        width: 109
+        height: 136
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0bf4e3e7fc9364910800000000000000
+      internalID: 1821206662656970672
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcPoses_58
+      rect:
+        serializedVersion: 2
+        x: 728
+        y: 1147
+        width: 128
+        height: 131
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e472da094d2dd4e0800000000000000
+      internalID: -1955356871471500060
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcPoses_59
+      rect:
+        serializedVersion: 2
+        x: 748
+        y: 1013
+        width: 109
+        height: 136
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd51037bf44ac0380800000000000000
+      internalID: -9003640892737710627
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcPoses_60
+      rect:
+        serializedVersion: 2
+        x: 872
+        y: 1145
+        width: 127
+        height: 131
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 47b61bb504f7b4f60800000000000000
+      internalID: 8019643475856288628
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcPoses_61
+      rect:
+        serializedVersion: 2
+        x: 1016
+        y: 1146
+        width: 127
+        height: 130
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f60341d76b90dbf0800000000000000
+      internalID: -301570304839055626
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcPoses_62
+      rect:
+        serializedVersion: 2
+        x: 1036
+        y: 1012
+        width: 109
+        height: 135
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c2845432de4b66060800000000000000
+      internalID: 6946438405857560620
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcPoses_63
+      rect:
+        serializedVersion: 2
+        x: 1160
+        y: 1147
+        width: 127
+        height: 130
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1fd4428a08eb01870800000000000000
+      internalID: 8651624343964765681
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcPoses_64
+      rect:
+        serializedVersion: 2
+        x: 1180
+        y: 1013
+        width: 109
+        height: 135
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9095064cd26bf250800000000000000
+      internalID: 5979481628471562394
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcPoses_65
+      rect:
+        serializedVersion: 2
+        x: 1304
+        y: 1147
+        width: 126
+        height: 130
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39995b9425f9109e0800000000000000
+      internalID: -1656868012122859117
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcPoses_66
+      rect:
+        serializedVersion: 2
+        x: 1324
+        y: 1014
+        width: 109
+        height: 134
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b4655aa17c4e9de0800000000000000
+      internalID: -1324537189327608656
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcPoses_67
+      rect:
+        serializedVersion: 2
+        x: 22
+        y: 895
+        width: 114
+        height: 123
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c8373c81f7f3b8e0800000000000000
+      internalID: -1678725619267454784
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcPoses_68
+      rect:
+        serializedVersion: 2
+        x: 150
+        y: 890
+        width: 130
+        height: 127
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: babc1b422096f0c10800000000000000
+      internalID: 2021950215639124907
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcPoses_69
+      rect:
+        serializedVersion: 2
+        x: 293
+        y: 889
+        width: 131
+        height: 128
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: deb9c1768c413b300800000000000000
+      internalID: 266579653900934125
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcPoses_70
+      rect:
+        serializedVersion: 2
+        x: 437
+        y: 888
+        width: 131
+        height: 128
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be38e4d1d398d4950800000000000000
+      internalID: 6434950338160002027
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcPoses_71
+      rect:
+        serializedVersion: 2
+        x: 581
+        y: 888
+        width: 131
+        height: 128
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a3ca4a3fbdf3de5c0800000000000000
+      internalID: -4184618264839279558
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcPoses_72
+      rect:
+        serializedVersion: 2
+        x: 725
+        y: 887
+        width: 131
+        height: 128
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: faefb2948bd036ac0800000000000000
+      internalID: -3863228970200990033
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcPoses_73
+      rect:
+        serializedVersion: 2
+        x: 868
+        y: 884
+        width: 132
+        height: 129
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3022d57faceb3cf0800000000000000
+      internalID: -271363114185646017
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcPoses_74
+      rect:
+        serializedVersion: 2
+        x: 892
+        y: 1012
+        width: 109
+        height: 134
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8de320ec569c421a0800000000000000
+      internalID: -6835116895356436776
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcPoses_75
+      rect:
+        serializedVersion: 2
+        x: 1012
+        y: 883
+        width: 132
+        height: 130
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c7861456e85577a20800000000000000
+      internalID: 3060008541894043772
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcPoses_76
+      rect:
+        serializedVersion: 2
+        x: 1156
+        y: 884
+        width: 149
+        height: 130
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d165523de2f457fa0800000000000000
+      internalID: -5803645482267486691
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcPoses_77
+      rect:
+        serializedVersion: 2
+        x: 1318
+        y: 895
+        width: 114
+        height: 119
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d930376dd1333850800000000000000
+      internalID: 6355478326138649040
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcPoses_78
+      rect:
+        serializedVersion: 2
+        x: 6
+        y: 639
+        width: 115
+        height: 257
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a1010e854ede1e950800000000000000
+      internalID: 6476719304134889498
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcPoses_79
+      rect:
+        serializedVersion: 2
+        x: 153
+        y: 767
+        width: 105
+        height: 128
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e5878f4fb968be30800000000000000
+      internalID: 4519478496460244450
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcPoses_80
+      rect:
+        serializedVersion: 2
+        x: 162
+        y: 639
+        width: 103
+        height: 129
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7ba18c1ff72b2d50800000000000000
+      internalID: 6713503646174260095
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcPoses_81
+      rect:
+        serializedVersion: 2
+        x: 297
+        y: 767
+        width: 105
+        height: 128
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d1db5e9cdaf189590800000000000000
+      internalID: -7667343534321189603
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcPoses_82
+      rect:
+        serializedVersion: 2
+        x: 306
+        y: 639
+        width: 103
+        height: 129
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c19f2f7384b513c10800000000000000
+      internalID: 2031505272655247644
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcPoses_83
+      rect:
+        serializedVersion: 2
+        x: 441
+        y: 767
+        width: 105
+        height: 127
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4197c673ec43e4ad0800000000000000
+      internalID: -2716175464960067308
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcPoses_84
+      rect:
+        serializedVersion: 2
+        x: 450
+        y: 639
+        width: 103
+        height: 128
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 97665b87e90ec0200800000000000000
+      internalID: 147739859030992505
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcPoses_85
+      rect:
+        serializedVersion: 2
+        x: 585
+        y: 767
+        width: 105
+        height: 128
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e83ee97d0f5c8560800000000000000
+      internalID: 7317328006055082211
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcPoses_86
+      rect:
+        serializedVersion: 2
+        x: 595
+        y: 639
+        width: 102
+        height: 128
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a5f73563941be0020800000000000000
+      internalID: 2309978586889813850
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcPoses_87
+      rect:
+        serializedVersion: 2
+        x: 729
+        y: 767
+        width: 105
+        height: 127
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 90384dc4e6634ff90800000000000000
+      internalID: -6920846879998311671
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcPoses_88
+      rect:
+        serializedVersion: 2
+        x: 873
+        y: 767
+        width: 105
+        height: 125
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2919430ab263b4fe0800000000000000
+      internalID: -1203808914392182382
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcPoses_89
+      rect:
+        serializedVersion: 2
+        x: 1017
+        y: 767
+        width: 104
+        height: 126
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b5356ae690ece4860800000000000000
+      internalID: 7516171368034358107
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcPoses_90
+      rect:
+        serializedVersion: 2
+        x: 1161
+        y: 767
+        width: 104
+        height: 127
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f711323e2cd7a420800000000000000
+      internalID: 2641321797444769782
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcPoses_91
+      rect:
+        serializedVersion: 2
+        x: 1305
+        y: 767
+        width: 104
+        height: 127
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f38ab4fbca50226a0800000000000000
+      internalID: -6475607074703431617
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcPoses_92
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 383
+        width: 114
+        height: 258
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d3ee6838825a99b0800000000000000
+      internalID: -5072651285263621161
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcPoses_93
+      rect:
+        serializedVersion: 2
+        x: 152
+        y: 511
+        width: 110
+        height: 129
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11ec45528a65ee410800000000000000
+      internalID: 1508238205396504081
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcPoses_94
+      rect:
+        serializedVersion: 2
+        x: 296
+        y: 511
+        width: 110
+        height: 129
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13f93fcb1b27462c0800000000000000
+      internalID: -4439297224975605967
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcPoses_95
+      rect:
+        serializedVersion: 2
+        x: 440
+        y: 511
+        width: 110
+        height: 128
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a1b30105e83de200800000000000000
+      internalID: 210887313771966883
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcPoses_96
+      rect:
+        serializedVersion: 2
+        x: 584
+        y: 511
+        width: 110
+        height: 128
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb14a1d9c359ac160800000000000000
+      internalID: 7046608654540882366
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcPoses_97
+      rect:
+        serializedVersion: 2
+        x: 739
+        y: 639
+        width: 102
+        height: 127
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ac83faa2e91f5650800000000000000
+      internalID: 6223721671370706089
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcPoses_98
+      rect:
+        serializedVersion: 2
+        x: 883
+        y: 639
+        width: 101
+        height: 125
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4389d7d80bde71850800000000000000
+      internalID: 6347803542345848884
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcPoses_99
+      rect:
+        serializedVersion: 2
+        x: 1027
+        y: 639
+        width: 101
+        height: 125
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d46ee2cb100565bf0800000000000000
+      internalID: -335993153810143667
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcPoses_100
+      rect:
+        serializedVersion: 2
+        x: 1171
+        y: 639
+        width: 101
+        height: 126
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7165c28107d978560800000000000000
+      internalID: 7315989224454116887
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcPoses_101
+      rect:
+        serializedVersion: 2
+        x: 1315
+        y: 639
+        width: 101
+        height: 126
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b5897c95f234fec0800000000000000
+      internalID: -3534143777105410639
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcPoses_102
+      rect:
+        serializedVersion: 2
+        x: 166
+        y: 383
+        width: 100
+        height: 129
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3cf7cf99e05190b60800000000000000
+      internalID: 7712718989305872323
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcPoses_103
+      rect:
+        serializedVersion: 2
+        x: 310
+        y: 383
+        width: 100
+        height: 129
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b5fc71433b5f65e0800000000000000
+      internalID: -1914211040909003335
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcPoses_104
+      rect:
+        serializedVersion: 2
+        x: 454
+        y: 383
+        width: 99
+        height: 128
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 30988a22769a1da80800000000000000
+      internalID: -8443781565914773245
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcPoses_105
+      rect:
+        serializedVersion: 2
+        x: 598
+        y: 383
+        width: 99
+        height: 128
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ae576259bbf97c80800000000000000
+      internalID: -8324345662847623515
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcPoses_106
+      rect:
+        serializedVersion: 2
+        x: 728
+        y: 511
+        width: 110
+        height: 127
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6323064def0fd02a0800000000000000
+      internalID: -6769489687592553930
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcPoses_107
+      rect:
+        serializedVersion: 2
+        x: 873
+        y: 511
+        width: 108
+        height: 125
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b038fffb2fc0b3460800000000000000
+      internalID: 7222380664161534731
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcPoses_108
+      rect:
+        serializedVersion: 2
+        x: 1017
+        y: 511
+        width: 108
+        height: 125
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 66fbd03e7a7c02ca0800000000000000
+      internalID: -6043611176048410778
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcPoses_109
+      rect:
+        serializedVersion: 2
+        x: 1161
+        y: 511
+        width: 108
+        height: 126
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e3ead73c49eda430800000000000000
+      internalID: 3795946574507074534
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcPoses_110
+      rect:
+        serializedVersion: 2
+        x: 1305
+        y: 511
+        width: 108
+        height: 126
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e6cff7a2503c417e0800000000000000
+      internalID: -1795595924458701714
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcPoses_111
+      rect:
+        serializedVersion: 2
+        x: 28
+        y: 0
+        width: 88
+        height: 385
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6991aeaafed39a1a0800000000000000
+      internalID: -6797834062965106282
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcPoses_112
+      rect:
+        serializedVersion: 2
+        x: 178
+        y: 255
+        width: 76
+        height: 129
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d2433f8275441ff80800000000000000
+      internalID: -8074597515758717907
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcPoses_113
+      rect:
+        serializedVersion: 2
+        x: 322
+        y: 255
+        width: 76
+        height: 129
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ed76008113c84650800000000000000
+      internalID: 6217433765514739177
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcPoses_114
+      rect:
+        serializedVersion: 2
+        x: 466
+        y: 255
+        width: 76
+        height: 128
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 936d85aea0811f480800000000000000
+      internalID: -8867279756155365831
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcPoses_115
+      rect:
+        serializedVersion: 2
+        x: 610
+        y: 255
+        width: 76
+        height: 128
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c4e6194828d44fa0800000000000000
+      internalID: -5817287151119309623
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcPoses_116
+      rect:
+        serializedVersion: 2
+        x: 742
+        y: 383
+        width: 99
+        height: 127
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 699acc4996f2253e0800000000000000
+      internalID: -2066537148495124074
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcPoses_117
+      rect:
+        serializedVersion: 2
+        x: 886
+        y: 383
+        width: 99
+        height: 125
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 56a21fcf36e586220800000000000000
+      internalID: 2479335378405894757
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcPoses_118
+      rect:
+        serializedVersion: 2
+        x: 1030
+        y: 383
+        width: 98
+        height: 125
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 68c48bd14bb1951f0800000000000000
+      internalID: -1055782177234989946
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcPoses_119
+      rect:
+        serializedVersion: 2
+        x: 1175
+        y: 383
+        width: 97
+        height: 126
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bdf5a78c5e49450e0800000000000000
+      internalID: -2282035396538114085
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcPoses_120
+      rect:
+        serializedVersion: 2
+        x: 1319
+        y: 383
+        width: 97
+        height: 126
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc3903d49f2619800800000000000000
+      internalID: 617383446807876557
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcPoses_121
+      rect:
+        serializedVersion: 2
+        x: 177
+        y: 127
+        width: 78
+        height: 129
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d98d8fee278e95f0800000000000000
+      internalID: -748011852439647786
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcPoses_122
+      rect:
+        serializedVersion: 2
+        x: 321
+        y: 127
+        width: 78
+        height: 129
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0fdeefea6f830acc0800000000000000
+      internalID: -3701896261549494800
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcPoses_123
+      rect:
+        serializedVersion: 2
+        x: 465
+        y: 127
+        width: 78
+        height: 128
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7e5be1d6ec962ee0800000000000000
+      internalID: -1286168128389423490
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcPoses_124
+      rect:
+        serializedVersion: 2
+        x: 609
+        y: 127
+        width: 78
+        height: 128
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b8759be376e3b340800000000000000
+      internalID: 4878496206920448180
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcPoses_125
+      rect:
+        serializedVersion: 2
+        x: 754
+        y: 255
+        width: 76
+        height: 127
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5240ae814c62ecd20800000000000000
+      internalID: 3300618200582587429
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcPoses_126
+      rect:
+        serializedVersion: 2
+        x: 899
+        y: 255
+        width: 75
+        height: 125
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7c9c10408ff235c0800000000000000
+      internalID: -4237043373105701766
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcPoses_127
+      rect:
+        serializedVersion: 2
+        x: 1043
+        y: 255
+        width: 75
+        height: 125
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f00409a71b38fa30800000000000000
+      internalID: 4249211221229961461
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcPoses_128
+      rect:
+        serializedVersion: 2
+        x: 1187
+        y: 255
+        width: 75
+        height: 126
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 66c8f03acb993aaf0800000000000000
+      internalID: -386296107555124122
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcPoses_129
+      rect:
+        serializedVersion: 2
+        x: 1331
+        y: 255
+        width: 75
+        height: 126
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f4eebfd872595c90800000000000000
+      internalID: -7180617451762162443
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcPoses_130
+      rect:
+        serializedVersion: 2
+        x: 172
+        y: 0
+        width: 88
+        height: 128
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 736d38d46f7ea22c0800000000000000
+      internalID: -4455493836281227721
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcPoses_131
+      rect:
+        serializedVersion: 2
+        x: 316
+        y: 0
+        width: 88
+        height: 128
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d5571bcf4c13bcf0800000000000000
+      internalID: -237815226285206060
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcPoses_132
+      rect:
+        serializedVersion: 2
+        x: 460
+        y: 0
+        width: 88
+        height: 127
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f0d51d1e9f38ff850800000000000000
+      internalID: 6412989503657565455
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcPoses_133
+      rect:
+        serializedVersion: 2
+        x: 604
+        y: 0
+        width: 88
+        height: 128
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a070f8bca512bbd00800000000000000
+      internalID: 989421216983877386
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcPoses_134
+      rect:
+        serializedVersion: 2
+        x: 748
+        y: 0
+        width: 88
+        height: 127
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b43b4ddd7b2e2df0800000000000000
+      internalID: -203177113601493837
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcPoses_135
+      rect:
+        serializedVersion: 2
+        x: 753
+        y: 127
+        width: 78
+        height: 127
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb7619aa411e5c030800000000000000
+      internalID: 3514462563109791678
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcPoses_136
+      rect:
+        serializedVersion: 2
+        x: 897
+        y: 127
+        width: 78
+        height: 125
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb16b8d9a0c3c9470800000000000000
+      internalID: 8402657021056999870
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcPoses_137
+      rect:
+        serializedVersion: 2
+        x: 1041
+        y: 127
+        width: 78
+        height: 126
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88337d21ff8d5d600800000000000000
+      internalID: 492538324311290760
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcPoses_138
+      rect:
+        serializedVersion: 2
+        x: 1186
+        y: 127
+        width: 77
+        height: 127
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 05297b0d7c6e39f20800000000000000
+      internalID: 3428337487233651280
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcPoses_139
+      rect:
+        serializedVersion: 2
+        x: 1330
+        y: 127
+        width: 77
+        height: 127
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d0e3c4ee595a4710800000000000000
+      internalID: 1678252075248771286
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcPoses_140
+      rect:
+        serializedVersion: 2
+        x: 892
+        y: 0
+        width: 88
+        height: 125
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83a8205e9f0a8b140800000000000000
+      internalID: 4735712003329526328
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcPoses_141
+      rect:
+        serializedVersion: 2
+        x: 1036
+        y: 0
+        width: 88
+        height: 125
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65689a49586c05050800000000000000
+      internalID: 5787343798198175318
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcPoses_142
+      rect:
+        serializedVersion: 2
+        x: 1180
+        y: 0
+        width: 88
+        height: 126
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 84399f32ac3e287c0800000000000000
+      internalID: -4070440655863049400
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcPoses_143
+      rect:
+        serializedVersion: 2
+        x: 1324
+        y: 0
+        width: 88
+        height: 126
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82e84bb6a42133b40800000000000000
+      internalID: 5418694887500713512
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    customData:
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      NpcPoses_0: 2468940990166835329
+      NpcPoses_1: 2389753569027388318
+      NpcPoses_10: 5323671287750242132
+      NpcPoses_100: 7315989224454116887
+      NpcPoses_101: -3534143777105410639
+      NpcPoses_102: 7712718989305872323
+      NpcPoses_103: -1914211040909003335
+      NpcPoses_104: -8443781565914773245
+      NpcPoses_105: -8324345662847623515
+      NpcPoses_106: -6769489687592553930
+      NpcPoses_107: 7222380664161534731
+      NpcPoses_108: -6043611176048410778
+      NpcPoses_109: 3795946574507074534
+      NpcPoses_11: -1457896282292297982
+      NpcPoses_110: -1795595924458701714
+      NpcPoses_111: -6797834062965106282
+      NpcPoses_112: -8074597515758717907
+      NpcPoses_113: 6217433765514739177
+      NpcPoses_114: -8867279756155365831
+      NpcPoses_115: -5817287151119309623
+      NpcPoses_116: -2066537148495124074
+      NpcPoses_117: 2479335378405894757
+      NpcPoses_118: -1055782177234989946
+      NpcPoses_119: -2282035396538114085
+      NpcPoses_12: 2618011959696283888
+      NpcPoses_120: 617383446807876557
+      NpcPoses_121: -748011852439647786
+      NpcPoses_122: -3701896261549494800
+      NpcPoses_123: -1286168128389423490
+      NpcPoses_124: 4878496206920448180
+      NpcPoses_125: 3300618200582587429
+      NpcPoses_126: -4237043373105701766
+      NpcPoses_127: 4249211221229961461
+      NpcPoses_128: -386296107555124122
+      NpcPoses_129: -7180617451762162443
+      NpcPoses_13: -2673618473463956008
+      NpcPoses_130: -4455493836281227721
+      NpcPoses_131: -237815226285206060
+      NpcPoses_132: 6412989503657565455
+      NpcPoses_133: 989421216983877386
+      NpcPoses_134: -203177113601493837
+      NpcPoses_135: 3514462563109791678
+      NpcPoses_136: 8402657021056999870
+      NpcPoses_137: 492538324311290760
+      NpcPoses_138: 3428337487233651280
+      NpcPoses_139: 1678252075248771286
+      NpcPoses_14: 8332490110288746163
+      NpcPoses_140: 4735712003329526328
+      NpcPoses_141: 5787343798198175318
+      NpcPoses_142: -4070440655863049400
+      NpcPoses_143: 5418694887500713512
+      NpcPoses_15: -7153585571512850678
+      NpcPoses_16: -1484378343580095456
+      NpcPoses_17: 5364734540544484095
+      NpcPoses_18: 2456167738911012644
+      NpcPoses_19: 5086261651756333082
+      NpcPoses_2: 176301837900628007
+      NpcPoses_20: -8090935110515118574
+      NpcPoses_21: 9035301868072293332
+      NpcPoses_22: -7658718693399710290
+      NpcPoses_23: -6631178374813648980
+      NpcPoses_24: 5554177330356149604
+      NpcPoses_25: -4888472671882349332
+      NpcPoses_26: 1213202750030134172
+      NpcPoses_27: -8123233047756164222
+      NpcPoses_28: 7488202540817961378
+      NpcPoses_29: -5379236801001504548
+      NpcPoses_3: 3518780014212722447
+      NpcPoses_30: 4971279379837404868
+      NpcPoses_31: 5259411550369999661
+      NpcPoses_32: -8002366968544773227
+      NpcPoses_33: 8404997958134038580
+      NpcPoses_34: 6436599347545525081
+      NpcPoses_35: -5322936460240487051
+      NpcPoses_36: 38833735343923518
+      NpcPoses_37: 2605395110438493507
+      NpcPoses_38: -3060460713023757899
+      NpcPoses_39: 4454719922753573695
+      NpcPoses_4: -1007534077219056465
+      NpcPoses_40: -8762831363936895466
+      NpcPoses_41: 466011708303320250
+      NpcPoses_42: -2938279140497975391
+      NpcPoses_43: -3457639360138496917
+      NpcPoses_44: 6703641358205917915
+      NpcPoses_45: -4956954369465337944
+      NpcPoses_46: 5118601366820476768
+      NpcPoses_47: -8629370543964294467
+      NpcPoses_48: 3194248629756774200
+      NpcPoses_49: 4895666672046018031
+      NpcPoses_5: 4923658037217087829
+      NpcPoses_50: -8978231324757335081
+      NpcPoses_51: -2044187077638209359
+      NpcPoses_52: 8548512975897839801
+      NpcPoses_53: 1113674255914725371
+      NpcPoses_54: -8363045723578413756
+      NpcPoses_55: 1857177200209666291
+      NpcPoses_56: 491099212843038237
+      NpcPoses_57: 1821206662656970672
+      NpcPoses_58: -1955356871471500060
+      NpcPoses_59: -9003640892737710627
+      NpcPoses_6: 9209756232506739576
+      NpcPoses_60: 8019643475856288628
+      NpcPoses_61: -301570304839055626
+      NpcPoses_62: 6946438405857560620
+      NpcPoses_63: 8651624343964765681
+      NpcPoses_64: 5979481628471562394
+      NpcPoses_65: -1656868012122859117
+      NpcPoses_66: -1324537189327608656
+      NpcPoses_67: -1678725619267454784
+      NpcPoses_68: 2021950215639124907
+      NpcPoses_69: 266579653900934125
+      NpcPoses_7: 76124866841116281
+      NpcPoses_70: 6434950338160002027
+      NpcPoses_71: -4184618264839279558
+      NpcPoses_72: -3863228970200990033
+      NpcPoses_73: -271363114185646017
+      NpcPoses_74: -6835116895356436776
+      NpcPoses_75: 3060008541894043772
+      NpcPoses_76: -5803645482267486691
+      NpcPoses_77: 6355478326138649040
+      NpcPoses_78: 6476719304134889498
+      NpcPoses_79: 4519478496460244450
+      NpcPoses_8: -359076605865498611
+      NpcPoses_80: 6713503646174260095
+      NpcPoses_81: -7667343534321189603
+      NpcPoses_82: 2031505272655247644
+      NpcPoses_83: -2716175464960067308
+      NpcPoses_84: 147739859030992505
+      NpcPoses_85: 7317328006055082211
+      NpcPoses_86: 2309978586889813850
+      NpcPoses_87: -6920846879998311671
+      NpcPoses_88: -1203808914392182382
+      NpcPoses_89: 7516171368034358107
+      NpcPoses_9: -1707712409633443324
+      NpcPoses_90: 2641321797444769782
+      NpcPoses_91: -6475607074703431617
+      NpcPoses_92: -5072651285263621161
+      NpcPoses_93: 1508238205396504081
+      NpcPoses_94: -4439297224975605967
+      NpcPoses_95: 210887313771966883
+      NpcPoses_96: 7046608654540882366
+      NpcPoses_97: 6223721671370706089
+      NpcPoses_98: 6347803542345848884
+      NpcPoses_99: -335993153810143667
+  mipmapLimitGroupName:
+  pSDRemoveMatte: 0
+  userData:
+  assetBundleName:
+  assetBundleVariant:
+  script: {fileID: 21037, guid: 0000000000000000e000000000000000, type: 0}

@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dd765f689bf68dd6ce1f5d64f9d73fec, type: 3}
+  m_Name: NpcPoses
+  m_EditorClassIdentifier: MaPhap.Runtime::MaPhap.World.NpcPoseBook
+  _sheet: {fileID: 21300000, guid: df14417cc14f7eb4b953ae440eb6cbeb, type: 3}
+  _sources:
+  - {fileID: 21300000, guid: acee902830fd879b07b72f91c3d2859d, type: 3}
+  - {fileID: 21300002, guid: acee902830fd879b07b72f91c3d2859d, type: 3}
+  - {fileID: 21300004, guid: acee902830fd879b07b72f91c3d2859d, type: 3}
+  - {fileID: 21300006, guid: acee902830fd879b07b72f91c3d2859d, type: 3}
+  - {fileID: 21300008, guid: acee902830fd879b07b72f91c3d2859d, type: 3}
+  - {fileID: 21300010, guid: acee902830fd879b07b72f91c3d2859d, type: 3}
+  - {fileID: 21300012, guid: acee902830fd879b07b72f91c3d2859d, type: 3}
+  - {fileID: 21300014, guid: acee902830fd879b07b72f91c3d2859d, type: 3}
+  - {fileID: 21300016, guid: acee902830fd879b07b72f91c3d2859d, type: 3}
+  - {fileID: 21300018, guid: acee902830fd879b07b72f91c3d2859d, type: 3}
+  - {fileID: 21300000, guid: cb3ad75e00323b8418b6683b50343118, type: 3}
+  - {fileID: 21300000, guid: 7be3c6727f342b9478b93a2a3c648b4f, type: 3}
+  - {fileID: 21300000, guid: b466f95c6b8fd1945a8a776ce76efd62, type: 3}
+  - {fileID: 21300000, guid: 7c19fff4d54a3804a921877eecb477a0, type: 3}

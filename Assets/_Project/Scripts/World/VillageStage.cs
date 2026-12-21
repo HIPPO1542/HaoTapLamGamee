@@ -50,9 +50,9 @@ namespace MaPhap.World
             Npc("Thợ Rèn",lore.Smith,"Thợ rèn",layout.Smith);
             Npc("Shop",lore.Shop,"Tiệm",layout.Shop);
             Npc("Thương Hội",lore.Courier,"Coi bến",layout.Courier);
-            Place(lore.Mentor,_art.mentor,layout.Mentor,1.68f,5).gameObject.AddComponent<NpcIdle>();
+            NpcIdle.Attach(Place(lore.Mentor,_art.mentor,layout.Mentor,1.68f,5));
             Sign(lore.Mentor+" • Đạo sư",layout.Mentor);
-            Place(lore.Elder,_art.elder,layout.Elder,1.68f,5).gameObject.AddComponent<NpcIdle>();
+            NpcIdle.Attach(Place(lore.Elder,_art.elder,layout.Elder,1.68f,5));
             Sign(lore.Elder+" • Trưởng làng",layout.Elder);
             Sign("Bến Vân Môn",layout.Dock,layout.Type==ElementType.Thuy ? 4.65f : 3.96f);
             House("Lò rèn",_art.smith,layout.Smith-0.18f,layout.Type==ElementType.Moc ? 5.8f : 4.65f,0.8f);
@@ -160,7 +160,7 @@ namespace MaPhap.World
         private void Npc(string key,string name,string role,float x)
         {
             var sprite=_old.Find("NPC_"+key).GetComponent<SpriteRenderer>().sprite;
-            Place(name,sprite,x,1.6f,5).gameObject.AddComponent<NpcIdle>();
+            NpcIdle.Attach(Place(name,sprite,x,1.6f,5));
             Sign(name+" • "+role,x);
         }
 

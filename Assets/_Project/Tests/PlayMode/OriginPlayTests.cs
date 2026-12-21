@@ -255,7 +255,9 @@ namespace MaPhap.Tests
                 var npc = Object.FindObjectsByType<NpcIdle>().Select(n=>n.GetComponent<SpriteRenderer>()).ToArray();
                 var baseline = npc.Select(n=>n.bounds.min.y).ToArray();
                 var x = npc.Select(n=>n.transform.position.x).ToArray();
-                var height = npc.Select(n=>n.bounds.size.y).ToArray();
+                var size = npc.Select(n=>n.transform.localScale).ToArray();
+                var original = npc.Select(n=>n.sprite).ToArray();
+                var anchor = npc.Select(n=>n.transform.localPosition).ToArray();
                 var moved = new bool[npc.Length];
                 var initial = particles.Select(n=>n.transform.position).ToArray();
                 if (station) Move(j,6.5f,0.8f);
@@ -269,7 +271,10 @@ namespace MaPhap.Tests
                     {
                         Assert.AreEqual(baseline[i],npc[i].bounds.min.y,0.001f,npc[i].name);
                         Assert.AreEqual(x[i],npc[i].transform.position.x,0.001f,npc[i].name);
-                        moved[i] |= Mathf.Abs(npc[i].bounds.size.y-height[i])>0.003f;
+                        Assert.AreEqual(size[i],npc[i].transform.localScale,npc[i].name);
+                        Assert.AreEqual(anchor[i],npc[i].transform.localPosition,npc[i].name);
+                        Assert.AreEqual(original[i].bounds,npc[i].sprite.bounds,npc[i].name);
+                        moved[i] |= npc[i].sprite != original[i];
                     }
                 }
                 Assert.IsTrue(moved.All(changed=>changed),j.LocationId);
@@ -296,6 +301,20 @@ namespace MaPhap.Tests
                     Assert.IsTrue(ids.Add(j.LocationId));
                     var effects = CheckAmbience(j.LocationId,j.Village ? 5 : 0,map == "Map_HangSoi" ? "Glint" : "Leaf");
                     if (j.Village) Assert.IsNotNull(effects.Find("Ember"));
+                    var visuals = effects.parent.GetComponentsInChildren<SpriteRenderer>();
+                    if (map == "Map_HangSoi")
+                        Assert.IsFalse(visuals.Any(v=>v.sharedMaterial && v.sharedMaterial.name == "Mây trôi"));
+                    else
+                    {
+                        Assert.IsTrue(visuals.Any(v=>v.sharedMaterial && v.sharedMaterial.name=="Mây trôi"),j.LocationId);
+                        foreach (var plant in visuals.Where(v=>v.name is "Cay_1" or "Tán cây" or "Bui_Tron" or "LauSay" or "DuongXi"))
+                        {
+                            Assert.AreEqual("Gió trên tán lá",plant.sharedMaterial.name,j.LocationId);
+                            var props = new MaterialPropertyBlock();
+                            plant.GetPropertyBlock(props);
+                            Assert.Greater(props.GetVector("_Wind").y,0,plant.name);
+                        }
+                    }
                     if (map == "Map_HangSoi") Assert.IsNotNull(effects.Find("Drop"),j.LocationId);
                     if (p.Element == ElementType.Thuy) Assert.IsNotNull(effects.Find("Reflection"),j.LocationId);
                     Assert.IsEmpty(Object.FindObjectsByType<TreasureChest>(FindObjectsInactive.Include),j.LocationId);

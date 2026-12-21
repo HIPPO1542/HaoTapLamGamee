@@ -2,38 +2,46 @@ using UnityEngine;
 
 namespace MaPhap.World
 {
-    /// <summary>Chỉ thay đổi hình NPC. Chân, bảng tên và vùng tương tác được giữ nguyên.</summary>
+    /// <summary>Hoạt ảnh từng khung. Điểm tựa, kích thước và biển tên cố định trong suốt lượt chơi.</summary>
     [RequireComponent(typeof(SpriteRenderer)), DisallowMultipleComponent]
     public sealed class NpcIdle : MonoBehaviour
     {
-        private Vector3 _basePosition, _baseScale;
-        private float _pivotHeight, _phase, _tempo;
+        private static readonly int[] Cycle =
+        {
+            0,0,0,1,2,3,3,4,4,3,2,1,0,0,0,0,1,2,3,4,5,6,7,7,6,5,4,3,2,1,0,0,
+            0,0,1,2,3,4,4,3,2,1,0,0,0,1,2,3,5,6,8,9,9,8,6,5,3,2,1,0
+        };
+        private SpriteRenderer _body;
+        private Sprite[] _frames;
+        private float _phase, _fps;
+        // Giữ tham chiếu đến bộ hình đang dùng qua các lần Unity dọn tài nguyên.
+        private NpcPoseBook _book;
+
+        // Quy đổi kích thước gốc đúng một lần khi dựng cảnh (các ảnh nguồn có độ phân giải khác nhau).
+        internal static void Attach(SpriteRenderer visual)
+        {
+            float height = visual.sprite.rect.height / visual.sprite.pixelsPerUnit;
+            var idle = visual.gameObject.AddComponent<NpcIdle>();
+            if (idle._frames != null)
+                visual.transform.localScale *= height / (NpcPoseBook.Height / 32f);
+        }
 
         private void Awake()
         {
-            _basePosition = transform.localPosition;
-            _baseScale = transform.localScale;
-            _pivotHeight = -GetComponent<SpriteRenderer>().sprite.bounds.min.y * _baseScale.y;
-            float offset = Mathf.Repeat(_basePosition.x * 0.381966f,1f);
-            _phase = offset * Mathf.PI * 2f;
-            _tempo = Mathf.Lerp(1.78f,2.46f,offset);
+            _body = GetComponent<SpriteRenderer>();
+            _book = Resources.Load<NpcPoseBook>("NpcPoses");
+            _frames = _book ? _book.Frames(_body.sprite) : null;
+            if (_frames == null) { enabled = false; return; }
+            float offset = Mathf.Repeat(transform.position.x*0.381966f,1f);
+            _phase = offset*Cycle.Length;
+            _fps = Mathf.Lerp(7.4f,9.1f,offset);
+            _body.sprite = _frames[0];
         }
 
-        private void LateUpdate()
+        private void Update()
         {
-            float beat = Time.time * _tempo + _phase;
-            // Một nhịp thở dài, thỉnh thoảng nhún nhẹ rồi trở lại tư thế đứng.
-            float dip = Mathf.Max(0f,Mathf.Cos(beat * 0.36f + _phase) * 5f - 4f);
-            float stretch = 0.017f * Mathf.Sin(beat) - 0.033f * dip * dip;
-            transform.localScale = new Vector3(_baseScale.x*(1f-0.26f*stretch),
-                _baseScale.y*(1f+stretch),_baseScale.z);
-            transform.localPosition = _basePosition + Vector3.up * (_pivotHeight * stretch);
-        }
-
-        private void OnDisable()
-        {
-            transform.localPosition = _basePosition;
-            transform.localScale = _baseScale;
+            int pose = Cycle[(int)(Time.time*_fps+_phase) % Cycle.Length];
+            if (_body.sprite != _frames[pose]) _body.sprite = _frames[pose];
         }
     }
 }

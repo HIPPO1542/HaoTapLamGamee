@@ -1,3 +1,5 @@
+using System.IO;
+using UnityEditor;
 using MaPhap.Placeholder;
 using MaPhap.World;
 using NUnit.Framework;
@@ -7,6 +9,49 @@ namespace MaPhap.Tests
 {
     public class ParallaxAndArtTests
     {
+        [Test]
+        public void NpcFramesHaveDistinctPosesAndFixedFeet()
+        {
+            var book = Resources.Load<NpcPoseBook>("NpcPoses");
+            Assert.IsNotNull(book);
+            var data = new SerializedObject(book);
+            var sheet = (Sprite)data.FindProperty("_sheet").objectReferenceValue;
+            int rows = data.FindProperty("_sources").arraySize;
+            Assert.AreEqual(14,rows);
+            Assert.AreEqual(32,sheet.pixelsPerUnit);
+            Assert.AreEqual(FilterMode.Point,sheet.texture.filterMode);
+            var pixels = new Texture2D(2,2);
+            try
+            {
+                pixels.LoadImage(File.ReadAllBytes(AssetDatabase.GetAssetPath(sheet)));
+                int w = NpcPoseBook.Width, h = NpcPoseBook.Height;
+                Assert.AreEqual(w*NpcPoseBook.Poses,pixels.width);
+                Assert.AreEqual(h*rows,pixels.height);
+                Color32[] all = pixels.GetPixels32();
+                for (int row=0;row<rows;row++)
+                {
+                    int start = row*h*pixels.width;
+                    int changed = 0;
+                    for (int pose=1;pose<NpcPoseBook.Poses;pose++)
+                    {
+                        int delta = 0;
+                        for (int y=0;y<h;y++)
+                        for (int x=0;x<w;x++)
+                        {
+                            int i = start+y*pixels.width+x;
+                            Color32 a = all[i], b = all[i+pose*w];
+                            if (a.a==b.a && a.r==b.r && a.g==b.g && a.b==b.b) continue;
+                            if (y<9) Assert.Fail($"NPC {rows-row-1} đổi điểm tựa tại khung {pose}");
+                            delta++;
+                        }
+                        if (delta>100) changed++;
+                    }
+                    Assert.AreEqual(NpcPoseBook.Poses-1,changed,$"NPC {rows-row-1}");
+                }
+            }
+            finally { Object.DestroyImmediate(pixels); }
+        }
+
         [Test]
         public void Parallax_FactorOne_FollowsCamera()
         {
