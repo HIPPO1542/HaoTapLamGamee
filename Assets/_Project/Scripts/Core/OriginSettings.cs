@@ -44,6 +44,11 @@ namespace MaPhap.Core
         [SerializeField] private int _potionTick = 60, _potionSeconds = 10, _potionCooldown = 3;
         [SerializeField] private int _combatSeconds = 10, _regenSeconds = 10;
         [SerializeField] private int _guardLimit = 5, _hammerLimit = 2, _guardCrystals = 2, _hammerCrystals = 15;
+        [SerializeField, Range(0,100)] private int _resalePercent = 20, _tradeTax = 5;
+        [SerializeField] private int _itemTradeFee = 500;
+        public int ResalePrice(int id) => Price(id)*_resalePercent/100;
+        public int TradeTax => _tradeTax;
+        public int ItemTradeFee => _itemTradeFee;
         public int Price(int id) => _prices[id < 20 ? id % 4 : id - 16];
         public int Power(int id) => _gear[id];
         public int Regen(int id) => id % 4 == 1 ? _hpTick[id/4] : _kiTick[id/4];

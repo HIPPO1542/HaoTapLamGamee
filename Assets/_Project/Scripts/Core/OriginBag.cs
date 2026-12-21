@@ -139,6 +139,41 @@ namespace MaPhap.Core
             return null;
         }
 
+        // Không gộp món thực hành với bản mua thêm dù cùng mã.
+        public bool HasStoredGear(OriginProfile p,int id) => id>=0 && id<Orb &&
+            id/4==(int)p.Element && (StoredMask & (1<<(id%4)))!=0;
+
+        public int Transferable(OriginProfile p,int id,bool special)
+        {
+            if (id<0 || id>Hammer) return 0;
+            int count=Count(p,id);
+            bool stored=HasStoredGear(p,id);
+            if (!special) return Math.Max(0,count-(stored ? 1 : 0));
+            if (!stored || count<1 || (BoundMask & (1<<(id%4)))!=0) return 0;
+            return 1;
+        }
+
+        public string Sell(OriginProfile p,OriginSettings data,PlayerWallet wallet,int id,bool special,long now)
+        {
+            if (!Served(p)) return "Hãy về quầy hàng ở quê.";
+            if (now<p.CombatUntil) return "Đang giao chiến.";
+            if (Transferable(p,id,special)==0) return "Món này đã khóa hoặc không còn trong túi.";
+            if (special && p.Step==Lesson.Complete && p.Quests.Stage==Chapter.Forge)
+                return "Hãy trả MQ-04 trước khi bán món đang rèn.";
+            int value=data.ResalePrice(id);
+            if (value<=0 || wallet.Gold>long.MaxValue-value) return "Không thể nhận thêm Vàng.";
+            if (special)
+            {
+                int bit=1<<(id%4);
+                StoredMask &= ~bit;
+                UpgradedMask &= ~bit;
+            }
+            if (id==Potion) p.Potions--;
+            else Counts[id]--;
+            wallet.Add(value);
+            return null;
+        }
+
         public static int GearId(ElementType type, int slot) => slot == 4 ? Orb : (int)type*4+slot;
 
         public bool Change(OriginProfile p, int id, bool equip, bool? special = null)

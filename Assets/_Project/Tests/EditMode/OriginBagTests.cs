@@ -25,6 +25,40 @@ namespace MaPhap.Tests
             Object.DestroyImmediate(_wallet.gameObject);
         }
 
+        [Test]
+        public void SaleChecksOwnershipAndSplitsBoundGearFromDuplicates()
+        {
+            var p=new OriginProfile { Element=ElementType.Moc,Potions=2,Fruits=1 };
+            var bag=p.Inventory;
+            bag.Counts[6]=2;
+            bag.StoredMask=bag.BoundMask=bag.UpgradedMask=4;
+            bag.Counts[28]=1;
+            bag.BoundStones[0]=1;
+            string Sell(int id,bool special=false) => bag.Sell(p,_data,_wallet,id,special,100);
+            Assert.IsNotNull(Sell(6,true));
+            Assert.IsNotNull(Sell(28));
+            Assert.IsNotNull(Sell(OriginBag.Fruit));
+            Assert.IsNotNull(Sell(OriginBag.BoundArmor));
+            Assert.IsNotNull(Sell(-1));
+            p.LastVillage=1;
+            Assert.IsNotNull(Sell(OriginBag.Potion));
+            p.LastVillage=0;
+            p.CombatUntil=101;
+            Assert.IsNotNull(Sell(6));
+            p.CombatUntil=0;
+            Assert.AreEqual(0,_wallet.Gold);
+            Assert.IsNull(Sell(6));
+            Assert.IsNotNull(Sell(6));
+            Assert.AreEqual(1,bag.Counts[6]);
+            Assert.AreEqual(600,_wallet.Gold);
+            Assert.IsTrue(bag.Change(p,6,true,true));
+            Assert.IsTrue(bag.Upgraded(2));
+            Assert.IsNull(Sell(OriginBag.Potion));
+            Assert.AreEqual(1,p.Potions);
+            Assert.AreEqual(620,_wallet.Gold);
+            Assert.AreEqual(1,p.Fruits);
+        }
+
         [TestCase(ElementType.Kim)]
         [TestCase(ElementType.Moc)]
         [TestCase(ElementType.Thuy)]

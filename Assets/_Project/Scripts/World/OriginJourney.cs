@@ -375,6 +375,16 @@ namespace MaPhap.World
             return error;
         }
 
+        public string Sell(int id,bool special=false)
+        {
+            if (!Available || !Village) return "Hãy tới quầy hàng.";
+            string npc=ActionText();
+            if (npc!=Lore.Smith && npc!=Lore.Shop) return "Bạn đã rời quầy.";
+            string error=Profile.Inventory.Sell(Profile,Data,_wallet,id,special,Now);
+            if (error==null) Save();
+            return error;
+        }
+
         public bool ToggleGear(int id, bool equip, bool? special = null)
         {
             if (Stats.IsDead || MapTravel.Busy || Now < Profile.CombatUntil || !Profile.Inventory.Change(Profile,id,equip,special)) return false;
