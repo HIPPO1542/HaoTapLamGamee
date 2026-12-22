@@ -34,13 +34,18 @@ namespace MaPhap.World
             if (_frames == null) { enabled = false; return; }
             float offset = Mathf.Repeat(transform.position.x*0.381966f,1f);
             _phase = offset*Cycle.Length;
-            _fps = Mathf.Lerp(7.4f,9.1f,offset);
+            _fps = Mathf.Lerp(6.5f,8f,offset);
             _body.sprite = _frames[0];
         }
 
+        private float _nextPose;
+
         private void Update()
         {
-            int pose = Cycle[(int)(Time.time*_fps+_phase) % Cycle.Length];
+            if (Time.time < _nextPose) return;
+            int frame = (int)(Time.time * _fps + _phase);
+            _nextPose = (frame + 1 - _phase) / _fps;
+            int pose = Cycle[frame % Cycle.Length];
             if (_body.sprite != _frames[pose]) _body.sprite = _frames[pose];
         }
     }

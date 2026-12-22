@@ -24,10 +24,12 @@ namespace MaPhap.Core
 
         internal static bool Low => Level == 0;
         internal static string Label => Level switch { 0 => "Thấp", 1 => "Vừa", _ => "Cao" };
+        internal static event System.Action Changed;
         internal static void Next()
         {
             _level = (Level + 1) % 3;
             PlayerPrefs.SetInt(Key, _level);
+            Changed?.Invoke();
         }
     }
 }

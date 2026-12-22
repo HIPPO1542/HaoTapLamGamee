@@ -15,6 +15,7 @@ namespace MaPhap.World
         [SerializeField] private Vector2 _limitsY = new Vector2(4f, 20f);
 
         private Camera _camera;
+        private bool _allowsHdr;
         private Vector2 _velocity;
         private Vector3 _lastDesired;
         private bool _following;
@@ -38,6 +39,17 @@ namespace MaPhap.World
         private void Awake()
         {
             _camera = GetComponent<Camera>();
+            // Sprite và HUD dùng màu SDR. Giữ kích thước đích vẽ và nhịp camera.
+            _allowsHdr = _camera.allowHDR;
+            ApplyDetail();
+        }
+
+        private void OnEnable() => Core.CombatDetail.Changed += ApplyDetail;
+        private void OnDisable() => Core.CombatDetail.Changed -= ApplyDetail;
+
+        private void ApplyDetail()
+        {
+            _camera.allowHDR = _allowsHdr && !Core.CombatDetail.Low;
         }
 
         private void Start()

@@ -10,6 +10,7 @@ namespace MaPhap.World
     [DisallowMultipleComponent]
     public sealed class MapAmbience : MonoBehaviour
     {
+        private static readonly Unity.Profiling.ProfilerMarker MeasureAmbience = new Unity.Profiling.ProfilerMarker("MaPhap.Ambience");
         private enum Motion { Leaf, Ember, Smoke, Fire, Glint, Reflection, Drop, Firefly, Orbit }
 
         private struct Particle
@@ -161,14 +162,17 @@ namespace MaPhap.World
             }
         }
 
+        private float _nextDraw;
         private void LateUpdate()
         {
-            if (Time.deltaTime <= 0f) return;
+            if (Time.deltaTime <= 0f || Time.time < _nextDraw) return;
+            _nextDraw = Time.time + (Core.CombatDetail.Low ? 1f / 30f : 1f / 60f);
             Draw(Time.time);
         }
 
         private void Draw(float time)
         {
+            using var measurement = MeasureAmbience.Auto();
             if (!_camera) return;
             Vector3 eye = _camera.transform.position;
             float half = _camera.orthographicSize;
@@ -179,7 +183,7 @@ namespace MaPhap.World
                 var image = p.Image;
                 if (Mathf.Abs(p.Origin.x-eye.x) > radius+p.Spread || Mathf.Abs(p.Origin.y-eye.y) > half+p.Travel+2)
                 {
-                    image.enabled = false;
+                    if (image.enabled) image.enabled = false;
                     continue;
                 }
                 float clock = time*p.Rate+p.Phase;
