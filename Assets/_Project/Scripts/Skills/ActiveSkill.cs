@@ -265,7 +265,11 @@ namespace MaPhap.Skills
             cooldown = 0f;
             if (_skill == null || _stats == null || !Unlocked || !CanAct) return false;
             if (!_cooldown.IsReady(Time.time)) return false;
-            if (!_stats.Stats.TrySpendKi(CurrentKiCost))
+            long cost = CurrentKiCost;
+#if UNITY_EDITOR
+            if (_unlocks != null && _unlocks.FreePreviewKi) cost = 0;
+#endif
+            if (!_stats.Stats.TrySpendKi(cost))
             {
                 if (!_stats.Stats.IsDead) Notice("Không đủ KI");
                 return false;

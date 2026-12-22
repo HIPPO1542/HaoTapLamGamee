@@ -15,6 +15,25 @@ namespace MaPhap.Editor
         private const string GainPath = "MaPhap/Chơi thử/Thêm 10 triệu Tinh Lực + Tinh Năng";
         private const string RestorePath = "MaPhap/Chơi thử/Hồi đầy HP và KI (phím F8)";
 
+        private const string AllPath = "MaPhap/Chơi thử/Mở 8 ô và đổi hệ Q R T (F6)";
+        private const string AllKey = "MaPhap.Playtest.AllSkills";
+        private static SkillUnlocks _preview;
+        private static bool AllSkills => EditorPrefs.GetBool(AllKey, true);
+
+        [MenuItem(AllPath, priority = 2)]
+        private static void ToggleAll()
+        {
+            EditorPrefs.SetBool(AllKey, !AllSkills);
+            if (_preview != null) _preview.PreviewSkills(AllSkills, FullKi);
+        }
+
+        [MenuItem(AllPath, true)]
+        private static bool CheckAll()
+        {
+            Menu.SetChecked(AllPath, AllSkills);
+            return true;
+        }
+
         private const string FullKiPath = "MaPhap/Chơi thử/KI tối đa, luôn đầy";
         private const string FullKiKey = "MaPhap.Playtest.FullKi";
 
@@ -48,6 +67,16 @@ namespace MaPhap.Editor
         {
             if (!Application.isPlaying || Time.frameCount == _keyFrame) return;
             _keyFrame = Time.frameCount;
+            if (_active && _preview == null && _bar == null && Time.frameCount % 15 == 0)
+            {
+                var journey = Object.FindAnyObjectByType<World.OriginJourney>();
+                if (journey != null && journey.Profile != null)
+                {
+                    _preview = journey.GetComponent<SkillUnlocks>();
+                    _preview.PreviewSkills(AllSkills, FullKi);
+                }
+            }
+            if (_active && Keyboard.current != null && Keyboard.current.f6Key.wasPressedThisFrame) ToggleAll();
             if (Keyboard.current != null && Keyboard.current.f8Key.wasPressedThisFrame) Restore();
             if (Keyboard.current != null && Keyboard.current.f7Key.wasPressedThisFrame) NextLevel();
             if (_trialLevel > 1 && _leveled == null && Time.frameCount % 15 == 0) ApplyLevel(false);
@@ -67,7 +96,8 @@ namespace MaPhap.Editor
             if (!ReferenceEquals(me, _boosted))
             {
                 _boosted = me;
-                RaiseKi(me);
+                // Never write the temporary 500k base into a saved campaign.
+                if (!_player.TryGetComponent<World.OriginJourney>(out _)) RaiseKi(me);
             }
             me.RestoreKi(me.MaxKi);
         }
@@ -86,7 +116,11 @@ namespace MaPhap.Editor
         });
 
         [MenuItem(FullKiPath, priority = 0)]
-        private static void ToggleFullKi() => FullKi = !FullKi;
+        private static void ToggleFullKi()
+        {
+            FullKi = !FullKi;
+            if (_preview != null) _preview.PreviewSkills(AllSkills, FullKi);
+        }
 
         [MenuItem(FullKiPath, true)]
         private static bool ShowFullKi()

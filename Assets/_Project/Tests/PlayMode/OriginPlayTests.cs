@@ -60,6 +60,43 @@ namespace MaPhap.Tests
             }
         }
 
+#if UNITY_EDITOR
+        [UnityTest]
+        public IEnumerator PreviewAllSkillsKeepsCampaignLocksAndHome()
+        {
+            var profile = new OriginProfile { Name="Mây", Element=ElementType.Moc, Map="Map_Nha" };
+            yield return StartProfile(profile);
+            var j = Object.FindAnyObjectByType<OriginJourney>();
+            var slots = j.GetComponent<SkillUnlocks>();
+            var element = j.GetComponent<PlayerElement>();
+            var variant = j.GetComponent<PlayerVariant>();
+            var domain = j.GetComponent<PlayerDomain>();
+            int original = profile.OpenSlots;
+            long ki = j.Stats.BaseKi;
+            slots.PreviewSkills(true, true);
+            Assert.IsTrue(element.enabled && variant.enabled && domain.enabled);
+            Assert.AreEqual(5,element.Elements.Count);
+            Assert.AreEqual(4,variant.Choices.Count);
+            Assert.AreEqual(3,domain.Choices.Count);
+            element.Next();
+            variant.Select(2);
+            domain.Select(1);
+            Assert.IsTrue(j.GetComponents<ActiveSkill>().All(s=>s.Unlocked));
+            Assert.IsFalse(slots.IsUnlocked(9));
+            yield return Travel(j,"Map_Lang");
+            j.Save();
+            Assert.AreEqual(original,profile.OpenSlots);
+            Assert.AreEqual(ki,profile.Base.BaseKi);
+            Assert.AreEqual(ElementType.Moc,profile.Element);
+            Assert.IsTrue(slots.IsUnlocked(8));
+            slots.PreviewSkills(false,false);
+            Assert.IsFalse(slots.FreePreviewKi);
+            Assert.IsFalse(element.enabled || variant.enabled || domain.enabled);
+            Assert.AreEqual((int)ElementType.Moc,element.Index);
+            for(int i=1;i<=8;i++) Assert.AreEqual(i<=original,slots.IsUnlocked(i));
+        }
+#endif
+
         [UnityTest]
         public IEnumerator CampaignFiveRoutesFromForestToGate()
         {
