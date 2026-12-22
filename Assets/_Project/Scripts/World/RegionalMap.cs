@@ -35,6 +35,7 @@ namespace MaPhap.World
             foreach (string group in new[] { "Canh", "L6_Ground", "Exits" })
                 map.transform.Find(group).gameObject.SetActive(false);
             var level = Instantiate(prefab, map.transform, false).GetComponent<RegionalMap>();
+            SkyPatrol.Populate(level, region, scene);
             map.ExtendRight(RightEdge(scene));
             map.Setup(map.DisplayName, map.SafeZone, level._entry, map.HeightRange);
             return true;

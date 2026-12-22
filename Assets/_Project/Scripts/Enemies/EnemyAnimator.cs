@@ -51,6 +51,11 @@ namespace MaPhap.Enemies
                 _time = 0f;
             }
             if (next == EnemyAnim.Die || _status == null || _status.CanAct) _time += Time.deltaTime;
+            if (_enemy.IsFlying && next == EnemyAnim.Move)
+            {
+                Show(d.MoveFrames, (int)(_time * 20f) % d.MoveFrames.Length);
+                return;
+            }
 
             switch (Current)
             {
@@ -87,6 +92,7 @@ namespace MaPhap.Enemies
                 if (_enemy.WindingUp || _hitLanded && t < d.Windup + FollowThrough) return EnemyAnim.Attack;
             }
             if (Time.time < _hurtUntil && d.HurtFrames.Length > 0) return EnemyAnim.Hurt;
+            if (_enemy.IsFlying) return EnemyAnim.Move;
             return d.MoveFrames.Length > 0 && Mathf.Abs(_body.linearVelocity.x) > 0.1f ? EnemyAnim.Move : EnemyAnim.Idle;
         }
 

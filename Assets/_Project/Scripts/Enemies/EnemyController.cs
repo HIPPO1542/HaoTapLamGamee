@@ -86,6 +86,24 @@ namespace MaPhap.Enemies
         /// <summary>Cố định nguồn ngẫu nhiên (test).</summary>
         public void SetRandom(System.Random rng) => _rng = rng;
 
+        public bool IsFlying { get; private set; }
+        internal const float FlightRadius = 1.8f;
+
+        // Gọi trước Awake trên bản sao chưa kích hoạt, không chỉnh mẫu quái gốc.
+        internal void ConfigureFlight(EnemyDefinition form, float x)
+        {
+            IsFlying = true;
+            _definition = form;
+            _followGround = false;
+            _walkRange = _patrolRange = new Vector2(x - FlightRadius, x + FlightRadius);
+            _superChance = 0;
+            var box = (BoxCollider2D)_collider;
+            box.size = new Vector2(1.05f, .78f);
+            box.offset = Vector2.zero;
+            _nameplate.transform.localPosition = Vector3.up * .76f;
+            GetComponent<FocusTarget>().Setup(form.DisplayName, _visual, box, 1.5f, form.Sprite);
+        }
+
         private void Awake()
         {
             _rng = new System.Random(unchecked(System.Environment.TickCount * 397 ^ GetHashCode()));
@@ -147,7 +165,7 @@ namespace MaPhap.Enemies
             transform.position = _home;
             // Không giữ lại góc nghiêng nếu quái vừa bị hạ khi đuổi trên dốc.
             _tilt = _tiltTo = 0f;
-            if (_followGround && _visual != null) _visual.transform.localRotation = Quaternion.identity;
+            if ((_followGround || IsFlying) && _visual != null) _visual.transform.localRotation = Quaternion.identity;
             _patrolX = _home.x;
             _patrolPauseUntil = Time.time + 1f;
             State = EnemyState.Patrol;
@@ -156,7 +174,7 @@ namespace MaPhap.Enemies
             // Phóng to quanh tâm thì nhấc lên để chân vẫn chạm đất.
             float grow = isSuper ? 1.25f : 1f;
             // Scale only the regional artwork. Feet retain their anchor and combat bounds stay unchanged.
-            if (_definition.Archetype!=_definition && _definition.Sprite)
+            if (!IsFlying && _definition.Archetype!=_definition && _definition.Sprite)
             {
                 float pixels=_definition.Sprite.bounds.size.y*_definition.BodyScale*32;
                 var limits=_definition.Rank switch
@@ -223,6 +241,12 @@ namespace MaPhap.Enemies
             }
             if (State == EnemyState.Patrol && _definition.AggroRange > 0f) LookForTarget(now);
             bool alive = _target != null && !_target.Stats.IsDead;
+            if (IsFlying && alive && _tauntUntil <= now)
+            {
+                Vector2 offset = (Vector2)_target.transform.position - _home;
+                alive = Mathf.Abs(offset.x) <= FlightRadius + _definition.AttackRange &&
+                    offset.y >= -Dive - _definition.AttackHeight && offset.y <= Rise + _definition.AttackHeight;
+            }
             State = EnemyRules.Next(State, alive, alive ? Mathf.Abs(_target.transform.position.x - _home.x) : 0f,
                 Mathf.Abs(transform.position.x - _home.x), _definition.Leash);
             if (State != EnemyState.Chase)
@@ -243,7 +267,12 @@ namespace MaPhap.Enemies
                 // Nhào người tới khi ra đòn rồi thu về.
                 float lunge = now < _lungeUntil ? Mathf.Sin((_lungeUntil - now) / LungeTime * Mathf.PI) * (_facingRight ? LungeReach : -LungeReach) : 0f;
                 _visual.transform.localPosition = new Vector3(lunge, _lift, 0f);
-                if (_followGround)
+                if (IsFlying)
+                {
+                    float pitch = Mathf.Clamp(_body.linearVelocity.y * 5f, -19f, 16f);
+                    _visual.transform.localRotation = Quaternion.Euler(0, 0, _facingRight ? pitch : -pitch);
+                }
+                else if (_followGround)
                 {
                     _tilt = Mathf.MoveTowards(_tilt, _tiltTo, 160f * Time.deltaTime);
                     _visual.transform.localRotation = Quaternion.Euler(0f, 0f, _tilt);
@@ -315,7 +344,21 @@ namespace MaPhap.Enemies
                 float next = Mathf.Clamp(_body.position.x + vx * Time.fixedDeltaTime, _walkRange.x, _walkRange.y);
                 vx = (next - _body.position.x) / Time.fixedDeltaTime;
             }
-            _body.linearVelocity = new Vector2(vx, _followGround ? ClimbSpeed(vx) : 0f);
+            float vy = IsFlying ? FlySpeed() : _followGround ? ClimbSpeed(vx) : 0f;
+            _body.linearVelocity = new Vector2(vx, vy);
+        }
+
+        private const float Dive = 1.85f, Rise = .95f;
+
+        private float FlySpeed()
+        {
+            if (State == EnemyState.Dead || !_status.CanAct || _hitAt >= 0) return 0f;
+            bool chase = State == EnemyState.Chase && _target;
+            float y = chase
+                ? Mathf.Clamp(_target.transform.position.y, _home.y - Dive, _home.y + Rise)
+                : _home.y + .32f * Mathf.Sin(Time.fixedTime * 2.5f + _home.x);
+            float speed = (chase ? _definition.ChaseSpeed : _definition.PatrolSpeed) * _status.MoveSpeedMultiplier;
+            return Mathf.Clamp((y - _body.position.y) * 6f, -speed, speed);
         }
 
         /// <summary>Vận tốc lên xuống để chân chạm mặt đất ở bước kế tiếp. Người nghiêng theo dốc.</summary>
@@ -344,6 +387,16 @@ namespace MaPhap.Enemies
 
         private void Patrol(float now)
         {
+            if (IsFlying)
+            {
+                // Đường bay khép kín, không dừng lại như quái đi bộ ở mép tuần tra.
+                float speed = _definition.PatrolSpeed;
+                float phase = Time.fixedTime * speed / FlightRadius + _home.x;
+                float goal = _home.x + FlightRadius * Mathf.Sin(phase);
+                _velocityX = Mathf.Clamp((goal - transform.position.x) * 6f, -speed, speed);
+                if (Mathf.Abs(_velocityX) > .12f) _facingRight = _velocityX > 0;
+                return;
+            }
             if (now < _patrolPauseUntil) return;
             if (Mathf.Abs(_patrolX - transform.position.x) <= 0.1f)
             {

@@ -413,6 +413,7 @@ namespace MaPhap.Tests
                         }
                         foreach (var e in level.GetComponentsInChildren<EnemyController>())
                         {
+                            if (e.IsFlying) continue; // Kiểm tra khoảng bay trong SkyPatrolTests.
                             var half = e.Definition.Sprite.bounds.extents * e.Definition.BodyScale;
                             var feet = e.Home - Vector2.up * half.y;
                             // Tâm có thể ở trên nền bằng nhưng một bên chân vẫn lấn ra dốc.
@@ -432,7 +433,7 @@ namespace MaPhap.Tests
                     }
                     if (map=="Map_CanhDong")
                     {
-                        var prey=Object.FindObjectsByType<EnemyController>();
+                        var prey=Object.FindObjectsByType<EnemyController>().Where(e => !e.IsFlying).ToArray();
                         Assert.AreEqual(9,prey.Length);
                         Assert.AreEqual(5,prey.Count(e=>e.Definition.Archetype==j.Data.Scorpion));
                         Assert.AreEqual(4,prey.Count(e=>e.Definition.Archetype==j.Data.Wolf));
