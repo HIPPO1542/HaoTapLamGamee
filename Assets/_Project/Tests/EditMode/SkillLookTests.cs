@@ -1,3 +1,4 @@
+using System.Linq;
 using MaPhap.Elements;
 using MaPhap.Skills;
 using NUnit.Framework;
@@ -7,6 +8,18 @@ namespace MaPhap.Tests
 {
     public class SkillLookTests
     {
+        [Test]
+        public void AllSkillStampsAreDistinct()
+        {
+            var glyphs=Enumerable.Range(0,36).Select(i=>MaPhap.Placeholder.PlaceholderSkillIcons.Stamp(i).Pixels).ToArray();
+            for(int i=0;i<glyphs.Length;i++)
+            {
+                Assert.AreEqual(32*32,glyphs[i].Length);
+                Assert.IsTrue(glyphs[i].Any(c=>c.a>0));
+                for(int j=0;j<i;j++) Assert.IsFalse(glyphs[i].SequenceEqual(glyphs[j]),$"Trùng ô {i} và {j}");
+            }
+        }
+
         [Test]
         public void EveryLevel_LooksRicherThanTheOneBefore()
         {

@@ -80,14 +80,14 @@ namespace MaPhap.Skills
                     0, core.Length - 1, duration, widthScale: width);
                 if (_core != null)
                 {
-                    _core.Sustain(_compact ? 0.58f : 0.82f);
+                    _core.Sustain(_compact ? 0.48f : 0.69f);
                     Floor.Fit(_core.GetComponent<SpriteRenderer>(), ref _slope);
                     _core.transform.SetParent(transform, true);
                 }
             }
             // Cấp 5 trở lên: linh thể của Lĩnh Vực đứng sau lưng người vận tới khi vùng tắt,
             // lệch về phía sau để không đè lên vật chủ ở giữa vùng.
-            float spiritSize = SkillLook.SpiritSize(level) * 1.12f;
+            float spiritSize = SkillLook.SpiritSize(level) * 1.02f;
             Vector2 behind = Floor.At((flip ? 1f : -1f) * Mathf.Min(3.2f, radius * 0.55f));
             if (!_compact && spiritSize > 0f && spirit != null && spirit.Length >= 4)
             {
@@ -159,7 +159,7 @@ namespace MaPhap.Skills
                 var at = new Vector3(_camera.position.x, _camera.position.y, 0f);
                 _dark.transform.position = at;
             }
-            _tint.a = _level;
+            _tint.a = _level * 0.78f;
             _dark.color = _tint;
         }
     }

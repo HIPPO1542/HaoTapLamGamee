@@ -86,16 +86,55 @@ namespace MaPhap.Placeholder
             "##.#++++++#.##", "...#++++++#...", "...##++++##...", "....######....", "..#........#..", ".#....##....#.", "......##......",
         };
 
+        private static readonly string[] Fist =
+        {
+            "..............",".....##.##....","..##.++.++.##.",".#++.##.##.++.",".#++.##.##.##.",
+            ".#########.##.",".##.++++++###.","..#.#######.#.","..##########..","...########...",
+            "....++++++....","....######....","....++++++....",".............."
+        };
+        private static readonly string[][] Shots =
+        {
+            new[]{"       +","     #++","    #++#","   #++#","  #++#"," #+#"," ##","#"},
+            new[]{"      ++","   ++++#","  +++#+#"," +#+##+#"," +##++#"," ##++#"," #","#"},
+            new[]{"     +","    ++","   ++##","  ++###"," ++#####"," +####+#"," ##+++##","  #####"},
+            new[]{"    +","   ++","   +#+ #"," # +##+#"," ++####+"," +##+##+"," ##+++##","  #####"},
+            new[]{"   +++","  ++++#"," +++++##"," +####+#"," +###++#"," ###+###","  #####","   ###"}
+        };
+
+        // A single sheet shared by the hotbar and the skill book.
+        public static PixelCanvas Stamp(int index)
+        {
+            string[] palette={"#F1CF79","#96CA72","#73CCDE","#EF8352","#DEA776",
+                "#BBA5E8","#85D4BF","#D38BCA","#E9B483","#AB97DF","#E39ABB","#FFDB85"};
+            int family=index<25 ? index/5 : index<33 ? 5+(index-25)/2 : index-24;
+            var ink=C(palette[family]);
+            if(index>=33) return DomainIcon(index-33,ink);
+            if(index>=25) return VariantIcon(6+(index-25)%2,family-5,ink);
+            int slot=index%5;
+            var tile=Glyph(slot switch {0=>Fist,2=>Dash,3=>Burst,4=>Shield,_=>System.Array.Empty<string>()},ink);
+            var shape=Shots[family];
+            int size=slot==1 ? 3 : 1;
+            int left=slot==1 ? 5 : 22;
+            int top=slot==1 ? 25 : 9;
+            var cream=C("#FFF2C8");
+            for(int y=0;y<shape.Length;y++)
+            for(int x=0;x<shape[y].Length;x++)
+                if(shape[y][x]!=' ') tile.FillRect(left+x*size,top-y*size,size,size,shape[y][x]=='+' ? cream : ink);
+            tile.Outline(C("#211E2B"));
+            return tile;
+        }
+
         private static PixelCanvas Glyph(string[] rows, Color32 main)
         {
-            Color32 light = Color32.Lerp(main, new Color32(255, 255, 255, 255), 0.6f);
+            Color32 light = Color32.Lerp(main,C("#FFF5D5"),0.78f);
+            Color32 shade = Color32.Lerp(main,C("#432C3B"),0.46f);
             var c = new PixelCanvas(32, 32);
             for (int r = 0; r < rows.Length; r++)
             for (int x = 0; x < rows[r].Length; x++)
             {
                 char ch = rows[r][x];
                 if (ch == '.') continue;
-                c.FillRect(2 + x * 2, 28 - r * 2, 2, 2, ch == '+' ? light : main);
+                c.FillRect(2 + x * 2, 28 - r * 2, 2, 2, ch == '+' ? light : r>=9 || x<3 ? shade : main);
             }
             c.Outline(C("#1A1420"));
             return c;

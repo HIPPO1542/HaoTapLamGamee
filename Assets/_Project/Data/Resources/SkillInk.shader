@@ -55,10 +55,11 @@ Shader "MaPhap/SkillInk"
                     uv.y = height < 0.48 ? 0.48*(height-baseY)/(0.48-baseY) : height;
                 #endif
                 half4 ink = SAMPLE_TEXTURE2D(_MainTex,sampler_MainTex,uv)*input.color;
-                #ifndef DOMAIN_SLOPE
-                    half grey = dot(ink.rgb,half3(0.213,0.715,0.072));
-                    ink.rgb = lerp(grey.xxx,ink.rgb,0.68h);
-                #endif
+                half grey = dot(ink.rgb,half3(0.213,0.715,0.072));
+                half3 pigment = lerp(grey.xxx,ink.rgb,0.74h);
+                // Restrict the palette and keep the pale centre of each impact.
+                ink.rgb = lerp(pigment,round(pigment*12.0h)/12.0h,0.65h);
+                ink.a *= lerp(0.72h,1.0h,smoothstep(0.12h,0.72h,ink.a));
                 return ink;
             }
             ENDHLSL

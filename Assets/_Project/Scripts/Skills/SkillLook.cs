@@ -27,16 +27,31 @@ namespace MaPhap.Skills
 
         internal static float Compact(int level) => 0.92f + 0.022f * SkillLevelRules.Clamp(level);
 
-        internal static void Snap(string name, Sprite[] frames, Sprite fallback, Color color,
-            Vector2 at, float scale, int order, int level)
+        internal static GameObject Snap(string name, Sprite[] frames, Sprite fallback, Color color,
+            Vector2 at, float scale, int order, int level, float seconds=0.16f)
         {
             var burst = FrameFx.Burst(name, frames, fallback, color, at, scale * Compact(level), order,
-                frames is { Length: > 0 } ? frames.Length / (name == "Strike_Energy" ? 0.13f : 0.16f) : 32f);
+                frames is { Length: > 0 } ? frames.Length / (name == "Strike_Energy" ? 0.13f : seconds) : 32f);
             if (burst) Tone(burst.GetComponent<SpriteRenderer>());
+            return burst;
         }
 
-        internal static void Contact(ElementDefinition element, Vector2 at, float scale, int level) =>
-            Snap("Skill_Impact", element.HitFrames, element.StrikeSprite, Color.white, at, scale * 0.65f, 21, level);
+        internal static void Contact(ElementDefinition element, Vector2 at, float scale, int level)
+        {
+            // Narrow flash on metal, more vertical space for vines and spray, low dust on stone.
+            Vector2 shape = element.Type switch
+            {
+                ElementType.Kim => new Vector2(0.9f,1.12f),
+                ElementType.Moc => new Vector2(0.86f,1.14f),
+                ElementType.Thuy => new Vector2(1.08f,0.96f),
+                ElementType.Hoa => new Vector2(0.97f,1.09f),
+                _ => new Vector2(1.08f,0.84f)
+            };
+            var flash=Snap("Skill_Impact",element.HitFrames,element.StrikeSprite,Color.white,
+                at,scale*0.65f,21,level,element.Type==ElementType.Kim ? 0.13f : 0.16f);
+            if(!flash) return;
+            flash.transform.localScale=Vector3.Scale(flash.transform.localScale,new Vector3(shape.x,shape.y,1));
+        }
 
         // Chỉ số [cấp - 1]
         private static readonly float[] Sizes = { 1.00f, 1.04f, 1.08f, 1.12f, 1.16f, 1.20f, 1.24f };

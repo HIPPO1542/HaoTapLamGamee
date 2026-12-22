@@ -47,6 +47,7 @@ namespace MaPhap.Skills
             var sr = fx._renderer ? fx._renderer : go.GetComponent<SpriteRenderer>();
             if (!fx._renderer) fx._original = sr.sharedMaterial;
             else sr.sharedMaterial = fx._original;
+            SkillLook.Tone(sr);
             sr.color = Color.white;
             sr.sortingOrder = order;
             sr.flipX = flip;
@@ -54,7 +55,7 @@ namespace MaPhap.Skills
             fx._frames = frames;
             fx._renderer = sr;
             // Giữ nhịp xuất hiện rõ rồi hạ độ đậm khi vùng còn tác dụng.
-            if (hold > 0f) fx._sustain = order < 0 ? 0.44f : 0.62f;
+            if (hold > 0f) fx._sustain = order < 0 ? 0.38f : 0.54f;
             if (order <= 4) sr.color = new Color(1, 1, 1, 0.8f);
             fx._scale = go.transform.localScale * scale;
             fx._scale.x *= widthScale;

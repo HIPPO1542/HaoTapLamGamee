@@ -422,11 +422,22 @@ namespace MaPhap.UI
 
         private void RefreshSkills()
         {
-            foreach (ActiveSkill s in _skills)
-                if (s != null && s.Definition != null && s.Definition.Slot <= _slots.Count) _slots[s.Definition.Slot - 1].SetIcon(s.Icon);
+            for (int slot=0;slot<_slots.Count;slot++)
+            {
+                int stamp=slot switch
+                {
+                    <5 when _element && _element.Current => 5*(int)_element.Current.Type+slot,
+                    5 or 6 when _variant && _variant.Current => 25+2*(int)_variant.Current.Type+slot-5,
+                    7 when _domain && _domain.Current => 33+(int)_domain.Current.Type,
+                    _ => -1
+                };
+                var skill=SkillAt(slot);
+                Sprite source=slot==0 ? _slots[slot].IconSprite : skill ? skill.Icon : null;
+                _slots[slot].SetIcon(source,stamp>=0 ? Frames.Skill(stamp) : null);
+            }
             for (int i = 0; i < _icons.Count; i++)
             {
-                _icons[i].sprite = _slots[i].IconSprite;
+                _icons[i].sprite = _slots[i].DisplayIcon;
                 _icons[i].enabled = _icons[i].sprite != null;
                 ActiveSkill skill = SkillAt(i);
                 _levels[i].text = skill == null || _slots[i].Locked ? "Khóa" : $"Cấp {skill.Level}/7";

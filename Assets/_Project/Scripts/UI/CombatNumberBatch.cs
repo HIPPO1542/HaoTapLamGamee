@@ -29,7 +29,7 @@ namespace MaPhap.UI
 
         private void Awake()
         {
-            _font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            _font = MaPhap.World.WorldLabel.Face;
             _mesh = new Mesh { name = "Số chiến đấu" };
             _mesh.MarkDynamic();
             gameObject.AddComponent<MeshFilter>().sharedMesh = _mesh;

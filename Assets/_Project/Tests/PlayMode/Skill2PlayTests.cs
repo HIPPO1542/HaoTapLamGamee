@@ -198,11 +198,17 @@ namespace MaPhap.Tests
         public IEnumerator Hud_Slot2IconFollowsElement()
         {
             var hud = Object.FindAnyObjectByType<HudController>();
+            Sprite previous=null;
             foreach (ElementType t in new[] { ElementType.Kim, ElementType.Tho })
             {
                 _element.Set(t);
                 yield return null;
                 Assert.AreSame(_element.Current.ShotFrames[0], hud.Slots[1].IconSprite);
+                var stamp=hud.Slots[1].DisplayIcon;
+                Assert.IsNotNull(stamp);
+                Assert.AreNotSame(previous,stamp);
+                Assert.AreEqual(32,stamp.rect.width);
+                previous=stamp;
                 StringAssert.Contains(_element.Current.Skill2.Name, hud.SkillInfoText);
             }
         }

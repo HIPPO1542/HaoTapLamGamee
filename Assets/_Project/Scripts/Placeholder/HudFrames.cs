@@ -18,16 +18,34 @@ namespace MaPhap.Placeholder
         public Sprite Socket { get; }
         public Sprite Active { get; }
 
+        private readonly Sprite[] _skills = new Sprite[36];
+        private Texture2D _sheet;
+        public Sprite Skill(int index) => _skills[index];
+
+        private void DrawSkills()
+        {
+            _sheet=new Texture2D(192,192,TextureFormat.RGBA32,false)
+                { name="Ấn chiêu", filterMode=FilterMode.Point, wrapMode=TextureWrapMode.Clamp };
+            for(int i=0;i<_skills.Length;i++)
+            {
+                int x=i%6*32, y=i/6*32;
+                _sheet.SetPixels32(x,y,32,32,PlaceholderSkillIcons.Stamp(i).Pixels);
+                _skills[i]=Sprite.Create(_sheet,new Rect(x,y,32,32),Vector2.one*0.5f,32,0,SpriteMeshType.FullRect);
+            }
+            _sheet.Apply(false,true);
+        }
+
         public HudFrames()
         {
+            DrawSkills();
             Glass = Make("Khói",0x10192c,0xdcb36c,0x28455a,0x12233c,238);
-            Wood = Make("Lam ngọc",0x0e1828,0xe4bd76,0x25495a,0x12273f);
+            Wood = Make("Lam ngọc",0x0e1828,0xbfa37b,0x293f4c,0x172638);
             Amber = Make("Mật",0x492c25,0xffedaa,0xffda72,0xf59e42);
             Jade = Make("Ngọc",0x123b46,0xc1ffea,0x82ecd0,0x42b9aa);
             Paper = Make("Giấy",0x885933,0xfff6d4,0xfff1ce,0xecc891);
             Well = Make("Lót",0xb78d60,0xffe9b1,0xead0a5,0xfff0ca);
             Bar = Make("Rãnh",0x0d1626,0x496177,0x182239,0x152338,255,3);
-            Socket = Make("Ô",0x0b1d30,0x94d0ce,0x356379,0x162841);
+            Socket = Make("Ô",0x0b1d30,0x9bada9,0x2d4759,0x162437);
             Active = Make("Viền vàng",0x282032,0xffdb76,0x367e88,0x183356);
         }
 
@@ -66,6 +84,8 @@ namespace MaPhap.Placeholder
 
         public void Release()
         {
+            foreach(var skill in _skills) Object.Destroy(skill);
+            Object.Destroy(_sheet);
             foreach (var sprite in _owned)
             {
                 if (!sprite) continue;

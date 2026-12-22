@@ -24,12 +24,15 @@ namespace MaPhap.UI
 
         public Sprite IconSprite => _icon != null ? _icon.sprite : null;
 
-        /// <summary>Đổi icon (ô 2 đổi theo hệ).</summary>
-        public void SetIcon(Sprite sprite)
+        // Giữ hình nguồn theo kỹ năng. Thanh chiêu và sách cùng dùng bản pixel khi có.
+        public Sprite DisplayIcon => _icon != null ? _icon.overrideSprite : null;
+
+        public void SetIcon(Sprite sprite, Sprite stamp=null)
         {
             if (_icon == null) return;
             _icon.sprite = sprite;
-            _icon.enabled = !Locked && sprite != null;
+            _icon.overrideSprite = stamp;
+            _icon.enabled = !Locked && DisplayIcon != null;
         }
 
         public bool Locked => _lock != null && _lock.activeSelf;
@@ -37,7 +40,7 @@ namespace MaPhap.UI
         public void SetLocked(bool locked)
         {
             if (_lock != null) _lock.SetActive(locked);
-            if (_icon != null) _icon.enabled = !locked && _icon.sprite != null;
+            if (_icon != null) _icon.enabled = !locked && DisplayIcon != null;
         }
 
         /// <summary>0 = sẵn sàng, 1 = vừa dùng.</summary>
