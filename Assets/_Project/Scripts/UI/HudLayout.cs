@@ -72,39 +72,47 @@ namespace MaPhap.UI
         private void Meter(Transform panel,string path,float x,float y,float w)
         {
             var bar=panel.Find(path);
-            At(bar,x,-y,w,19);
+            At(bar,x,-y,w,22);
             HudFrames.Paint(bar.GetComponent<Image>(),_frames.Bar);
             var fill=bar.Find("Fill").GetComponent<Image>();
             fill.rectTransform.offsetMin=Vector2.one*3;
             fill.rectTransform.offsetMax=Vector2.one*-3;
-            fill.color=path=="HPBar" ? new Color32(232,55,53,255) : new Color32(42,148,244,255);
-            var shine=Box(fill.transform,"Light",0,0,0,3,new Color(1,1,1,.27f)).rectTransform;
+            fill.color=path=="HPBar" ? new Color32(208,54,65,255) : new Color32(25,122,210,255);
+            var shine=Box(fill.transform,"Light",0,0,0,2,new Color(1,1,1,.22f)).rectTransform;
             shine.anchorMin=Vector2.up;
             shine.anchorMax=Vector2.one;
             shine.anchoredPosition=new Vector2(0,-1.5f);
             var value=bar.Find("Value");
-            At(value,24,0,w-29,19);
-            Fit(value,14,Color.white,TextAnchor.MiddleCenter);
+            At(value,23,0,w-28,22);
+            var label=Fit(value,15,Color.white,TextAnchor.MiddleCenter);
+            label.fontStyle=FontStyle.Bold;
+            var shade=label.GetComponent<Shadow>() ?? label.gameObject.AddComponent<Shadow>();
+            shade.effectColor=new Color(0.04f,0.08f,0.16f,0.8f);
+            shade.effectDistance=new Vector2(0,-1.3f);
         }
 
         private void Player()
         {
             var frame=_root.Find("PlayerFrame");
-            At(frame,12,-12,316,88);
+            At(frame,12,-12,342,98);
             HudFrames.Paint(frame.GetComponent<Image>(),_frames.Glass);
             var portrait=frame.Find("PortraitFrame");
             HudFrames.Paint(portrait.GetComponent<Image>(),_frames.Active);
-            At(portrait,7,-7,74,74);
-            At(portrait.Find("PortraitMask/Portrait"),0,5,84,126,.5f);
-            At(frame.Find("Name"),91,-4,130,23);
+            At(portrait,8,-8,81,81);
+            At(portrait.Find("PortraitMask/Portrait"),0,6,91,136,.5f);
+            At(frame.Find("Name"),98,-4,146,23);
             Fit(frame.Find("Name"),17,Honey);
-            At(frame.Find("ElementIcon"),228,-6,18,18);
-            At(frame.Find("ElementName"),248,-5,64,21);
-            Meter(frame,"HPBar",91,27,217);
-            Meter(frame,"KIBar",91,47,217);
-            At(frame.Find("TinhLuc"),94,-66,214,21);
+            At(frame.Find("ElementIcon"),249,-6,18,18);
+            At(frame.Find("ElementName"),270,-5,64,21);
+            Meter(frame,"HPBar",98,27,235);
+            Meter(frame,"KIBar",98,50,235);
+            At(frame.Find("TinhLuc"),100,-73,232,21);
             Fit(frame.Find("TinhLuc"),14,Cream).fontStyle=FontStyle.Bold;
-            At(_root.Find("Buffs"),14,-106,312,40);
+            var buffs=_root.Find("Buffs");
+            At(buffs,16,-115,340,48);
+            var outline=buffs.GetComponent<Outline>() ?? buffs.gameObject.AddComponent<Outline>();
+            outline.effectColor=new Color32(12,29,44,235);
+            outline.effectDistance=new Vector2(1,-1);
 
             var map=_root.Find("MapName");
             At(map,-115,-12,255,46,1);
@@ -117,48 +125,65 @@ namespace MaPhap.UI
             ButtonFace(open,_frames.Amber);
             open.Find("Text").GetComponent<Text>().fontSize=17;
             var gold=_root.Find("Gold");
-            At(gold,-24,-61,245,22,1);
-            Fit(gold,15,Honey,TextAnchor.MiddleRight);
+            At(gold,-22,-66,162,24,1);
+            Fit(gold,16,Honey,TextAnchor.MiddleRight);
+            var wallet=Box(_root,"GoldBacking",0,0,0,0,new Color32(14,32,51,210),_frames.Glass);
+            HudFrames.Paint(wallet,_frames.Glass);
+            wallet.raycastTarget=false;
+            At(wallet.transform,-12,-62,182,32,1);
+            wallet.transform.SetSiblingIndex(gold.GetSiblingIndex());
         }
 
         private void Target()
         {
             var target=_root.Find("TargetFrame");
-            At(target,0,-12,268,88,.5f);
+            At(target,0,-12,286,98,.5f);
             HudFrames.Paint(target.GetComponent<Image>(),_frames.Glass);
             var portrait=target.Find("PortraitFrame");
-            At(portrait,7,-11,64,64);
+            At(portrait,8,-14,70,70);
             HudFrames.Paint(portrait.GetComponent<Image>(),_frames.Socket);
-            At(target.Find("Name"),76,-4,185,21);
+            At(target.Find("Name"),86,-4,192,23);
             Fit(target.Find("Name"),16,Honey);
-            Meter(target,"HPBar",76,26,185);
-            At(target.Find("Info"),77,-46,185,18);
-            At(target.Find("Status"),77,-64,185,18);
-            Fit(target.Find("Info"),13,Cream);
-            Fit(target.Find("Status"),13,new Color32(170,243,205,255));
+            Meter(target,"HPBar",85,27,192);
+            At(target.Find("Info"),86,-51,192,20);
+            At(target.Find("Status"),86,-72,192,20);
+            Fit(target.Find("Info"),14,Cream);
+            Fit(target.Find("Status"),14,new Color32(170,243,205,255));
         }
 
         private void Toolbar()
         {
             var bar=_root.Find("SkillBar");
+            // Chỉ dựng lại thanh hồi chiêu khi tám ô thay đổi liên tục.
+            bar.gameObject.AddComponent<Canvas>();
+            bar.gameObject.AddComponent<GraphicRaycaster>();
             HudFrames.Paint(bar.GetComponent<Image>(),_frames.Wood);
-            At(bar,-38,8,486,66,.5f,0);
+            At(bar,-44,12,544,74,.5f,0);
             for (int i=0;i<8;i++)
             {
                 var slot=bar.Find("Slot_"+(i+1));
-                At(slot,7+i*59,6,56,54,0,0);
+                At(slot,8+i*65+(i>=5?11:0),6,62,62,0,0);
                 HudFrames.Paint(slot.GetComponent<Image>(),i==0?_frames.Active:_frames.Socket);
                 var icon=(RectTransform)slot.Find("Icon");
                 icon.offsetMin=Vector2.one*5;
                 icon.offsetMax=Vector2.one*-5;
-                At(slot.Find("Key"),4,-1,16,16);
+                var key=slot.Find("Key");
+                At(key,3,-1,18,18);
+                Fit(key,14,Honey,TextAnchor.MiddleCenter).fontStyle=FontStyle.Bold;
+                var count=Object.Instantiate(key,slot,false);
+                count.name="Seconds";
+                At(count,4,-18,54,26);
+                var digits=Fit(count,21,Color.white,TextAnchor.MiddleCenter);
+                digits.text="";
+                digits.raycastTarget=false;
+                digits.enabled=false;
                 var overlay=slot.Find("Lock").GetComponent<Image>();
                 overlay.color=new Color32(21,14,18,105);
             }
             var swap=_root.Find("SwitchTargetButton");
-            At(swap,247,9,72,64,.5f,0);
+            At(swap,277,12,82,74,.5f,0);
             ButtonFace(swap,_frames.Jade);
-            swap.Find("Text").GetComponent<Text>().fontSize=14;
+            swap.Find("Text").GetComponent<Text>().fontSize=15;
         }
 
         private void Menu()

@@ -19,6 +19,7 @@ namespace MaPhap.UI
     /// </summary>
     public class HudController : MonoBehaviour
     {
+        private static readonly Unity.Profiling.ProfilerMarker MeasureHUD = new Unity.Profiling.ProfilerMarker("MaPhap.HUD");
         [Header("Nguồn dữ liệu")]
         [SerializeField] private CharacterStatsComponent _player;
         [SerializeField] private MeleeStrikeSkill _skill1;
@@ -293,6 +294,7 @@ namespace MaPhap.UI
 
         private void Update()
         {
+            using var measurement = MeasureHUD.Auto();
             if (_menuAction.WasPressedThisFrame())
             {
                 if (Dialogue?.Open==true) Dialogue.Close();
@@ -317,7 +319,7 @@ namespace MaPhap.UI
         {
             if (skill == null || skill.Definition == null || skill.Definition.Slot > _slots.Count) return;
             float cd = skill.CurrentCooldown;
-            _slots[skill.Definition.Slot - 1].SetCooldown(cd > 0f ? skill.CooldownRemaining / cd : 0f);
+            _slots[skill.Definition.Slot - 1].SetCooldown(cd > 0f ? skill.CooldownRemaining / cd : 0f, skill.CooldownRemaining);
         }
 
         private void RefreshLocks()
@@ -461,16 +463,22 @@ namespace MaPhap.UI
             if (_goldText != null) _goldText.text = $"Vàng: {NumberFormat.Full(gold)}";
         }
 
+        private long _lastHp=-1, _lastMaxHp=-1, _lastKi=-1, _lastMaxKi=-1, _lastShield=-1, _lastTinh=-1;
+
         private void RefreshBars()
         {
             if (_stats == null) return;
             if (MenuOpen) _menuTinhText.text = CharacterHeader();
-            if (_deathPanel != null) _deathPanel.SetActive(_stats.IsDead);
+            if (_deathPanel && _deathPanel.activeSelf != _stats.IsDead) _deathPanel.SetActive(_stats.IsDead);
             if (_hpFill != null) _hpFill.fillAmount = _stats.MaxHp > 0 ? (float)_stats.Hp / _stats.MaxHp : 0f;
             if (_kiFill != null) _kiFill.fillAmount = _stats.MaxKi > 0 ? (float)_stats.Ki / _stats.MaxKi : 0f;
-            if (_hpText != null) _hpText.text = $"{NumberFormat.Full(_stats.Hp)}/{NumberFormat.Full(_stats.MaxHp)}" + (_stats.Shield > 0 ? $"  +{NumberFormat.Full(_stats.Shield)} khiên" : "");
-            if (_kiText != null) _kiText.text = $"{NumberFormat.Full(_stats.Ki)}/{NumberFormat.Full(_stats.MaxKi)}";
-            if (_tinhLucText != null) _tinhLucText.text = $"Tinh Lực: {NumberFormat.Short(_stats.TinhLuc)}"; // số đầy đủ ở menu K
+            if (_hpText && (_lastHp != _stats.Hp || _lastMaxHp != _stats.MaxHp || _lastShield != _stats.Shield))
+                _hpText.text = $"{NumberFormat.Full(_stats.Hp)}/{NumberFormat.Full(_stats.MaxHp)}" + (_stats.Shield > 0 ? $"  +{NumberFormat.Full(_stats.Shield)} khiên" : "");
+            if (_kiText && (_lastKi != _stats.Ki || _lastMaxKi != _stats.MaxKi))
+                _kiText.text = $"{NumberFormat.Full(_stats.Ki)}/{NumberFormat.Full(_stats.MaxKi)}";
+            if (_tinhLucText && _lastTinh != _stats.TinhLuc) _tinhLucText.text = $"Tinh Lực: {NumberFormat.Short(_stats.TinhLuc)}"; // số đầy đủ ở menu K
+            _lastHp = _stats.Hp; _lastMaxHp = _stats.MaxHp; _lastShield = _stats.Shield;
+            _lastKi = _stats.Ki; _lastMaxKi = _stats.MaxKi; _lastTinh = _stats.TinhLuc;
         }
 
         public static string HeaderText(CharacterStats s, int tab)

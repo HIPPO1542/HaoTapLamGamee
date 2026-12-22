@@ -6,6 +6,7 @@ namespace MaPhap.UI
     // Một mesh cho toàn bộ số trong trận. Đặt bóng trước chữ để không che số khác.
     internal sealed class CombatNumberBatch : MonoBehaviour
     {
+        private static readonly Unity.Profiling.ProfilerMarker MeasureNumbers = new Unity.Profiling.ProfilerMarker("MaPhap.Numbers");
         private const string Alphabet = "0123456789.+-!";
         private const int FontSize = 48;
         private struct Number
@@ -76,6 +77,7 @@ namespace MaPhap.UI
 
         private void LateUpdate()
         {
+            using var measurement = MeasureNumbers.Auto();
             float now = Time.time;
             int expired = 0;
             while (expired < _live.Count && now - _live[expired].Birth >= 0.9f) expired++;
