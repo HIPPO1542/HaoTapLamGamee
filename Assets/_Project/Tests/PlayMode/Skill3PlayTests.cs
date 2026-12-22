@@ -54,7 +54,9 @@ namespace MaPhap.Tests
             Assert.IsTrue(wake != null && wake.enabled && wake.color.a > 0);
             Assert.LessOrEqual(wake.bounds.size.x, 3.61f);
             yield return new WaitForSeconds(0.6f);
-            Assert.IsTrue(wake == null);
+            // Hiệu ứng đã hết phải tắt, kể cả khi được giữ lại để tái sử dụng.
+            Assert.IsTrue(wake == null || !wake.gameObject.activeSelf);
+            Assert.IsNull(GameObject.Find("Skill3_Wake"));
         }
 
         [UnityTest]

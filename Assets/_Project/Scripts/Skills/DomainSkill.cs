@@ -39,7 +39,7 @@ namespace MaPhap.Skills
             _casting = true;
             ShowPose(_castSprite);
             // Nền tối nhẹ và năng lượng trồi dưới chân: báo đang vận chiêu.
-            DomainStage stage = DomainStage.Begin(d.White, d.Color, t.CastTime);
+            DomainStage stage = DomainStage.Begin(d.White, d.Color, t.CastTime, _motor && _motor.LightFx);
             StagedFx charge = StagedFx.Spawn("Skill8_Charge", d.EdgeFrames, SkillGround.Below(transform.position), 0.72f * SkillLook.Size(level), -1, 9f,
                 0, d.EdgeFrames.Length - 1, t.CastTime, 0f, false, transform);
             float end = Time.time + t.CastTime;

@@ -81,7 +81,7 @@ namespace MaPhap.Skills
             var chain = new List<Damageable> { target };
             while (chain.Count <= a.Bounces)
             {
-                var next = SkillTargets.Nearest(chain[chain.Count - 1].transform.position, a.BouncePixels / 32f, chain);
+                var next = SkillTargets.Nearest(chain[chain.Count - 1].transform.position, a.BouncePixels / 32f, chain, source: this);
                 if (next == null) break;
                 chain.Add(next);
             }
@@ -114,7 +114,7 @@ namespace MaPhap.Skills
             float radius = a.PullPixels / 32f;
             Vector2 center = CastTarget != null ? (Vector2)CastTarget.transform.position : me + Vector2.right * (dir * 0.6f);
             var caught = new List<Damageable>();
-            SkillTargets.InCircle(center, radius, false, caught);
+            SkillTargets.InCircle(center, radius, false, caught, source: this);
             float travel = dir * range;
             StartCoroutine(RepeatOn(caught, false, a.Duration, a.Interval, (foe, tick) =>
             {

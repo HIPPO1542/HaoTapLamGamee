@@ -27,7 +27,7 @@ namespace MaPhap.Skills
         private Vector2 _ground;
         private float _radius, _duration, _age, _nextSplash;
 
-        public static RainFx Spawn(Vector2 center, float radius, float duration, Sprite[] cloud, Sprite drop, Sprite[] splash, Damageable anchor, int level, bool reduced = false)
+        public static RainFx Spawn(Vector2 center, float radius, float duration, Sprite[] cloud, Sprite drop, Sprite[] splash, Damageable anchor, int level, bool reduced = false, bool compact = false)
         {
             if (drop == null) return null;
             var fx = Pool.Rent("Skill4_Rain");
@@ -36,12 +36,13 @@ namespace MaPhap.Skills
             fx._anchor = anchor;
             fx._size = SkillLook.Compact(level);
             fx._dropCount = (BaseDrops + 2 * SkillLook.Tier(level)) / (reduced ? 2 : 1);
+            if (compact) fx._dropCount = 8; // Một giọt cho mỗi dải ngang.
             fx._drops ??= new Drop[BaseDrops + 6];
             fx._ground = SkillGround.Below(center);
             fx.transform.position = fx._ground;
             fx._radius = radius;
             fx._duration = duration;
-            fx._splash = splash;
+            fx._splash = compact ? null : splash;
             if (cloud != null && cloud.Length > 0 && cloud[0] != null)
             {
                 fx._cloud = cloud;
@@ -142,7 +143,7 @@ namespace MaPhap.Skills
                 ref Drop d = ref _drops[i];
                 d.Progress += Time.deltaTime * d.Rate;
                 if (d.Progress < 1) continue;
-                if (_age >= _nextSplash && _duration - _age > 0.18f)
+                if (_splash != null && _age >= _nextSplash && _duration - _age > 0.18f)
                 {
                     _nextSplash = _age + 0.068f;
                     StagedFx.Spawn("Splash", _splash, d.End, (0.48f + Sample() * 0.24f) * _size, 4, 36f)?.Muted();

@@ -72,7 +72,9 @@ namespace MaPhap.Tests
             Assert.IsNull(GameObject.Find("Skill_Echo"));
             Assert.IsNull(GameObject.Find("Strike_Surge"));
             yield return new WaitForSeconds(0.28f);
-            Assert.IsTrue(hit == null);
+            // Hiệu ứng đã hết phải tắt, kể cả khi được giữ lại để tái sử dụng.
+            Assert.IsTrue(hit == null || !hit.gameObject.activeSelf);
+            Assert.IsNull(GameObject.Find("Strike_Energy"));
         }
     }
 }

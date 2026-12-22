@@ -23,12 +23,16 @@ namespace MaPhap.Skills
         public static DomainField Open(SkillZone zone, in DomainTrait trait, bool friendly, DomainStage stage,
             Sprite[] frames = null, Color color = default)
         {
-            foreach (DomainField old in Active.ToArray())
+            for (int i = Active.Count - 1; i >= 0; i--)
+            {
+                var old = Active[i];
+                if (old.gameObject.scene != zone.gameObject.scene) continue;
                 if (Vector2.Distance(old._zone.Center, zone.Center) < old._zone.Radius + zone.Radius)
                 {
                     old.enabled = false;
                     Destroy(old.gameObject);
                 }
+            }
             var field = zone.gameObject.AddComponent<DomainField>();
             field._zone = zone;
             zone.Floor = stage != null ? stage.Floor : new DomainContour(zone.Center, zone.Radius);
@@ -87,7 +91,7 @@ namespace MaPhap.Skills
             if (actor == null) return 1f;
             foreach (DomainField f in Active)
             {
-                if (!f._zone.Allows(actor) || actor.Friendly == f._friendly || !f._zone.Contains(actor.transform.position)) continue;
+                if (actor.gameObject.scene != f.gameObject.scene || !f._zone.Allows(actor) || actor.Friendly == f._friendly || !f._zone.Contains(actor.transform.position)) continue;
                 float scale = actor.TryGetComponent(out StatusEffects status) && status.IsBoss ? f._trait.BossEffectPercent / 100f : 1f;
                 return 1f - (damage ? f._trait.DamageCutPercent : f._trait.SlowPercent) * scale / 100f;
             }

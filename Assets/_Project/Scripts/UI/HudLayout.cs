@@ -230,14 +230,37 @@ namespace MaPhap.UI
             Rows(_menu.Find("Win_BangHoi"),"Chưa tham gia bang hội",HudIcon.Lens,HudIcon.Members,HudIcon.Mail);
             Rows(_menu.Find("Win_ChucNang"),"Chức năng",HudIcon.Flag,HudIcon.Rest,HudIcon.Gate,HudIcon.Options);
             var option = _menu.Find("Win_ChucNang/Entry_3");
+            var quality = Object.Instantiate(option, option.parent, false);
+            quality.name = "CombatDetail";
+            for (int i = 0; i < 5; i++)
+            {
+                var row = i == 4 ? quality : option.parent.Find("Entry_" + i);
+                At(row,5,-56-i*57,438,55);
+                At(row.Find("Label"),72,0,240,55);
+                At(row.Find("State"),315,0,106,55);
+                foreach (Transform child in row)
+                    if (child.GetComponent<Image>()) At(child,14,-7,41,41);
+            }
+            quality.Find("Label").GetComponent<Text>().text = "Hiệu ứng chiến đấu";
+            var mode = quality.Find("State").GetComponent<Text>();
+            mode.text = Core.CombatDetail.Label;
+            mode.color = Brown;
+            var cycle = quality.gameObject.AddComponent<Button>();
+            cycle.targetGraphic = quality.GetComponent<Image>();
+            cycle.targetGraphic.raycastTarget = true;
+            cycle.onClick.AddListener(() =>
+            {
+                Core.CombatDetail.Next();
+                mode.text = Core.CombatDetail.Label;
+            });
             var title = option.Find("Label").GetComponent<Text>();
-            title.text = "Cài đặt\nSát thương người khác";
+            title.text = "Sát thương người khác";
             title.resizeTextForBestFit = true;
             title.resizeTextMinSize = 13;
             title.resizeTextMaxSize = 18;
-            At(title.transform,72,-1,260,66);
+            At(title.transform,72,0,260,55);
             var state = option.Find("State").GetComponent<Text>();
-            At(state.transform,338,-1,83,66);
+            At(state.transform,338,0,83,55);
             void RefreshOption()
             {
                 state.text = DamageNumbers.ShowOthers ? "Bật" : "Tắt";

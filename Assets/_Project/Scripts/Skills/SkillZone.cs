@@ -36,6 +36,9 @@ namespace MaPhap.Skills
         private static SkillZone Spawn(UnityEngine.Object owner, string name, Vector2 center, Vector2 size, bool circle, float duration, float interval, Action<SkillZone> onTick)
         {
             var go = new GameObject(name);
+            var source = owner is Component component ? component.gameObject : owner as GameObject;
+            if (source && source.scene != go.scene)
+                UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(go, source.scene);
             go.transform.position = center;
             var z = go.AddComponent<SkillZone>();
             z._owner = owner;
@@ -76,12 +79,12 @@ namespace MaPhap.Skills
             if (Floor != null)
             {
                 // Quét cả hai sườn dốc rồi lọc lại theo tâm mục tiêu.
-                SkillTargets.InBox(Center, _size, allies, _found);
+                SkillTargets.InBox(Center, _size, allies, _found, source: this);
                 for (int i = _found.Count - 1; i >= 0; i--)
                     if (!Contains(_found[i].transform.position)) _found.RemoveAt(i);
             }
-            else if (_circle) SkillTargets.InCircle(Center, Radius, allies, _found);
-            else SkillTargets.InBox(Center, _size, allies, _found);
+            else if (_circle) SkillTargets.InCircle(Center, Radius, allies, _found, source: this);
+            else SkillTargets.InBox(Center, _size, allies, _found, source: this);
             if (!allies) SkillTargets.Restrict(_found, _locked);
             return _found;
         }
@@ -98,7 +101,7 @@ namespace MaPhap.Skills
                 return;
             }
             _elapsed += Time.deltaTime;
-            transform.position += (Vector3)(Velocity * Time.deltaTime);
+            if (Velocity != Vector2.zero) transform.position += (Vector3)(Velocity * Time.deltaTime);
             while (_done < _ticks && _elapsed >= (_done + 1) * _interval - 1e-3f)
             {
                 _done++;

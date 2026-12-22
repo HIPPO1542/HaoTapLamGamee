@@ -20,17 +20,19 @@ namespace MaPhap.Skills
         private StagedFx _core;
         private Color _tint;
         private float _level, _goal, _darkSpeed, _until = float.MaxValue;
-        private bool _closing;
+        private bool _closing, _compact;
         private Sprite _mote;
         private float _radius, _moteEvery, _nextMote;
 
         /// <summary>Bắt đầu vận: trời tối dần trong <paramref name="castTime"/> giây.</summary>
-        public static DomainStage Begin(Sprite white, Color color, float castTime)
+        public static DomainStage Begin(Sprite white, Color color, float castTime, bool compact = false)
         {
             var stage = new GameObject("Skill8_Stage").AddComponent<DomainStage>();
             stage._camera = Camera.main != null ? Camera.main.transform : null;
             stage._tint = Color.Lerp(new Color(0.02f, 0.01f, 0.06f), color, 0.14f);
-            stage._dark = stage.Sheet("Dark", white, DarkOrder);
+            stage._compact = compact;
+            // Không chồng nhiều lớp phủ toàn màn hình khi đồng đội cùng vận chiêu.
+            if (!compact) stage._dark = stage.Sheet("Dark", white, DarkOrder);
             stage._goal = Shade;
             stage._darkSpeed = stage._goal / Mathf.Max(0.05f, castTime);
             stage.Paint();
@@ -70,7 +72,7 @@ namespace MaPhap.Skills
             // lệch về phía sau để không đè lên vật chủ ở giữa vùng.
             float spiritSize = SkillLook.SpiritSize(level) * 1.12f;
             Vector2 behind = Floor.At((flip ? 1f : -1f) * Mathf.Min(3.2f, radius * 0.55f));
-            if (spiritSize > 0f && spirit != null && spirit.Length >= 4)
+            if (!_compact && spiritSize > 0f && spirit != null && spirit.Length >= 4)
             {
                 StagedFx giant = StagedFx.Spawn("Skill8_Spirit", spirit, behind, spiritSize, -2, 5f, 2, 3, duration, 0f, flip);
                 if (giant != null) giant.Sustain(0.92f).transform.SetParent(transform, true);
@@ -84,7 +86,7 @@ namespace MaPhap.Skills
                     9f, 0, edge.Length - 1, duration, 0f, side < 0);
                 if (marker != null) marker.Sustain(0.96f).transform.SetParent(transform, true);
                 // Mỗi bậc thêm một cặp cột năng lượng phía trong, thấp dần vào giữa.
-                for (int i = 0; i < SkillLook.Tier(level); i++)
+                for (int i = 0; !_compact && i < SkillLook.Tier(level); i++)
                 {
                     Vector2 inner = Floor.At(side * radius * (0.78f - 0.2f * i));
                     StagedFx pillar = StagedFx.Spawn("Skill8_Pillar", edge, inner, SkillLook.Size(level) * (0.8f - 0.14f * i), -1,
@@ -92,7 +94,7 @@ namespace MaPhap.Skills
                     if (pillar != null) pillar.Sustain(0.7f).transform.SetParent(transform, true);
                 }
             }
-            _mote = SkillLook.Tier(level) >= 2 ? edge[0] : null;
+            _mote = !_compact && SkillLook.Tier(level) >= 2 ? edge[0] : null;
             _moteEvery = SkillLook.Tier(level) >= 3 ? 0.07f : 0.14f;
             _radius = radius;
         }
@@ -126,6 +128,7 @@ namespace MaPhap.Skills
 
         private void Paint()
         {
+            if (!_dark) return;
             if (_camera != null)
             {
                 var at = new Vector3(_camera.position.x, _camera.position.y, 0f);

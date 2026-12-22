@@ -27,7 +27,7 @@ namespace MaPhap.Skills
             enabled = true;
             count = Mathf.Min(count, 5);
             bool reduced = _motor && _motor.ReduceParticles;
-            if (reduced) count = (count + 1) / 2;
+            if (reduced) count = _motor.LightFx ? 1 : (count + 1) / 2;
             int limit = reduced ? Mathf.Min(RemoteLimit, Capacity) : Capacity;
             if (_cursor >= limit) _cursor = 0;
             for (int i = 0; i < count; i++)

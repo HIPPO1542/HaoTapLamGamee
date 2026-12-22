@@ -171,7 +171,7 @@ namespace MaPhap.Skills
             Damageable focused = _focus != null && _focus.Current != null ? _focus.Current.Damageable : null;
             Damageable best = null;
             float bestDistance = float.MaxValue;
-            SkillTargets.InCircle(from, range, false, AimBuffer);
+            SkillTargets.InCircle(from, range, false, AimBuffer, source: this);
             foreach (Damageable d in AimBuffer)
             {
                 Vector2 to = (Vector2)d.transform.position - from;
@@ -187,13 +187,17 @@ namespace MaPhap.Skills
         /// <summary>Hình chớp tại chỗ trúng, dùng hình đòn đánh của hệ (hình tạm).</summary>
         protected void SpawnImpact(ElementDefinition element, Vector2 at, float scale, int level)
         {
-            if (element != null) SkillLook.Impact("Skill_Impact", element.HitFrames, element.StrikeSprite, Color.white, at, scale * 0.75f, 21, level, element.Skill2Sprite, _motor && _motor.ReduceParticles);
+            if (element == null) return;
+            if (_motor && _motor.LightFx) FrameFx.Burst("Skill_Impact", element.HitFrames, element.StrikeSprite, Color.white, at, scale * 0.75f, 21);
+            else SkillLook.Impact("Skill_Impact", element.HitFrames, element.StrikeSprite, Color.white, at, scale * 0.75f, 21, level, element.Skill2Sprite, _motor && _motor.ReduceParticles);
         }
 
         /// <summary>Chớp nổ của hệ Dị Biến (chỉ khi đã có dải khung hình).</summary>
         protected void SpawnImpact(VariantDefinition variant, Vector2 at, float scale, int level)
         {
-            if (variant != null) SkillLook.Impact("Variant_Impact", variant.HitFrames, null, Color.white, at, scale, 21, level, reduced: _motor && _motor.ReduceParticles);
+            if (variant == null) return;
+            if (_motor && _motor.LightFx) FrameFx.Burst("Variant_Impact", variant.HitFrames, null, Color.white, at, scale, 21);
+            else SkillLook.Impact("Variant_Impact", variant.HitFrames, null, Color.white, at, scale, 21, level, reduced: _motor && _motor.ReduceParticles);
         }
 
         // Hai nhịp ngắn: tia hội tụ cho đòn đánh, hai vệt dựng đứng cho khống chế.

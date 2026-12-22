@@ -23,7 +23,7 @@ namespace MaPhap.Skills
         {
             base.Update();
             if (_aura == null) return;
-            _aura.enabled = _buffs != null && _buffs.Has(_auraBuff);
+            _aura.enabled = !_motor.LightFx && _buffs != null && _buffs.Has(_auraBuff);
         }
 
         public override bool TryCast()
@@ -49,19 +49,19 @@ namespace MaPhap.Skills
                 KiBlocksLeft = t.KiBlockLimit,
             };
             // Hai vệt ngắn dựng hai bên nhân vật để phân biệt hỗ trợ với đòn bắn.
-            for (int side = -1; side <= 1; side += 2)
+            for (int side = -1; side <= 1 && !_motor.LightFx; side += 2)
             {
                 Vector2 foot = (Vector2)transform.position + new Vector2(side * 0.45f, -0.67f);
                 ShowPulse(element, foot, foot + new Vector2(-side * 0.14f, 1.3f * SkillLook.Size(_level)), _level);
             }
-            SkillLook.Scatter(element.Skill2Sprite, (Vector2)transform.position + Vector2.down * 0.3f, SkillLook.Motes(_level) / (_motor.ReduceParticles ? 2 : 1), SkillLook.Size(_level));
-            for (int i = 0; i < 2 * SkillLook.Tier(_level); i++) // khí của hệ nổ dồn từ chân lên vai
+            if (!_motor.LightFx) SkillLook.Scatter(element.Skill2Sprite, (Vector2)transform.position + Vector2.down * 0.3f, SkillLook.Motes(_level) / (_motor.ReduceParticles ? 2 : 1), SkillLook.Size(_level));
+            for (int i = 0; i < (_motor.LightFx ? 2 : 2 * SkillLook.Tier(_level)); i++) // khí của hệ nổ dồn từ chân lên vai
                 StagedFx.Spawn("Skill5_Rise", element.HitFrames, (Vector2)transform.position + new Vector2((i % 2 == 0 ? 0.75f : -0.75f) - (i % 2 == 0 ? 0.12f : -0.12f) * (i / 2), -0.5f + 0.5f * (i / 2)),
                     0.5f * SkillLook.Size(_level), 4, 20f, delay: 0.07f * (i / 2));
             float facing = _motor == null || _motor.FacingRight ? 1f : -1f;
             // Mộc có cây hồi máu ngay giữa, nên linh thể đứng lùi ra sau.
             Vector3 behind = t.Kind == SupportKind.HealBarrier ? Vector3.left * (facing * 1.9f) : Vector3.zero;
-            SkillLook.Spirit(element.Spirit, transform.position + behind, _level, facing < 0f, 0.7f, 0.9f);
+            if (!_motor.LightFx) SkillLook.Spirit(element.Spirit, transform.position + behind, _level, facing < 0f, 0.7f, 0.9f);
             switch (t.Kind)
             {
                 case SupportKind.HealBarrier:
@@ -99,7 +99,7 @@ namespace MaPhap.Skills
         private void Share(ElementDefinition element, Skill5Trait t, float percent)
         {
             if (percent <= 0f) return;
-            SkillTargets.InCircle(transform.position, t.TeamRadius / 32f * RangeMultiplier, true, _allies);
+            SkillTargets.InCircle(transform.position, t.TeamRadius / 32f * RangeMultiplier, true, _allies, source: this);
             foreach (Damageable ally in _allies)
             {
                 if (ally.transform == transform || !ally.TryGetComponent(out CombatBuffs buffs)) continue;
@@ -123,7 +123,7 @@ namespace MaPhap.Skills
         {
             Vector2 me = transform.position;
             float radius = t.TeamRadius / 32f * RangeMultiplier;
-            SkillTargets.InCircle(me, radius, true, _allies);
+            SkillTargets.InCircle(me, radius, true, _allies, source: this);
             foreach (Damageable d in _allies)
             {
                 Damageable target = d;
@@ -145,6 +145,7 @@ namespace MaPhap.Skills
                 _aura = go.AddComponent<RisingMotes>();
             }
             _aura.Show(element.Skill2Sprite, _level);
+            if (_motor.LightFx) _aura.enabled = false;
             SpawnImpact(element, transform.position, 1.1f, _level);
             _auraBuff = buffName;
         }

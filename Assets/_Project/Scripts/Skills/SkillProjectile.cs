@@ -24,6 +24,7 @@ namespace MaPhap.Skills
         private float _arcHeight, _duration, _time;
         private SpriteRenderer _renderer;
         private float _nextTrail;
+        private bool _light;
         private float _size = 1f;
         private int _tier;
 
@@ -33,6 +34,8 @@ namespace MaPhap.Skills
             ElementDefinition element, Vector2 start, Vector2 delta)
         {
             var p = Pool.Rent("Skill2_Projectile");
+            if (owner && p.gameObject.scene != owner.gameObject.scene)
+                UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(p.gameObject, owner.gameObject.scene);
             p._time = p._nextTrail = 0f;
             var go = p.gameObject;
             go.transform.position = start;
@@ -48,6 +51,7 @@ namespace MaPhap.Skills
             sr.transform.localScale = Vector3.one * p._size;
             p._renderer = sr;
             p._owner = owner;
+            p._light = owner.TryGetComponent<Player.PlayerMotor2D>(out var motor) && motor.LightFx;
             p._cast = cast;
             p._trait = trait;
             p._impactSprite = element.StrikeSprite;
@@ -98,6 +102,7 @@ namespace MaPhap.Skills
                 Hits.Sort((a, b) => a.distance.CompareTo(b.distance));
                 foreach (RaycastHit2D hit in Hits)
                 {
+                    if (hit.collider.gameObject.scene != gameObject.scene) continue;
                     Damageable d = hit.collider.GetComponentInParent<Damageable>();
                     if (d != null)
                     {
@@ -121,7 +126,7 @@ namespace MaPhap.Skills
                 Face(step);
             }
             transform.position = to;
-            if (_trait.Count == 1 && Time.time >= _nextTrail)
+            if (!_light && _trait.Count == 1 && Time.time >= _nextTrail)
             {
                 _nextTrail = Time.time + 0.06f;
                 var echo = FadeOut.Spawn("Skill2_Trail", _renderer.sprite, to, new Color(1f, 1f, 1f, 0.26f), 0.095f, 8);
@@ -138,7 +143,7 @@ namespace MaPhap.Skills
             if (target == null && _trait.ExplodePixels > 0f)
             {
                 float radius = _trait.ExplodePixels / 32f;
-                if (ReferenceEquals(_cast.Locked, null)) target = SkillTargets.Nearest(point, radius);
+                if (ReferenceEquals(_cast.Locked, null)) target = SkillTargets.Nearest(point, radius, source: this);
                 else if (SkillTargets.IsFoe(_cast.Locked) && Vector2.Distance(point, _cast.Locked.transform.position) <= radius)
                     target = _cast.Locked;
             }

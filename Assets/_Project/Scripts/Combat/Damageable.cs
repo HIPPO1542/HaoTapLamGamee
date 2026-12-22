@@ -19,6 +19,7 @@ namespace MaPhap.Combat
         [Tooltip("Bật cho quái: mỗi 1 HP bị đánh mất cho người đánh 1 Tinh Lực + 1 Tinh Năng. Nhân vật để tắt.")]
         [SerializeField] private bool _givesTinh;
 
+        private static readonly Dictionary<CharacterStats, Damageable> ByStats = new();
         private static readonly List<Damageable> ActiveList = new List<Damageable>();
 
         [Tooltip("Phe người chơi: chiêu của người chơi không đánh trúng, chiêu hồi máu có tác dụng")]
@@ -44,19 +45,17 @@ namespace MaPhap.Combat
         /// <summary>Tìm vật đang hoạt động mang bộ chỉ số này (quái cần vị trí của người vừa đánh mình).</summary>
         public static Damageable Find(CharacterStats stats)
         {
-            if (stats == null) return null;
-            foreach (Damageable d in ActiveList)
-                if (d._stats != null && ReferenceEquals(d._stats.Stats, stats)) return d;
-            return null;
+            return stats != null && ByStats.TryGetValue(stats, out var actor) ? actor : null;
         }
 
         /// <summary>Người phe mình còn sống gần nhất (quái chủ động tìm mục tiêu).</summary>
-        public static Damageable NearestFriendly(Vector2 from, float range)
+        public static Damageable NearestFriendly(Vector2 from, float range, Component source = null)
         {
+            var scene = source ? source.gameObject.scene : UnityEngine.SceneManagement.SceneManager.GetActiveScene();
             Damageable best = null;
             foreach (Damageable d in ActiveList)
             {
-                if (!d._friendly || d.Stats.IsDead) continue;
+                if (!d._friendly || d.gameObject.scene != scene || d.Stats.IsDead) continue;
                 float distance = Vector2.Distance(from, d.transform.position);
                 if (distance > range) continue;
                 best = d;
@@ -65,12 +64,23 @@ namespace MaPhap.Combat
             return best;
         }
 
-        private void OnEnable() => ActiveList.Add(this);
-        private void OnDisable() => ActiveList.Remove(this);
+        private void OnEnable()
+        {
+            ActiveList.Add(this);
+            if (_stats) ByStats[Stats] = this;
+        }
+
+        private void OnDisable()
+        {
+            ActiveList.Remove(this);
+            if (_stats) ByStats.Remove(Stats);
+        }
 
         public void Setup(CharacterStatsComponent stats, SpriteRenderer flashRenderer)
         {
+            if (isActiveAndEnabled && _stats) ByStats.Remove(Stats);
             _stats = stats;
+            if (isActiveAndEnabled && _stats) ByStats[Stats] = this;
             _flashRenderer = flashRenderer;
         }
 

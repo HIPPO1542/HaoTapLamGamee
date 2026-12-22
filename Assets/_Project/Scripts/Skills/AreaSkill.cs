@@ -34,21 +34,21 @@ namespace MaPhap.Skills
             {
                 Vector2 strip = new Vector2(t.StripPixels.x * RangeMultiplier, t.StripPixels.y) / 32f;
                 if (aim == null) center = me + Vector2.right * dir * (0.3f + strip.x * 0.5f);
-                SkillTargets.InBox(center, strip, false, targets);
+                SkillTargets.InBox(center, strip, false, targets, source: this);
                 SwordVolley.Spawn(me, dir, t.Duration, element.AreaFrames, element.HitFrames, targets, level);
             }
-            else SkillTargets.InCircle(center, radius, false, targets);
+            else SkillTargets.InCircle(center, radius, false, targets, source: this);
 
             if (t.Kind == AreaKind.SporeField || t.Kind == AreaKind.FrostField)
             {
                 var allies = new List<Damageable>();
-                SkillTargets.InCircle(center, radius, true, allies);
+                SkillTargets.InCircle(center, radius, true, allies, source: this);
                 if (t.Kind == AreaKind.SporeField)
                     HealOverTime(allies, element, t.Duration, t.Interval, t.HealPercent * SkillLevelRules.DamageMultiplier(level));
                 else
                 {
                     foreach (Damageable ally in allies) ally.GetComponent<StatusEffects>()?.ClearBurn();
-                    RainFx.Spawn(center, radius, t.Duration, element.AreaLoop, element.Drop, element.AreaFrames, aim, level, _motor.ReduceParticles);
+                    RainFx.Spawn(center, radius, t.Duration, element.AreaLoop, element.Drop, element.AreaFrames, aim, level, _motor.ReduceParticles, _motor.LightFx);
                 }
             }
 
@@ -62,11 +62,11 @@ namespace MaPhap.Skills
             int tier = SkillLook.Tier(level), shown = 0;
             // Thổ mọc chông kín chân quái, nên linh thể đứng phía sau nó.
             Vector2 post = t.Kind == AreaKind.Quake ? center + Vector2.right * (dir * 1.9f) : center;
-            SkillLook.Spirit(element.Spirit, post, level, dir < 0f, Mathf.Min(0.42f, t.Duration * 0.5f), 0.72f)?.Muted();
+            if (!_motor.LightFx) SkillLook.Spirit(element.Spirit, post, level, dir < 0f, Mathf.Min(0.42f, t.Duration * 0.5f), 0.72f)?.Muted();
             foreach (Damageable foe in targets)
             {
                 Vector2 at = SkillGround.Below(foe.transform.position);
-                if (shown++ < MaxDetailed) Satellites(element, t, at, tier, size);
+                if (!_motor.LightFx && shown++ < MaxDetailed) Satellites(element, t, at, tier, size);
                 switch (t.Kind)
                 {
                     case AreaKind.SporeField:

@@ -111,7 +111,7 @@ namespace MaPhap.Player
                     _stateTime = 0f;
                 }
                 // Guồng chân theo tốc độ thật để chân không trượt lúc lấy đà, bị chậm hay được tăng tốc.
-                if (_state == PlayerAnim.Run && !frozen)
+                if (_state == PlayerAnim.Run && !frozen && _stateTime > 0f)
                     _stateTime += Time.deltaTime * (Mathf.Clamp(Mathf.Abs(_body.linearVelocity.x) / RunSpeed, 0.5f, 1.4f) - 1f);
             }
             Apply();
@@ -138,12 +138,12 @@ namespace MaPhap.Player
         private void Apply()
         {
             PlayerAnimationSet.Clip clip = _set.Get(_state) ?? _set.Get(PlayerAnim.Idle);
-            if (clip == null || _visual == null) return;
+            if (clip == null || clip.Frames == null || clip.Frames.Length == 0 || _visual == null) return;
             int n = clip.Frames.Length, i;
             if (_state == PlayerAnim.Air) i = Mathf.Min(n - 1, AirFrame());
             else if (_acting) i = Mathf.Min(n - 1, (int)(_stateTime * clip.Fps));
             else i = (int)(_stateTime * clip.Fps) % n;
-            if (clip.Frames[i] != null) _visual.sprite = clip.Frames[i];
+            if (clip.Frames[i] != null && _visual.sprite != clip.Frames[i]) _visual.sprite = clip.Frames[i];
         }
 
         /// <summary>0 bật nhảy, 1 đang lên, 2 đang rơi, 3 chạm đất.</summary>

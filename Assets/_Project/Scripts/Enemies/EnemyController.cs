@@ -241,7 +241,7 @@ namespace MaPhap.Enemies
         /// <summary>Tinh Anh và Boss chủ động tấn công người vào tầm.</summary>
         private void LookForTarget(float now)
         {
-            Damageable who = Damageable.NearestFriendly(transform.position, _definition.AggroRange);
+            Damageable who = Damageable.NearestFriendly(transform.position, _definition.AggroRange, this);
             if (who == null || Mathf.Abs(who.transform.position.x - _home.x) > _definition.Leash) return;
             if (Mathf.Abs(who.transform.position.y - transform.position.y) > _definition.AttackHeight + 1.5f) return; // ở tầng khác
             _target = who;

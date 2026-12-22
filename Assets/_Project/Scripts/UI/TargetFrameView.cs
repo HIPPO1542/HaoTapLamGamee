@@ -24,6 +24,7 @@ namespace MaPhap.UI
         private FocusTarget _shown;
         private StatusEffects _effects;
         private long _hp, _maxHp, _attack, _armor;
+        private float _nextStatus;
         private ElementType? _affinity;
 
         public bool Visible => _panel != null && _panel.activeSelf;
@@ -82,6 +83,9 @@ namespace MaPhap.UI
                 string info = $"Công Lực {NumberFormat.Full(attack)}   Giáp {NumberFormat.Full(armor)}";
                 _info.text = affinity.HasValue ? info + $"   Hệ {ElementName(type)}" : info;
             }
+            // HP vẫn đổi ngay. Chuỗi trạng thái không cần dựng lại 100 lần/giây.
+            if (!changed && Player.PlayerMotor2D.Crowded && Time.time < _nextStatus) return;
+            _nextStatus = Time.time + 0.1f;
             string effects = _effects ? _effects.State.Describe(Time.time) : "";
             _status.text = effects.Length > 0 ? effects : "Bình thường";
         }

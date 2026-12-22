@@ -83,7 +83,7 @@ namespace MaPhap.Skills
             SkillLook.Contact(element, to, 0.95f, _level);
             if (t.Kind == DashKind.Vine)
             {
-                SkillTargets.InCircle(from, reach, true, _found);
+                SkillTargets.InCircle(from, reach, true, _found, source: this);
                 Damageable lowest = null;
                 foreach (Damageable ally in _found)
                     if (lowest == null || (double)ally.Stats.Hp / ally.Stats.MaxHp < (double)lowest.Stats.Hp / lowest.Stats.MaxHp)
@@ -142,7 +142,7 @@ namespace MaPhap.Skills
             // Chốt trước khi lướt, sau đó chỉ giữ phần đường thực sự đi được.
             var crossed = new List<Damageable>();
             if (t.Kind == DashKind.AfterImage || t.Kind == DashKind.FireTrail)
-                SkillTargets.InBox(from + delta * 0.5f, new Vector2(Mathf.Abs(delta.x) + 0.6f, 1.4f), false, crossed);
+                SkillTargets.InBox(from + delta * 0.5f, new Vector2(Mathf.Abs(delta.x) + 0.6f, 1.4f), false, crossed, source: this);
             _motor.StartDash(delta, duration);
             // Duy nhất một dải phía sau người, dù lướt lên, lùi hay bị tường chặn.
             SpriteRenderer wake = null;
@@ -199,7 +199,7 @@ namespace MaPhap.Skills
                     if (!SkillTargets.IsFoe(target) || Vector2.Distance(end, target.transform.position) > 1.6f)
                     {
                         // Lao hụt mục tiêu (hoặc không có ai để ngắm): húc con đứng ngay trước mặt lúc trồi lên.
-                        SkillTargets.InBox(end + new Vector2(dir * 0.75f, 0f), new Vector2(1.5f, 1.4f), false, _found);
+                        SkillTargets.InBox(end + new Vector2(dir * 0.75f, 0f), new Vector2(1.5f, 1.4f), false, _found, source: this);
                         SkillTargets.Restrict(_found, CastTarget);
                         target = _found.Count > 0 ? _found[0] : null;
                     }

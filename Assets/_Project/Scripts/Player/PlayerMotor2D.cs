@@ -21,7 +21,10 @@ namespace MaPhap.Player
         private CharacterStatsComponent _stats;
         internal static CharacterStatsComponent Local { get; set; }
         private static int _activePlayers;
-        internal bool ReduceParticles => _activePlayers >= 5 && Local && _stats != Local;
+        internal static bool Crowded => _activePlayers >= 5;
+        internal bool IsRemote => Local && _stats != Local;
+        internal bool ReduceParticles => Crowded && IsRemote && Core.CombatDetail.Level < 2;
+        internal bool LightFx => ReduceParticles && Core.CombatDetail.Low;
 
         private void OnEnable() => _activePlayers++;
         private void OnDisable() => _activePlayers--;

@@ -68,7 +68,7 @@ namespace MaPhap.Skills
             if (radius > 0f)
             {
                 ShowZone(v, center, radius, c.ControlDuration, _level);
-                SkillTargets.InCircle(center, radius, false, _found);
+                SkillTargets.InCircle(center, radius, false, _found, source: this);
             }
             else
             {

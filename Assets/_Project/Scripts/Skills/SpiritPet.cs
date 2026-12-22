@@ -25,6 +25,7 @@ namespace MaPhap.Skills
             Action<Damageable> attack, Action gone)
         {
             var go = new GameObject("SpiritPet");
+            if (owner.gameObject.scene != go.scene) UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(go, owner.gameObject.scene);
             go.transform.position = owner.transform.position + new Vector3(0f, 1.2f, 0f);
             var sr = go.AddComponent<SpriteRenderer>();
             sr.sprite = sprite;
@@ -85,7 +86,7 @@ namespace MaPhap.Skills
         {
             Damageable focused = _focus != null && _focus.Current != null ? _focus.Current.Damageable : null;
             if (SkillTargets.IsFoe(focused) && Vector2.Distance(home, focused.transform.position) <= SeekRange) return focused;
-            return _focus != null && _focus.Chosen != null ? null : SkillTargets.Nearest(home, SeekRange);
+            return _focus != null && _focus.Chosen != null ? null : SkillTargets.Nearest(home, SeekRange, source: this);
         }
     }
 }
