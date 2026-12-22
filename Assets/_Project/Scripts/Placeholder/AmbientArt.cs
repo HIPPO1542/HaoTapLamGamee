@@ -19,12 +19,15 @@ namespace MaPhap.Placeholder
         internal Sprite Smoke => _frames[8];
         internal Sprite Glow => _frames[9];
 
+        internal Sprite Butterfly => _frames[10];
+        internal Sprite Swallow(bool down) => _frames[down?12:11];
+
         internal AmbientArt()
         {
-            _texture = new Texture2D(Cell*10,Cell,TextureFormat.RGBA32,false)
+            _texture = new Texture2D(Cell*13,Cell,TextureFormat.RGBA32,false)
                 { name = "Bụi và lá", filterMode = FilterMode.Point, wrapMode = TextureWrapMode.Clamp };
             _texture.SetPixels32(new Color32[_texture.width*_texture.height]);
-            _frames = new Sprite[10];
+            _frames = new Sprite[13];
             Draw(0,"    +++#","  +*oo=#"," +*oo=# "," +o==#  "," =###   ","#       ");
             Draw(1,"     *+","   *+  ","  o=   "," *o##+ ","#      ");
             Draw(2,"    *   "," * *o * "," +ooo+# ","*=o*o=+#"," #=o==# ","  #=##  ","  #     ");
@@ -35,6 +38,9 @@ namespace MaPhap.Placeholder
             Draw(7," . "," o ","+*o","+oo"," + ");
             Draw(8,"     ...    ","    .***.   "," ..****o..  ",".*****ooo+. ",".ooooooo+++."," .+++++++.  ","   ..++.    ");
             Draw(9,"    .....    ","   .+++++.   ","  .+ooooo+.  "," .+oo***oo+. ",".+oo*****oo+."," .+oo***oo+. ","  .+ooooo+.  ","   .+++++.   ","    .....    ");
+            Draw(10,"##      ##","#o+#  #+o#","#*o+##+o*#"," #+o##o+# ","  #o##o#  "," #+=##=+# ","  ##  ##  ");
+            Draw(11,"#              "," ##        ##  ","  ###    ###   ","   ###  ###    ","    ###### ##  ","   #########++ "," ###   ###     ","#              ");
+            Draw(12,"           ##  ","  ##########++ ","##  ######     ","   ###  ###    ","  ##     ##    "," #        ##   ","            #  ");
             _texture.Apply(false,true);
         }
 

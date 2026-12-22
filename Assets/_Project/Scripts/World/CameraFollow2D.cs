@@ -28,6 +28,14 @@ namespace MaPhap.World
             _limitsY = limitsY;
         }
 
+        internal void SetRightEdge(float right)
+        {
+            _boundsX.y = right;
+            // Chừa một ô dưới chân cho thanh chiêu ở bờ suối.
+            _limitsY.x = 3f;
+            _following = false;
+        }
+
         /// <summary>Đổi người được theo (nhân vật mang từ map khác sang).</summary>
         public void SetTarget(Transform target)
         {

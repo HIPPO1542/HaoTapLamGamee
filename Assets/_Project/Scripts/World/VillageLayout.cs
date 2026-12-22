@@ -10,6 +10,7 @@ namespace MaPhap.World
         public readonly Vector2[] Path;
         public readonly float Smith, Shop, Dock, Courier, Elder, First, Second, Mentor, Yard;
         public readonly Vector2 Span;
+        public const float WoodRight = 60f;
         public float Valve => 30f;
         public float Cart => Yard - 2.35f;
         public float Post(int i, int count) => count == 1 ? Yard : Yard - 1.6f + 1.6f*i;
@@ -51,8 +52,8 @@ namespace MaPhap.World
             ElementType.Kim => new VillageLayout(type, -4.4f,3.4f,9,13,19,22.8f,27.7f,33.6f,37.2f, 21,29,
                 -12,0, -2,0, 1,1.25f, 6,1.25f, 10,2.75f, 21,2.75f, 24,2.5f, 26,2.5f, 29,2.75f, 32,1.8f, 42,1.8f),
             // Hiệu thuốc trên đồi trái. Suối giữa rừng dẫn đến bến và vườn ươm.
-            ElementType.Moc => new VillageLayout(type, 4,-5,26,22,11,15.8f,19,33.6f,37.2f, 14,20,
-                -12,2.5f, -2,2.5f, 1,1, 6,1, 8,2.25f, 13,2.25f, 16,0.5f, 22,0.5f, 25,1.4f, 27,1.4f, 29.5f,0, 42,0),
+            ElementType.Moc => new VillageLayout(type, 4,-5,26,22,11,15.8f,19,48.6f,54.2f, 14,20,
+                -12,2.5f, -2,2.5f, 1,1, 6,1, 8,2.25f, 13,2.25f, 16,0.5f, 22,0.5f, 25,1.4f, 27,1.4f, 29.5f,0, 35,0, 40,1.8f, 43,1.8f, 47,0.5f, 62,0.5f),
             // Làng chài mở ra ngay ở bến. Lối cầu gỗ bám mép nước rồi lên nhà guồng.
             ElementType.Thuy => new VillageLayout(type, 13,4,-5,-1,18,21.8f,27.5f,33,37, -12,42,
                 -12,0, 7,0, 10,1.5f, 15.5f,1.5f, 18,0, 30,0, 32,1.25f, 42,1.25f),

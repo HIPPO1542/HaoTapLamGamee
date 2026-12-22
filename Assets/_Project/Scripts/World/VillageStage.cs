@@ -18,9 +18,22 @@ namespace MaPhap.World
         private Sprite _plaque;
         public Sprite Panorama => _sky.sprite;
 
+        internal static void MoveWoodGate(Transform map)
+        {
+            foreach (var exit in map.GetComponentsInChildren<MapExit>())
+                if (exit.name == "Exit_CongLang")
+                    exit.transform.position = new Vector3(VillageLayout.WoodRight-0.3f,exit.transform.position.y);
+        }
+
         public void Build(OriginJourney owner, VillageLayout layout)
         {
             _map=layout;
+            bool wood=layout.Type==ElementType.Moc;
+            if (wood)
+            {
+                MoveWoodGate(transform);
+                GetComponent<MapInfo>().ExtendRight(VillageLayout.WoodRight);
+            }
             var data=owner.Data;
             var lore=owner.Lore;
             _art=data.Village(_map.Type);
@@ -30,13 +43,14 @@ namespace MaPhap.World
             transform.Find("Parallax").gameObject.SetActive(false);
             _camera=Camera.main;
             _sky=Place("Toàn cảnh",_art.panorama,15,1,-100);
-            PlaceSky(_camera,_sky);
+            if (wood) _sky.color = new Color32(194,220,211,255);
+            PlaceSky(_camera,_sky,wood ? 25 : 15);
             var floor = new GameObject("Đường làng");
             floor.transform.SetParent(transform,false);
             floor.AddComponent<VillageGround>().Draw(layout);
             var path = new Vector2[layout.Path.Length+2];
             layout.Path.CopyTo(path,0);
-            path[path.Length-2] = new Vector2(42,-6);
+            path[path.Length-2] = new Vector2(layout.Path[layout.Path.Length-1].x,-6);
             path[path.Length-1] = new Vector2(-12,-6);
             gameObject.AddComponent<PolygonCollider2D>().SetPath(0,path);
             foreach (var exit in GetComponentsInChildren<MapExit>())
@@ -71,11 +85,14 @@ namespace MaPhap.World
                     Detail(22.8f,2.45f); Detail(27.7f,1.85f);
                     break;
                 case ElementType.Moc:
-                    Tree(-10,7); Tree(-1,5.2f,true); Tree(21.8f,6.5f); Tree(40,7.5f,true);
+                    Tree(-10,7); Tree(-1,5.2f,true); Tree(21.8f,6.5f); Tree(36,6.6f,true); Tree(45,5.8f); Tree(59,7.2f,true);
+                    Place("Trúc",data.Bamboo,39.7f,5.4f,-23,-0.6f);
+                    Place("Trúc",data.Bamboo,42.5f,4.5f,-22,-0.4f,true);
+                    Detail(34,1.1f); Detail(46,1.2f); Detail(57.5f,0.92f);
                     Place("Rặng trúc",data.Bamboo,7.8f,6.6f,-23,-1.1f);
                     Place("Trúc bờ suối",data.Bamboo,20.65f,3.1f,-21,-0.18f);
                     House("Cổ thụ",_art.landmark,11,7.5f,0.55f);
-                    House("Nhà sàn",_art.hall,33.4f,7.1f,0.53f);
+                    House("Nhà sàn",_art.hall,layout.Mentor-0.2f,6.35f,0.53f);
                     Detail(-7.5f,1); Detail(15.8f,0.95f); Detail(19,1.16f);
                     Place("Giếng tưới",data.Well,layout.Valve,1.6f,-2,-0.05f);
                     Detail(31.5f,0.7f); Detail(39.55f,0.8f);
@@ -118,7 +135,7 @@ namespace MaPhap.World
 
         private void LateUpdate()
         {
-            PlaceSky(_camera,_sky);
+            PlaceSky(_camera,_sky,_map.Type==ElementType.Moc ? 25 : 15);
             _ship.position=new Vector3(_map.Dock,_shipY+Mathf.Sin(Time.time*1.9f)*0.08f,0);
         }
 
@@ -146,15 +163,16 @@ namespace MaPhap.World
             Place("Cảnh vật",_art.prop,x,h,-4,baseY-_map.Height(x)-0.045f);
         }
 
-        private void Sign(string title,float x,float lift=2.03f)
+        private void Sign(string title,float x,float lift=2.72f)
         {
             float y=_map.Height(x)+lift;
             var text=WorldLabel.Create(transform,title,new Vector3(x,y),new Color32(255,242,193,255),25);
-            text.characterSize=0.055f;
+            text.characterSize=0.058f;
+            text.fontStyle=FontStyle.Normal;
             var back=Place("Biển tên",_plaque,x,0.48f,24);
-            back.color=new Color32(29,25,43,204);
+            back.color=_map.Type==ElementType.Moc ? new Color32(19,42,39,226) : new Color32(29,25,43,204);
             back.transform.position=new Vector3(x,y);
-            back.transform.localScale=new Vector3(text.GetComponent<Renderer>().bounds.size.x+0.26f,0.43f,1);
+            back.transform.localScale=new Vector3(text.GetComponent<Renderer>().bounds.size.x+0.36f,0.49f,1);
         }
 
         private void Npc(string key,string name,string role,float x)

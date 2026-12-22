@@ -11,7 +11,7 @@ namespace MaPhap.World
     public sealed class MapAmbience : MonoBehaviour
     {
         private static readonly Unity.Profiling.ProfilerMarker MeasureAmbience = new Unity.Profiling.ProfilerMarker("MaPhap.Ambience");
-        private enum Motion { Leaf, Ember, Smoke, Fire, Glint, Reflection, Drop, Firefly, Orbit }
+        private enum Motion { Leaf, Ember, Smoke, Fire, Glint, Reflection, Drop, Firefly, Orbit, Butterfly, Swallow }
 
         private struct Particle
         {
@@ -41,6 +41,18 @@ namespace MaPhap.World
             var scenery = GetComponentsInChildren<SpriteRenderer>();
             if (gameObject.scene.name != "Map_HangSoi")
                 _wind = new SceneryWind(scenery,_region,journey == null || journey.Station);
+            if (_region==ElementType.Moc && journey!=null && (journey.Village || journey.Here=="Map_BiaRung"))
+            {
+                // Keep the same particle limit on the longer route.
+                float edge = journey.Village ? VillageLayout.WoodRight : RegionalMap.WoodForestRight;
+                for (float x=1;x<edge;x+=22)
+                    Cluster(Motion.Swallow,_art.Swallow(false),new Vector2(x,6.7f),12,1.6f,
+                        new Color32(103,134,161,214),2,16f);
+                foreach (var point in journey.Village
+                    ? new[]{new Vector2(-3,3.2f),new Vector2(15,2.7f),new Vector2(33,1),new Vector2(49,1.6f)}
+                    : new[]{new Vector2(1,1),new Vector2(21,1.2f),new Vector2(38,3.6f),new Vector2(59,1.1f),new Vector2(75,2.6f)})
+                    Cluster(Motion.Butterfly,_art.Butterfly,point,1.7f,0.8f,new Color32(255,202,86,255),2,7f);
+            }
             bool river = false;
             foreach (var sr in scenery)
                 if (sr.name == "Nuoc") river = true;
@@ -197,6 +209,20 @@ namespace MaPhap.World
                 at.x += (seed*2-1)*p.Spread;
                 switch (p.Kind)
                 {
+                    case Motion.Butterfly:
+                        float wing = time*19+angle;
+                        at.x += Mathf.Sin(t*Tau+angle)*0.55f;
+                        at.y += Mathf.Sin(t*Tau*2)*0.29f+Mathf.Sin(wing)*0.05f;
+                        scaleX *= 0.28f+0.68f*Mathf.Abs(Mathf.Cos(wing));
+                        rotation = 19*Mathf.Cos(t*Tau+angle);
+                        break;
+                    case Motion.Swallow:
+                        image.sprite = _art.Swallow(Mathf.Sin(time*15+angle)>0.2f);
+                        image.flipX = seed<0.5f;
+                        at.x = p.Origin.x+(image.flipX?-1:1)*(2*t-1)*p.Spread;
+                        at.y += Mathf.Sin(t*Tau+angle)*p.Travel+Mathf.Sin(time*7+angle)*0.055f;
+                        rotation = Mathf.Cos(t*Tau+angle)*13;
+                        break;
                     case Motion.Leaf:
                         float sway = angle+t*Tau*1.65f;
                         at.x += Mathf.Sin(sway)*0.46f + breeze + t*(0.85f+p.Phase);

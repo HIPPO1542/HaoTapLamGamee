@@ -98,6 +98,36 @@ namespace MaPhap.Tests
 #endif
 
         [UnityTest]
+        public IEnumerator WoodRouteSupportsBothExtendedGates()
+        {
+            var p = new OriginProfile { Name="Mầm", Element=ElementType.Moc, Step=Lesson.Complete, Map="Map_Lang" };
+            yield return StartProfile(p);
+            var j = Object.FindAnyObjectByType<OriginJourney>();
+            foreach (string scene in new[] { "Map_Lang","Map_BiaRung" })
+            {
+                if (scene != j.Here) yield return Travel(j,scene);
+                var map = Object.FindAnyObjectByType<MapInfo>();
+                float edge = j.Village ? VillageLayout.WoodRight : RegionalMap.WoodForestRight;
+                var exit = map.GetComponentsInChildren<MapExit>().Single(e=>e.Kind==MapExitKind.Side && e.transform.position.x>0);
+                Assert.AreEqual(edge-0.3f,exit.transform.position.x,0.01f);
+                Assert.AreEqual(edge+0.5f,map.transform.Find("MapBounds/Wall_Right").position.x,0.01f);
+                Assert.IsNotNull(map.transform.Find("Không khí/Butterfly"));
+                Move(j,exit.ArrivePosition.x,exit.ArrivePosition.y);
+                yield return new WaitForSeconds(0.5f);
+                Assert.IsTrue(j.GetComponent<PlayerMotor2D>().IsGrounded);
+                Assert.That(Camera.main.WorldToViewportPoint(j.transform.position).x,Is.InRange(0f,1f));
+                var road = exit.TargetScene;
+                var back = exit.TargetExit;
+                Assert.IsTrue(MapTravel.Go(j.GetComponent<PlayerMotor2D>(),road,back));
+                yield return Arrive();
+                var returnGate=Object.FindObjectsByType<MapExit>().Single(e=>e.name==back);
+                Assert.IsTrue(MapTravel.Go(j.GetComponent<PlayerMotor2D>(),scene,returnGate.TargetExit));
+                yield return Arrive();
+                Assert.AreEqual(edge-2f,j.transform.position.x,0.15f);
+            }
+        }
+
+        [UnityTest]
         public IEnumerator CampaignFiveRoutesFromForestToGate()
         {
             for (int i=0;i<5;i++)

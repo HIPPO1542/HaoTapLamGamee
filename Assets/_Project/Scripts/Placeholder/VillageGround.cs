@@ -7,7 +7,8 @@ namespace MaPhap.Placeholder
     /// <summary>Vẽ một lần ở 32 px/unit theo chính đường gấp khúc của collider.</summary>
     public sealed class VillageGround : MonoBehaviour
     {
-        private const int Unit = 32, Width = 54*Unit, Height = 11*Unit, Base = 5*Unit;
+        private const int Unit = 32, Height = 11*Unit, Base = 5*Unit;
+        private int Width { get; set; }
         private Texture2D _texture;
         private Sprite _sprite;
         private Color32[] _pixels;
@@ -18,6 +19,7 @@ namespace MaPhap.Placeholder
         public void Draw(VillageLayout map)
         {
             _map = map;
+            Width = X(map.Path[map.Path.Length-1].x);
             _left = X(map.Span.x);
             _right = X(map.Span.y);
             _pixels = new Color32[Width*Height];

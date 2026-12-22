@@ -357,10 +357,15 @@ namespace MaPhap.Editor
                         At(2,0,12.6f,21.35f); At(3,6,33.5f); Shelf(3,14,4.5f); Shelf(3,31,8,true);
                         Shelf(3,8,6.2f); break;
                     case ElementType.Moc:
-                        Land(-12,0,15,0,18,-0.8f,21,-0.8f,24,0.6f,35,0.6f,39,2.35f,42,2.35f);
-                        hidden=6; den=29;
+                        _map.MaxX = RegionalMap.WoodForestRight;
+                        Land(-12,0,15,0,18,-0.8f,21,-0.8f,24,0.6f,35,0.6f,39,2.35f,
+                            47,2.35f,53,0,63,0,68,2,74,2,79,0,82,0);
+                        hidden=6; den=43;
                         Pool(14,24,-0.28f); var creek = Bridge(_decor,14.9f,22.6f,0.05f);
-                        Tree(-9,-3,16,24,35,40); Underbrush(-6,1,5,12,15,22,25,32,38);
+                        Tree(-9,-3,16,24,35,48,55,63,73,79);
+                        Underbrush(-6,1,5,12,15,22,25,32,38,47,50,56,61,67,72,78);
+                        Shelf(-1,32,3.8f);
+                        Shelf(-1,58,4.4f);
                         BigDecor("CayCoThu",_decor,hidden-232*Px,TreeBase,-11);
                         foreach (var ledge in new[] {TreeLeft,TreeRight,TreeTop})
                         {
@@ -368,7 +373,7 @@ namespace MaPhap.Editor
                             LedgeCollider("Cành "+ledge.Y,_decor,branch);
                             SpawnOnFlat(3,(branch.MinX+branch.MaxX)*0.5f,branch,rare:ledge.Y==TreeTop.Y);
                         }
-                        At(2,-2,10.5f,25); SpawnOnFlat(3,18.5f,creek); At(3,33.5f); Shelf(-1,18.4f,3.6f);
+                        At(2,-2,29,70); SpawnOnFlat(3,18.5f,creek); At(3,58); Shelf(-1,18.4f,3.6f);
                         break;
                     case ElementType.Thuy:
                         Land(-12,1,3.5f,1,7.5f,-0.8f,13,-0.8f,17,1,20,1,23.5f,-0.7f,29.5f,-0.7f,33.5f,1,42,1);

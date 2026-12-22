@@ -18,6 +18,19 @@ namespace MaPhap.World
         public Vector3 StartPosition => _startPosition;
         public Vector2 HeightRange => _heightRange;
 
+        // Các tuyến dùng chung scene. Dời cả trần và mép camera khi đổi bề rộng.
+        internal void ExtendRight(float right)
+        {
+            var bounds = transform.Find("MapBounds");
+            var wall = bounds.Find("Wall_Right");
+            float delta = right + 0.5f - wall.position.x;
+            wall.position += Vector3.right * delta;
+            var roof = bounds.Find("Ceiling").GetComponent<BoxCollider2D>();
+            roof.transform.position += Vector3.right * (delta * 0.5f);
+            roof.size += Vector2.right * delta;
+            Camera.main.GetComponent<CameraFollow2D>().SetRightEdge(right);
+        }
+
         private MapSpriteFilter _filter;
 
         private void OnDestroy() => _filter?.Dispose();
