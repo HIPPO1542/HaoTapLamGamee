@@ -10,6 +10,7 @@ namespace MaPhap.Skills
     [NoAutoStaticsCleanup]
     public class SkillProjectile : MonoBehaviour
     {
+        private static readonly Core.ScenePool<SkillProjectile> Pool = new(32);
         private const float HitRadius = 0.18f;
 
         private static readonly List<RaycastHit2D> Hits = new List<RaycastHit2D>();
@@ -31,13 +32,16 @@ namespace MaPhap.Skills
         public static SkillProjectile Launch(RangedStrikeSkill owner, RangedStrikeSkill.Cast cast, in Skill2Trait trait,
             ElementDefinition element, Vector2 start, Vector2 delta)
         {
-            var go = new GameObject("Skill2_Projectile");
+            var p = Pool.Rent("Skill2_Projectile");
+            p._time = p._nextTrail = 0f;
+            var go = p.gameObject;
             go.transform.position = start;
-            var sr = go.AddComponent<SpriteRenderer>();
+            var sr = p._renderer ? p._renderer : go.AddComponent<SpriteRenderer>();
+            sr.flipY = false;
+            go.transform.rotation = Quaternion.identity;
             sr.sprite = element.Skill2Sprite;
             sr.sortingOrder = 18;
             Sprite[] shot = SkillLook.Shot(element, cast.Level);
-            var p = go.AddComponent<SkillProjectile>();
             p._size = (trait.Count > 1 ? 0.68f : 0.83f) * SkillLook.Compact(cast.Level) * SkillLook.ShotFit(shot);
             p._tier = SkillLook.Tier(cast.Level);
             SkillLook.Tone(sr);
@@ -67,11 +71,19 @@ namespace MaPhap.Skills
             _renderer.flipY = _tier >= 2 && direction.x < 0f; // hình cấp cao có trên dưới, bắn sang trái không bị lộn ngược
         }
 
+        private void Recycle()
+        {
+            _owner = null;
+            _cast = null;
+            if (TryGetComponent<FrameFx>(out var fx)) fx.enabled = false;
+            Pool.Return(this);
+        }
+
         private void Update()
         {
             if (_owner == null)
             {
-                Destroy(gameObject);
+                Recycle();
                 return;
             }
             Vector2 from = transform.position;
@@ -133,7 +145,7 @@ namespace MaPhap.Skills
             if (target != null) _owner.OnProjectileHit(_cast, target, 0);
             SkillLook.Snap("Skill2_Impact", _impactFrames, _impactSprite, Color.white, point,
                 _trait.ExplodePixels > 0f ? 1f : _trait.Count > 1 ? 0.5f : 0.72f, 19, _cast.Level);
-            Destroy(gameObject);
+            Recycle();
         }
     }
 }

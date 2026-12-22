@@ -229,6 +229,29 @@ namespace MaPhap.UI
             Rows(_menu.Find("Win_NhiemVu"),"Nhiệm vụ",HudIcon.Quest,HudIcon.Fist,HudIcon.Book);
             Rows(_menu.Find("Win_BangHoi"),"Chưa tham gia bang hội",HudIcon.Lens,HudIcon.Members,HudIcon.Mail);
             Rows(_menu.Find("Win_ChucNang"),"Chức năng",HudIcon.Flag,HudIcon.Rest,HudIcon.Gate,HudIcon.Options);
+            var option = _menu.Find("Win_ChucNang/Entry_3");
+            var title = option.Find("Label").GetComponent<Text>();
+            title.text = "Cài đặt\nSát thương người khác";
+            title.resizeTextForBestFit = true;
+            title.resizeTextMinSize = 13;
+            title.resizeTextMaxSize = 18;
+            At(title.transform,72,-1,260,66);
+            var state = option.Find("State").GetComponent<Text>();
+            At(state.transform,338,-1,83,66);
+            void RefreshOption()
+            {
+                state.text = DamageNumbers.ShowOthers ? "Bật" : "Tắt";
+                state.color = DamageNumbers.ShowOthers ? new Color32(10,101,81,255) : Brown;
+            }
+            RefreshOption();
+            var optionButton = option.gameObject.AddComponent<Button>();
+            optionButton.targetGraphic = option.GetComponent<Image>();
+            optionButton.targetGraphic.raycastTarget = true;
+            optionButton.onClick.AddListener(() =>
+            {
+                DamageNumbers.ShowOthers = !DamageNumbers.ShowOthers;
+                RefreshOption();
+            });
 
             foreach (var path in new[]{"UpgradePopup","DeathPanel"})
             {

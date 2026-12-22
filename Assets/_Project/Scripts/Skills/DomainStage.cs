@@ -117,7 +117,7 @@ namespace MaPhap.Skills
                 Vector2 at = Floor.At(Random.Range(-_radius, _radius));
                 SpriteRenderer ray = FadeOut.Spawn("Skill8_Mote", _mote, at, new Color(1f, 1f, 1f, 0.8f), 0.7f, -1);
                 ray.transform.localScale = Vector3.one * Random.Range(0.25f, 0.45f);
-                ray.gameObject.AddComponent<Drift>().Velocity = Vector2.up * Random.Range(1.5f, 3f);
+                Drift.Set(ray, Vector2.up * Random.Range(1.5f, 3f));
             }
             _level = Mathf.MoveTowards(_level, _goal, _darkSpeed * Time.deltaTime);
             Paint();

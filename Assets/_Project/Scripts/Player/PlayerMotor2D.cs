@@ -7,6 +7,7 @@ namespace MaPhap.Player
 {
     /// <summary>Di chuyển nhân vật: đi, nhảy, bay. Logic tính vận tốc nằm ở PlayerMovementLogic.</summary>
     [RequireComponent(typeof(Rigidbody2D))]
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
     public class PlayerMotor2D : MonoBehaviour
     {
         [SerializeField] private PlayerMovementConfig _config;
@@ -18,6 +19,13 @@ namespace MaPhap.Player
         private StatusEffects _status;
         private CombatBuffs _buffs;
         private CharacterStatsComponent _stats;
+        internal static CharacterStatsComponent Local { get; set; }
+        private static int _activePlayers;
+        internal bool ReduceParticles => _activePlayers >= 5 && Local && _stats != Local;
+
+        private void OnEnable() => _activePlayers++;
+        private void OnDisable() => _activePlayers--;
+
         private IPlayerInput _input;
         private readonly RaycastHit2D[] _hits = new RaycastHit2D[4];
         private ContactFilter2D _groundFilter;

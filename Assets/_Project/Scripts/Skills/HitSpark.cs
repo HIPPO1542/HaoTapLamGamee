@@ -17,16 +17,23 @@ namespace MaPhap.Skills
 
         private readonly Particle[] _bits = new Particle[Capacity];
         private int _cursor;
+        private Player.PlayerMotor2D _motor;
+        private const int RemoteLimit = 8;
+        private void Awake() => _motor = GetComponent<Player.PlayerMotor2D>();
 
         public void Emit(Sprite pixel, Vector2 at, float dir, Color color, int count, float speed, float size = 0.09f)
         {
             if (pixel == null || count <= 0) return;
             enabled = true;
             count = Mathf.Min(count, 5);
+            bool reduced = _motor && _motor.ReduceParticles;
+            if (reduced) count = (count + 1) / 2;
+            int limit = reduced ? Mathf.Min(RemoteLimit, Capacity) : Capacity;
+            if (_cursor >= limit) _cursor = 0;
             for (int i = 0; i < count; i++)
             {
                 ref Particle bit = ref _bits[_cursor];
-                _cursor = (_cursor + 1) % Capacity;
+                _cursor = (_cursor + 1) % limit;
                 if (bit.View == null)
                 {
                     bit.View = new GameObject("Hit_Spark").AddComponent<SpriteRenderer>();

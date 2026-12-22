@@ -25,7 +25,7 @@ namespace MaPhap.Skills
             SpriteRenderer sr = FadeOut.Spawn("Skill5_Mote", _sprite, at, Color.white, 0.32f, 4);
             sr.transform.rotation = Quaternion.Euler(0f, 0f, 90f);
             sr.transform.localScale = Vector3.one * (Random.Range(0.2f, 0.32f) * _size / Mathf.Max(0.1f, sr.sprite.bounds.size.x));
-            sr.gameObject.AddComponent<Drift>().Velocity = new Vector2(0f, Random.Range(3.5f, 5.5f));
+            Drift.Set(sr, new Vector2(0f, Random.Range(3.5f, 5.5f)));
         }
     }
 }

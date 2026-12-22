@@ -48,7 +48,7 @@ namespace MaPhap.Skills
                 else
                 {
                     foreach (Damageable ally in allies) ally.GetComponent<StatusEffects>()?.ClearBurn();
-                    RainFx.Spawn(center, radius, t.Duration, element.AreaLoop, element.Drop, element.AreaFrames, aim, level);
+                    RainFx.Spawn(center, radius, t.Duration, element.AreaLoop, element.Drop, element.AreaFrames, aim, level, _motor.ReduceParticles);
                 }
             }
 

@@ -38,6 +38,7 @@ namespace MaPhap.Combat
         /// <summary>(mục tiêu, HP thực mất, chí mạng) của mọi vật, cho số sát thương nổi.</summary>
         public static event Action<Damageable, long, bool> AnyDamaged;
         /// <summary>(người đánh, HP thực mất). Chỉ gọi khi biết người đánh, kể cả sát thương theo giây.</summary>
+        internal static event Action<Damageable, long, bool, CharacterStats> DamageShown;
         public event Action<CharacterStats, long> HitBy;
 
         /// <summary>Tìm vật đang hoạt động mang bộ chỉ số này (quái cần vị trí của người vừa đánh mình).</summary>
@@ -111,6 +112,7 @@ namespace MaPhap.Combat
             }
             Damaged?.Invoke(dealt, critical);
             AnyDamaged?.Invoke(this, dealt, critical);
+            DamageShown?.Invoke(this, dealt, critical, attacker);
             return dealt;
         }
 

@@ -7,8 +7,13 @@ namespace MaPhap.Skills
     /// Chiêu phạm vi xếp nhiều cái cạnh nhau, mỗi cái trễ một chút để lan ra.
     /// </summary>
     [RequireComponent(typeof(SpriteRenderer))]
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
     public class StagedFx : MonoBehaviour
     {
+        // Chỉ tái sử dụng hình một lượt, không giữ tham chiếu từ chủ vùng.
+        private static readonly Core.ScenePool<StagedFx> Pool = new(64);
+        private bool _pooled;
+        private Material _original;
         private const float PopTime = 0.09f;
 
         private Sprite[] _frames;
@@ -27,14 +32,25 @@ namespace MaPhap.Skills
             int loopFrom = 0, int loopTo = -1, float hold = 0f, float delay = 0f, bool flip = false, Transform parent = null, float widthScale = 1f)
         {
             if (frames == null || frames.Length == 0 || frames[0] == null) return null;
-            var go = new GameObject(name);
+            bool pooled = parent == null && hold <= 0f;
+            var fx = pooled ? Pool.Rent(name) : new GameObject(name).AddComponent<StagedFx>();
+            var go = fx.gameObject;
+            fx._pooled = pooled;
+            fx._velocity = Vector2.zero;
+            fx._ending = false;
+            fx._time = fx._outro = 0;
+            fx._sustain = 1f;
+            go.transform.localScale = Vector3.one;
+            go.transform.rotation = Quaternion.identity;
             go.transform.position = at;
             if (parent != null) go.transform.SetParent(parent, true);
-            var sr = go.AddComponent<SpriteRenderer>();
+            var sr = fx._renderer ? fx._renderer : go.GetComponent<SpriteRenderer>();
+            if (!fx._renderer) fx._original = sr.sharedMaterial;
+            else sr.sharedMaterial = fx._original;
+            sr.color = Color.white;
             sr.sortingOrder = order;
             sr.flipX = flip;
             sr.sprite = frames[0];
-            var fx = go.AddComponent<StagedFx>();
             fx._frames = frames;
             fx._renderer = sr;
             // Giữ nhịp xuất hiện rõ rồi hạ độ đậm khi vùng còn tác dụng.
@@ -82,7 +98,7 @@ namespace MaPhap.Skills
         private void Update()
         {
             _time += Time.deltaTime;
-            if (_time >= _delay) transform.position += (Vector3)(_velocity * Time.deltaTime);
+            if (_time >= _delay && _velocity != Vector2.zero) transform.position += (Vector3)(_velocity * Time.deltaTime);
             Apply();
         }
 
@@ -111,13 +127,14 @@ namespace MaPhap.Skills
                 float left = loops && _loopTo == _frames.Length - 1 ? 1f - _outro / PopTime : 0f;
                 if (left <= 0f)
                 {
-                    Destroy(gameObject);
+                    if (_pooled) Pool.Return(this);
+                    else Destroy(gameObject);
                     return;
                 }
                 transform.localScale = new Vector3(_scale.x, _scale.y * left, 1f);
                 return;
             }
-            _renderer.sprite = _frames[i];
+            if (_renderer.sprite != _frames[i]) _renderer.sprite = _frames[i];
             if (loops)
                 _renderer.color = new Color(1, 1, 1, Mathf.Lerp(_renderer.sortingOrder <= 4 ? 0.8f : 1f, _sustain, (t - PopTime) / 0.2f));
             // Bật quá cỡ một nhịp rồi về đúng cỡ: nhìn có lực.

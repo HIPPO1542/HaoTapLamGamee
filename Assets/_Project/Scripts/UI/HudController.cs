@@ -224,6 +224,7 @@ namespace MaPhap.UI
         private void OnDisable() => _menuAction.Disable();
         private void OnDestroy()
         {
+            if (PlayerMotor2D.Local == _player) PlayerMotor2D.Local = null;
             _menuAction?.Dispose();
             Frames?.Release();
         }
@@ -232,6 +233,7 @@ namespace MaPhap.UI
         {
             if (_player != null)
             {
+                PlayerMotor2D.Local = _player;
                 _stats = _player.Stats;
                 _stats.HpChanged += (_, __) => RefreshBars();
                 _stats.KiChanged += (_, __) => RefreshBars();

@@ -71,20 +71,20 @@ namespace MaPhap.Skills
         }
 
         /// <summary>Chớp nổ lớn dần theo cấp, từ cấp 3 có thêm nhịp nổ phụ hai bên.</summary>
-        public static void Impact(string name, Sprite[] frames, Sprite fallback, Color color, Vector2 at, float scale, int order, int level, Sprite mote = null)
+        public static void Impact(string name, Sprite[] frames, Sprite fallback, Color color, Vector2 at, float scale, int order, int level, Sprite mote = null, bool reduced = false)
         {
             float size = scale * Size(level);
             FrameFx.Burst(name, frames, fallback, color, at, size, order);
             int tier = Tier(level);
             if (scale < 0.6f) return; // nhịp sát thương nhỏ: chỉ to thêm, khỏi rối mắt
             if (tier >= 1 && frames != null && frames.Length > 0)
-                for (int i = 0; i < 2 * Mathf.Min(tier, 2); i++)
+                for (int i = 0; i < (reduced ? 1 : 2) * Mathf.Min(tier, 2); i++)
                 {
                     float side = i % 2 == 0 ? 1f : -1f;
                     Vector2 offset = i < 2 ? new Vector2(side * 0.55f, 0.22f) : new Vector2(side * 0.3f, -0.42f);
                     StagedFx.Spawn("Skill_Echo", frames, at + offset * size, size * (i < 2 ? 0.58f : 0.46f), order, 26f, delay: 0.05f + i * 0.035f);
                 }
-            Scatter(mote, at, Motes(level), Size(level));
+            Scatter(mote, at, Motes(level) / (reduced ? 2 : 1), Size(level));
         }
 
         /// <summary>Mảnh năng lượng văng chếch lên rồi tắt.</summary>
@@ -99,7 +99,7 @@ namespace MaPhap.Skills
                 SpriteRenderer piece = FadeOut.Spawn("Skill_Mote", sprite, at + direction * 0.25f, Color.white, 0.3f + (i % 3) * 0.06f, 17);
                 piece.transform.rotation = Quaternion.Euler(0f, 0f, angle);
                 piece.transform.localScale = Vector3.one * ((i % 2 == 0 ? 0.36f : 0.26f) * size / width);
-                piece.gameObject.AddComponent<Drift>().Velocity = direction * (i % 2 == 0 ? 5.2f : 3.6f);
+                Drift.Set(piece, direction * (i % 2 == 0 ? 5.2f : 3.6f));
             }
         }
     }

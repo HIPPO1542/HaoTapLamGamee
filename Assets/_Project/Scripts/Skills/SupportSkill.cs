@@ -54,7 +54,7 @@ namespace MaPhap.Skills
                 Vector2 foot = (Vector2)transform.position + new Vector2(side * 0.45f, -0.67f);
                 ShowPulse(element, foot, foot + new Vector2(-side * 0.14f, 1.3f * SkillLook.Size(_level)), _level);
             }
-            SkillLook.Scatter(element.Skill2Sprite, (Vector2)transform.position + Vector2.down * 0.3f, SkillLook.Motes(_level), SkillLook.Size(_level));
+            SkillLook.Scatter(element.Skill2Sprite, (Vector2)transform.position + Vector2.down * 0.3f, SkillLook.Motes(_level) / (_motor.ReduceParticles ? 2 : 1), SkillLook.Size(_level));
             for (int i = 0; i < 2 * SkillLook.Tier(_level); i++) // khí của hệ nổ dồn từ chân lên vai
                 StagedFx.Spawn("Skill5_Rise", element.HitFrames, (Vector2)transform.position + new Vector2((i % 2 == 0 ? 0.75f : -0.75f) - (i % 2 == 0 ? 0.12f : -0.12f) * (i / 2), -0.5f + 0.5f * (i / 2)),
                     0.5f * SkillLook.Size(_level), 4, 20f, delay: 0.07f * (i / 2));

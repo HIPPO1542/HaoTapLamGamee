@@ -185,15 +185,15 @@ namespace MaPhap.Skills
         }
 
         /// <summary>Hình chớp tại chỗ trúng, dùng hình đòn đánh của hệ (hình tạm).</summary>
-        protected static void SpawnImpact(ElementDefinition element, Vector2 at, float scale, int level)
+        protected void SpawnImpact(ElementDefinition element, Vector2 at, float scale, int level)
         {
-            if (element != null) SkillLook.Impact("Skill_Impact", element.HitFrames, element.StrikeSprite, Color.white, at, scale * 0.75f, 21, level, element.Skill2Sprite);
+            if (element != null) SkillLook.Impact("Skill_Impact", element.HitFrames, element.StrikeSprite, Color.white, at, scale * 0.75f, 21, level, element.Skill2Sprite, _motor && _motor.ReduceParticles);
         }
 
         /// <summary>Chớp nổ của hệ Dị Biến (chỉ khi đã có dải khung hình).</summary>
-        protected static void SpawnImpact(VariantDefinition variant, Vector2 at, float scale, int level)
+        protected void SpawnImpact(VariantDefinition variant, Vector2 at, float scale, int level)
         {
-            if (variant != null) SkillLook.Impact("Variant_Impact", variant.HitFrames, null, Color.white, at, scale, 21, level);
+            if (variant != null) SkillLook.Impact("Variant_Impact", variant.HitFrames, null, Color.white, at, scale, 21, level, reduced: _motor && _motor.ReduceParticles);
         }
 
         // Hai nhịp ngắn: tia hội tụ cho đòn đánh, hai vệt dựng đứng cho khống chế.
@@ -209,7 +209,7 @@ namespace MaPhap.Skills
                 float size = SkillLook.Size(_level);
                 ray.transform.localScale = new Vector3(1.12f * size / sprite.bounds.size.x, 0.19f * size / sprite.bounds.size.y, 1);
                 ray.transform.rotation = Quaternion.Euler(0, 0, control ? 90 : 30 * side);
-                if (control) ray.gameObject.AddComponent<Drift>().Velocity = Vector2.up * 4f;
+                if (control) Drift.Set(ray, Vector2.up * 4f);
             }
         }
 
@@ -328,7 +328,7 @@ namespace MaPhap.Skills
                 ally.transform.position + Vector3.right * (tick % 2 == 0 ? 0.36f : -0.36f), Color.white, 0.42f, 12);
             leaf.transform.localScale = Vector3.one * 0.58f;
             leaf.transform.rotation = Quaternion.Euler(0, 0, tick % 2 == 0 ? 54f : 126f);
-            leaf.gameObject.AddComponent<Drift>().Velocity = Vector2.up * 1.7f;
+            Drift.Set(leaf, Vector2.up * 1.7f);
         }
 
         private IEnumerator PoseRoutine(Sprite pose)

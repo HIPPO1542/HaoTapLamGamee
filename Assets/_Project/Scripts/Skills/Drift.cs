@@ -7,6 +7,13 @@ namespace MaPhap.Skills
     {
         public Vector2 Velocity { get; set; }
 
+        internal static void Set(SpriteRenderer image, Vector2 velocity)
+        {
+            if (!image.TryGetComponent<Drift>(out var drift)) drift = image.gameObject.AddComponent<Drift>();
+            drift.Velocity = velocity;
+            drift.enabled = true;
+        }
+
         private void Update() => transform.position += (Vector3)(Velocity * Time.deltaTime);
     }
 }
