@@ -32,27 +32,23 @@ namespace MaPhap.Tests
                 var depth = Object.FindAnyObjectByType<MapDepth>();
                 Assert.IsTrue(depth, map);
                 Assert.AreEqual(map, depth.gameObject.scene.name);
-                var near = depth.transform.Find("Tiền cảnh");
-                var mid = depth.transform.Find("Sườn xa");
-                Assert.IsTrue(near);
-                Assert.IsEmpty(near.GetComponentsInChildren<Collider2D>());
-                Assert.AreEqual(map != "Map_HangSoi", mid != null);
+                Assert.IsNull(depth.transform.Find("Tiền cảnh"));
+                Assert.IsNull(depth.transform.Find("Sườn xa"));
+                var shadow = depth.transform.Find("Bóng chân");
+                Assert.IsTrue(shadow);
+                Assert.IsEmpty(shadow.GetComponentsInChildren<Collider2D>());
+                var sky = depth.transform.Find(map == "Map_Lang" ? "Toàn cảnh" : "Phong cảnh");
+                if (map == "Map_HangSoi") sky = depth.transform.Find("Parallax/L1_Troi");
+                Assert.IsTrue(sky, map);
                 var camera = Camera.main;
                 camera.GetComponent<CameraFollow2D>().enabled = false;
                 camera.transform.position = new Vector3(1, 4, -10);
                 yield return null;
-                float x = near.position.x;
-                float ridge = mid ? mid.position.x : 0;
+                float x = sky.position.x;
                 var terrain = depth.transform.position;
                 camera.transform.position += Vector3.right * 2;
                 yield return null;
-                Assert.Less(near.position.x, x);
-                if (mid)
-                {
-                    Assert.That(mid.position.x - ridge, Is.InRange(.1f, 1.9f));
-                    Assert.AreSame(near.GetComponentInChildren<SpriteRenderer>().sprite.texture,
-                        mid.GetComponentInChildren<SpriteRenderer>().sprite.texture);
-                }
+                Assert.That(sky.position.x - x, Is.InRange(1.5f, 2.01f), map);
                 Assert.AreEqual(terrain, depth.transform.position);
             }
         }
