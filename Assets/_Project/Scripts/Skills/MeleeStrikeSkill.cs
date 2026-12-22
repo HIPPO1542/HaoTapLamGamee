@@ -200,6 +200,7 @@ namespace MaPhap.Skills
             Vector3 pos = transform.position + new Vector3(dir * _skill.RangeUnits * 0.75f, kick ? -0.3f : 0.05f, 0f);
             // Hình riêng của hệ đã có màu sẵn; hình chung (trắng) thì tô màu hệ.
             Sprite[] frames = _element != null && _element.Current != null ? _element.Current.HitFrames : null;
+            SkillLook.Rank(1, _level, pos, CurrentEnergyColor, _motor && _motor.LightFx);
             SkillLook.Snap("Strike_Energy", frames, sprite, sprite == _energySprite ? CurrentEnergyColor : Color.white, pos,
                 finisher ? 1.02f : kick ? 0.75f : 0.65f, 18, _level);
         }

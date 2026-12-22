@@ -62,8 +62,11 @@ namespace MaPhap.Skills
             }
             if (!TryBegin(out _)) return false;
             ShowPose(_castSprite);
-            CastFlare(v, true);
-            if (!_motor.ReduceParticles) SkillLook.Spirit(v.Spirit, target != null ? target.transform.position : (Vector3)center, _level, dir < 0f);
+            if (SkillLook.Tier(_level) == 0) CastFlare(v, true);
+            else SkillLook.Rank(7, _level, target != null ? (Vector2)target.transform.position : center, v.Color, _motor.LightFx);
+            if (!_motor.ReduceParticles)
+                SkillLook.Spirit(v.Spirit, (Vector2)transform.position - Vector2.right * (dir * .72f),
+                    _level, dir < 0f, .38f, .68f)?.Muted();
 
             if (radius > 0f)
             {
@@ -80,7 +83,7 @@ namespace MaPhap.Skills
             foreach (Damageable d in _found.ToArray())
             {
                 HitTarget(null, _level, d, c.HitPercent, false, d == target);
-                SpawnImpact(v, d.transform.position, 0.66f, _level);
+                SpawnImpact(v, d.transform.position, 0.46f, _level);
                 if (d.Stats.IsDead) continue;
                 var status = d.GetComponent<StatusEffects>();
                 var body = d.GetComponent<ICrowdControl>();
@@ -116,15 +119,15 @@ namespace MaPhap.Skills
             switch (v.Type)
             {
                 case VariantType.Loi:
-                    for (int i = 0; i < 3 + 2 * Mathf.Min(tier, 2); i++)
+                    for (int i = 0; i < 3; i++)
                     {
-                        float x = center.x + (i == 0 ? 0f : (i % 2 == 0 ? 1f : -1f) * radius * (i < 3 ? 0.88f : i < 5 ? 0.45f : 0.67f));
-                        StagedFx.Spawn("Skill7_Bolt", frames, SkillGround.Below(new Vector2(x, center.y)), i == 0 ? 0.86f : 0.65f, 4, 24f, delay: i * 0.05f,
-                            flip: i % 2 == 0, widthScale: (i == 0 ? 0.54f : 0.4f) * size);
+                        float x = center.x + (i == 0 ? 0f : (i % 2 == 0 ? 1f : -1f) * radius * 0.88f);
+                        StagedFx.Spawn("Skill7_Bolt", frames, SkillGround.Below(new Vector2(x, center.y)), i == 0 ? 0.66f : 0.43f, 4, 24f, delay: i * 0.05f,
+                            flip: i % 2 == 0, widthScale: (i == 0 ? 0.34f : 0.24f) * size)?.Muted();
                     }
                     break;
                 case VariantType.Phong:
-                    for (int wave = 0; wave <= tier; wave++) // mỗi bậc thêm một đợt đao gió nối theo
+                    for (int wave = 0; wave <= Mathf.Min(1, tier); wave++)
                         for (int side = -1; side <= 1; side += 2)
                             StagedFx.Spawn("Skill7_Wind", frames, SkillGround.Below(center) + new Vector2(side * 0.8f, 0f), (0.82f - 0.1f * wave) * size, 4, 13f, 0, -1, 0f, wave * 0.08f, side < 0)
                                 ?.Moving(new Vector2(side * radius / 0.38f, 0f));

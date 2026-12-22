@@ -61,10 +61,7 @@ namespace MaPhap.Skills
                 Vector2 foot = (Vector2)transform.position + new Vector2(side * 0.45f, -0.67f);
                 ShowPulse(element, foot, foot + new Vector2(-side * 0.14f, 1.3f * SkillLook.Size(_level)), _level);
             }
-            if (!_motor.LightFx) SkillLook.Scatter(element.Skill2Sprite, (Vector2)transform.position + Vector2.down * 0.3f, Mathf.Min(4, SkillLook.Motes(_level)) / (_motor.ReduceParticles ? 2 : 1), SkillLook.Size(_level));
-            for (int i = 0; i < (_motor.LightFx ? 2 : 2 * Mathf.Min(2, SkillLook.Tier(_level))); i++) // khí của hệ nổ dồn từ chân lên vai
-                StagedFx.Spawn("Skill5_Rise", element.HitFrames, (Vector2)transform.position + new Vector2((i % 2 == 0 ? 0.75f : -0.75f) - (i % 2 == 0 ? 0.12f : -0.12f) * (i / 2), -0.5f + 0.5f * (i / 2)),
-                    0.4f * SkillLook.Size(_level), 4, 20f, delay: 0.07f * (i / 2));
+            SkillLook.Rank(5, _level, transform.position, element.EnergyColor, _motor.LightFx);
             float facing = _motor == null || _motor.FacingRight ? 1f : -1f;
             // Mộc có cây hồi máu ngay giữa, nên linh thể đứng lùi ra sau.
             Vector3 behind = t.Kind == SupportKind.HealBarrier ? Vector3.left * (facing * 1.9f) : Vector3.zero;

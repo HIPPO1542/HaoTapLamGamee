@@ -73,6 +73,7 @@ namespace MaPhap.Skills
         private void Shoot(ElementDefinition element, Skill3Trait t, Damageable foe, Vector2 from, float reach)
         {
             Vector2 to = foe.transform.position;
+            SkillLook.Rank(3, _level, to, element.EnergyColor, _motor.LightFx, to - from);
             ShowPulse(element, from, to, _level, true);
             var status = foe.GetComponent<StatusEffects>();
             float damage = t.ShotPercent;
@@ -148,6 +149,7 @@ namespace MaPhap.Skills
             if (t.Kind == DashKind.AfterImage || t.Kind == DashKind.FireTrail)
                 SkillTargets.InBox(from + delta * 0.5f, new Vector2(Mathf.Abs(delta.x) + 0.6f, 1.4f), false, crossed, source: this);
             _motor.StartDash(delta, duration);
+            SkillLook.Rank(3, level, from, element.EnergyColor, _motor.LightFx, delta);
             // Duy nhất một dải phía sau người, dù lướt lên, lùi hay bị tường chặn.
             SpriteRenderer wake = null;
             var frames = element.DashFrames;

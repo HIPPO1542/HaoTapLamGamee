@@ -5,7 +5,7 @@ namespace MaPhap.Skills
 {
     /// <summary>
     /// Hình của chiêu theo 7 cấp: mỗi cấp to và dày hơn một chút, cấp 3, 5, 7 đổi hẳn vẻ ngoài.
-    /// Cấp 3 thêm nhịp nổ phụ, cấp 5 có đạn mới và linh thể của hệ, cấp 7 linh thể cỡ lớn.
+    /// Cấp 3 mở nét phụ riêng từng chiêu, cấp 5 có đạn mới và linh thể của hệ, cấp 7 linh thể cỡ lớn.
     /// Chỉ là hình: tầm và sát thương ở <see cref="SkillLevelRules"/>.
     /// </summary>
     [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
@@ -23,6 +23,29 @@ namespace MaPhap.Skills
                 _ink = new Material(shader) { hideFlags = HideFlags.HideAndDontSave };
             }
             renderer.sharedMaterial = _ink;
+        }
+
+        // Một dấu cho mỗi lần tung chiêu, không nhân theo số mục tiêu hay nhịp sát thương.
+        internal static void Rank(int slot, int level, Vector2 at, Color tint, bool light, Vector2 axis = default)
+        {
+            int tier = Tier(level);
+            if (tier == 0) return;
+            var frames = Placeholder.SkillRankArt.Frames(slot, tier);
+            float size = slot switch { 1 => .93f, 3 => .95f, 4 => 1.16f, 5 => 1.08f, 6 => 1.18f, 7 => 1.15f, 8 => 1.04f, _ => 1f };
+            float duration = slot switch { 1 => .15f, 3 => .19f, 8 => .52f, 5 => .42f, _ => .32f };
+            var mark = FrameFx.Burst("Skill_Rank", frames, null, Color.white, at,
+                size * (light ? .82f : 1f), 22, frames.Length/duration);
+            var image = mark.GetComponent<SpriteRenderer>();
+            image.color = RankColor(tint, light);
+            if (axis.sqrMagnitude > .001f)
+                mark.transform.rotation = Quaternion.Euler(0, 0, Mathf.Atan2(axis.y, axis.x)*Mathf.Rad2Deg);
+        }
+
+        internal static Color RankColor(Color tint, bool light)
+        {
+            Color color = Color.Lerp(tint, Color.white, .37f);
+            color.a = light ? .55f : .93f;
+            return color;
         }
 
         internal static float Compact(int level) => 0.92f + 0.022f * SkillLevelRules.Clamp(level);
@@ -86,21 +109,13 @@ namespace MaPhap.Skills
             return fx != null ? fx.Sustain(0.72f) : null;
         }
 
-        /// <summary>Chớp nổ lớn dần theo cấp, từ cấp 3 có thêm nhịp nổ phụ hai bên.</summary>
+        /// <summary>Giữ một chớp chính trên mỗi mục tiêu.</summary>
         public static void Impact(string name, Sprite[] frames, Sprite fallback, Color color, Vector2 at, float scale, int order, int level, Sprite mote = null, bool reduced = false)
         {
             float size = scale * Size(level);
             FrameFx.Burst(name, frames, fallback, color, at, size, order);
-            int tier = Tier(level);
             if (scale < 0.6f) return; // nhịp sát thương nhỏ: chỉ to thêm, khỏi rối mắt
-            if (tier >= 1 && frames != null && frames.Length > 0)
-                for (int i = 0; i < (reduced ? 0 : 2); i++)
-                {
-                    float side = i % 2 == 0 ? 1f : -1f;
-                    Vector2 offset = i < 2 ? new Vector2(side * 0.55f, 0.22f) : new Vector2(side * 0.3f, -0.42f);
-                    StagedFx.Spawn("Skill_Echo", frames, at + offset * size, size * 0.43f, order, 26f, delay: 0.05f + i * 0.035f);
-                }
-            Scatter(mote, at, reduced ? 0 : Mathf.Min(4, Motes(level)), Size(level));
+            Scatter(mote, at, reduced ? 0 : Mathf.Min(2, Motes(level)), Size(level));
         }
 
         /// <summary>Mảnh năng lượng văng chếch lên rồi tắt.</summary>

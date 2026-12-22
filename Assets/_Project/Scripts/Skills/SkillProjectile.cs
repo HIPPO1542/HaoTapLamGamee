@@ -27,6 +27,26 @@ namespace MaPhap.Skills
         private bool _light;
         private float _size = 1f;
         private int _tier;
+        private SpriteRenderer _fins;
+
+        private void SetFins(Color tint, bool multiple)
+        {
+            if (_tier == 0)
+            {
+                if (_fins) _fins.gameObject.SetActive(false);
+                return;
+            }
+            if (!_fins)
+            {
+                _fins = new GameObject("Skill2_Fins").AddComponent<SpriteRenderer>();
+                _fins.transform.SetParent(transform, false);
+                _fins.sortingOrder = 17;
+            }
+            _fins.gameObject.SetActive(true);
+            _fins.transform.localScale = Vector3.one * ((multiple ? .62f : .86f) / _size);
+            _fins.color = SkillLook.RankColor(tint, _light);
+            FrameFx.Attach(_fins, Placeholder.SkillRankArt.Frames(2, _tier), 18f, true);
+        }
 
 
         /// <param name="delta">Từ điểm bắn tới điểm cuối.</param>
@@ -52,6 +72,7 @@ namespace MaPhap.Skills
             p._renderer = sr;
             p._owner = owner;
             p._light = owner.TryGetComponent<Player.PlayerMotor2D>(out var motor) && motor.LightFx;
+            p.SetFins(element.EnergyColor, trait.Count > 1);
             p._cast = cast;
             p._trait = trait;
             p._impactSprite = element.StrikeSprite;
@@ -126,7 +147,7 @@ namespace MaPhap.Skills
                 Face(step);
             }
             transform.position = to;
-            if (!_light && _trait.Count == 1 && Time.time >= _nextTrail)
+            if (_tier == 0 && !_light && _trait.Count == 1 && Time.time >= _nextTrail)
             {
                 _nextTrail = Time.time + 0.075f;
                 var echo = FadeOut.Spawn("Skill2_Trail", _renderer.sprite, to, new Color(1f, 1f, 1f, 0.21f), 0.075f, 8);

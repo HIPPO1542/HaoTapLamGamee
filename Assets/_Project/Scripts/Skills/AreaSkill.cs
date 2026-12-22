@@ -61,6 +61,8 @@ namespace MaPhap.Skills
                 if (_buffs != null) _buffs.Apply(new CombatBuff { Name = t.Name, Duration = t.TauntDuration, DamageTakenPercent = -t.SelfReducePercent });
             }
 
+            Vector2 focal = aim != null ? center : targets.Count > 0 ? (Vector2)targets[0].transform.position : me;
+            SkillLook.Rank(4, level, focal + Vector2.up * .45f, element.EnergyColor, _motor.LightFx);
             float size = SkillLook.Compact(level) * (_motor.LightFx ? 0.74f : 1f);
             int tier = SkillLook.Tier(level), shown = 0;
             // Thổ mọc chông kín chân quái, nên linh thể đứng phía sau nó.

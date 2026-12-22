@@ -106,13 +106,13 @@ namespace MaPhap.Skills
                 for (int i = 0; !_compact && i < SkillLook.Tier(level); i++)
                 {
                     Vector2 inner = Floor.At(side * radius * (0.78f - 0.2f * i));
-                    StagedFx pillar = StagedFx.Spawn("Skill8_Pillar", edge, inner, SkillLook.Size(level) * (0.8f - 0.14f * i), -1,
+                    StagedFx pillar = StagedFx.Spawn("Skill8_Pillar", edge, inner, SkillLook.Size(level) * (0.54f - 0.1f * i), -1,
                         9f, 0, edge.Length - 1, duration, 0.1f * (i + 1), side < 0);
-                    if (pillar != null) pillar.Sustain(0.7f).transform.SetParent(transform, true);
+                    if (pillar != null) pillar.Sustain(0.46f).transform.SetParent(transform, true);
                 }
             }
             _mote = !_compact && SkillLook.Tier(level) >= 2 ? edge[0] : null;
-            _moteEvery = SkillLook.Tier(level) >= 3 ? 0.14f : 0.22f;
+            _moteEvery = SkillLook.Tier(level) >= 3 ? 0.26f : 0.32f;
             _radius = radius;
         }
 
