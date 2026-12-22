@@ -7,6 +7,7 @@ Shader "MaPhap/SceneBreeze"
         _Wind("Motion", Vector) = (0,0,0,0)
         _Area("UV bounds", Vector) = (0,0,1,1)
         _WaterTop("Waterline", Float) = 4096
+        _Detail("Character detail", Float) = 0
         _Haze("Haze", Float) = 0
         _Sun("Sunlight", Color) = (1,1,1,1)
         _Shade("Shade", Color) = (1,1,1,1)
@@ -46,6 +47,7 @@ Shader "MaPhap/SceneBreeze"
                 float4 _Area;
                 float _WaterTop;
                 float _Haze;
+                float _Detail;
                 half4 _Sun;
                 half4 _Shade;
             CBUFFER_END
@@ -88,7 +90,7 @@ Shader "MaPhap/SceneBreeze"
                 // Chỉ lấy thêm mẫu khi nhiều texel nằm trong một pixel (ảnh nền thu nhỏ).
                 UNITY_BRANCH if (max(span.x, span.y) > 1.25)
                 {
-                    float2 d = min(span * 0.25, 1.25);
+                    float2 d = min(span * (0.25 - 0.04*_Detail), 1.25);
                     float4 taps = clamp(float4(p - d, p + d), lo.xyxy, hi.xyxy) * inv.xyxy;
                     half4 a = SAMPLE_TEXTURE2D_LOD(_MainTex, sampler_LinearClamp, taps.xy, 0);
                     half4 b = SAMPLE_TEXTURE2D_LOD(_MainTex, sampler_LinearClamp, taps.zy, 0);
@@ -97,7 +99,7 @@ Shader "MaPhap/SceneBreeze"
                     return (a+b+c+e)*0.25h;
                 }
                 float2 edge = floor(p + 0.5);
-                float2 at = edge + clamp((p - edge) / min(span * 1.12, 1.0), -0.5, 0.5);
+                float2 at = edge + clamp((p - edge) / min(span * (1.12 - 0.32*_Detail), 1.0), -0.5, 0.5);
                 return SAMPLE_TEXTURE2D_LOD(_MainTex, sampler_LinearClamp, clamp(at, lo, hi) * inv, 0);
             }
 
@@ -116,7 +118,9 @@ Shader "MaPhap/SceneBreeze"
                     water.rgb += mask * smoothstep(1.56,1.96,glint) * half3(0.19,0.21,0.16);
                     return water*input.color;
                 #elif defined(STILL_SPRITE)
-                    return SamplePixelArt(uv)*input.color;
+                    half4 art = SamplePixelArt(uv);
+                    art.rgb = saturate(art.rgb + _Detail*0.11h*(art.rgb-0.45h));
+                    return art*input.color;
                 #elif defined(CLOUD_BAND) || defined(CLOUD_LIGHT)
                     #if defined(CLOUD_LIGHT)
                         // Nền xa chiếm trọn màn hình. Một mẫu tuyến tính và một tầng mây trên máy yếu.

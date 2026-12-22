@@ -52,6 +52,15 @@ namespace MaPhap.Skills
             return pet;
         }
 
+        private Placeholder.FoxArt _form;
+        private float _lastHit = float.NegativeInfinity;
+
+        internal void ShowForm(Placeholder.FoxArt form)
+        {
+            _form = form;
+            _renderer.sprite = form.Pose(Time.time, float.PositiveInfinity);
+        }
+
         private void Update()
         {
             if (_ended) return;
@@ -78,8 +87,10 @@ namespace MaPhap.Skills
             {
                 _nextAttack += _interval;
                 if (_nextAttack < Time.time) _nextAttack = Time.time + _interval;
+                _lastHit = Time.time;
                 _attack(target);
             }
+            if (_form != null) _renderer.sprite = _form.Pose(Time.time, Time.time - _lastHit);
         }
 
         private Damageable FindTarget(Vector2 home)

@@ -149,6 +149,13 @@ namespace MaPhap.Skills
             }
         }
 
+        private readonly Placeholder.FoxArt[] _foxForms = new Placeholder.FoxArt[3];
+
+        private void OnDestroy()
+        {
+            foreach (var form in _foxForms) form?.Release();
+        }
+
         private void Summon(VariantDefinition v, int level, float cooldown)
         {
             VariantAttack a = v.Attack;
@@ -169,7 +176,10 @@ namespace MaPhap.Skills
                     if (_buffs != null) _buffs.Remove(a.Name);
                 });
             Pet.transform.localScale *= SkillLook.Size(level);
-            if (v.AttackFrames.Length > 0) FrameFx.Attach(Pet.GetComponent<SpriteRenderer>(), v.AttackFrames, 8f, true);
+            int tier = SkillLook.Tier(level);
+            if (tier > 0)
+                Pet.ShowForm(_foxForms[tier-1] ??= new Placeholder.FoxArt(tier));
+            else if (v.AttackFrames.Length > 0) FrameFx.Attach(Pet.GetComponent<SpriteRenderer>(), v.AttackFrames, 8f, true);
             if (_buffs != null)
                 _buffs.Apply(new CombatBuff
                 {

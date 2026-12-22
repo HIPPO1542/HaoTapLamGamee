@@ -59,7 +59,8 @@ Shader "MaPhap/SkillInk"
                 half3 pigment = lerp(grey.xxx,ink.rgb,0.74h);
                 // Restrict the palette and keep the pale centre of each impact.
                 ink.rgb = lerp(pigment,round(pigment*12.0h)/12.0h,0.65h);
-                ink.a *= lerp(0.72h,1.0h,smoothstep(0.12h,0.72h,ink.a));
+                ink.rgb = saturate((ink.rgb - 0.45h)*1.08h + 0.45h);
+                ink.a *= lerp(0.68h,1.0h,smoothstep(0.12h,0.58h,ink.a));
                 return ink;
             }
             ENDHLSL

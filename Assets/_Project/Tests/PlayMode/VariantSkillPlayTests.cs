@@ -25,6 +25,26 @@ namespace MaPhap.Tests
             _control = _rig.Skill<VariantControlSkill>();
         }
 
+        [UnityTest]
+        public IEnumerator TrieuHoan_ChangesFormAndBitesAtMilestones([Values(3, 5, 7)] int level)
+        {
+            Use(VariantType.TrieuHoan);
+            _rig.Me.SetCapTier(2);
+            _rig.Me.ResetBase(new MaPhap.Stats.StatSettings { BaseHp = 20000, BaseKi = 500000, BaseCongLuc = 10 });
+            Assert.AreEqual(level, _attack.SetLevel(level));
+            yield return _rig.StandAt(2f);
+            Assert.IsTrue(_attack.TryCast());
+            var pet = _attack.Pet;
+            var visual = pet.GetComponent<SpriteRenderer>();
+            Assert.AreEqual(.4f, pet.GetComponent<CircleCollider2D>().radius);
+            string prefix = $"HoLy_{(level-1)/2}_";
+            StringAssert.StartsWith(prefix, visual.sprite.name);
+            float until = Time.time + 2.5f;
+            while (_rig.Hits.Count == 0 && Time.time < until) yield return null;
+            Assert.Greater(_rig.Hits.Count, 0);
+            Assert.That(visual.sprite.name, Does.Match(prefix + "(8|9|10|11)$"));
+        }
+
         private void Use(VariantType t) => _rig.Motor.GetComponent<PlayerVariant>().Select((int)t);
 
         /// <summary>Đặt quái đứng yên ở các vị trí cho trước (tắt AI).</summary>

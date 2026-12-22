@@ -7,6 +7,7 @@ namespace MaPhap.World
     /// <summary>Vật liệu cuộn dùng chung trong một map. Theo dõi khung atlas khi sprite đổi.</summary>
     internal sealed class MapSpriteFilter
     {
+        private static readonly int Detail = Shader.PropertyToID("_Detail");
         private static readonly int Area = Shader.PropertyToID("_Area");
         private readonly List<(SpriteRenderer renderer, Material original)> _bound = new();
         private readonly MaterialPropertyBlock _block = new();
@@ -34,6 +35,12 @@ namespace MaPhap.World
                         "Universal Render Pipeline/2D/Sprite-Unlit-Default")) continue;
                     _bound.Add((sr, original));
                     sr.sharedMaterial = _still;
+                    if (sr.GetComponentInParent<Player.PlayerMotor2D>())
+                    {
+                        sr.GetPropertyBlock(_block);
+                        _block.SetFloat(Detail, 1f);
+                        sr.SetPropertyBlock(_block);
+                    }
                     UpdateFrame(sr);
                     sr.RegisterSpriteChangeCallback(_onChange);
                 }
