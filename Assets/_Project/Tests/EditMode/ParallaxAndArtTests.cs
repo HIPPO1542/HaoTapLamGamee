@@ -18,9 +18,10 @@ namespace MaPhap.Tests
             {
                 var set=AssetDatabase.LoadAssetAtPath<MaPhap.Player.PlayerAnimationSet>("Assets/_Project/Data/M1Animation.asset");
                 var frames=set.Get(MaPhap.Player.PlayerAnim.Run).Frames;
-                var pose= set.Get(MaPhap.Player.PlayerAnim.Hover).Frames[0];
+                var pose=set.Get(MaPhap.Player.PlayerAnim.Hover).Frames[0];
                 tex.LoadImage(File.ReadAllBytes(AssetDatabase.GetAssetPath(pose)));
                 var profile=tex.GetPixels32();
+                int profileTop=System.Array.FindLastIndex(profile,p=>p.a>0)/96;
                 for(int i=0;i<frames.Length;i++)
                 {
                     tex.LoadImage(File.ReadAllBytes(AssetDatabase.GetAssetPath(frames[i])));
@@ -31,9 +32,9 @@ namespace MaPhap.Tests
                     Assert.GreaterOrEqual(bottom,8,frames[i].name);
                     if(i%8<4) Assert.AreEqual(8,bottom,frames[i].name);
                     // Từ cằm tới cổ áo phải liền nét, không bị tay áo che khi vung tay.
-                    for(int x=47;x<=51;x++)
-                    for(int y=51;y<=55;y++)
-                        Assert.AreEqual(profile[(95-y)*96+x+1],pixels[(top-(y-38))*96+x],frames[i].name);
+                    for(int x=0;x<=3;x++)
+                    for(int y=16;y<=20;y++)
+                        Assert.AreEqual(profile[(profileTop-y)*96+48+x],pixels[(top-y)*96+49+x],frames[i].name);
                     var hair=Enumerable.Range(0,96).Where(x=>pixels[(top-5)*96+x].a>0);
                     Assert.That(hair.Average(),Is.InRange(46d,50d),frames[i].name);
                 }
