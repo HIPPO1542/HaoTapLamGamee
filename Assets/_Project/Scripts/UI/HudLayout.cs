@@ -159,20 +159,24 @@ namespace MaPhap.UI
             // Chỉ dựng lại thanh hồi chiêu khi tám ô thay đổi liên tục.
             bar.gameObject.AddComponent<Canvas>();
             bar.gameObject.AddComponent<GraphicRaycaster>();
-            HudFrames.Paint(bar.GetComponent<Image>(),_frames.Wood);
+            bar.GetComponent<Image>().enabled=false;
             At(bar,-44,12,544,74,.5f,0);
             for (int i=0;i<8;i++)
             {
                 var slot=bar.Find("Slot_"+(i+1));
-                At(slot,8+i*65+(i>=5?11:0),6,62,62,0,0);
-                HudFrames.Paint(slot.GetComponent<Image>(),i==0?_frames.Active:_frames.Socket);
+                At(slot,8+i*65+(i>=5?8:0)+(i==7?5:0),7,60,60,0,0);
+                HudFrames.Paint(slot.GetComponent<Image>(),_frames.SkillRim);
                 var icon=(RectTransform)slot.Find("Icon");
-                icon.offsetMin=new Vector2(9,6);
-                icon.offsetMax=new Vector2(-7,-10);
+                icon.offsetMin=new Vector2(4,4);
+                icon.offsetMax=new Vector2(-4,-4);
                 icon.GetComponent<Image>().preserveAspect=true;
                 var key=slot.Find("Key");
-                At(key,3,-1,18,18);
-                Fit(key,14,Honey,TextAnchor.MiddleCenter).fontStyle=FontStyle.Bold;
+                var badge=Box(slot,"Phím",0,0,18,18,Color.white);
+                HudFrames.Paint(badge,_frames.Bar);
+                At(badge.transform,-1,2,18,18);
+                key.SetAsLastSibling();
+                At(key,-1,2,18,18);
+                Fit(key,13,Cream,TextAnchor.MiddleCenter).fontStyle=FontStyle.Bold;
                 var count=Object.Instantiate(key,slot,false);
                 count.name="Seconds";
                 At(count,4,-18,54,26);
@@ -181,10 +185,10 @@ namespace MaPhap.UI
                 digits.raycastTarget=false;
                 digits.enabled=false;
                 var overlay=slot.Find("Lock").GetComponent<Image>();
-                overlay.color=new Color32(21,14,18,105);
+                overlay.color=new Color32(21,20,32,235);
             }
             var swap=_root.Find("SwitchTargetButton");
-            At(swap,277,12,82,74,.5f,0);
+            At(swap,277,19,82,60,.5f,0);
             ButtonFace(swap,_frames.Jade);
             swap.Find("Text").GetComponent<Text>().fontSize=15;
         }

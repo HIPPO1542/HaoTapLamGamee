@@ -16,6 +16,7 @@ namespace MaPhap.Placeholder
         public Sprite Well { get; }
         public Sprite Bar { get; }
         public Sprite Socket { get; }
+        public Sprite SkillRim { get; }
         public Sprite Active { get; }
 
         private readonly Sprite[] _skills = new Sprite[36];
@@ -45,6 +46,7 @@ namespace MaPhap.Placeholder
             Paper = Make("Giấy",0x885933,0xfff6d4,0xfff1ce,0xecc891);
             Well = Make("Lót",0xb78d60,0xffe9b1,0xead0a5,0xfff0ca);
             Bar = Make("Rãnh",0x0d1626,0x496177,0x182239,0x152338,255,3);
+            SkillRim = Make("Đồng",0x160f1a,0xd29a57,0xffdd8b,0x77422e,255,7);
             Socket = Make("Ô",0x0b1d30,0x9bada9,0x2d4759,0x162437);
             Active = Make("Viền vàng",0x282032,0xffdb76,0x367e88,0x183356);
         }
