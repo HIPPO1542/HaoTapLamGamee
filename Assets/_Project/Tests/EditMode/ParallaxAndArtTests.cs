@@ -1,3 +1,4 @@
+using System.Linq;
 using System.IO;
 using UnityEditor;
 using MaPhap.Placeholder;
@@ -9,6 +10,21 @@ namespace MaPhap.Tests
 {
     public class ParallaxAndArtTests
     {
+        [Test]
+        public void MotionKeepsOriginalDurations()
+        {
+            var set=AssetDatabase.LoadAssetAtPath<MaPhap.Player.PlayerAnimationSet>("Assets/_Project/Data/M1Animation.asset");
+            int[] counts={12,16,8,8,10,10,10,10,6,8,6};
+            float[] rates={14,28,20,16,52,52,44,32,18,12,20};
+            for(int i=0;i<counts.Length;i++)
+            {
+                var clip=set.Get((MaPhap.Player.PlayerAnim)i);
+                Assert.AreEqual(counts[i],clip.Frames.Length);
+                Assert.AreEqual(rates[i],clip.Fps);
+                Assert.IsTrue(clip.Frames.All(f=>f && f.pixelsPerUnit==32 && f.texture.filterMode==FilterMode.Point));
+            }
+        }
+
         [Test]
         public void NpcFramesHaveDistinctPosesAndFixedFeet()
         {
