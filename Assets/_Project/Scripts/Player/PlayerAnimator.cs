@@ -26,8 +26,6 @@ namespace MaPhap.Player
         private PlayerAnim _state;
         private float _stateTime, _landUntil, _groundedAt;
         private bool _acting, _wasGrounded = true;
-        private bool _runRight;
-        private float _braceUntil;
 
         public PlayerAnim Current => _state;
         /// <summary>Đang diễn động tác chiêu hoặc trúng đòn.</summary>
@@ -109,16 +107,8 @@ namespace MaPhap.Player
                 PlayerAnim next = Locomotion();
                 if (next != _state)
                 {
-                    _braceUntil = _state==PlayerAnim.Run && next==PlayerAnim.Idle ? Time.time+0.055f : 0;
-                    _runRight = _motor.FacingRight;
                     _state = next;
                     _stateTime = 0f;
-                }
-                if(_state==PlayerAnim.Run && _motor.FacingRight!=_runRight)
-                {
-                    _runRight=_motor.FacingRight;
-                    _stateTime=0;
-                    _braceUntil=Time.time+0.045f;
                 }
                 // Guồng chân theo tốc độ thật để chân không trượt lúc lấy đà, bị chậm hay được tăng tốc.
                 if (_state == PlayerAnim.Run && !frozen && _stateTime > 0f)
@@ -153,11 +143,6 @@ namespace MaPhap.Player
             if (_state == PlayerAnim.Air) i = Mathf.Min(n - 1, AirFrame(n));
             else if (_acting) i = Mathf.Min(n - 1, (int)(_stateTime * clip.Fps));
             else i = (int)(_stateTime * clip.Fps) % n;
-            if (!_acting && Time.time<_braceUntil && _set.Get(PlayerAnim.Air) is { Frames: { Length: 8 } } landing)
-            {
-                _visual.sprite=landing.Frames[7];
-                return;
-            }
             if (clip.Frames[i] != null && _visual.sprite != clip.Frames[i]) _visual.sprite = clip.Frames[i];
         }
 

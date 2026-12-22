@@ -11,6 +11,30 @@ namespace MaPhap.Tests
     public class ParallaxAndArtTests
     {
         [Test]
+        public void RunKeepsHeadOverBeltAndShoesAboveFloor()
+        {
+            var tex=new Texture2D(2,2);
+            try
+            {
+                var set=AssetDatabase.LoadAssetAtPath<MaPhap.Player.PlayerAnimationSet>("Assets/_Project/Data/M1Animation.asset");
+                var frames=set.Get(MaPhap.Player.PlayerAnim.Run).Frames;
+                for(int i=0;i<frames.Length;i++)
+                {
+                    tex.LoadImage(File.ReadAllBytes(AssetDatabase.GetAssetPath(frames[i])));
+                    var pixels=tex.GetPixels32();
+                    int top=System.Array.FindLastIndex(pixels,p=>p.a>0)/96;
+                    int bottom=System.Array.FindIndex(pixels,p=>p.a>0)/96;
+                    Assert.That(top,Is.InRange(53,56),frames[i].name);
+                    Assert.GreaterOrEqual(bottom,8,frames[i].name);
+                    if(i%8<4) Assert.AreEqual(8,bottom,frames[i].name);
+                    var hair=Enumerable.Range(0,96).Where(x=>pixels[(top-5)*96+x].a>0);
+                    Assert.That(hair.Average(),Is.InRange(46d,50d),frames[i].name);
+                }
+            }
+            finally { Object.DestroyImmediate(tex); }
+        }
+
+        [Test]
         public void MotionKeepsOriginalDurations()
         {
             var set=AssetDatabase.LoadAssetAtPath<MaPhap.Player.PlayerAnimationSet>("Assets/_Project/Data/M1Animation.asset");

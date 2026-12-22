@@ -7,18 +7,23 @@ namespace MaPhap.Placeholder
     // Pose the sample character on a 96 px canvas. Coordinates below start at the top.
     public static class StrideArt
     {
-        // Contact, support, toe-off, heel recovery and knee drive. Y grows downwards.
-        private static readonly int[] Hip = {68,69,70,69,68,67,66,67};
+        // Một bước kéo dài tám khung. Lúc trụ, giày lùi 5–6 px/khung theo tốc độ chạy.
+        private static readonly int[] Hip = {66,67,68,68,67,66,65,65};
         private static readonly Vector2[] Knee = {
-            new(51,75),new(50,77),new(48,78),new(45,78),
-            new(42,78),new(39,77),new(37,75),new(36,75),
-            new(37,76),new(39,77),new(42,78),new(45,77),
-            new(48,75),new(50,72),new(51,71),new(52,73) };
+            new(54,75),new(53,76),new(51,77),new(48,78),
+            new(44,77),new(41,76),new(39,74),new(39,73),
+            new(40,74),new(42,75),new(45,76),new(49,76),
+            new(52,74),new(54,72),new(55,71),new(55,73) };
         private static readonly Vector2[] Ankle = {
-            new(54,83),new(49,83),new(43,83),new(38,83),
-            new(33,82),new(30,80),new(28,77),new(27,74),
-            new(29,72),new(31,72),new(34,74),new(37,77),
-            new(41,80),new(46,80),new(51,79),new(55,80) };
+            new(55,83),new(49,83),new(44,83),new(38,83),
+            new(33,82),new(31,78),new(30,74),new(30,71),
+            new(32,69),new(34,69),new(36,71),new(39,74),
+            new(43,77),new(48,79),new(53,80),new(56,81) };
+        private static readonly Vector2[] Toe = {
+            new(5,2),new(5,2),new(5,2),new(5,2),
+            new(4,3),new(3,4),new(2,5),new(1,5),
+            new(0,5),new(0,5),new(1,5),new(2,5),
+            new(3,4),new(4,3),new(5,2),new(5,1) };
 
         private static Color32 Ink(int rgb) => new Color32((byte)(rgb>>16),(byte)(rgb>>8),(byte)rgb,255);
         private static void Stroke(PixelCanvas c,Vector2 a,Vector2 b,float radius,int rgb)
@@ -33,7 +38,7 @@ namespace MaPhap.Placeholder
 
         private static void Leg(PixelCanvas c,int frame,int waist,bool near)
         {
-            Vector2 hip = new Vector2(42,waist+2);
+            Vector2 hip = new Vector2(46,waist+1);
             Vector2 ankle = Ankle[frame], knee = Knee[frame];
             int shade = near ? 0x28222a : 0x19151c;
             int cloth = near ? 0x40383b : 0x2e2629;
@@ -46,7 +51,7 @@ namespace MaPhap.Placeholder
             Stroke(c,knee,Vector2.Lerp(knee,ankle,0.74f),2.1f,cloth);
             Stroke(c,knee-Vector2.up*2,knee+new Vector2(1,-1),0.82f,light);
             Stroke(c,knee+new Vector2(-2,1),knee+new Vector2(1,0),0.7f,shade);
-            Vector2 tip = ankle + (frame is >=5 and <=11 ? new Vector2(1,4) : frame is 4 or 12 ? new Vector2(3,3) : new Vector2(4,2));
+            Vector2 tip = ankle + Toe[frame];
             Stroke(c,ankle,tip,2.55f,0x170f15);
             Stroke(c,ankle,tip,1.75f,near ? 0x87422b : 0x562c23);
             Stroke(c,ankle-Vector2.up,ankle+Vector2.right,1.12f,near ? 0xd07c43 : 0x925334);
@@ -54,10 +59,13 @@ namespace MaPhap.Placeholder
 
         private static void Arm(PixelCanvas c,int frame,int waist,bool near)
         {
-            float a = frame*Mathf.PI/8;
-            var shoulder = new Vector2(near?42:47,waist-9);
-            var elbow = shoulder+new Vector2(8*Mathf.Cos(a)-1,6-3*Mathf.Cos(2*a));
-            var fist = elbow+new Vector2(6,-1-6*Mathf.Cos(a));
+            // Hai đoạn tay giữ chiều dài cố định. Cẳng tay trễ một nhịp so với vai.
+            float a = (frame+0.65f)*Mathf.PI/8;
+            float upper = (44*Mathf.Cos(a)-9)*Mathf.Deg2Rad;
+            float lower = (48*Mathf.Cos(a-0.32f)-7)*Mathf.Deg2Rad;
+            var shoulder = new Vector2(near ? 45 : 50,waist-10);
+            var elbow = shoulder+new Vector2(Mathf.Sin(upper),Mathf.Cos(upper))*8;
+            var fist = elbow+new Vector2(Mathf.Cos(lower),-Mathf.Sin(lower))*7;
             Stroke(c,shoulder,elbow,3.2f,0x291e24);
             Stroke(c,elbow,fist,2.65f,0x291e24);
             Stroke(c,shoulder,elbow,2.35f,near?0xbab4ad:0x877b77);
@@ -130,26 +138,14 @@ namespace MaPhap.Placeholder
             var c = new PixelCanvas(96,96);
             bool run=state==PlayerAnim.Run, fly=state==PlayerAnim.Fly, idle=state==PlayerAnim.Idle;
             float phase = i*2*Mathf.PI/count;
-            int dy = run ? Hip[i%8]-69 : Mathf.RoundToInt((idle?1.1f:2.1f)*Mathf.Sin(phase));
-            if(run)
-            {
-                Leg(c,(i+8)%16,69+dy,false);
-                Leg(c,i,69+dy,true);
-                Arm(c,i,69+dy,false);
-                Ribbon(c,40,69+dy,phase*2,16);
-                var neck = new Vector2(47,dy+58);
-                var belt = new Vector2(43,dy+67);
-                Stroke(c,neck,belt,5.6f,0x291e24);
-                Stroke(c,neck,belt,4.7f,0xb2a29b);
-                Stroke(c,neck,belt+new Vector2(2,-2),3.5f,0xfff6e2);
-            }
-            else if(!idle) Ribbon(c,fly?40:43,65+dy,phase,fly?19:14);
+            if(run) return Run(c,source,i,phase);
+            int dy = Mathf.RoundToInt((idle?1.1f:2.1f)*Mathf.Sin(phase));
+            if(!idle) Ribbon(c,fly?40:43,65+dy,phase,fly?19:14);
             for(int y=0;y<96;y++)
             for(int x=0;x<96;x++)
             {
                 var color=source[(95-y)*96+x];
                 if(color.a==0) continue;
-                if(run && (y>60 || y>=58 && x<48 || x<39)) continue;
                 if(fly && x<39 && y<=68 || state==PlayerAnim.Hover && x<42 && y<=70) continue;
                 int shift = idle && y>=67 ? 0:dy;
                 // Keep the stance planted while the fist and the ends of the sash settle.
@@ -161,11 +157,38 @@ namespace MaPhap.Placeholder
                 if(idle && dy<0 && y==66) c.Set(x,95-y,color);
                 if(idle && x>=54 && y==63) c.Set(x,95-y-dy,color);
             }
-            if(run)
+            return c;
+        }
+
+        private static PixelCanvas Run(PixelCanvas c, Color32[] idle, int i, float phase)
+        {
+            int waist=Hip[i%8];
+            Leg(c,(i+8)%16,waist,false);
+            Leg(c,i,waist,true);
+            Arm(c,i,waist,false);
+            Ribbon(c,43,waist,phase*2,16);
+
+            // Ngực chỉ nhô hơn hông một pixel. Cổ áo nối với cằm của tư thế đứng.
+            var chest=new Vector2(48,waist-10);
+            var belt=new Vector2(47,waist-2);
+            Stroke(c,chest,belt,5.6f,0x291e24);
+            Stroke(c,chest,belt,4.7f,0x9c8580);
+            Stroke(c,chest,belt+Vector2.right,3.9f,0xd2c6b9);
+            Stroke(c,chest+Vector2.right,belt+new Vector2(2,-2),2.9f,0xfff6e2);
+            Stroke(c,belt+new Vector2(-4,-2),belt+new Vector2(1,-1),1,0x82706c);
+            c.FillRect(41,95-waist-1,11,3,Ink(0x681422));
+            c.FillRect(42,95-waist,10,2,Ink(0xc82421));
+            c.FillRect(47,95-waist+1,4,1,Ink(0xff6c38));
+
+            int lift=66-waist;
+            for(int y=40;y<=57;y++)
+            for(int x=39;x<=56;x++)
             {
-                c.FillRect(38,95-69-dy,11,3,Ink(0xb81e1c));
-                Arm(c,(i+8)%16,69+dy,true);
+                if(y>53 && (x<44 || x>53) || y==57 && x<47) continue;
+                Color32 pixel=idle[(95-y)*96+x];
+                if(pixel.a!=0) c.Set(x+1,95-y+lift,pixel);
             }
+            Arm(c,(i+8)%16,waist,true);
             return c;
         }
     }

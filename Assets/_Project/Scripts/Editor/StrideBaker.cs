@@ -12,13 +12,14 @@ namespace MaPhap.Editor
         public static void BakeStride()
         {
             const string folder = "Assets/_Project/Art/Placeholder/M1";
-            foreach (var (state,count,pose) in new[] {
-                (PlayerAnim.Run,16,1), (PlayerAnim.Fly,8,0), (PlayerAnim.Hover,8,0), (PlayerAnim.Idle,12,0) })
+            foreach (var (state,count) in new[] {
+                (PlayerAnim.Run,16), (PlayerAnim.Fly,8), (PlayerAnim.Hover,8), (PlayerAnim.Idle,12) })
             {
                 var source = new Texture2D(2,2);
                 try
                 {
-                    source.LoadImage(File.ReadAllBytes($"{folder}/M1_{state}_{pose}.png"));
+                    var pose = state==PlayerAnim.Run ? PlayerAnim.Idle : state;
+                    source.LoadImage(File.ReadAllBytes($"{folder}/M1_{pose}_0.png"));
                     if (source.width!=96 || source.height!=96) throw new System.InvalidOperationException(state.ToString());
                     var pixels = source.GetPixels32();
                     for(int i=0;i<count;i++)
