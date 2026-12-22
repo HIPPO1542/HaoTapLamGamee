@@ -4,6 +4,18 @@ Mở [Map_KhoiDau](../Assets/_Project/Scenes/Map_KhoiDau.unity) trong Unity và 
 
 Trong tab **Game**, kéo thanh **Scale** về mức nhỏ nhất để thấy toàn bộ khung hình. Khi phóng to, Unity cắt cả cảnh lẫn giao diện ở mép. Ở Free Aspect, thử thay đổi chiều rộng cửa sổ. Chân dung, thanh HP/KI và lời nhắc của tinh linh phải nằm gọn ở góc trái, không chồng lên dòng buff hoặc nút Linh Đan.
 
+## Thử đủ kỹ năng trên nhân vật đã lưu
+
+Trong Unity Editor, bấm Play ở Map_KhoiDau và chọn nhân vật. Chế độ mở 8 ô mặc định bật cho các nhân vật chơi thử trong Editor. Phím **F6** hoặc menu **MaPhap > Chơi thử > Mở 8 ô và đổi hệ Q R T** bật/tắt chế độ này. Editor nhớ lựa chọn cho phiên sau.
+
+- **Q** đổi Ngũ Hành, **R** đổi Dị Biến, **T** đổi Lĩnh Vực. Dùng **1–8** để thử chiêu. Phím **F7** đổi cấp thử 1, 3, 5, 7. Phím **F8** hồi đầy HP và KI.
+- Khi bật cả mở 8 ô và **KI tối đa, luôn đầy**, chiêu không trừ KI trên nhân vật đi nhiệm vụ. Tắt tùy chọn KI để thử đúng chi phí. Hồi chiêu và điều kiện chọn đích vẫn giữ nguyên.
+- Chuyển map rồi tắt F6 để kiểm tra hệ gốc và các ô thực sự đã học. Chế độ này không thay quê, không cấp đột phá và không ghi các ô mở thử vào hồ sơ. Tiến độ nhiệm vụ và phần thưởng vẫn được lưu như bình thường. Khi thử tiến trình chuẩn, hãy tắt cả hai tùy chọn và vào lại nhân vật để bỏ cấp chiêu thử.
+
+## Bản mẫu Mộc
+
+Chơi trên tuyến Mộc để xem Thanh Diệp Thôn rộng 70 unit và Bìa Rừng rộng 90 unit. Đổi hệ bằng Q không đổi tuyến. Từ nhà đi qua làng và cánh đồng, thử quay về từ cổng bên phải mỗi map. Kiểm tra chân nhân vật khi chạy trên dốc, qua cầu, bay ngang và lơ lửng. Ở làng, thử nói chuyện với thợ rèn và tìm Đạo Sư ở nhà sàn sau rặng trúc. Ở Bìa Rừng, đi từ gốc cổ thụ qua suối tới cửa hang, rồi đi tiếp lên đồi tới Đường Mòn.
+
 ## HUD và menu nhân vật
 
 **Thử chạy bằng chuột hoặc chạm màn hình**

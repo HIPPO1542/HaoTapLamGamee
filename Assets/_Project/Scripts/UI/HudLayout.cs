@@ -25,6 +25,8 @@ namespace MaPhap.UI
             _icons=icons;
             _frames=frames;
             root.GetComponent<CanvasScaler>().screenMatchMode=CanvasScaler.ScreenMatchMode.Expand;
+            foreach (var label in root.GetComponentsInChildren<Text>(true))
+                label.font = World.WorldLabel.Face;
             Player();
             Target();
             _target=root.Find("TargetFrame").gameObject.AddComponent<CanvasGroup>();
@@ -165,8 +167,9 @@ namespace MaPhap.UI
                 At(slot,8+i*65+(i>=5?11:0),6,62,62,0,0);
                 HudFrames.Paint(slot.GetComponent<Image>(),i==0?_frames.Active:_frames.Socket);
                 var icon=(RectTransform)slot.Find("Icon");
-                icon.offsetMin=Vector2.one*5;
-                icon.offsetMax=Vector2.one*-5;
+                icon.offsetMin=new Vector2(9,6);
+                icon.offsetMax=new Vector2(-7,-10);
+                icon.GetComponent<Image>().preserveAspect=true;
                 var key=slot.Find("Key");
                 At(key,3,-1,18,18);
                 Fit(key,14,Honey,TextAnchor.MiddleCenter).fontStyle=FontStyle.Bold;

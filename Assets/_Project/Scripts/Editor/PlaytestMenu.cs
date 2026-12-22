@@ -153,14 +153,14 @@ namespace MaPhap.Editor
             scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
             scaler.referenceResolution = new Vector2(1280, 720);
             scaler.matchWidthOrHeight = 0.5f;
-            Image back = Box(_bar.transform, new Color(0.05f, 0.08f, 0.2f, 0.75f), 0f, 372f, 44f);
+            Image back = Box(_bar.transform, new Color32(18, 39, 52, 210), 0f, 360f, 40f);
             back.rectTransform.anchorMin = back.rectTransform.anchorMax = back.rectTransform.pivot = new Vector2(0.5f, 1f);
-            back.rectTransform.anchoredPosition = new Vector2(27f, -10f);
+            back.rectTransform.anchoredPosition = new Vector2(0f, -118f);
             Caption(Box(back.transform, Color.clear, -108f, 140f, 36f).transform, "Thử chiêu cấp");
             for (int i = 0; i < TrialLevels.Length; i++)
             {
                 int level = TrialLevels[i];
-                _levelButtons[i] = Box(back.transform, Color.white, 0f + i * 50f, 44f, 34f);
+                _levelButtons[i] = Box(back.transform, Color.white, i * 49f, 44f, 31f);
                 _levelButtons[i].gameObject.AddComponent<Button>().onClick.AddListener(() =>
                 {
                     _trialLevel = level;
@@ -188,7 +188,7 @@ namespace MaPhap.Editor
             label.rectTransform.anchorMin = Vector2.zero;
             label.rectTransform.anchorMax = Vector2.one;
             label.rectTransform.sizeDelta = Vector2.zero;
-            label.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            label.font = World.WorldLabel.Face;
             label.fontSize = 17;
             label.fontStyle = FontStyle.Bold;
             label.alignment = TextAnchor.MiddleCenter;
