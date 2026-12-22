@@ -161,6 +161,10 @@ namespace MaPhap.Player
             IsGrounded = CheckGrounded();
 
             Vector2 move = MoveInput;
+            // Giữ tốc độ ngang khi vừa chạy vừa giữ phím nhảy. Lệnh tự đi giữ nguyên hướng.
+            if (!IsFlying && (IsGrounded || !_jumpQueued) && _input is PlayerInputReader reader &&
+                reader.KeyboardMove && Mathf.Abs(move.x)>0.5f && Mathf.Abs(move.y)>0.5f)
+                move = new Vector2(Mathf.Sign(move.x),0);
             bool canFly = true;
             if (_status != null)
             {
@@ -196,7 +200,9 @@ namespace MaPhap.Player
             if (takeoff)
             {
                 Vector2 v = _body.linearVelocity;
-                _body.linearVelocity = new Vector2(v.x, Mathf.Max(v.y, settings.TakeoffVelocity));
+                // Bấm lần hai khi đang chạy ngang thì giữ độ cao vừa chọn.
+                bool levelFlight = Mathf.Abs(move.x)>0.01f && Mathf.Abs(move.y)<0.01f;
+                _body.linearVelocity = new Vector2(v.x, levelFlight ? 0f : Mathf.Max(v.y,settings.TakeoffVelocity));
                 TookOff?.Invoke();
             }
             _jumpQueued = false;

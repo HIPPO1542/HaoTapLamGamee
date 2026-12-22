@@ -16,6 +16,18 @@ namespace MaPhap.Tests
         }
 
         [Test]
+        public void RunAndFlightRespondWithinShortInputBursts()
+        {
+            var walk=Run(Vector2.zero,Vector2.right,true,false,4);
+            Assert.AreEqual(S.WalkSpeed,walk.x,0.001f);
+            Assert.AreEqual(Vector2.zero,Run(walk,Vector2.zero,true,false,3));
+            var fly=Run(Vector2.zero,Vector2.right,false,true,7);
+            Assert.AreEqual(S.FlySpeed,fly.x,0.001f);
+            Assert.Less(Run(fly,Vector2.left,false,true,4).x,0);
+            Assert.AreEqual(Vector2.zero,Run(fly,Vector2.zero,false,true,7));
+        }
+
+        [Test]
         public void Walk_ReachesWalkSpeed_AndNotMore()
         {
             Vector2 v = Run(Vector2.zero, Vector2.right, true, false, 100);

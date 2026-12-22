@@ -14,16 +14,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: MaPhap.Runtime::MaPhap.Player.PlayerMovementConfig
   _settings:
     WalkSpeed: 5
-    GroundAcceleration: 38
-    GroundBrake: 48
+    GroundAcceleration: 78
+    GroundBrake: 95
     TurnBoost: 2
-    AirAcceleration: 30
-    JumpVelocity: 12
-    GravityScale: 3
+    AirAcceleration: 52
+    JumpVelocity: 13
+    GravityScale: 3.5
     MaxFallSpeed: 20
     FlySpeed: 8
-    FlyAcceleration: 36
-    FlyBrake: 24
+    FlyAcceleration: 64
+    FlyBrake: 60
     TakeoffVelocity: 7
     HoverTime: 1
     FlyKiPercentPerSecond: 1

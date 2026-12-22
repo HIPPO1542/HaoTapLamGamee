@@ -34,6 +34,7 @@ namespace MaPhap.Player
             {
                 Vector2 target = move * s.FlySpeed;
                 float rate = move.sqrMagnitude > 0.0001f ? s.FlyAcceleration : s.FlyBrake;
+                if (Vector2.Dot(velocity,target)<0f) rate *= Mathf.Max(1f,s.TurnBoost);
                 return Vector2.MoveTowards(velocity, target, rate * dt);
             }
 
