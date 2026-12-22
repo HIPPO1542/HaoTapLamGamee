@@ -8,6 +8,7 @@ namespace MaPhap.Skills
     /// <summary>Ô 4: chiêu diện rộng, mỗi hệ một kiểu (số liệu ở <see cref="Skill4Trait"/>).</summary>
     public class AreaSkill : ActiveSkill
     {
+        private static readonly Unity.Profiling.ProfilerMarker MeasureArea = new Unity.Profiling.ProfilerMarker("MaPhap.Area");
         [SerializeField] private Sprite _castSprite;
 
         public override Sprite Icon => CurrentElement != null ? CurrentElement.Skill4Icon : null;
@@ -18,6 +19,7 @@ namespace MaPhap.Skills
 
         public override bool TryCast()
         {
+            using var measurement = MeasureArea.Auto();
             ElementDefinition element = CurrentElement;
             if (element == null || element.Skill4.Duration <= 0f || !LockInRange(element.Skill4.CastRangePixels / 32f * RangeMultiplier) || !TryBegin(out _)) return false;
             Skill4Trait t = element.Skill4;
@@ -29,25 +31,26 @@ namespace MaPhap.Skills
             Vector2 center = aim != null ? (Vector2)aim.transform.position : me;
             if (aim != null) ShowPulse(element, me, center, level, true);
 
-            var targets = new List<Damageable>();
+            var targets = UnityEngine.Pool.ListPool<Damageable>.Get();
             if (t.Kind == AreaKind.NeedleStrip)
             {
                 Vector2 strip = new Vector2(t.StripPixels.x * RangeMultiplier, t.StripPixels.y) / 32f;
                 if (aim == null) center = me + Vector2.right * dir * (0.3f + strip.x * 0.5f);
                 SkillTargets.InBox(center, strip, false, targets, source: this);
-                SwordVolley.Spawn(me, dir, t.Duration, element.AreaFrames, element.HitFrames, targets, level);
+                SwordVolley.Spawn(me, dir, t.Duration, element.AreaFrames, element.HitFrames, targets, level, _motor.LightFx);
             }
             else SkillTargets.InCircle(center, radius, false, targets, source: this);
 
             if (t.Kind == AreaKind.SporeField || t.Kind == AreaKind.FrostField)
             {
-                var allies = new List<Damageable>();
+                var allies = UnityEngine.Pool.ListPool<Damageable>.Get();
                 SkillTargets.InCircle(center, radius, true, allies, source: this);
                 if (t.Kind == AreaKind.SporeField)
-                    HealOverTime(allies, element, t.Duration, t.Interval, t.HealPercent * SkillLevelRules.DamageMultiplier(level));
+                    HealOverTime(allies, element, t.Duration, t.Interval, t.HealPercent * SkillLevelRules.DamageMultiplier(level), pooled: true);
                 else
                 {
                     foreach (Damageable ally in allies) ally.GetComponent<StatusEffects>()?.ClearBurn();
+                    UnityEngine.Pool.ListPool<Damageable>.Release(allies);
                     RainFx.Spawn(center, radius, t.Duration, element.AreaLoop, element.Drop, element.AreaFrames, aim, level, _motor.ReduceParticles, _motor.LightFx);
                 }
             }
@@ -58,7 +61,7 @@ namespace MaPhap.Skills
                 if (_buffs != null) _buffs.Apply(new CombatBuff { Name = t.Name, Duration = t.TauntDuration, DamageTakenPercent = -t.SelfReducePercent });
             }
 
-            float size = SkillLook.Compact(level);
+            float size = SkillLook.Compact(level) * (_motor.LightFx ? 0.74f : 1f);
             int tier = SkillLook.Tier(level), shown = 0;
             // Thổ mọc chông kín chân quái, nên linh thể đứng phía sau nó.
             Vector2 post = t.Kind == AreaKind.Quake ? center + Vector2.right * (dir * 1.9f) : center;
@@ -70,11 +73,11 @@ namespace MaPhap.Skills
                 switch (t.Kind)
                 {
                     case AreaKind.SporeField:
-                        StagedFx.Spawn("Skill4_Wrap", element.AreaFrames, at, 1.05f * size, 4, 17f, 3, 4, t.Duration, parent: foe.transform)?.Muted();
+                        StagedFx.Spawn("Skill4_Wrap", element.AreaFrames, at, 0.92f * size, 4, 20f, 3, 4, t.Duration, parent: foe.transform)?.Muted();
                         break;
                     case AreaKind.Explosion:
                         StagedFx.Spawn("Skill4_Fx", element.AreaFrames, at, 1.05f * size, 4, 24f)?.Muted();
-                        StagedFx.Spawn("Skill4_Embers", element.AreaLoop, at, 0.74f * size, 4, 12f, 0, element.AreaLoop.Length - 1,
+                        StagedFx.Spawn("Skill4_Embers", element.AreaLoop, at, 0.56f * size, 4, 12f, 0, element.AreaLoop.Length - 1,
                             t.Duration, parent: foe.transform)?.Muted();
                         break;
                     case AreaKind.Quake:
@@ -88,7 +91,11 @@ namespace MaPhap.Skills
                 cc.Taunt(GetComponent<Damageable>(), t.TauntDuration);
             }
 
-            if (t.TickPercent <= 0) return true;
+            if (t.TickPercent <= 0)
+            {
+                UnityEngine.Pool.ListPool<Damageable>.Release(targets);
+                return true;
+            }
             int freezeTicks = Mathf.Max(1, Mathf.RoundToInt(t.FreezeAfter / t.Interval));
             StartCoroutine(RepeatOn(targets, false, t.Duration, t.Interval, (foe, tick) =>
             {
@@ -98,11 +105,11 @@ namespace MaPhap.Skills
                 {
                     status.ApplySlow(t.SlowPercent, t.Interval + 0.1f);
                     bool frozen = tick % freezeTicks == 0 && status.ApplyFreeze(t.FreezeDuration, t.SlowPercent, 1f);
-                    SkillLook.Contact(element, foe.transform.position, frozen ? 1.2f : 0.52f, level);
+                    SkillLook.Contact(element, foe.transform.position, frozen ? 1.2f : 0.42f, level);
                 }
                 else if (t.Kind == AreaKind.SporeField || t.Kind == AreaKind.Explosion)
                     SkillLook.Contact(element, foe.transform.position, 0.54f, level);
-            }));
+            }, pooled: true));
             return true;
         }
 
@@ -116,7 +123,7 @@ namespace MaPhap.Skills
             for (int side = -1; side <= 1; side += 2)
             {
                 Vector2 spot = SkillGround.Below(at + new Vector2(side * 0.75f * size, 0.6f));
-                StagedFx.Spawn("Skill4_Side", element.AreaFrames, spot, size * 0.46f, 3, 26f,
+                StagedFx.Spawn("Skill4_Side", element.AreaFrames, spot, size * 0.36f, 3, 28f,
                     delay: 0.045f, flip: side < 0f)?.Muted();
             }
         }

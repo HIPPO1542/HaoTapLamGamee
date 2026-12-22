@@ -11,6 +11,13 @@ namespace MaPhap.Skills
     public class SupportSkill : ActiveSkill
     {
         private readonly List<Damageable> _allies = new List<Damageable>();
+        // Chưa lập đội (Cụm 1) chỉ hưởng phần bản thân. ID do bên quản lý đội cấp.
+        public int PartyId { get; private set; }
+        public void SetParty(int id) => PartyId = Mathf.Max(0, id);
+
+        private bool InParty(Damageable target) =>
+            PartyId > 0 && target.TryGetComponent(out SupportSkill member) && member.PartyId == PartyId;
+
         private RisingMotes _aura;
         private ShieldOrbit _orbit;
         private string _auraBuff;
@@ -54,14 +61,14 @@ namespace MaPhap.Skills
                 Vector2 foot = (Vector2)transform.position + new Vector2(side * 0.45f, -0.67f);
                 ShowPulse(element, foot, foot + new Vector2(-side * 0.14f, 1.3f * SkillLook.Size(_level)), _level);
             }
-            if (!_motor.LightFx) SkillLook.Scatter(element.Skill2Sprite, (Vector2)transform.position + Vector2.down * 0.3f, SkillLook.Motes(_level) / (_motor.ReduceParticles ? 2 : 1), SkillLook.Size(_level));
-            for (int i = 0; i < (_motor.LightFx ? 2 : 2 * SkillLook.Tier(_level)); i++) // khí của hệ nổ dồn từ chân lên vai
+            if (!_motor.LightFx) SkillLook.Scatter(element.Skill2Sprite, (Vector2)transform.position + Vector2.down * 0.3f, Mathf.Min(4, SkillLook.Motes(_level)) / (_motor.ReduceParticles ? 2 : 1), SkillLook.Size(_level));
+            for (int i = 0; i < (_motor.LightFx ? 2 : 2 * Mathf.Min(2, SkillLook.Tier(_level))); i++) // khí của hệ nổ dồn từ chân lên vai
                 StagedFx.Spawn("Skill5_Rise", element.HitFrames, (Vector2)transform.position + new Vector2((i % 2 == 0 ? 0.75f : -0.75f) - (i % 2 == 0 ? 0.12f : -0.12f) * (i / 2), -0.5f + 0.5f * (i / 2)),
-                    0.5f * SkillLook.Size(_level), 4, 20f, delay: 0.07f * (i / 2));
+                    0.4f * SkillLook.Size(_level), 4, 20f, delay: 0.07f * (i / 2));
             float facing = _motor == null || _motor.FacingRight ? 1f : -1f;
             // Mộc có cây hồi máu ngay giữa, nên linh thể đứng lùi ra sau.
             Vector3 behind = t.Kind == SupportKind.HealBarrier ? Vector3.left * (facing * 1.9f) : Vector3.zero;
-            if (!_motor.LightFx) SkillLook.Spirit(element.Spirit, transform.position + behind, _level, facing < 0f, 0.7f, 0.9f);
+            if (!_motor.LightFx) SkillLook.Spirit(element.Spirit, transform.position + behind, _level, facing < 0f, 0.4f, 0.76f);
             switch (t.Kind)
             {
                 case SupportKind.HealBarrier:
@@ -98,11 +105,11 @@ namespace MaPhap.Skills
 
         private void Share(ElementDefinition element, Skill5Trait t, float percent)
         {
-            if (percent <= 0f) return;
+            if (percent <= 0f || PartyId == 0) return;
             SkillTargets.InCircle(transform.position, t.TeamRadius / 32f * RangeMultiplier, true, _allies, source: this);
             foreach (Damageable ally in _allies)
             {
-                if (ally.transform == transform || !ally.TryGetComponent(out CombatBuffs buffs)) continue;
+                if (ally.transform == transform || !InParty(ally) || !ally.TryGetComponent(out CombatBuffs buffs)) continue;
                 var buff = new CombatBuff { Name = "Đội · " + t.Name, Group = t.Name, Duration = t.Duration };
                 switch (t.Kind)
                 {
@@ -126,6 +133,7 @@ namespace MaPhap.Skills
             SkillTargets.InCircle(me, radius, true, _allies, source: this);
             foreach (Damageable d in _allies)
             {
+                if (d.transform != transform && !InParty(d)) continue;
                 Damageable target = d;
                 if (!target.TryGetComponent(out HealReceiver receiver)) receiver = target.gameObject.AddComponent<HealReceiver>();
                 if (!receiver.Receive(v.HealPerSecondPercent, t.Duration, (percent, tick) => HealTick(target, element, percent, tick))) continue;

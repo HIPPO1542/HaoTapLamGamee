@@ -6,14 +6,18 @@ namespace MaPhap.Skills
     /// Phần nhìn của Lĩnh Vực: nền tối nhẹ khi vận, vật chủ ở sau lưng,
     /// hai mốc báo phạm vi. Chỉ là hình.
     /// </summary>
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
     public class DomainStage : MonoBehaviour
     {
+        private static readonly Unity.Profiling.ProfilerMarker MeasureDomain = new Unity.Profiling.ProfilerMarker("MaPhap.Domain");
         // Nền trời, núi, đồi nằm dưới -80; đất ở 0; người và quái từ 5 trở lên.
         private const int DarkOrder = -10, CoreOrder = -3;
+        private static readonly Core.ScenePool<DomainStage> Pool = new(12);
+        private readonly System.Collections.Generic.List<StagedFx> _children = new(12);
         private Material _slope;
         internal DomainContour Floor { get; private set; }
         private void OnDestroy() { if (_slope) Destroy(_slope); }
-        private const float Shade = 0.23f, FadeTime = 0.25f;
+        private const float Shade = 0.16f, FadeTime = 0.25f;
 
         private Transform _camera;
         private SpriteRenderer _dark;
@@ -22,17 +26,28 @@ namespace MaPhap.Skills
         private float _level, _goal, _darkSpeed, _until = float.MaxValue;
         private bool _closing, _compact;
         private Sprite _mote;
+        private int _sequence;
         private float _radius, _moteEvery, _nextMote;
 
         /// <summary>Bắt đầu vận: trời tối dần trong <paramref name="castTime"/> giây.</summary>
         public static DomainStage Begin(Sprite white, Color color, float castTime, bool compact = false)
         {
-            var stage = new GameObject("Skill8_Stage").AddComponent<DomainStage>();
+            var stage = Pool.Rent("Skill8_Stage");
+            stage._closing = false;
+            stage._until = float.MaxValue;
+            stage._level = stage._nextMote = 0f;
+            stage._mote = null;
+            stage._core = null;
             stage._camera = Camera.main != null ? Camera.main.transform : null;
             stage._tint = Color.Lerp(new Color(0.02f, 0.01f, 0.06f), color, 0.14f);
             stage._compact = compact;
             // Không chồng nhiều lớp phủ toàn màn hình khi đồng đội cùng vận chiêu.
-            if (!compact) stage._dark = stage.Sheet("Dark", white, DarkOrder);
+            if (!compact && !stage._dark) stage._dark = stage.Sheet("Dark", white, DarkOrder);
+            if (stage._dark)
+            {
+                stage._dark.sprite = white;
+                stage._dark.enabled = !compact;
+            }
             stage._goal = Shade;
             stage._darkSpeed = stage._goal / Mathf.Max(0.05f, castTime);
             stage.Paint();
@@ -52,9 +67,11 @@ namespace MaPhap.Skills
         /// <summary>Mở Lĩnh Vực: vật chủ và hai mép phạm vi.</summary>
         public void Open(Vector2 center, float radius, float duration, Sprite[] core, Sprite[] edge, Sprite[] spirit, int level, bool flip = false)
         {
+            using var measurement = MeasureDomain.Auto();
             _level = _goal;
             _until = Time.time + duration;
-            Floor = new DomainContour(center, radius);
+            if (Floor == null) Floor = new DomainContour(center, radius);
+            else Floor.Sample(center, radius);
             Vector2 ground = Floor.At(0);
             if (core != null && core.Length > 0)
             {
@@ -63,8 +80,8 @@ namespace MaPhap.Skills
                     0, core.Length - 1, duration, widthScale: width);
                 if (_core != null)
                 {
-                    _core.Sustain(0.97f);
-                    _slope = Floor.Fit(_core.GetComponent<SpriteRenderer>());
+                    _core.Sustain(_compact ? 0.58f : 0.82f);
+                    Floor.Fit(_core.GetComponent<SpriteRenderer>(), ref _slope);
                     _core.transform.SetParent(transform, true);
                 }
             }
@@ -75,7 +92,7 @@ namespace MaPhap.Skills
             if (!_compact && spiritSize > 0f && spirit != null && spirit.Length >= 4)
             {
                 StagedFx giant = StagedFx.Spawn("Skill8_Spirit", spirit, behind, spiritSize, -2, 5f, 2, 3, duration, 0f, flip);
-                if (giant != null) giant.Sustain(0.92f).transform.SetParent(transform, true);
+                if (giant != null) giant.Sustain(0.68f).transform.SetParent(transform, true);
             }
             if (edge == null || edge.Length == 0 || edge[0] == null) return;
             // Hai mốc biên cho người chơi biết vị trí an toàn, giữa sân để trống.
@@ -95,7 +112,7 @@ namespace MaPhap.Skills
                 }
             }
             _mote = !_compact && SkillLook.Tier(level) >= 2 ? edge[0] : null;
-            _moteEvery = SkillLook.Tier(level) >= 3 ? 0.07f : 0.14f;
+            _moteEvery = SkillLook.Tier(level) >= 3 ? 0.14f : 0.22f;
             _radius = radius;
         }
 
@@ -106,7 +123,9 @@ namespace MaPhap.Skills
             _closing = true;
             _goal = 0f;
             _darkSpeed = Shade / FadeTime;
-            foreach (StagedFx fx in GetComponentsInChildren<StagedFx>()) fx.End();
+            GetComponentsInChildren(false, _children);
+            foreach (StagedFx fx in _children) fx.End();
+            _children.Clear();
         }
 
         private void LateUpdate()
@@ -116,19 +135,25 @@ namespace MaPhap.Skills
             {
                 // Cấp 5 trở lên: tia sáng nhỏ bay lên khắp vùng.
                 _nextMote = Time.time + _moteEvery;
-                Vector2 at = Floor.At(Random.Range(-_radius, _radius));
+                Vector2 at = Floor.At((Mathf.Repeat(++_sequence * 0.618034f, 1f) * 2f - 1f) * _radius);
                 SpriteRenderer ray = FadeOut.Spawn("Skill8_Mote", _mote, at, new Color(1f, 1f, 1f, 0.8f), 0.7f, -1);
-                ray.transform.localScale = Vector3.one * Random.Range(0.25f, 0.45f);
-                Drift.Set(ray, Vector2.up * Random.Range(1.5f, 3f));
+                ray.transform.localScale = Vector3.one * (0.25f + _sequence % 5 * 0.05f);
+                Drift.Set(ray, Vector2.up * (1.5f + _sequence % 4 * 0.5f));
             }
             _level = Mathf.MoveTowards(_level, _goal, _darkSpeed * Time.deltaTime);
             Paint();
-            if (_closing && _level <= 0f) Destroy(gameObject);
+            if (_closing && _level <= 0f)
+            {
+                GetComponentsInChildren(false, _children);
+                foreach (var child in _children) child.Recycle();
+                _children.Clear();
+                Pool.Return(this);
+            }
         }
 
         private void Paint()
         {
-            if (!_dark) return;
+            if (_compact || !_dark) return;
             if (_camera != null)
             {
                 var at = new Vector3(_camera.position.x, _camera.position.y, 0f);

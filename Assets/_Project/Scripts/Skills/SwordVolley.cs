@@ -5,13 +5,17 @@ using UnityEngine;
 namespace MaPhap.Skills
 {
     /// <summary>Ô 4 hệ Kim: kiếm vàng hiện ra sau lưng rồi phóng liên tiếp vào quái trong dải. Chỉ là hình, sát thương do SkillZone tính.</summary>
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
     public class SwordVolley : MonoBehaviour
     {
+        private static readonly Core.ScenePool<SwordVolley> Pool = new(12);
+        private readonly Stack<Sword> _ready = new();
         private const int BasePerWave = 3;
-        private const float Hang = 0.14f, Speed = 34f, WaveEvery = 0.44f, Stagger = 0.045f, Size = 0.86f;
+        private const float Hang = 0.14f, Speed = 34f, WaveEvery = 0.44f, Stagger = 0.045f, Size = 0.72f;
 
         private class Sword
         {
+            public SpriteRenderer Image;
             public Transform Body;
             public Damageable Target;
             public Vector2 Offset;
@@ -20,20 +24,22 @@ namespace MaPhap.Skills
         }
 
         private readonly List<Sword> _flying = new List<Sword>();
-        private List<Damageable> _targets;
+        private readonly List<Damageable> _targets = new();
         private Sprite[] _swords, _hit;
         private Vector2 _origin;
         private float _dir, _until, _next;
         private int _count, _perWave, _level;
         private float _size;
 
-        public static SwordVolley Spawn(Vector2 origin, float dir, float duration, Sprite[] swords, Sprite[] hit, List<Damageable> targets, int level)
+        public static SwordVolley Spawn(Vector2 origin, float dir, float duration, Sprite[] swords, Sprite[] hit, List<Damageable> targets, int level, bool light = false)
         {
             if (swords == null || swords.Length == 0) return null;
-            var v = new GameObject("Skill4_Swords").AddComponent<SwordVolley>();
-            v._targets = targets;
+            var v = Pool.Rent("Skill4_Swords");
+            v._next = Time.time;
+            v._count = 0;
+            v._targets.AddRange(targets);
             v._level = level;
-            v._perWave = BasePerWave + (level >= 5 ? 1 : 0);
+            v._perWave = light ? 2 : BasePerWave + (level >= 5 ? 1 : 0);
             v._size = Size * SkillLook.Compact(level);
             v._origin = origin;
             v._dir = dir;
@@ -53,9 +59,9 @@ namespace MaPhap.Skills
             for (int i = _flying.Count - 1; i >= 0; i--)
             {
                 Sword s = _flying[i];
-                if (!SkillTargets.IsFoe(s.Target) || !s.Target.isActiveAndEnabled)
+                if (!SkillTargets.IsFoe(s.Target) || !s.Target.isActiveAndEnabled || s.Target.gameObject.scene != gameObject.scene)
                 {
-                    Destroy(s.Body.gameObject);
+                    Retire(s);
                     _flying.RemoveAt(i);
                     continue;
                 }
@@ -76,10 +82,21 @@ namespace MaPhap.Skills
                 s.Body.position = next;
                 if (((Vector2)s.Body.position - to).sqrMagnitude > 0.01f) continue;
                 SkillLook.Snap("Skill4_SwordHit", _hit, null, Color.white, to, 0.42f, 18, _level);
-                Destroy(s.Body.gameObject);
+                Retire(s);
                 _flying.RemoveAt(i);
             }
-            if (Time.time >= _until && _flying.Count == 0) Destroy(gameObject);
+            if (Time.time >= _until && _flying.Count == 0)
+            {
+                _targets.Clear();
+                Pool.Return(this);
+            }
+        }
+
+        private void Retire(Sword s)
+        {
+            s.Target = null;
+            s.Image.enabled = false;
+            _ready.Push(s);
         }
 
         /// <summary>Một loạt kiếm xòe thành hàng sau lưng, cao dần, rồi cùng lao tới.</summary>
@@ -88,18 +105,33 @@ namespace MaPhap.Skills
             Vector2 from = _origin + new Vector2(-_dir * (1.9f - lane * 0.3f), 0.65f + lane * 0.58f * BasePerWave / _perWave * SkillLook.Compact(_level));
             if (_targets.Count == 0) return;
             Damageable victim = _targets[_count % _targets.Count];
-            if (!SkillTargets.IsFoe(victim)) return;
+            if (!SkillTargets.IsFoe(victim) || !victim.isActiveAndEnabled || victim.gameObject.scene != gameObject.scene)
+            {
+                _targets.RemoveAt(_count % _targets.Count);
+                return;
+            }
             Vector2 offset = Vector2.up * ((lane - (_perWave - 1) * 0.5f) * 0.18f);
             Vector2 to = (Vector2)victim.transform.position + offset;
             Vector2 d = to - from;
-            var sr = new GameObject("Sword").AddComponent<SpriteRenderer>();
-            sr.transform.SetParent(transform, false);
+            if (!_ready.TryPop(out var sword))
+            {
+                var image = new GameObject("Sword").AddComponent<SpriteRenderer>();
+                image.transform.SetParent(transform, false);
+                SkillLook.Tone(image);
+                sword = new Sword { Image = image, Body = image.transform };
+            }
+            var sr = sword.Image;
+            sr.enabled = true;
+            sr.transform.localScale = Vector3.one * (_size * 0.3f);
             sr.transform.position = from;
             sr.transform.rotation = Quaternion.Euler(0f, 0f, Mathf.Atan2(d.y, d.x) * Mathf.Rad2Deg);
             sr.sprite = _swords[_count % _swords.Length];
             sr.sortingOrder = 4;
-            SkillLook.Tone(sr);
-            _flying.Add(new Sword { Body = sr.transform, Start = from, Target = victim, Offset = offset, Launch = Time.time + Hang + lane * Stagger });
+            sword.Start = from;
+            sword.Target = victim;
+            sword.Offset = offset;
+            sword.Launch = Time.time + Hang + lane * Stagger;
+            _flying.Add(sword);
             _count++;
         }
     }

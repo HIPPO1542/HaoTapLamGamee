@@ -26,6 +26,7 @@ namespace MaPhap.Tests
             yield return null;
             for (int i = 0; i < actors.Length; i++)
             {
+                actors[i].GetComponent<SupportSkill>().SetParty(1);
                 actors[i].GetComponent<PlayerElement>().Set((ElementType)i);
                 Assert.IsTrue(actors[i].GetComponent<AreaSkill>().TryCast());
             }

@@ -10,7 +10,7 @@ namespace MaPhap.Skills
     [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
     public class StagedFx : MonoBehaviour
     {
-        // Chỉ tái sử dụng hình một lượt, không giữ tham chiếu từ chủ vùng.
+        // Hiệu ứng gắn chủ chỉ trả về kho khi đã tách khỏi chủ.
         private static readonly Core.ScenePool<StagedFx> Pool = new(64);
         private bool _pooled;
         private Material _original;
@@ -32,7 +32,7 @@ namespace MaPhap.Skills
             int loopFrom = 0, int loopTo = -1, float hold = 0f, float delay = 0f, bool flip = false, Transform parent = null, float widthScale = 1f)
         {
             if (frames == null || frames.Length == 0 || frames[0] == null) return null;
-            bool pooled = parent == null && hold <= 0f;
+            bool pooled = parent == null && (hold <= 0f || name.StartsWith("Skill8_", System.StringComparison.Ordinal));
             var fx = pooled ? Pool.Rent(name) : new GameObject(name).AddComponent<StagedFx>();
             var go = fx.gameObject;
             fx._pooled = pooled;
@@ -95,6 +95,14 @@ namespace MaPhap.Skills
             _outro = 0f;
         }
 
+        internal void Recycle()
+        {
+            if (!_pooled || !gameObject.activeSelf) return;
+            if (transform.parent) transform.SetParent(null, false);
+            _renderer.sharedMaterial = _original;
+            Pool.Return(this);
+        }
+
         private void Update()
         {
             _time += Time.deltaTime;
@@ -105,7 +113,7 @@ namespace MaPhap.Skills
         private void Apply()
         {
             float t = _time - _delay;
-            _renderer.enabled = t >= 0f;
+            if (_renderer.enabled != (t >= 0f)) _renderer.enabled = t >= 0f;
             if (t < 0f && !_ending) return;
             bool loops = _loopTo >= _loopFrom && _hold > 0f;
             if (loops && t >= _hold) End();
@@ -127,7 +135,7 @@ namespace MaPhap.Skills
                 float left = loops && _loopTo == _frames.Length - 1 ? 1f - _outro / PopTime : 0f;
                 if (left <= 0f)
                 {
-                    if (_pooled) Pool.Return(this);
+                    if (_pooled) Recycle();
                     else Destroy(gameObject);
                     return;
                 }
@@ -135,6 +143,7 @@ namespace MaPhap.Skills
                 return;
             }
             if (_renderer.sprite != _frames[i]) _renderer.sprite = _frames[i];
+            if (t > PopTime + 0.2f + Time.deltaTime && !_ending) return;
             if (loops)
                 _renderer.color = new Color(1, 1, 1, Mathf.Lerp(_renderer.sortingOrder <= 4 ? 0.8f : 1f, _sustain, (t - PopTime) / 0.2f));
             // Bật quá cỡ một nhịp rồi về đúng cỡ: nhìn có lực.

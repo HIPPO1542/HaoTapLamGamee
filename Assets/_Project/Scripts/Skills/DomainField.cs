@@ -30,10 +30,11 @@ namespace MaPhap.Skills
                 if (Vector2.Distance(old._zone.Center, zone.Center) < old._zone.Radius + zone.Radius)
                 {
                     old.enabled = false;
-                    Destroy(old.gameObject);
+                    old._zone.Expire();
                 }
             }
-            var field = zone.gameObject.AddComponent<DomainField>();
+            if (!zone.TryGetComponent(out DomainField field)) field = zone.gameObject.AddComponent<DomainField>();
+            field.enabled = true;
             field._zone = zone;
             zone.Floor = stage != null ? stage.Floor : new DomainContour(zone.Center, zone.Radius);
             field._trait = trait;
@@ -50,6 +51,7 @@ namespace MaPhap.Skills
         {
             Active.Remove(this);
             if (_stage != null) _stage.Close();
+            _stage = null;
         }
 
         // Dùng vị trí tâm cho cả ra/vào và giảm sát thương, không tính phần rìa collider.

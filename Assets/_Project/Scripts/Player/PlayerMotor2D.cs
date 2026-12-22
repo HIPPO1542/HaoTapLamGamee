@@ -23,8 +23,21 @@ namespace MaPhap.Player
         private static int _activePlayers;
         internal static bool Crowded => _activePlayers >= 5;
         internal bool IsRemote => Local && _stats != Local;
-        internal bool ReduceParticles => Crowded && IsRemote && Core.CombatDetail.Level < 2;
-        internal bool LightFx => ReduceParticles && Core.CombatDetail.Low;
+        private bool _far;
+        private bool FarFromLocal
+        {
+            get
+            {
+                if (!IsRemote) return false;
+                var camera = Camera.main;
+                if (!camera) return false;
+                float half = camera.orthographicSize * camera.aspect;
+                float distance = Mathf.Abs(Local.transform.position.x - transform.position.x);
+                return _far = distance > half * (_far ? 0.5f : 0.6f);
+            }
+        }
+        internal bool ReduceParticles => IsRemote && Core.CombatDetail.Level < 2 && (Crowded || FarFromLocal);
+        internal bool LightFx => ReduceParticles && (Core.CombatDetail.Low || FarFromLocal);
 
         private void OnEnable() => _activePlayers++;
         private void OnDisable() => _activePlayers--;

@@ -128,11 +128,11 @@ namespace MaPhap.Skills
             transform.position = to;
             if (!_light && _trait.Count == 1 && Time.time >= _nextTrail)
             {
-                _nextTrail = Time.time + 0.06f;
-                var echo = FadeOut.Spawn("Skill2_Trail", _renderer.sprite, to, new Color(1f, 1f, 1f, 0.26f), 0.095f, 8);
+                _nextTrail = Time.time + 0.075f;
+                var echo = FadeOut.Spawn("Skill2_Trail", _renderer.sprite, to, new Color(1f, 1f, 1f, 0.21f), 0.075f, 8);
                 echo.transform.rotation = transform.rotation;
                 echo.flipY = _renderer.flipY;
-                echo.transform.localScale = Vector3.one * (_size * (0.66f + 0.06f * _tier));
+                echo.transform.localScale = Vector3.one * (_size * (0.56f + 0.045f * _tier));
                 SkillLook.Tone(echo);
             }
             if (t >= 1f) End(to, null);

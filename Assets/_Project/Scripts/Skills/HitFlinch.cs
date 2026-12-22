@@ -12,6 +12,16 @@ namespace MaPhap.Skills
         private Transform _visual;
         private float _time = Duration, _offset;
 
+        private float _nextRemoteFlash;
+
+        internal static bool AllowRemoteFlash(Damageable target)
+        {
+            if (!target.TryGetComponent(out HitFlinch view)) return true;
+            if (Time.time < view._nextRemoteFlash) return false;
+            view._nextRemoteFlash = Time.time + 0.05f;
+            return true;
+        }
+
         public bool Playing => _time < Duration;
 
         public static void Play(Damageable target, float dir, float amount)

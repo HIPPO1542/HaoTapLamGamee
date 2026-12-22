@@ -63,7 +63,7 @@ namespace MaPhap.Skills
             if (!TryBegin(out _)) return false;
             ShowPose(_castSprite);
             CastFlare(v, true);
-            SkillLook.Spirit(v.Spirit, target != null ? target.transform.position : (Vector3)center, _level, dir < 0f);
+            if (!_motor.ReduceParticles) SkillLook.Spirit(v.Spirit, target != null ? target.transform.position : (Vector3)center, _level, dir < 0f);
 
             if (radius > 0f)
             {
@@ -108,11 +108,11 @@ namespace MaPhap.Skills
         }
 
         /// <summary>Sét giáng khắp vùng, đao gió chém ra hai phía, hoặc nanh linh hồn cắm thành chuồng.</summary>
-        private static void ShowZone(VariantDefinition v, Vector2 center, float radius, float duration, int level)
+        private void ShowZone(VariantDefinition v, Vector2 center, float radius, float duration, int level)
         {
             Sprite[] frames = v.ControlFrames;
             float size = SkillLook.Size(level);
-            int tier = SkillLook.Tier(level);
+            int tier = DetailTier(level);
             switch (v.Type)
             {
                 case VariantType.Loi:

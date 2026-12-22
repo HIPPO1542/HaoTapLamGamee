@@ -149,12 +149,30 @@ namespace MaPhap.Skills
             var frames = element.DashFrames;
             if (frames != null && frames.Length > 0 && frames[0] != null)
             {
-                wake = FadeOut.Spawn("Skill3_Wake", frames[0], from, new Color(1, 1, 1, 0.85f), duration + 0.12f, 8);
+                wake = FadeOut.Spawn("Skill3_Wake", frames[0], from, new Color(1, 1, 1, 0.85f), duration + 0.095f, 8);
                 SkillLook.Tone(wake);
-                FrameFx.Attach(wake, frames, 19f, true);
+                FrameFx.Attach(wake, frames, 22f, true);
             }
             bool burrow = t.Kind == DashKind.Burrow;
-            float wakeHeight = SkillLook.Compact(level);
+            float wakeHeight = SkillLook.Compact(level) * (t.Kind == DashKind.Water ? 1.12f : 0.9f);
+            // Tách giọt hoặc lá theo hướng ngược đà, kể cả lúc lướt trên không.
+            if (!_motor.ReduceParticles && (t.Kind == DashKind.Water || t.Kind == DashKind.Vine))
+            {
+                bool water = t.Kind == DashKind.Water;
+                Sprite bit = water ? element.Drop : element.Skill2Sprite;
+                if (bit)
+                    for (int i = 0; i < 3; i++)
+                    {
+                        var flake = FadeOut.Spawn(water ? "Skill3_Spray" : "Skill3_Leaf", bit,
+                            from + Vector2.down * 0.42f, Color.white, 0.16f + 0.04f * i, 11);
+                        float side = delta.x < 0f ? 1f : -1f;
+                        flake.transform.localScale = Vector3.one * ((0.22f + i * 0.05f) /
+                            Mathf.Max(0.05f, Mathf.Max(bit.bounds.size.x, bit.bounds.size.y)));
+                        flake.transform.rotation = Quaternion.Euler(0, 0, side * (28 + i * 23));
+                        SkillLook.Tone(flake);
+                        Drift.Set(flake, new Vector2(side * (4 - i), (water ? 1f : 1.6f) + i * 1.5f));
+                    }
+            }
             int tier = SkillLook.Tier(level);
 
             while (_motor.IsDashing)
@@ -167,7 +185,7 @@ namespace MaPhap.Skills
 
             Vector2 end = _rigidbody.position;
             if (wake != null) FitWake(wake, from, end, delta, wakeHeight);
-            if (tier >= 1 && t.Kind != DashKind.AfterImage) LeaveImages(element, from, end, 0.14f, 1);
+            if (!_motor.ReduceParticles && tier >= 1 && t.Kind != DashKind.AfterImage) LeaveImages(element, from, end, 0.14f, 1);
             if (Mathf.Abs(end.x - from.x) + 0.05f < Mathf.Abs(delta.x))
                 crossed.RemoveAll(d => !SkillTargets.IsFoe(d) || (d.transform.position.x - end.x) * dir > 0.6f);
             switch (t.Kind)

@@ -140,6 +140,8 @@ namespace MaPhap.Skills
         private void OnHit(ActiveSkill skill, Damageable target, SkillHitResult result)
         {
             HitCount++;
+            // Chỉ gộp tín hiệu phụ trên cùng một đích, không gộp đòn hoặc số sát thương.
+            if (_motor && _motor.LightFx && !HitFlinch.AllowRemoteFlash(target)) return;
             int slot = skill.Definition.Slot;
             // Nhịp sát thương của vùng thì nhẹ, đòn chính và cú nổ đầu thì nặng.
             bool opening = _usedAt.TryGetValue(skill, out float at) && Time.time - at < BurstWindow;
@@ -169,8 +171,9 @@ namespace MaPhap.Skills
         {
             AudioClip clip = _config != null ? _config.Clip(sound) : null;
             if (clip == null || _config.Volume <= 0f) return;
+            if (_motor && _motor.ReduceParticles) volume *= 0.38f;
             _voice = (_voice + 1) % _voices.Length;
-            _voices[_voice].pitch = UnityEngine.Random.Range(0.94f, 1.07f);
+            _voices[_voice].pitch = 0.94f + 0.025f * _voice;
             _voices[_voice].PlayOneShot(clip, volume * _config.Volume);
         }
 

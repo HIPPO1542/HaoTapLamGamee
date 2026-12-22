@@ -17,6 +17,7 @@ namespace MaPhap.Skills
     [NoAutoStaticsCleanup]
     public abstract class ActiveSkill : MonoBehaviour
     {
+        private static readonly Unity.Profiling.ProfilerMarker MeasureHit = new Unity.Profiling.ProfilerMarker("MaPhap.Hit");
         [SerializeField] protected SkillDefinition _skill;
         [Tooltip("Cấp kỹ năng 1–7 (trần theo đột phá)")]
         [SerializeField, Range(1, 7)] protected int _level = 1;
@@ -134,6 +135,7 @@ namespace MaPhap.Skills
         /// <param name="direct">Đòn trúng trực tiếp thì chuyển mục tiêu đang chọn sang con này.</param>
         protected SkillHitResult HitTarget(ElementDefinition element, int level, Damageable target, float percent, bool canProc, bool direct, int giapIgnorePercent = 0)
         {
+            using var measurement = MeasureHit.Auto();
             CharacterStats me = _stats.Stats;
             var spec = new SkillHitSpec
             {
@@ -217,6 +219,9 @@ namespace MaPhap.Skills
             }
         }
 
+        protected int DetailTier(int level) =>
+            _motor && _motor.ReduceParticles ? 0 : Mathf.Min(2, SkillLook.Tier(level));
+
         protected static void ShowPulse(ElementDefinition element, Vector2 from, Vector2 to, int level, bool compact = false)
         {
             Vector2 delta = to - from;
@@ -297,30 +302,37 @@ namespace MaPhap.Skills
 
         // Danh sách thuộc riêng lần ra chiêu. Không dò lại vị trí hoặc lấy thêm người giữa các nhịp.
         protected IEnumerator RepeatOn(List<Damageable> targets, bool allies, float duration, float interval,
-            Action<Damageable, int> apply)
+            Action<Damageable, int> apply, bool pooled = false)
         {
-            if (interval <= 0f) yield break;
-            float start = Time.time;
-            int count = Mathf.RoundToInt(duration / interval);
-            for (int tick = 1; tick <= count; tick++)
+            try
             {
-                while (Time.time - start < tick * interval - 0.001f)
+                if (interval <= 0f) yield break;
+                float start = Time.time;
+                int count = Mathf.RoundToInt(duration / interval);
+                for (int tick = 1; tick <= count; tick++)
                 {
-                    if (targets.Count == 0) yield break;
-                    yield return null;
-                    targets.RemoveAll(allies ? LostAlly : LostFoe);
+                    while (Time.time - start < tick * interval - 0.001f)
+                    {
+                        if (targets.Count == 0) yield break;
+                        yield return null;
+                        targets.RemoveAll(allies ? LostAlly : LostFoe);
+                    }
+                    foreach (Damageable target in targets)
+                        if ((allies ? !LostAlly(target) : !LostFoe(target)) && target.gameObject.scene == gameObject.scene) apply(target, tick);
                 }
-                foreach (Damageable target in targets)
-                    if (allies ? !LostAlly(target) : !LostFoe(target)) apply(target, tick);
+            }
+            finally
+            {
+                if (pooled) UnityEngine.Pool.ListPool<Damageable>.Release(targets);
             }
         }
 
         private static bool LostAlly(Damageable target) => !SkillTargets.IsAlly(target) || !target.isActiveAndEnabled;
         private static bool LostFoe(Damageable target) => !SkillTargets.IsFoe(target) || !target.isActiveAndEnabled;
 
-        protected void HealOverTime(List<Damageable> allies, ElementDefinition element, float duration, float interval, float percent)
+        protected void HealOverTime(List<Damageable> allies, ElementDefinition element, float duration, float interval, float percent, bool pooled = false)
         {
-            StartCoroutine(RepeatOn(allies, true, duration, interval, (ally, tick) => HealTick(ally, element, percent, tick)));
+            StartCoroutine(RepeatOn(allies, true, duration, interval, (ally, tick) => HealTick(ally, element, percent, tick), pooled));
         }
 
         /// <summary>Một nhịp hồi máu, kèm chiếc lá bay lên.</summary>

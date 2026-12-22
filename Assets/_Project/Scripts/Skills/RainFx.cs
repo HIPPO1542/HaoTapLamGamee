@@ -108,10 +108,11 @@ namespace MaPhap.Skills
                 {
                     float phase = _age * 1.8f + i * 1.7f;
                     var piece = _sky[i];
-                    piece.sprite = _cloud[((int)(_age * 7) + i) % _cloud.Length];
+                    var frame = _cloud[((int)(_age * 7) + i) % _cloud.Length];
+                    if (piece.sprite != frame) piece.sprite = frame;
                     float x = Mathf.Lerp(-half, half, i / (_cloudCount - 1f));
-                    piece.transform.localPosition = new Vector3(x + 0.12f * Mathf.Sin(phase), Height + 0.53f + (i % 2) * 0.28f + 0.065f * Mathf.Cos(phase));
-                    piece.color = new Color(1, 1, 1, fade * (i % 2 == 0 ? 0.8f : 0.72f));
+                    piece.transform.localPosition = new Vector3(x + 0.08f * Mathf.Sin(phase), Height + 0.53f + (i % 2) * 0.18f + 0.045f * Mathf.Cos(phase));
+                    piece.color = new Color(1, 1, 1, fade * (i % 2 == 0 ? 0.72f : 0.62f));
                 }
             }
             for (int i = 0; i < _dropCount; i++)

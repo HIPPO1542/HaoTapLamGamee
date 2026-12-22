@@ -8,13 +8,19 @@ namespace MaPhap.Skills
         // 64 đoạn, trùng với số khoảng nội suy trong SkillInk.
         private const int Half = 32;
         private readonly float[] _y = new float[2 * Half + 1];
-        private readonly float _step, _x;
-        private readonly bool _grounded;
+        private float _step, _x;
+        private bool _grounded;
         private float _bottom;
         private int _left = Half, _right = Half;
 
         internal DomainContour(Vector2 center, float radius)
         {
+            Sample(center, radius);
+        }
+
+        internal void Sample(Vector2 center, float radius)
+        {
+            _left = _right = Half;
             _x = center.x;
             _step = Mathf.Max(0.001f, radius / Half);
             bool found = SkillGround.TryBelow(center, out var foot);
@@ -61,23 +67,23 @@ namespace MaPhap.Skills
             return Mathf.Abs(ground - _y[Half]) > 0.05f && above >= 0 && above <= 1.5f;
         }
 
-        internal Material Fit(SpriteRenderer core)
+        internal void Fit(SpriteRenderer core, ref Material mat)
         {
             float depth = _y[Half] - _bottom;
-            if (depth < 0.04f) return null;
+            if (depth < 0.04f) return;
             var shader = Resources.Load<Shader>("SkillInk");
-            if (!shader) return null;
+            if (!shader) return;
             float height = core.sprite.bounds.size.y;
-            var offsets = new float[_y.Length];
-            for (int i = 0; i < offsets.Length; i++)
-                offsets[i] = Mathf.Min(0, (_y[i] - _y[Half]) / height);
-            var mat = new Material(shader);
+            var offsets = UnityEngine.Pool.ListPool<float>.Get();
+            for (int i = 0; i < _y.Length; i++)
+                offsets.Add(Mathf.Min(0, (_y[i] - _y[Half]) / height));
+            if (!mat) mat = new Material(shader);
             mat.EnableKeyword("DOMAIN_SLOPE");
             mat.SetFloat("_Depth", depth);
             mat.SetFloat("_Stretch", depth / height);
             mat.SetFloatArray("_Floor", offsets);
             core.sharedMaterial = mat;
-            return mat;
+            UnityEngine.Pool.ListPool<float>.Release(offsets);
         }
     }
 }

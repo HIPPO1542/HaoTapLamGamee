@@ -52,7 +52,7 @@ namespace MaPhap.Skills
             dir = _motor.FacingRight ? 1f : -1f;
             ShowPose(_castSprite);
             CastFlare(v, false);
-            SkillLook.Spirit(v.Spirit, target != null ? target.transform.position : transform.position, _level, dir < 0f);
+            if (!_motor.ReduceParticles) SkillLook.Spirit(v.Spirit, target != null ? target.transform.position : transform.position, _level, dir < 0f);
             switch (v.Type)
             {
                 case VariantType.Loi:
@@ -63,7 +63,7 @@ namespace MaPhap.Skills
                     break;
                 case VariantType.AmAnh:
                     StagedFx.Spawn("Skill6_Claw", v.StrikeFrames, SkillGround.Below(target.transform.position), 0.78f * SkillLook.Size(_level), 4, 22f, 0, -1, 0f, 0f, dir < 0f);
-                    for (int i = 0; i < SkillLook.Tier(_level); i++) // mỗi bậc thêm một vuốt cào trễ, đổi hướng
+                    for (int i = 0; i < DetailTier(_level); i++) // mỗi bậc thêm một vuốt cào trễ, đổi hướng
                         StagedFx.Spawn("Skill6_Claw", v.StrikeFrames, SkillGround.Below(target.transform.position + Vector3.right * ((i % 2 == 0 ? 0.6f : -0.6f) * dir)),
                             0.6f * SkillLook.Size(_level), 4, 22f, delay: 0.09f * (i + 1), flip: (i % 2 == 0) == (dir > 0f));
                     StartCoroutine(Corrode(v, _level, target));
@@ -95,7 +95,7 @@ namespace MaPhap.Skills
                 if (i == 0)
                 {
                     StagedFx.Spawn("Skill6_Bolt", v.ControlFrames, SkillGround.Below(at), 0.8f, 4, 24f, widthScale: 0.54f * SkillLook.Size(level));
-                    for (int k = 0; k < SkillLook.Tier(level); k++) // mỗi bậc thêm một tia phụ bên cạnh
+                    for (int k = 0; k < DetailTier(level); k++) // mỗi bậc thêm một tia phụ bên cạnh
                         StagedFx.Spawn("Skill6_Bolt", v.ControlFrames, SkillGround.Below(at + Vector2.right * ((k % 2 == 0 ? 0.75f : -0.75f) * (1 + k / 2))),
                             0.6f, 3, 24f, delay: 0.06f * (k + 1), flip: k % 2 == 0, widthScale: 0.4f);
                 }
@@ -125,7 +125,7 @@ namespace MaPhap.Skills
             }));
             if (v.AttackFrames.Length == 0) return;
             float wind = radius * 2f / v.AttackFrames[0].bounds.size.x * Mathf.Lerp(1f, SkillLook.Size(level), 0.4f);
-            for (int i = 0; i <= SkillLook.Tier(level); i++) // mỗi bậc thêm một lốc con chạy kèm
+            for (int i = 0; i <= DetailTier(level); i++) // mỗi bậc thêm một lốc con chạy kèm
             {
                 float side = i == 0 ? 0f : (i % 2 == 0 ? 1f : -1f) * (0.75f + 0.3f * (i / 2)) * radius;
                 StagedFx.Spawn("Skill6_Wind", v.AttackFrames, SkillGround.Below(center + Vector2.right * side), i == 0 ? wind : wind * 0.55f, i == 0 ? 4 : 3, 12f + i,

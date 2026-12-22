@@ -10,6 +10,7 @@ namespace MaPhap.Skills
     [NoAutoStaticsCleanup]
     public static class SkillTargets
     {
+        private static readonly Unity.Profiling.ProfilerMarker MeasureTargets = new Unity.Profiling.ProfilerMarker("MaPhap.Targets");
         private static readonly List<Collider2D> Overlaps = new List<Collider2D>();
 
         // Unity coi đối tượng đã hủy là null. Không cho phép chiêu đang bay đổi sang mục tiêu khác.
@@ -44,6 +45,7 @@ namespace MaPhap.Skills
 
         private static void Collect(bool allies, List<Damageable> result, Scene scene)
         {
+            using var measurement = MeasureTargets.Auto();
             result.Clear();
             foreach (Collider2D col in Overlaps)
             {

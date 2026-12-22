@@ -171,6 +171,10 @@ namespace MaPhap.Tests
             var late = Object.Instantiate(_rig.Motor, new Vector3(-5f, 0.75f), Quaternion.identity);
             first.SetInput(new SkillTestRig.TestInput());
             late.SetInput(new SkillTestRig.TestInput());
+            // Cùng đội từ trước lúc tung chiêu. Chỉ vị trí thay đổi giữa các nhịp.
+            _rig.Skill<SupportSkill>().SetParty(7);
+            first.GetComponent<SupportSkill>().SetParty(7);
+            late.GetComponent<SupportSkill>().SetParty(7);
             yield return null;
             var a = first.GetComponent<Damageable>().Stats;
             var b = late.GetComponent<Damageable>().Stats;

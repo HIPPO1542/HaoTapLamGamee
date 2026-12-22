@@ -25,12 +25,13 @@ namespace MaPhap.Skills
             renderer.sharedMaterial = _ink;
         }
 
-        internal static float Compact(int level) => 0.90f + 0.04f * SkillLevelRules.Clamp(level);
+        internal static float Compact(int level) => 0.92f + 0.022f * SkillLevelRules.Clamp(level);
 
         internal static void Snap(string name, Sprite[] frames, Sprite fallback, Color color,
             Vector2 at, float scale, int order, int level)
         {
-            var burst = FrameFx.Burst(name, frames, fallback, color, at, scale * Compact(level), order, 42f);
+            var burst = FrameFx.Burst(name, frames, fallback, color, at, scale * Compact(level), order,
+                frames is { Length: > 0 } ? frames.Length / (name == "Strike_Energy" ? 0.13f : 0.16f) : 32f);
             if (burst) Tone(burst.GetComponent<SpriteRenderer>());
         }
 
@@ -38,9 +39,9 @@ namespace MaPhap.Skills
             Snap("Skill_Impact", element.HitFrames, element.StrikeSprite, Color.white, at, scale * 0.65f, 21, level);
 
         // Chỉ số [cấp - 1]
-        private static readonly float[] Sizes = { 1.00f, 1.07f, 1.15f, 1.21f, 1.30f, 1.37f, 1.50f };
+        private static readonly float[] Sizes = { 1.00f, 1.04f, 1.08f, 1.12f, 1.16f, 1.20f, 1.24f };
         private static readonly int[] MoteCounts = { 0, 2, 3, 4, 5, 6, 8 };
-        private static readonly float[] SpiritSizes = { 0f, 0f, 0f, 0f, 0.66f, 0.76f, 1.00f };
+        private static readonly float[] SpiritSizes = { 0f, 0f, 0f, 0f, 0.58f, 0.68f, 0.82f };
 
         /// <summary>Bậc hình: 0 = cấp 1–2, 1 = cấp 3–4, 2 = cấp 5–6, 3 = cấp 7.</summary>
         public static int Tier(int level) => (SkillLevelRules.Clamp(level) - 1) / 2;
@@ -67,7 +68,7 @@ namespace MaPhap.Skills
             float size = SpiritSize(level) * scale;
             if (size <= 0f || frames == null || frames.Length < 4) return null;
             StagedFx fx = StagedFx.Spawn("Skill_Spirit", frames, SkillGround.Below(near), size, 3, 13f, 2, 3, hold, 0f, flip, parent);
-            return fx != null ? fx.Sustain(0.9f) : null;
+            return fx != null ? fx.Sustain(0.72f) : null;
         }
 
         /// <summary>Chớp nổ lớn dần theo cấp, từ cấp 3 có thêm nhịp nổ phụ hai bên.</summary>
@@ -78,13 +79,13 @@ namespace MaPhap.Skills
             int tier = Tier(level);
             if (scale < 0.6f) return; // nhịp sát thương nhỏ: chỉ to thêm, khỏi rối mắt
             if (tier >= 1 && frames != null && frames.Length > 0)
-                for (int i = 0; i < (reduced ? 1 : 2) * Mathf.Min(tier, 2); i++)
+                for (int i = 0; i < (reduced ? 0 : 2); i++)
                 {
                     float side = i % 2 == 0 ? 1f : -1f;
                     Vector2 offset = i < 2 ? new Vector2(side * 0.55f, 0.22f) : new Vector2(side * 0.3f, -0.42f);
-                    StagedFx.Spawn("Skill_Echo", frames, at + offset * size, size * (i < 2 ? 0.58f : 0.46f), order, 26f, delay: 0.05f + i * 0.035f);
+                    StagedFx.Spawn("Skill_Echo", frames, at + offset * size, size * 0.43f, order, 26f, delay: 0.05f + i * 0.035f);
                 }
-            Scatter(mote, at, Motes(level) / (reduced ? 2 : 1), Size(level));
+            Scatter(mote, at, reduced ? 0 : Mathf.Min(4, Motes(level)), Size(level));
         }
 
         /// <summary>Mảnh năng lượng văng chếch lên rồi tắt.</summary>
