@@ -105,7 +105,11 @@ namespace MaPhap.Skills
             Color c = element.EnergyColor;
             c.a = 0.28f;
             for (int i = 0; i < count; i++)
-                FadeOut.Spawn("Skill3_Image", _body.sprite, Vector2.Lerp(from, end, i / (float)count), c, duration, 9).flipX = _body.flipX;
+            {
+                var image = FadeOut.Spawn("Skill3_Image", _body.sprite, Vector2.Lerp(from, end, i / (float)count), c, duration, 9);
+                image.flipX = _body.flipX;
+                image.transform.localScale = _body.transform.localScale;
+            }
         }
 
         /// <summary>Kim: từng bóng kiếm chém chéo lần lượt dọc đường lướt (chỉ là hình, sát thương tính một lần).</summary>

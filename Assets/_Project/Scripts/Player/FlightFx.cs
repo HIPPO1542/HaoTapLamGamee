@@ -96,7 +96,8 @@ namespace MaPhap.Player
                 Squash(v, flying);
                 p.y = Mathf.Sin(Time.time * BobRate) * BobHeight * _bob + _squash * Feet; // co giãn mà chân vẫn chạm đất
                 _visual.transform.localPosition = p;
-                _visual.transform.localScale = new Vector3(1f - _squash * 0.7f, 1f + _squash, 1f);
+                float scale = _animator != null ? _animator.DisplayScale : 1f;
+                _visual.transform.localScale = new Vector3((1f - _squash * 0.7f) * scale, (1f + _squash) * scale, 1f);
             }
 
             float speed = v.magnitude;

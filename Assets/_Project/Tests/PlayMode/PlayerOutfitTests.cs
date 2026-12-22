@@ -19,7 +19,8 @@ namespace MaPhap.Tests
             Assert.That(sprite.texture.name, Is.EqualTo("VanThuy"));
             Assert.That(sprite.pixelsPerUnit, Is.EqualTo(32f));
             Assert.That(sprite.texture.filterMode, Is.EqualTo(FilterMode.Point));
-            Assert.That(sprite.pivot, Is.EqualTo(new Vector2(48, 32)).Using(
+            Assert.That(rig.MyBody.Visual.transform.localScale.x, Is.EqualTo(.5f).Within(.01f));
+            Assert.That(sprite.pivot, Is.EqualTo(new Vector2(80, 64)).Using(
                 UnityEngine.TestTools.Utils.Vector2EqualityComparer.Instance));
         }
 

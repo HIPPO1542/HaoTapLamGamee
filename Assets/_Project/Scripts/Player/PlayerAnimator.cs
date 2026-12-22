@@ -1,5 +1,4 @@
 using MaPhap.Combat;
-using MaPhap.Elements;
 using MaPhap.Skills;
 using UnityEngine;
 
@@ -30,6 +29,7 @@ namespace MaPhap.Player
         private bool _acting, _wasGrounded = true;
 
         public PlayerAnim Current => _state;
+        public float DisplayScale => _set != null ? _set.DisplayScale : 1f;
         public bool IntegratedFlightTrail => _set != null && _set.IntegratedFlightTrail;
         /// <summary>Đang diễn động tác chiêu hoặc trúng đòn.</summary>
         public bool Acting => _acting;
@@ -86,8 +86,8 @@ namespace MaPhap.Player
         {
             if (_set == null) return;
             // Chốt dáng lúc ra đòn để đổi hệ giữa chiêu không đổi hình hoặc thời lượng.
-            bool water = skill != null && skill.CurrentElement != null && skill.CurrentElement.Type == ElementType.Thuy;
-            _action = water ? _set.Water(anim, skill.Definition.Slot) : null;
+            var element = skill != null ? skill.CurrentElement : null;
+            _action = element != null ? _set.Skill(element.Type, anim, skill.Definition.Slot) : null;
             _action ??= _set.Get(anim);
             if (_action == null) return;
             _acting = true;

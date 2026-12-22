@@ -1,4 +1,5 @@
 using System;
+using MaPhap.Elements;
 using UnityEngine;
 
 namespace MaPhap.Player
@@ -22,21 +23,42 @@ namespace MaPhap.Player
         [SerializeField] private PlayerAnimationSet _outfit;
         [SerializeField] private bool _integratedFlightTrail;
         public bool IntegratedFlightTrail => _integratedFlightTrail;
-        [SerializeField] private Clip[] _water = Array.Empty<Clip>();
+        [SerializeField, Min(0.01f)] private float _displayScale = 1f;
+        public float DisplayScale => _displayScale;
+
+        [Serializable]
+        private class ElementPoses
+        {
+            [SerializeField] private ElementType _element;
+            [SerializeField] private Clip[] _clips = Array.Empty<Clip>();
+
+            public Clip Find(ElementType element, PlayerAnim anim, int slot)
+            {
+                if (_element != element) return null;
+                int index = slot == 1 ? anim switch
+                {
+                    PlayerAnim.Punch => 0, PlayerAnim.Kick => 1, PlayerAnim.Finisher => 2, _ => -1
+                } : slot + 1;
+                if (index < 0 || index >= _clips.Length) return null;
+                var clip = _clips[index];
+                return clip != null && clip.Anim == anim && clip.Frames.Length > 0 ? clip : null;
+            }
+        }
+
+        [SerializeField] private ElementPoses[] _elements = Array.Empty<ElementPoses>();
 
         // Giữ bộ gốc làm dự phòng khi tháo trang phục hoặc dựng lại bản đồ.
         public PlayerAnimationSet Equipped => _outfit != null ? _outfit : this;
 
-        public Clip Water(PlayerAnim anim, int slot)
+        public Clip Skill(ElementType element, PlayerAnim anim, int slot)
         {
-            // Đấm, đá và đòn kết cùng dùng ô 1. Bốn chiêu còn lại dùng dáng Cast.
-            int index = slot == 1 ? anim switch
+            if (slot < 1 || slot > 5) return null;
+            foreach (var poses in _elements)
             {
-                PlayerAnim.Punch => 0, PlayerAnim.Kick => 1, PlayerAnim.Finisher => 2, _ => -1
-            } : slot + 1;
-            if (slot < 1 || slot > 5 || index < 0 || index >= _water.Length) return null;
-            var clip = _water[index];
-            return clip != null && clip.Anim == anim && clip.Frames.Length > 0 ? clip : null;
+                var clip = poses?.Find(element, anim, slot);
+                if (clip != null) return clip;
+            }
+            return null;
         }
 
         /// <summary>Null khi chưa có hình cho động tác này.</summary>
