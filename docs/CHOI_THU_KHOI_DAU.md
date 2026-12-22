@@ -12,9 +12,18 @@ Trong Unity Editor, bấm Play ở Map_KhoiDau và chọn nhân vật. Chế đ�
 - Khi bật cả mở 8 ô và **KI tối đa, luôn đầy**, chiêu không trừ KI trên nhân vật đi nhiệm vụ. Tắt tùy chọn KI để thử đúng chi phí. Hồi chiêu và điều kiện chọn đích vẫn giữ nguyên.
 - Chuyển map rồi tắt F6 để kiểm tra hệ gốc và các ô thực sự đã học. Chế độ này không thay quê, không cấp đột phá và không ghi các ô mở thử vào hồ sơ. Tiến độ nhiệm vụ và phần thưởng vẫn được lưu như bình thường. Khi thử tiến trình chuẩn, hãy tắt cả hai tùy chọn và vào lại nhân vật để bỏ cấp chiêu thử.
 
-## Bản mẫu Mộc
+## Chuyển động và chiều rộng bản đồ
 
-Chơi trên tuyến Mộc để xem Thanh Diệp Thôn rộng 70 unit và Bìa Rừng rộng 90 unit. Đổi hệ bằng Q không đổi tuyến. Từ nhà đi qua làng và cánh đồng, thử quay về từ cổng bên phải mỗi map. Kiểm tra chân nhân vật khi chạy trên dốc, qua cầu, bay ngang và lơ lửng. Ở làng, thử nói chuyện với thợ rèn và tìm Đạo Sư ở nhà sàn sau rặng trúc. Ở Bìa Rừng, đi từ gốc cổ thụ qua suối tới cửa hang, rồi đi tiếp lên đồi tới Đường Mòn.
+Đổi hệ bằng Q vẫn giữ nguyên tuyến. Ở tuyến Mộc, đi từ gốc cổ thụ qua suối tới cửa hang rồi lên đồi tới Đường Mòn. Mỗi tuyến có cùng bộ chiều rộng, tính bằng unit.
+
+- Chạy qua lại, nhả phím rồi quay đầu. Nhìn bàn chân trụ, cổ tay và đai lưng. Thử bật nhảy, đổi hướng bay, đáp xuống và đánh đủ chuỗi đấm, đá, đòn kết.
+- Qua cầu ở Thanh Diệp và Bích Hải. Đứng yên quan sát sóng và vệt sáng ngay dưới ván. Kiểm tra chân vẫn đặt trên mặt cầu. Trong hang, kiểm tra nước, đuốc và giọt rơi. Làng Hỏa có dòng dung nham dưới cầu.
+- Bật tám ô rồi xem thanh chiêu và trang kỹ năng. Đổi Q, R và T. Hình ô 1–5, 6–7 và 8 phải đổi theo đúng nhóm. Thử cả lúc hồi chiêu.
+- So sánh chiều rộng từ biên trái tới biên phải theo bảng. Kiểm tra lúc đi và quay lại qua cổng. Kích thước áp dụng khi vào theo tuyến nhân vật. Trạm trung chuyển và các scene thử riêng giữ bố cục cũ.
+
+| Nhà | Làng | Cánh Đồng | Bìa Rừng | Đường Mòn | Hang | Tàn Tích |
+| --- | --- | --- | --- | --- | --- | --- |
+| 24 | 70 | 110 | 90 | 75 | 45 | 60 |
 
 ## HUD và menu nhân vật
 
