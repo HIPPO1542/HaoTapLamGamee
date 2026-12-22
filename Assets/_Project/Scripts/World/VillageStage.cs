@@ -77,15 +77,30 @@ namespace MaPhap.World
             {
                 Tree(44,5.2f,true);
                 Tree(58,4.3f);
-                Detail(37,1.4f);
                 Detail(41,0.92f);
                 Detail(47,1.12f);
                 Detail(56,1.3f);
             }
+            // Dùng lại hình từ làng gốc, chỉ dựng lớp cảnh phía sau đường đi.
+            void Roadside(string key, float x, float height, bool flip = false)
+            {
+                var source = _old.Find(key);
+                if (!source || !source.TryGetComponent<SpriteRenderer>(out var original)) return;
+                var sprite = original.sprite;
+                float half = height * sprite.bounds.extents.x / sprite.bounds.size.y;
+                float y = Mathf.Min(layout.Height(x - half), layout.Height(x + half), layout.Height(x));
+                Place(key, sprite, x, height, -14, y - layout.Height(x) - .06f, flip);
+            }
+
             switch (layout.Type)
             {
                 case ElementType.Kim:
                     Tree(-9,4.2f); Tree(-0.6f,5.8f,true); Tree(13.5f,4.6f); Tree(29.8f,4,true); Tree(41,4);
+                    Roadside("DenLong", 29.3f, 2.25f);
+                    Roadside("Nha_ThuongHoi", 35.3f, 4.4f);
+                    Roadside("ThungGo", 33.1f, .93f);
+                    Roadside("DenLong", 38.3f, 2.1f, true);
+                    Detail(37.6f, 1.18f);
                     House("Lầu chuông",_art.landmark,18,6.3f,0.75f);
                     House("Võ đường",_art.hall,layout.Mentor,5.3f,0.72f);
                     Detail(22.8f,2.45f); Detail(27.7f,1.85f);
@@ -100,22 +115,44 @@ namespace MaPhap.World
                     House("Cổ thụ",_art.landmark,11,7.5f,0.55f);
                     House("Nhà sàn",_art.hall,layout.Mentor-0.2f,6.35f,0.53f);
                     Detail(-7.5f,1); Detail(15.8f,0.95f); Detail(19,1.16f);
+                    Place("Trúc vườn ươm", data.Bamboo, 32.4f, 4.6f, -24, -.42f, true);
+                    Roadside("HoaDong", 28.9f, .68f);
+                    Roadside("XeRau", 33.1f, 1.32f, true);
+                    Roadside("HoaDong", 36.9f, .75f, true);
+                    Roadside("LauSay", 41.4f, 1.05f);
                     Place("Giếng tưới",data.Well,layout.Valve,1.6f,-2,-0.05f);
                     Detail(31.5f,0.7f); Detail(39.55f,0.8f);
                     break;
                 case ElementType.Thuy:
                     Tree(-9,6); Tree(0.5f,5.25f,true); Tree(9.8f,4.4f); Tree(18.4f,5.8f,true); Tree(40.6f,4.5f);
+                    Roadside("LauSay", 29.4f, 1.35f);
+                    Tree(32.8f, 5.35f, true);
+                    Roadside("ThungGo", 33.6f, 1.15f);
+                    Roadside("XeRau", 35.7f, 1.56f);
+                    Roadside("ThungGo", 37.3f, .83f, true);
+                    Roadside("LauSay", 38.8f, 1.4f, true);
+                    Roadside("DenLong", 46f, 2.1f);
                     House("Guồng nước",_art.hall,26.6f,5.35f,0.69f);
                     Detail(-1.9f,1.2f); Detail(7,1.28f); Detail(21.8f,1.5f);
                     break;
                 case ElementType.Hoa:
                     Tree(-8.9f,4.2f); Tree(3,5.5f,true); Tree(19.9f,4.5f); Tree(32.8f,5.4f,true); Tree(39,4);
+                    Roadside("DenLong", 1.4f, 2.05f);
+                    Roadside("ThungGo", 5.95f, .87f);
+                    Roadside("XeRau", 34.75f, 1.43f, true);
+                    Roadside("ThungGo", 36.3f, 1.05f);
+                    Detail(37.6f, 1.4f);
                     House("Lò gốm",_art.landmark,16,5.65f,0.68f);
                     House("Võ đường",_art.hall,-1,5.65f,0.72f);
                     Detail(11,2.5f); Detail(13.1f,1.8f);
                     break;
                 default:
                     Tree(-9,5.8f); Tree(3.2f,4.2f,true); Tree(19,5.4f); Tree(26.2f,5.3f); Tree(40,4.5f,true);
+                    Roadside("DenLong", 29.7f, 2.3f);
+                    Roadside("ThungGo", 31.1f, 1.18f, true);
+                    Tree(32.2f, 5.6f, true);
+                    Roadside("Nha_ThuongHoi", 35.7f, 4.85f, true);
+                    Detail(38.2f, 1.38f);
                     House("Cổng thành",_art.landmark,7.5f,4.45f,0.78f);
                     House("Tháp canh",_art.hall,layout.Mentor-1,6,0.82f);
                     Detail(10,2.25f); Detail(16,2.25f);
