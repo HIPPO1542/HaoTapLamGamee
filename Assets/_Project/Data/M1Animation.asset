@@ -150,3 +150,5 @@ MonoBehaviour:
     - {fileID: 21300000, guid: 370a75bcda8c311498cc78a020382bfb, type: 3}
     - {fileID: 21300000, guid: d347fd575d7658841bfa1cdb15d18e82, type: 3}
     - {fileID: 21300000, guid: d3bf1c7295c3c2a4eab14b2875a35497, type: 3}
+  _outfit: {fileID: 11400000, guid: 9498a8ff7ad536a4e94ef012351c7b4f, type: 2}
+  _water: []

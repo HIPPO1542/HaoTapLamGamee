@@ -73,11 +73,13 @@ namespace MaPhap.Player
             bool flying = _motor.IsFlying;
             bool acting = _animator != null && _animator.Acting;
 
+            // Bộ hình có luồng gió sẵn đã nằm ngang khi bay.
+            bool integrated = _animator != null && _animator.IntegratedFlightTrail;
             float want = 0f;
             if (flying && !acting && _animator != null)
             {
                 if (_animator.Current == PlayerAnim.Fly)
-                    want = BaseTilt + Mathf.Clamp(Mathf.Atan2(v.y, Mathf.Max(0.01f, Mathf.Abs(v.x))) * Mathf.Rad2Deg, -MaxTilt, MaxTilt) * 0.7f;
+                    want = (integrated ? 0f : BaseTilt) + Mathf.Clamp(Mathf.Atan2(v.y, Mathf.Max(0.01f, Mathf.Abs(v.x))) * Mathf.Rad2Deg, -MaxTilt, MaxTilt) * 0.7f;
                 else if (_animator.Current == PlayerAnim.Rise)
                     want = -Mathf.Abs(v.x) * 4f;
             }
@@ -98,14 +100,14 @@ namespace MaPhap.Player
             }
 
             float speed = v.magnitude;
-            if (flying && speed > PuffSpeed && Time.time >= _nextPuff)
+            if (!integrated && flying && speed > PuffSpeed && Time.time >= _nextPuff)
             {
                 _nextPuff = Time.time + PuffEvery;
                 Vector2 back = v / speed;
                 Vector2 at = (Vector2)transform.position - back * 0.75f + new Vector2(0f, Random.Range(-0.35f, 0.05f));
                 StagedFx.Spawn("FlyPuff", _puff, at, 1f, 8, 13f, flip: v.x < 0f)?.Moving(-back * 0.8f);
             }
-            UpdateStreak(flying && !acting && speed > StreakSpeed, v);
+            UpdateStreak(!integrated && flying && !acting && speed > StreakSpeed, v);
 
             if (_motor.IsGrounded && !_wasGrounded && _fallSpeed > HardLanding)
                 StagedFx.Spawn("LandDust", _burst, FootPoint + new Vector2(0f, 0.45f), 0.75f, 9, 22f);

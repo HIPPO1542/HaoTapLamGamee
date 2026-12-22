@@ -1,4 +1,5 @@
 using MaPhap.Combat;
+using MaPhap.Elements;
 using MaPhap.Skills;
 using UnityEngine;
 
@@ -24,10 +25,12 @@ namespace MaPhap.Player
         private ActiveSkill[] _skills;
         private MeleeStrikeSkill _melee;
         private PlayerAnim _state;
+        private PlayerAnimationSet.Clip _action;
         private float _stateTime, _landUntil, _groundedAt;
         private bool _acting, _wasGrounded = true;
 
         public PlayerAnim Current => _state;
+        public bool IntegratedFlightTrail => _set != null && _set.IntegratedFlightTrail;
         /// <summary>Đang diễn động tác chiêu hoặc trúng đòn.</summary>
         public bool Acting => _acting;
 
@@ -38,11 +41,12 @@ namespace MaPhap.Player
         public void Setup(SpriteRenderer visual, PlayerAnimationSet set)
         {
             _visual = visual;
-            _set = set;
+            _set = set == null ? null : set.Equipped;
         }
 
         private void Awake()
         {
+            if (_set != null) _set = _set.Equipped;
             _motor = GetComponent<PlayerMotor2D>();
             _body = GetComponent<Rigidbody2D>();
             _status = GetComponent<StatusEffects>();
@@ -67,20 +71,25 @@ namespace MaPhap.Player
 
         private void OnUsed(ActiveSkill skill)
         {
-            if (skill != _melee) Act(PlayerAnim.Cast); // ô 1 chờ OnStruck mới biết đấm, đá hay đòn kết
+            if (skill != _melee) Act(PlayerAnim.Cast, skill); // ô 1 chờ OnStruck mới biết đấm, đá hay đòn kết
         }
 
         private void OnStruck(StrikeResult r) =>
-            Act(r.Step >= 3 ? PlayerAnim.Finisher : r.Kick ? PlayerAnim.Kick : PlayerAnim.Punch);
+            Act(r.Step >= 3 ? PlayerAnim.Finisher : r.Kick ? PlayerAnim.Kick : PlayerAnim.Punch, _melee);
 
         private void OnDamaged(long dealt, bool critical)
         {
             if (!_acting) Act(PlayerAnim.Hurt); // đang ra đòn thì không bị ngắt hình
         }
 
-        private void Act(PlayerAnim anim)
+        private void Act(PlayerAnim anim, ActiveSkill skill = null)
         {
-            if (_set == null || _set.Get(anim) == null) return;
+            if (_set == null) return;
+            // Chốt dáng lúc ra đòn để đổi hệ giữa chiêu không đổi hình hoặc thời lượng.
+            bool water = skill != null && skill.CurrentElement != null && skill.CurrentElement.Type == ElementType.Thuy;
+            _action = water ? _set.Water(anim, skill.Definition.Slot) : null;
+            _action ??= _set.Get(anim);
+            if (_action == null) return;
             _acting = true;
             _state = anim;
             _stateTime = 0f;
@@ -99,7 +108,7 @@ namespace MaPhap.Player
 
             if (_acting)
             {
-                PlayerAnimationSet.Clip clip = _set.Get(_state);
+                PlayerAnimationSet.Clip clip = _action;
                 if (clip == null || _stateTime * clip.Fps >= clip.Frames.Length) _acting = false;
             }
             if (!_acting)
@@ -137,7 +146,7 @@ namespace MaPhap.Player
 
         private void Apply()
         {
-            PlayerAnimationSet.Clip clip = _set.Get(_state) ?? _set.Get(PlayerAnim.Idle);
+            PlayerAnimationSet.Clip clip = _acting ? _action : _set.Get(_state) ?? _set.Get(PlayerAnim.Idle);
             if (clip == null || clip.Frames == null || clip.Frames.Length == 0 || _visual == null) return;
             int n = clip.Frames.Length, i;
             if (_state == PlayerAnim.Air) i = Mathf.Min(n - 1, AirFrame(n));
