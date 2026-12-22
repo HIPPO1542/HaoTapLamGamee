@@ -14,14 +14,20 @@ namespace MaPhap.World
         private Material _stream;
         private readonly Texture2D _clouds;
 
-        internal SceneryWind(SpriteRenderer[] scenery,ElementType type,bool station,bool underground)
+        internal SceneryWind(SpriteRenderer[] scenery,ElementType type,bool station,bool underground,bool layered)
         {
             var shader = Resources.Load<Shader>("SceneBreeze");
             if(!underground)
             {
                 _foliage = new Material(shader) { name = "Gió trên tán lá" };
                 _sky = new Material(shader) { name = "Mây trôi" };
-                _sky.EnableKeyword("CLOUD_BAND");
+                if (layered)
+                {
+                    _sky.SetFloat("_Haze", .16f);
+                    ApplyDetail();
+                    Core.CombatDetail.Changed += ApplyDetail;
+                }
+                else _sky.EnableKeyword("CLOUD_BAND");
                 _clouds = CloudBand.Create();
                 _sky.SetTexture("_CloudBand",_clouds);
                 Palette(type,station);
@@ -109,8 +115,16 @@ namespace MaPhap.World
             _sky.SetVector(Motion,layer);
         }
 
+        private void ApplyDetail()
+        {
+            bool low = Core.CombatDetail.Low;
+            _sky.DisableKeyword(low ? "CLOUD_BAND" : "CLOUD_LIGHT");
+            _sky.EnableKeyword(low ? "CLOUD_LIGHT" : "CLOUD_BAND");
+        }
+
         internal void Dispose()
         {
+            Core.CombatDetail.Changed -= ApplyDetail;
             Object.Destroy(_stream);
             Object.Destroy(_sky);
             Object.Destroy(_foliage);

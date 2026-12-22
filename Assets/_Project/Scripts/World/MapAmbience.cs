@@ -39,7 +39,7 @@ namespace MaPhap.World
             _root = new GameObject("Không khí").transform;
             _root.SetParent(transform,false);
             var scenery = GetComponentsInChildren<SpriteRenderer>();
-            _wind = new SceneryWind(scenery,_region,journey == null || journey.Station,gameObject.scene.name=="Map_HangSoi");
+            _wind = new SceneryWind(scenery,_region,journey == null || journey.Station,gameObject.scene.name=="Map_HangSoi", !journey || !journey.Town);
             if (_region==ElementType.Moc && journey!=null && (journey.Village || journey.Here=="Map_BiaRung"))
             {
                 // Keep the same particle limit on the longer route.

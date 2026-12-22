@@ -7,6 +7,7 @@ Shader "MaPhap/SceneBreeze"
         _Wind("Motion", Vector) = (0,0,0,0)
         _Area("UV bounds", Vector) = (0,0,1,1)
         _WaterTop("Waterline", Float) = 4096
+        _Haze("Haze", Float) = 0
         _Sun("Sunlight", Color) = (1,1,1,1)
         _Shade("Shade", Color) = (1,1,1,1)
     }
@@ -22,7 +23,7 @@ Shader "MaPhap/SceneBreeze"
             #pragma target 3.5
             #pragma vertex WindVertex
             #pragma fragment WindPixel
-            #pragma multi_compile_local _ CLOUD_BAND STILL_SPRITE STREAM
+            #pragma multi_compile_local _ CLOUD_BAND CLOUD_LIGHT STILL_SPRITE STREAM
             #pragma multi_compile_instancing
             #include "Packages/com.unity.render-pipelines.universal/Shaders/2D/Include/Core2D.hlsl"
 
@@ -44,6 +45,7 @@ Shader "MaPhap/SceneBreeze"
                 float4 _Wind;
                 float4 _Area;
                 float _WaterTop;
+                float _Haze;
                 half4 _Sun;
                 half4 _Shade;
             CBUFFER_END
@@ -53,7 +55,7 @@ Shader "MaPhap/SceneBreeze"
                 UNITY_SETUP_INSTANCE_ID(input);
                 input.positionOS = UnityFlipSprite(input.positionOS, unity_SpriteProps.xy);
                 float2 motion = 0;
-                #if !defined(CLOUD_BAND) && !defined(STILL_SPRITE) && !defined(STREAM)
+                #if !defined(CLOUD_BAND) && !defined(CLOUD_LIGHT) && !defined(STILL_SPRITE) && !defined(STREAM)
                     // Cùng một cơn gió truyền từ trái sang phải, cỏ đáp ứng nhanh hơn cây.
                     float t = _Time.y;
                     float phase = _Wind.x;
@@ -115,8 +117,15 @@ Shader "MaPhap/SceneBreeze"
                     return water*input.color;
                 #elif defined(STILL_SPRITE)
                     return SamplePixelArt(uv)*input.color;
-                #elif defined(CLOUD_BAND)
-                    half4 scene = SamplePixelArt(uv);
+                #elif defined(CLOUD_BAND) || defined(CLOUD_LIGHT)
+                    #if defined(CLOUD_LIGHT)
+                        // Nền xa chiếm trọn màn hình. Một mẫu tuyến tính và một tầng mây trên máy yếu.
+                        half4 scene = SAMPLE_TEXTURE2D_LOD(_MainTex, sampler_LinearClamp, uv, 0);
+                    #else
+                        half4 scene = SamplePixelArt(uv);
+                    #endif
+                    half haze = (1.0h - smoothstep(.16h, .68h, uv.y)) * _Haze;
+                    scene.rgb = lerp(scene.rgb, _Shade.rgb, haze);
                     // Hai dải mây khác tốc độ, không cuộn cả ảnh làng.
                     float high = (uv.y-_Wind.x)*_Wind.y;
                     if (high > 0 && high < 1)
@@ -124,14 +133,17 @@ Shader "MaPhap/SceneBreeze"
                         float2 farUV = float2(uv.x*1.72-_Time.y*0.0031,high*1.75-0.65);
                         float2 nearUV = float2(uv.x*2.45-_Time.y*0.0074+0.38,high*1.55);
                         half4 a = SAMPLE_TEXTURE2D(_CloudBand,sampler_CloudBand,farUV);
-                        half4 b = SAMPLE_TEXTURE2D(_CloudBand,sampler_CloudBand,nearUV);
+
                         half mask = 1;
                         // Tránh phủ mây lên rừng, tán trúc, vách núi và lầu chuông ở xa.
                         if (_Wind.z > 0.5) mask = smoothstep(0.22,0.58,scene.b);
                         if (_Wind.z > 1.5) mask *= smoothstep(0.42,0.68,scene.g);
                         if (_Wind.w > 0.5) mask *= smoothstep(0.047,0.065,abs(uv.x-0.774));
                         scene.rgb = lerp(scene.rgb,lerp(_Shade.rgb,_Sun.rgb,a.r),mask*a.a*_Sun.a);
-                        scene.rgb = lerp(scene.rgb,lerp(_Shade.rgb,_Sun.rgb,b.r),mask*b.a*_Shade.a);
+                        #if defined(CLOUD_BAND)
+                            half4 b = SAMPLE_TEXTURE2D(_CloudBand,sampler_CloudBand,nearUV);
+                            scene.rgb = lerp(scene.rgb,lerp(_Shade.rgb,_Sun.rgb,b.r),mask*b.a*_Shade.a);
+                        #endif
                     }
                     return scene*input.color;
                 #else

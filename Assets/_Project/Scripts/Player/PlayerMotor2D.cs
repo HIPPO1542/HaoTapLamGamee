@@ -57,6 +57,9 @@ namespace MaPhap.Player
         private float _groundGap;
         private bool _followGround;
 
+        // Dùng lại tiếp xúc đã tính trong bước vật lý cho bóng chân.
+        internal Vector2 GroundNormal => _groundNormal;
+        internal float GroundGap => Mathf.Max(0, _groundGap);
         public bool IsGrounded { get; private set; }
         public bool IsFlying { get; private set; }
         public bool FacingRight { get; private set; } = true;

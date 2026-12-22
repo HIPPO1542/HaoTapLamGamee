@@ -162,17 +162,20 @@ namespace MaPhap.World
             }
         }
 
-        internal static void PlaceSky(Camera camera, SpriteRenderer sky, float center = 15, float zoom = 1)
+        internal static void PlaceSky(Camera camera, SpriteRenderer sky, float center = 15, float zoom = 1, bool layered = true)
         {
             Vector3 eye=camera.transform.position;
             float height=2*camera.orthographicSize;
             float width=height*camera.aspect;
             Vector2 bounds = sky.sprite.bounds.size;
-            float scale=Mathf.Max((height+1.6f)/bounds.y,(width+2)/bounds.x)*zoom;
+            float scale=Mathf.Max((height+1.6f)/bounds.y,(width+(layered ? 3.2f : 2f))/bounds.x)*zoom;
             sky.transform.localScale=Vector3.one*scale;
             float shift=Mathf.Max(0,(bounds.x*scale-width)/2-0.1f);
             float lift=Mathf.Max(0,(bounds.y*scale-height)/2-0.1f);
-            sky.transform.position=new Vector3(eye.x-Mathf.Clamp((eye.x-center)*0.56f,-shift,shift),
+            // Phân đều phần dư của ảnh theo toàn tuyến, không khựng ở hai đầu.
+            float travel = Mathf.Max(1, center + 10f - width * .5f);
+            float rate = layered ? Mathf.Min(.19f, shift / travel) : .56f;
+            sky.transform.position=new Vector3(eye.x-Mathf.Clamp((eye.x-center)*rate,-shift,shift),
                 eye.y+Mathf.Clamp((7-eye.y)*0.16f,-lift,lift),0);
         }
 

@@ -11,6 +11,7 @@ namespace MaPhap.World
         private Camera _camera;
         private SpriteRenderer _sky;
         private float _center, _zoom;
+        private bool _layered;
         private Transform _scenery;
 
         public void Build(OriginJourney journey)
@@ -18,6 +19,7 @@ namespace MaPhap.World
             var level = journey.Town ? transform : GetComponentInChildren<RegionalMap>().transform;
             _scenery = level.Find("Canh");
             string map = journey.Here;
+            _layered = !journey.Town;
             ElementType region = journey.Town ? ElementType.Thuy : journey.Profile.Local;
             var art = journey.Data.Village(region);
             Color tint = region switch
@@ -123,6 +125,6 @@ namespace MaPhap.World
             sr.transform.position = new Vector3(sr.transform.position.x, bottom - sprite.bounds.min.y * scale);
         }
 
-        private void LateUpdate() => VillageStage.PlaceSky(_camera, _sky, _center, _zoom);
+        private void LateUpdate() => VillageStage.PlaceSky(_camera, _sky, _center, _zoom, _layered);
     }
 }
