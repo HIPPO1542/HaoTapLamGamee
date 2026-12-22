@@ -369,6 +369,14 @@ namespace MaPhap.Tests
                     var effects = CheckAmbience(j.LocationId,j.Village ? 5 : 0,map == "Map_HangSoi" ? "Glint" : "Leaf");
                     if (j.Village) Assert.IsNotNull(effects.Find("Ember"));
                     var visuals = effects.parent.GetComponentsInChildren<SpriteRenderer>();
+                    foreach(var sr in visuals)
+                    {
+                        bool villageWater=j.Village && sr.name=="Đường làng" && p.Element is ElementType.Moc or ElementType.Thuy;
+                        if(sr.name=="Nuoc" || villageWater)
+                            Assert.IsTrue(sr.sharedMaterial.IsKeywordEnabled("STREAM"),j.LocationId);
+                        if(sr.name=="Cau")
+                            Assert.IsFalse(sr.sharedMaterial.IsKeywordEnabled("STREAM"),j.LocationId);
+                    }
                     if (map == "Map_HangSoi")
                         Assert.IsFalse(visuals.Any(v=>v.sharedMaterial && v.sharedMaterial.name == "Mây trôi"));
                     else
@@ -586,13 +594,13 @@ namespace MaPhap.Tests
                     input.MoveValue = Vector2.right;
                     float end = Time.time+18;
                     var body = motor.GetComponent<Rigidbody2D>();
-                    while (body.position.x < 38 && Time.time < end)
+                    while (body.position.x < VillageLayout.WoodRight-2 && Time.time < end)
                     {
                         yield return new WaitForFixedUpdate();
                         Assert.Greater(body.position.y, j.Layout.Height(body.position.x)+0.35f);
                     }
                     input.MoveValue = Vector2.zero;
-                    Assert.GreaterOrEqual(body.position.x,38,$"Kẹt đường làng {type} ở {body.position}");
+                    Assert.GreaterOrEqual(body.position.x,VillageLayout.WoodRight-2,$"Kẹt đường làng {type} ở {body.position}");
                 }
                 finally { Time.timeScale = previous; }
             }

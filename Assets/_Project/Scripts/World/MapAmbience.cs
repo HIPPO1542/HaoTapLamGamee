@@ -11,7 +11,7 @@ namespace MaPhap.World
     public sealed class MapAmbience : MonoBehaviour
     {
         private static readonly Unity.Profiling.ProfilerMarker MeasureAmbience = new Unity.Profiling.ProfilerMarker("MaPhap.Ambience");
-        private enum Motion { Leaf, Ember, Smoke, Fire, Glint, Reflection, Drop, Firefly, Orbit, Butterfly, Swallow }
+        private enum Motion { Leaf, Ember, Smoke, Fire, Glint, Reflection, Drop, Firefly, Orbit, Butterfly, Swallow, Bat, Fish, Sand, Torch }
 
         private struct Particle
         {
@@ -39,8 +39,7 @@ namespace MaPhap.World
             _root = new GameObject("Không khí").transform;
             _root.SetParent(transform,false);
             var scenery = GetComponentsInChildren<SpriteRenderer>();
-            if (gameObject.scene.name != "Map_HangSoi")
-                _wind = new SceneryWind(scenery,_region,journey == null || journey.Station);
+            _wind = new SceneryWind(scenery,_region,journey == null || journey.Station,gameObject.scene.name=="Map_HangSoi");
             if (_region==ElementType.Moc && journey!=null && (journey.Village || journey.Here=="Map_BiaRung"))
             {
                 // Keep the same particle limit on the longer route.
@@ -53,9 +52,44 @@ namespace MaPhap.World
                     : new[]{new Vector2(1,1),new Vector2(21,1.2f),new Vector2(38,3.6f),new Vector2(59,1.1f),new Vector2(75,2.6f)})
                     Cluster(Motion.Butterfly,_art.Butterfly,point,1.7f,0.8f,new Color32(255,202,86,255),2,7f);
             }
+            string scene=gameObject.scene.name;
+            if(scene=="Map_HangSoi")
+            {
+                foreach(var gate in GetComponentsInChildren<MapExit>())
+                {
+                    if(gate.Kind!=MapExitKind.Side) continue;
+                    var mount=(Vector2)gate.ArrivePosition+new Vector2(gate.transform.position.x<0 ? 1 : -1,1.25f);
+                    Cluster(Motion.Torch,_art.Torch,mount,0,0,new Color32(255,185,87,255),1,1);
+                    Cluster(Motion.Fire,_art.Glow,mount+Vector2.up*0.13f,0,0,new Color32(255,145,60,196),1,1);
+                }
+                for(float x=0;x<35;x+=14)
+                    Cluster(Motion.Bat,_art.Bat(false),new Vector2(x,5.4f),5,0.7f,new Color32(176,153,205,230),2,6);
+            }
+            else if(journey && !journey.Station)
+            {
+                if(journey.Village && _region is ElementType.Moc or ElementType.Thuy)
+                    Water(journey.Layout.Span.x,journey.Layout.Span.y,VillageGround.WaterLevel);
+                if(journey.Village && _region==ElementType.Hoa)
+                    Cluster(Motion.Ember,_art.Spark,new Vector2(25,0.55f),2.6f,1.45f,new Color32(255,173,64,244),5,2.6f);
+                float right=RegionalMap.RightEdge(scene);
+                for(float x=0;x<right;x+=17)
+                {
+                    if(scene=="Map_TanTich")
+                        Cluster(Motion.Firefly,_art.Spark,new Vector2(x,1),7,4,new Color32(161,231,255,197),3,6);
+                    else if(_region==ElementType.Hoa)
+                        Cluster(Motion.Ember,_art.Spark,new Vector2(x,1),7,4,new Color32(255,165,80,212),3,4);
+                    else if(_region==ElementType.Tho)
+                        Cluster(Motion.Sand,_art.Needle,new Vector2(x,2),9,1,new Color32(246,208,129,178),3,6);
+                    else if(_region!=ElementType.Moc && scene=="Map_BiaRung")
+                        Cluster(Motion.Swallow,_art.Swallow(false),new Vector2(x,6),8,1,new Color32(147,161,174,224),2,10);
+                }
+            }
             bool river = false;
             foreach (var sr in scenery)
                 if (sr.name == "Nuoc") river = true;
+            if (river)
+                foreach(var bridge in scenery)
+                    if(bridge.name=="Cau") Water(bridge.bounds.min.x,bridge.bounds.max.x,-0.38f);
             foreach (var sr in scenery)
             {
                 if (sr.sprite == null) continue;
@@ -69,9 +103,6 @@ namespace MaPhap.World
                 else if (key == "Lò gốm")
                     Cluster(Motion.Ember,_art.Spark,new Vector2(b.center.x,b.min.y+b.size.y*0.2f),
                         0.25f,1.35f,new Color32(255,187,72,240),3,2.35f);
-                else if (key == "Cau" && river)
-                    // Các cầu dã ngoại bắc qua lòng suối. Đặt vệt sáng dưới cả mép sóng thấp nhất.
-                    Water(b.min.x,b.max.x,-0.38f);
                 else if (key.StartsWith("PhaLe"))
                     Cluster(Motion.Glint,_art.Glint,new Vector2(b.center.x,b.max.y-0.16f),
                         b.size.x*0.28f,0.24f,new Color32(185,253,255,219),2,4.6f);
@@ -84,8 +115,6 @@ namespace MaPhap.World
                     Cluster(Motion.Glint,_art.Glint,new Vector2(b.center.x,b.max.y-b.size.y*0.24f),
                         b.size.x*0.32f,b.size.y*0.22f,new Color32(255,237,145,205),2,5.1f);
             }
-            if (journey != null && journey.Village && _region is ElementType.Moc or ElementType.Thuy)
-                Water(journey.Layout.Span.x,journey.Layout.Span.y,VillageGround.WaterLevel);
             Draw(Time.time);
         }
 
@@ -132,6 +161,12 @@ namespace MaPhap.World
 
         private void Water(float left,float right,float level)
         {
+            if(_region==ElementType.Thuy && right-left>3)
+            {
+                float center=(left+right)*0.5f;
+                Cluster(Motion.Fish,_art.Fish,new Vector2(center,level-0.28f),
+                    Mathf.Min(2,(right-left)*0.38f),0.18f,new Color32(245,163,78,215),2,5.4f);
+            }
             int cells = Mathf.Max(1,Mathf.RoundToInt((right-left)/2.7f));
             for (int i=0;i<cells;i++)
             {
@@ -163,7 +198,7 @@ namespace MaPhap.World
                 var image = new GameObject(kind.ToString()).AddComponent<SpriteRenderer>();
                 image.transform.SetParent(_root,false);
                 image.sprite = sprite;
-                image.sortingOrder = kind == Motion.Reflection ? 13 : kind == Motion.Orbit ? 5 : -3;
+                image.sortingOrder = kind is Motion.Reflection or Motion.Fish ? 13 : kind == Motion.Orbit ? 5 : -3;
                 float variant = Mathf.Repeat(seed+i*0.618f,1);
                 _pieces.Add(new Particle
                 {
@@ -216,8 +251,22 @@ namespace MaPhap.World
                         scaleX *= 0.28f+0.68f*Mathf.Abs(Mathf.Cos(wing));
                         rotation = 19*Mathf.Cos(t*Tau+angle);
                         break;
+                    case Motion.Sand:
+                        at.x=p.Origin.x+(2*t-1)*p.Spread;
+                        at.y+=Mathf.Sin(angle+t*Tau)*p.Travel;
+                        scaleY*=0.35f;
+                        break;
+                    case Motion.Fish:
+                        image.flipX=seed<0.5f;
+                        at.x=p.Origin.x+(image.flipX?-1:1)*(2*t-1)*p.Spread;
+                        at.y+=Mathf.Sin(angle+t*Tau)*p.Travel;
+                        scaleX*=0.86f+0.13f*Mathf.Sin(time*16+angle);
+                        rotation=12*Mathf.Cos(t*Tau+angle);
+                        break;
+                    case Motion.Bat:
                     case Motion.Swallow:
-                        image.sprite = _art.Swallow(Mathf.Sin(time*15+angle)>0.2f);
+                        image.sprite = p.Kind==Motion.Bat ? _art.Bat(Mathf.Sin(time*24+angle)>0) :
+                            _art.Swallow(Mathf.Sin(time*15+angle)>0.2f);
                         image.flipX = seed<0.5f;
                         at.x = p.Origin.x+(image.flipX?-1:1)*(2*t-1)*p.Spread;
                         at.y += Mathf.Sin(t*Tau+angle)*p.Travel+Mathf.Sin(time*7+angle)*0.055f;
@@ -238,6 +287,9 @@ namespace MaPhap.World
                         scaleX = scaleY = (0.65f+1.85f*t)*p.Size;
                         alpha *= 1-t*t;
                         break;
+                    case Motion.Torch:
+                        alpha=1;
+                        break;
                     case Motion.Fire:
                         float heat = 0.55f+0.22f*Mathf.Sin(time*10)+0.18f*Mathf.Sin(time*17.7f);
                         scaleX = 1.34f+heat*0.46f;
@@ -254,7 +306,7 @@ namespace MaPhap.World
                         break;
                     case Motion.Reflection:
                         at.y -= seed*p.Travel;
-                        at.x += 0.55f*(t-0.5f);
+                        at.x += 1.22f*(t-0.5f) + 0.09f*Mathf.Sin(t*Tau+angle);
                         scaleX *= 0.5f+1.48f*Mathf.Sin(Mathf.PI*t);
                         alpha *= Mathf.Sin(Mathf.PI*t);
                         break;

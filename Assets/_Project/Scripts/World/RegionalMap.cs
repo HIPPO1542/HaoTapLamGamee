@@ -11,13 +11,21 @@ namespace MaPhap.World
         public void SetEntry(Vector3 entry) => _entry = entry;
         public const float WoodForestRight = 80f;
 
+        public static float RightEdge(string scene) => scene switch
+        {
+            "Map_Nha" => 14, "Map_Lang" => VillageLayout.WoodRight,
+            "Map_CanhDong" => 100, "Map_BiaRung" => WoodForestRight,
+            "Map_DuongMon" => 65, "Map_HangSoi" => 35, "Map_TanTich" => 50,
+            _ => throw new System.ArgumentOutOfRangeException(nameof(scene))
+        };
+
         public static string Path(ElementType type, string map) => $"TuyenCum1/{type}_{map.Substring(4)}";
 
         public static bool Install(MapInfo map, OriginProfile profile, string scene)
         {
             // Cần dời cổng trước khi MapTravel đọc ArrivePosition.
-            if (scene == "Map_Lang" && !profile.AtStation && profile.Local == ElementType.Moc)
-                VillageStage.MoveWoodGate(map.transform);
+            if (scene == "Map_Lang" && !profile.AtStation)
+                VillageStage.MoveGate(map.transform);
             if (scene != "Map_Nha" && !OriginRoute.IsField(scene)) return false;
             var region = scene == "Map_Nha" ? profile.Element : profile.Local;
             var prefab = Resources.Load<GameObject>(Path(region,scene));
@@ -27,7 +35,7 @@ namespace MaPhap.World
             foreach (string group in new[] { "Canh", "L6_Ground", "Exits" })
                 map.transform.Find(group).gameObject.SetActive(false);
             var level = Instantiate(prefab, map.transform, false).GetComponent<RegionalMap>();
-            if (region == ElementType.Moc && scene == "Map_BiaRung") map.ExtendRight(WoodForestRight);
+            map.ExtendRight(RightEdge(scene));
             map.Setup(map.DisplayName, map.SafeZone, level._entry, map.HeightRange);
             return true;
         }

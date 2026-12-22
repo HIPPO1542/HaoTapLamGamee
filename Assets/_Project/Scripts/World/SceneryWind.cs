@@ -11,22 +11,39 @@ namespace MaPhap.World
         private static readonly int Area = Shader.PropertyToID("_Area");
         private readonly MaterialPropertyBlock _properties = new MaterialPropertyBlock();
         private readonly Material _foliage, _sky;
+        private Material _stream;
         private readonly Texture2D _clouds;
 
-        internal SceneryWind(SpriteRenderer[] scenery,ElementType type,bool station)
+        internal SceneryWind(SpriteRenderer[] scenery,ElementType type,bool station,bool underground)
         {
             var shader = Resources.Load<Shader>("SceneBreeze");
-            _foliage = new Material(shader) { name = "Gió trên tán lá" };
-            _sky = new Material(shader) { name = "Mây trôi" };
-            _sky.EnableKeyword("CLOUD_BAND");
-            _clouds = CloudBand.Create();
-            _sky.SetTexture("_CloudBand",_clouds);
-            Palette(type,station);
+            if(!underground)
+            {
+                _foliage = new Material(shader) { name = "Gió trên tán lá" };
+                _sky = new Material(shader) { name = "Mây trôi" };
+                _sky.EnableKeyword("CLOUD_BAND");
+                _clouds = CloudBand.Create();
+                _sky.SetTexture("_CloudBand",_clouds);
+                Palette(type,station);
+            }
             foreach (var sr in scenery)
             {
                 if (sr.sprite == null) continue;
                 var key = sr.name;
-                if (key is "Toàn cảnh" or "Phong cảnh" or "L1_Troi")
+                if (key == "Nuoc" || key == "Đường làng" && type is ElementType.Moc or ElementType.Thuy or ElementType.Hoa)
+                {
+                    var rect = sr.sprite.rect;
+                    var span = key == "Nuoc" ? new Vector2(0, rect.width)
+                        : (VillageLayout.For(type).Span + Vector2.one*12) * 32;
+                    _stream = new Material(shader) { name = "Dòng nước" };
+                    _stream.EnableKeyword("STREAM");
+                    _stream.SetVector(Motion,new Vector4(rect.width,rect.height,span.x,span.y));
+                    float level = type==ElementType.Hoa ? 0.5f : VillageGround.WaterLevel;
+                    _stream.SetFloat("_WaterTop",key=="Nuoc" ? rect.height : (5f+level)*32+5);
+                    sr.sharedMaterial = _stream;
+                }
+                else if(underground) continue;
+                else if (key is "Toàn cảnh" or "Phong cảnh" or "L1_Troi")
                     sr.sharedMaterial = _sky;
                 else if (key.StartsWith("Cay_") || key is "Thông" or "Tán cây")
                     Bend(sr,0.021f,0.20f);
@@ -94,6 +111,7 @@ namespace MaPhap.World
 
         internal void Dispose()
         {
+            Object.Destroy(_stream);
             Object.Destroy(_sky);
             Object.Destroy(_foliage);
             Object.Destroy(_clouds);

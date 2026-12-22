@@ -11,6 +11,18 @@ namespace MaPhap.Tests
 {
     public sealed class RegionalMapTests
     {
+        [Test]
+        public void RoadsReachTheirGates()
+        {
+            foreach(ElementType type in System.Enum.GetValues(typeof(ElementType)))
+            {
+                var village=VillageLayout.For(type);
+                Assert.GreaterOrEqual(village.Path.Last().x,RegionalMap.RightEdge("Map_Lang"));
+                foreach(float x in new[]{village.Smith,village.Shop,village.Elder,village.Mentor,village.Yard})
+                    Assert.That(x,Is.InRange(-10,59),type.ToString());
+            }
+        }
+
         [TestCase("Map_Nha", 0)]
         [TestCase("Map_CanhDong", 9)]
         [TestCase("Map_BiaRung", 8)]
@@ -26,6 +38,8 @@ namespace MaPhap.Tests
                 var path = RegionalMap.Path((ElementType)i,map);
                 var level = Resources.Load<GameObject>(path);
                 Assert.IsNotNull(level,path);
+                var gate=level.GetComponentsInChildren<MapExit>().Single(e=>e.Kind==MapExitKind.Side && e.transform.position.x>0);
+                Assert.AreEqual(RegionalMap.RightEdge(map)-0.3f,gate.transform.position.x,0.01f,path);
                 var floor = level.GetComponentInChildren<PolygonCollider2D>();
                 Assert.IsTrue(profiles.Add(string.Join("|",floor.GetPath(0).Select(p=>p.ToString("F2")))),path);
                 var surface = floor.GetPath(0);

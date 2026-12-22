@@ -6,6 +6,7 @@ Shader "MaPhap/SceneBreeze"
         _CloudBand("Cloud band", 2D) = "black" {}
         _Wind("Motion", Vector) = (0,0,0,0)
         _Area("UV bounds", Vector) = (0,0,1,1)
+        _WaterTop("Waterline", Float) = 4096
         _Sun("Sunlight", Color) = (1,1,1,1)
         _Shade("Shade", Color) = (1,1,1,1)
     }
@@ -21,7 +22,7 @@ Shader "MaPhap/SceneBreeze"
             #pragma target 3.5
             #pragma vertex WindVertex
             #pragma fragment WindPixel
-            #pragma multi_compile_local _ CLOUD_BAND STILL_SPRITE
+            #pragma multi_compile_local _ CLOUD_BAND STILL_SPRITE STREAM
             #pragma multi_compile_instancing
             #include "Packages/com.unity.render-pipelines.universal/Shaders/2D/Include/Core2D.hlsl"
 
@@ -42,6 +43,7 @@ Shader "MaPhap/SceneBreeze"
             CBUFFER_START(UnityPerMaterial)
                 float4 _Wind;
                 float4 _Area;
+                float _WaterTop;
                 half4 _Sun;
                 half4 _Shade;
             CBUFFER_END
@@ -51,7 +53,7 @@ Shader "MaPhap/SceneBreeze"
                 UNITY_SETUP_INSTANCE_ID(input);
                 input.positionOS = UnityFlipSprite(input.positionOS, unity_SpriteProps.xy);
                 float2 motion = 0;
-                #if !defined(CLOUD_BAND) && !defined(STILL_SPRITE)
+                #if !defined(CLOUD_BAND) && !defined(STILL_SPRITE) && !defined(STREAM)
                     // Cùng một cơn gió truyền từ trái sang phải, cỏ đáp ứng nhanh hơn cây.
                     float t = _Time.y;
                     float phase = _Wind.x;
@@ -100,7 +102,18 @@ Shader "MaPhap/SceneBreeze"
             half4 WindPixel(Varyings input) : SV_Target
             {
                 float2 uv = input.uv;
-                #ifdef STILL_SPRITE
+                #ifdef STREAM
+                    float2 px = uv * _Wind.xy;
+                    float mask = step(_Wind.z,px.x) * step(px.x,_Wind.w) * step(px.y,_WaterTop);
+                    float t = _Time.y;
+                    float wave = 0.95*sin(px.x*0.092-t*2.1)+0.47*sin(px.x*0.19+t*1.56);
+                    float2 delta = float2(0.7*sin(0.28*px.y-t*1.4),wave);
+                    half4 water = SamplePixelArt(uv + mask*delta/_Wind.xy);
+                    float row = floor((px.y + wave)*0.5);
+                    float glint = sin(px.x*0.125 + row*7.7 - t*1.8) + sin(px.x*0.044 - row*1.3 - t);
+                    water.rgb += mask * smoothstep(1.56,1.96,glint) * half3(0.19,0.21,0.16);
+                    return water*input.color;
+                #elif defined(STILL_SPRITE)
                     return SamplePixelArt(uv)*input.color;
                 #elif defined(CLOUD_BAND)
                     half4 scene = SamplePixelArt(uv);

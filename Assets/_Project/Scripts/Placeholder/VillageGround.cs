@@ -35,6 +35,19 @@ namespace MaPhap.Placeholder
             if (map.Type == ElementType.Tho) Arch();
             else Deck();
             if (map.Type == ElementType.Thuy || map.Type == ElementType.Moc) Ripples();
+            if (map.Type==ElementType.Hoa)
+            {
+                // A separate lava bed, safely below the lowest plank of the bridge.
+                int line=Base+Unit/2;
+                for(int x=_left;x<_right;x++)
+                for(int y=0;y<=line;y++)
+                {
+                    int depth=line-y;
+                    int fleck=Noise(x/9,y/3);
+                    Dot(x,y,depth==0 ? C(0xffdc78) : depth<4 ? C(0xf89039) :
+                        depth<16 && fleck>143 ? C(0xd4552e) : depth<26 ? C(0x982f29) : C(0x531f2a));
+                }
+            }
             _texture = new Texture2D(Width,Height,TextureFormat.RGBA32,false)
                 { filterMode=FilterMode.Point, wrapMode=TextureWrapMode.Clamp };
             _texture.SetPixels32(_pixels);

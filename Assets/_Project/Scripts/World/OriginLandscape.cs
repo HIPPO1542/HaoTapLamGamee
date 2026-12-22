@@ -44,9 +44,9 @@ namespace MaPhap.World
 
             transform.Find("Parallax").gameObject.SetActive(false);
             _camera = Camera.main;
-            _center = journey.Home ? 4 : map == "Map_CanhDong" ? 12 : 15;
+            _center = journey.Home || OriginRoute.IsField(map) ? (RegionalMap.RightEdge(map)-10)*0.5f : 15;
             bool forest = region == ElementType.Moc && map == "Map_BiaRung";
-            if (forest) _center = 35f;
+
             _zoom = map switch
             {
                 "Map_Nha" => 1.35f, "Map_BiaRung" => 1.18f, "Map_DuongMon" => 1.08f,
@@ -66,11 +66,11 @@ namespace MaPhap.World
                 if (sr.name.StartsWith("Cay_"))
                 {
                     float ground = sr.bounds.min.y;
-                    float height = 4.6f + Mathf.PingPong(sr.transform.position.x, 2f);
+                    float height = 3.9f + Mathf.PingPong(sr.transform.position.x, 2.25f);
                     if (forest)
                     {
                         float phase = sr.transform.position.x;
-                        height = 4.3f + 2.8f * Mathf.Abs(Mathf.Sin(phase*0.81f));
+                        height = 4.1f + 2.1f * Mathf.Abs(Mathf.Sin(phase*0.81f));
                         sr.color = new Color32(208,225,197,255);
                     }
                     if (sr.sortingOrder == -41) height = 3.3f;

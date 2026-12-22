@@ -155,6 +155,19 @@ namespace MaPhap.Enemies
             SetVisible(true);
             // Phóng to quanh tâm thì nhấc lên để chân vẫn chạm đất.
             float grow = isSuper ? 1.25f : 1f;
+            // Scale only the regional artwork. Feet retain their anchor and combat bounds stay unchanged.
+            if (_definition.Archetype!=_definition && _definition.Sprite)
+            {
+                float pixels=_definition.Sprite.bounds.size.y*_definition.BodyScale*32;
+                var limits=_definition.Rank switch
+                {
+                    EnemyRank.Boss => new Vector2(80,112),
+                    EnemyRank.TinhAnh => new Vector2(56,72),
+                    _ => _definition.Sprite.bounds.size.x*_definition.BodyScale<1.5f ?
+                        new Vector2(24,36) : new Vector2(36,56)
+                };
+                if(pixels>0) grow*=Mathf.Clamp(pixels,limits.x,limits.y)/pixels;
+            }
             if (_visual != null) _visual.transform.localScale = Vector3.one * (grow * _definition.BodyScale);
             _lift = _definition.Sprite != null ? (grow - 1f) * _definition.BodyScale * _definition.Sprite.bounds.extents.y : 0f;
             var focus = GetComponent<FocusTarget>();

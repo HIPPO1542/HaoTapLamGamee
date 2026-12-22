@@ -18,7 +18,7 @@ namespace MaPhap.World
         private Sprite _plaque;
         public Sprite Panorama => _sky.sprite;
 
-        internal static void MoveWoodGate(Transform map)
+        internal static void MoveGate(Transform map)
         {
             foreach (var exit in map.GetComponentsInChildren<MapExit>())
                 if (exit.name == "Exit_CongLang")
@@ -29,11 +29,8 @@ namespace MaPhap.World
         {
             _map=layout;
             bool wood=layout.Type==ElementType.Moc;
-            if (wood)
-            {
-                MoveWoodGate(transform);
-                GetComponent<MapInfo>().ExtendRight(VillageLayout.WoodRight);
-            }
+            MoveGate(transform);
+            GetComponent<MapInfo>().ExtendRight(VillageLayout.WoodRight);
             var data=owner.Data;
             var lore=owner.Lore;
             _art=data.Village(_map.Type);
@@ -44,7 +41,7 @@ namespace MaPhap.World
             _camera=Camera.main;
             _sky=Place("Toàn cảnh",_art.panorama,15,1,-100);
             if (wood) _sky.color = new Color32(194,220,211,255);
-            PlaceSky(_camera,_sky,wood ? 25 : 15);
+            PlaceSky(_camera,_sky,25);
             var floor = new GameObject("Đường làng");
             floor.transform.SetParent(transform,false);
             floor.AddComponent<VillageGround>().Draw(layout);
@@ -76,16 +73,25 @@ namespace MaPhap.World
             _ship=Place("Thuyền mây",ferry,layout.Dock,layout.Type==ElementType.Thuy ? 5.2f : 3.45f,-12,layout.Type==ElementType.Thuy ? -0.33f : 0.35f).transform;
             _shipY=_ship.position.y;
 
+            if (!wood)
+            {
+                Tree(44,5.2f,true);
+                Tree(58,4.3f);
+                Detail(37,1.4f);
+                Detail(41,0.92f);
+                Detail(47,1.12f);
+                Detail(56,1.3f);
+            }
             switch (layout.Type)
             {
                 case ElementType.Kim:
                     Tree(-9,4.2f); Tree(-0.6f,5.8f,true); Tree(13.5f,4.6f); Tree(29.8f,4,true); Tree(41,4);
                     House("Lầu chuông",_art.landmark,18,6.3f,0.75f);
-                    House("Võ đường",_art.hall,33.5f,5.3f,0.72f);
+                    House("Võ đường",_art.hall,layout.Mentor,5.3f,0.72f);
                     Detail(22.8f,2.45f); Detail(27.7f,1.85f);
                     break;
                 case ElementType.Moc:
-                    Tree(-10,7); Tree(-1,5.2f,true); Tree(21.8f,6.5f); Tree(36,6.6f,true); Tree(45,5.8f); Tree(59,7.2f,true);
+                    Tree(-10,6.2f); Tree(-1,5.2f,true); Tree(21.8f,6.5f); Tree(36,6.6f,true); Tree(45,5.8f); Tree(59,6.2f,true);
                     Place("Trúc",data.Bamboo,39.7f,5.4f,-23,-0.6f);
                     Place("Trúc",data.Bamboo,42.5f,4.5f,-22,-0.4f,true);
                     Detail(34,1.1f); Detail(46,1.2f); Detail(57.5f,0.92f);
@@ -111,7 +117,7 @@ namespace MaPhap.World
                 default:
                     Tree(-9,5.8f); Tree(3.2f,4.2f,true); Tree(19,5.4f); Tree(26.2f,5.3f); Tree(40,4.5f,true);
                     House("Cổng thành",_art.landmark,7.5f,4.45f,0.78f);
-                    House("Tháp canh",_art.hall,31.8f,6,0.82f);
+                    House("Tháp canh",_art.hall,layout.Mentor-1,6,0.82f);
                     Detail(10,2.25f); Detail(16,2.25f);
                     var cart=_old.Find("XeRau");
                     if (cart) Place("Xe hàng",cart.GetComponent<SpriteRenderer>().sprite,layout.Cart,1.1f,2);
@@ -135,7 +141,7 @@ namespace MaPhap.World
 
         private void LateUpdate()
         {
-            PlaceSky(_camera,_sky,_map.Type==ElementType.Moc ? 25 : 15);
+            PlaceSky(_camera,_sky,25);
             _ship.position=new Vector3(_map.Dock,_shipY+Mathf.Sin(Time.time*1.9f)*0.08f,0);
         }
 
@@ -178,7 +184,7 @@ namespace MaPhap.World
         private void Npc(string key,string name,string role,float x)
         {
             var sprite=_old.Find("NPC_"+key).GetComponent<SpriteRenderer>().sprite;
-            NpcIdle.Attach(Place(name,sprite,x,1.6f,5));
+            NpcIdle.Attach(Place(name,sprite,x,1.6f,5),key=="Thợ Rèn");
             Sign(name+" • "+role,x);
         }
 
