@@ -63,12 +63,12 @@ namespace MaPhap.Placeholder
             float a = (frame+0.65f)*Mathf.PI/8;
             float upper = (44*Mathf.Cos(a)-9)*Mathf.Deg2Rad;
             float lower = (48*Mathf.Cos(a-0.32f)-7)*Mathf.Deg2Rad;
-            var shoulder = new Vector2(near ? 45 : 50,waist-10);
-            var elbow = shoulder+new Vector2(Mathf.Sin(upper),Mathf.Cos(upper))*8;
+            var shoulder = new Vector2(near ? 44 : 51,waist-8);
+            var elbow = shoulder+new Vector2(Mathf.Sin(upper),Mathf.Cos(upper))*7;
             var fist = elbow+new Vector2(Mathf.Cos(lower),-Mathf.Sin(lower))*7;
-            Stroke(c,shoulder,elbow,3.2f,0x291e24);
+            Stroke(c,shoulder,elbow,2.9f,0x352c2b);
             Stroke(c,elbow,fist,2.65f,0x291e24);
-            Stroke(c,shoulder,elbow,2.35f,near?0xbab4ad:0x877b77);
+            Stroke(c,shoulder,elbow,2.15f,near?0xc2beb8:0x877b77);
             Stroke(c,shoulder-Vector2.up,Vector2.Lerp(shoulder,elbow,0.7f)-Vector2.up,1.4f,near?0xfff7e8:0xccc5b8);
             Stroke(c,elbow,fist,1.95f,0x9b6951);
             Stroke(c,Vector2.Lerp(elbow,fist,0.34f),fist,2f,near?0xf5efde:0xbfb5a9);
@@ -160,7 +160,7 @@ namespace MaPhap.Placeholder
             return c;
         }
 
-        private static PixelCanvas Run(PixelCanvas c, Color32[] idle, int i, float phase)
+        private static PixelCanvas Run(PixelCanvas c, Color32[] hover, int i, float phase)
         {
             int waist=Hip[i%8];
             Leg(c,(i+8)%16,waist,false);
@@ -168,26 +168,21 @@ namespace MaPhap.Placeholder
             Arm(c,i,waist,false);
             Ribbon(c,43,waist,phase*2,16);
 
-            // Ngực chỉ nhô hơn hông một pixel. Cổ áo nối với cằm của tư thế đứng.
-            var chest=new Vector2(48,waist-10);
-            var belt=new Vector2(47,waist-2);
-            Stroke(c,chest,belt,5.6f,0x291e24);
-            Stroke(c,chest,belt,4.7f,0x9c8580);
-            Stroke(c,chest,belt+Vector2.right,3.9f,0xd2c6b9);
-            Stroke(c,chest+Vector2.right,belt+new Vector2(2,-2),2.9f,0xfff6e2);
-            Stroke(c,belt+new Vector2(-4,-2),belt+new Vector2(1,-1),1,0x82706c);
+            // Dùng nguyên phần đầu, cổ áo và ngực của tư thế nhìn ngang.
+            // Chỉ kéo dài gấu áo tới thắt lưng, không lấy cánh tay đang buông.
+            for(int y=38;y<=62;y++)
+            {
+                int left=y<54 ? 39 : y<57 ? 44 : 45;
+                for(int x=left;x<=57;x++)
+                {
+                    Color32 pixel=hover[(95-Mathf.Min(y,60))*96+x];
+                    if(pixel.a!=0) c.Set(x-1,95-(waist-64+y),pixel);
+                }
+            }
             c.FillRect(41,95-waist-1,11,3,Ink(0x681422));
             c.FillRect(42,95-waist,10,2,Ink(0xc82421));
             c.FillRect(47,95-waist+1,4,1,Ink(0xff6c38));
 
-            int lift=66-waist;
-            for(int y=40;y<=57;y++)
-            for(int x=39;x<=56;x++)
-            {
-                if(y>53 && (x<44 || x>53) || y==57 && x<47) continue;
-                Color32 pixel=idle[(95-y)*96+x];
-                if(pixel.a!=0) c.Set(x+1,95-y+lift,pixel);
-            }
             Arm(c,(i+8)%16,waist,true);
             return c;
         }

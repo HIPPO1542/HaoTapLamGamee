@@ -18,7 +18,7 @@ namespace MaPhap.Editor
                 var source = new Texture2D(2,2);
                 try
                 {
-                    var pose = state==PlayerAnim.Run ? PlayerAnim.Idle : state;
+                    var pose = state==PlayerAnim.Run ? PlayerAnim.Hover : state;
                     source.LoadImage(File.ReadAllBytes($"{folder}/M1_{pose}_0.png"));
                     if (source.width!=96 || source.height!=96) throw new System.InvalidOperationException(state.ToString());
                     var pixels = source.GetPixels32();
