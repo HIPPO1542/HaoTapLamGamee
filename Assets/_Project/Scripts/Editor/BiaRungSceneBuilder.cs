@@ -888,14 +888,18 @@ namespace MaPhap.Editor
             foreach (PlayerAnim anim in (PlayerAnim[])Enum.GetValues(typeof(PlayerAnim)))
             {
                 var frames = new List<Sprite>();
-                for (int i = 0; File.Exists($"{dir}/M1_{anim}_{i}.png"); i++)
+                string prefix = File.Exists($"{dir}/Smooth_{anim}_0.png") ? "Smooth" : "M1";
+                for (int i = 0; File.Exists($"{dir}/{prefix}_{anim}_{i}.png"); i++)
                 {
-                    string path = $"{dir}/M1_{anim}_{i}.png";
+                    string path = $"{dir}/{prefix}_{anim}_{i}.png";
                     // Điểm neo: chân nằm đúng đáy collider (-0,75 unit = 24px dưới tâm nhân vật).
                     frames.Add(ImportPixelSprite(path, new Vector2(0.5f, (feet + 24f) / frame)));
                 }
                 PlayerAnimationSet.Clip old = set.Get(anim);
-                clips.Add(new PlayerAnimationSet.Clip { Anim = anim, Fps = old != null ? old.Fps : fps[(int)anim], Frames = frames.ToArray() });
+                float rate = old != null ? old.Fps : fps[(int)anim];
+                if (prefix == "Smooth" && old != null && old.Frames.Length != frames.Count)
+                    rate *= frames.Count / (float)old.Frames.Length;
+                clips.Add(new PlayerAnimationSet.Clip { Anim = anim, Fps = rate, Frames = frames.ToArray() });
             }
             set.Setup(clips.ToArray());
             EditorUtility.SetDirty(set);
