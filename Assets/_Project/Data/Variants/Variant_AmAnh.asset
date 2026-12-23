@@ -16,10 +16,30 @@ MonoBehaviour:
   _displayName: "\xC1m \u1EA2nh"
   _color: {r: 0.5411765, g: 0.29411766, b: 0.6901961, a: 1}
   _kiCostPercent: 100
+  _factors:
+  - 1.006
+  - 1.003
+  - 0.987
+  - 1.006
+  - 1.007
+  - 0.98
+  - 1.011
+  - 1.01
+  - 0.983
+  - 0.979
+  - 1.001
+  - 0.979
+  - 1.02
+  - 1.02
+  - 0.981
   _attack:
+    Cooldown: 6
+    BreakSeconds: 5
+    BreakPercent: 8
     Name: "\xC1m H\u1ED3n Th\u1EF1c T\xE2m"
-    HitPercent: 150
-    TickPercent: 60
+    HitPercent: 220
+    TickPercent: 0
+    RootSeconds: 1.5
     RangePixels: 256
     Duration: 4
     Interval: 1
@@ -31,11 +51,14 @@ MonoBehaviour:
     PetHpPercent: 0
     PetSharePercent: 0
   _control:
+    Cooldown: 16
     Name: "Xi\u1EC1ng X\xEDch B\xF3ng T\u1ED1i"
-    HitPercent: 60
+    HitPercent: 300
     RangePixels: 224
     RadiusPixels: 0
-    ControlDuration: 1.8
+    ControlDuration: 0.85
+    MaxMarks: 4
+    PetLockScale: 0.25
     PushPixels: 0
     AfterPercent: 0
     AfterDuration: 0

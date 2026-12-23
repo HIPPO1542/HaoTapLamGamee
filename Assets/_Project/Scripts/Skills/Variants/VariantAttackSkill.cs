@@ -29,6 +29,8 @@ namespace MaPhap.Skills
 
         protected override int KiCostPercent => Current != null ? Current.KiCostPercent : 100;
 
+        public override float CurrentCooldown => Current ? Current.Attack.Cooldown * SkillLevelRules.CooldownMultiplier(_level) : base.CurrentCooldown;
+
         public override bool TryCast()
         {
             VariantDefinition v = Current;
@@ -70,7 +72,13 @@ namespace MaPhap.Skills
                     for (int i = 0; i < Mathf.Min(1, DetailTier(_level)); i++)
                         StagedFx.Spawn("Skill6_Claw", v.StrikeFrames, SkillGround.Below(target.transform.position + Vector3.right * ((i % 2 == 0 ? 0.6f : -0.6f) * dir)),
                             0.6f * SkillLook.Size(_level), 4, 22f, delay: 0.09f * (i + 1), flip: (i % 2 == 0) == (dir > 0f));
-                    StartCoroutine(Corrode(v, _level, target));
+                    HitTarget(null, _level, target, a.HitPercent, false, true);
+                    if (target.TryGetComponent<StatusEffects>(out var status))
+                    {
+                        status.ApplyWither(a.HealReducePercent, a.Duration);
+                        status.ApplyRoot(a.RootSeconds);
+                        if (status.IsBoss) status.ApplyGiapBreak(a.BreakPercent, a.BreakSeconds);
+                    }
                     break;
                 case VariantType.TrieuHoan:
                     Summon(v, _level, cooldown);
@@ -104,6 +112,7 @@ namespace MaPhap.Skills
                 else SpawnLine(v.StrikeFrames.Length > 0 ? v.StrikeFrames[i % v.StrikeFrames.Length] : v.AttackFx, from, at, 0.11f + 0.03f * SkillLook.Tier(level), level);
                 SpawnImpact(v, at, 0.49f, level);
                 HitTarget(null, level, target, percent, false, i == 0);
+                if (i == 0) _variant.GainMarks(false);
                 percent *= 1f - a.BounceFalloffPercent / 100f;
                 from = at;
                 yield return new WaitForSeconds(BounceDelay);
@@ -136,21 +145,6 @@ namespace MaPhap.Skills
             }
         }
 
-        private IEnumerator Corrode(VariantDefinition v, int level, Damageable target)
-        {
-            VariantAttack a = v.Attack;
-            HitTarget(null, level, target, a.HitPercent, false, true);
-            var status = target.GetComponent<StatusEffects>();
-            if (status != null) status.ApplyWither(a.HealReducePercent, a.Duration);
-            int ticks = Mathf.RoundToInt(a.Duration / a.Interval);
-            for (int i = 0; i < ticks; i++)
-            {
-                yield return new WaitForSeconds(a.Interval);
-                if (target == null || target.Stats.IsDead) yield break;
-                if (status != null && !status.State.IsWithered(Time.time - 0.3f)) yield break; // đã được xóa hiệu ứng
-                HitTarget(null, level, target, a.TickPercent, false, false);
-            }
-        }
 
         private readonly Placeholder.FoxArt[] _foxForms = new Placeholder.FoxArt[3];
 
@@ -170,7 +164,9 @@ namespace MaPhap.Skills
                 target =>
                 {
                     SpawnImpact(v, target.transform.position, 0.62f, level);
-                    HitTarget(null, level, target, a.TickPercent, false, false);
+                    bool controlled = _myStatus && (!_myStatus.CanMove || _myStatus.State.SkillsLocked(Time.time));
+                    float strength = controlled ? 1f + a.ControlledBonusPercent / 100f : 1f;
+                    HitTarget(null, level, target, a.TickPercent * strength, false, false);
                 },
                 () =>
                 {

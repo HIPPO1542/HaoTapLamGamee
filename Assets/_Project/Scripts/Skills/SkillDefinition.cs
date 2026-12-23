@@ -13,9 +13,9 @@ namespace MaPhap.Skills
 
         [Header("Tiêu hao KI")]
         [SerializeField] private KiCostMode _kiCostMode = KiCostMode.Fixed;
-        [Tooltip("Ô 1–5: KI tốn ở cấp 1 → 7")]
+        [Tooltip("Ô 1–4: KI tốn ở cấp 1 → 7")]
         [SerializeField] private long[] _kiCostByLevel = { 1, 2, 8, 40, 100, 160, 400 };
-        [Tooltip("Ô 6–8: % KI tối đa ở cấp 1 (cấp cao nhân hệ số 100% → 140%)")]
+        [Tooltip("Ô 5 cố định, ô 6–8: % KI tối đa ở cấp 1 (cấp cao nhân hệ số 100% → 140%)")]
         [SerializeField] private float _kiPercentOfMax;
 
         [Header("Cấp 1 (cấp cao nhân hệ số trong SkillLevelRules)")]
@@ -72,7 +72,7 @@ namespace MaPhap.Skills
         public int DataVersion => _dataVersion;
 
         public long GetKiCost(int level, long maxKi) =>
-            SkillCost.BaseCost(_kiCostMode, _kiCostByLevel, _kiPercentOfMax, level, maxKi);
+            SkillCost.BaseCost(_kiCostMode, _kiCostByLevel, _kiPercentOfMax, _slot == 5 ? 1 : level, maxKi);
 
         public float GetCooldown(int level) => _cooldown * SkillLevelRules.CooldownMultiplier(level);
         public float GetDamagePercent(int level) => _damagePercent * SkillLevelRules.DamageMultiplier(level);

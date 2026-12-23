@@ -26,6 +26,9 @@ namespace MaPhap.Elements
         [Tooltip("Lôi: tầm nảy, pixel")] public float BouncePixels;
         [Tooltip("Phong: bán kính hút và gây sát thương, pixel")] public float PullPixels;
         [Tooltip("Ám Ảnh: % giảm hồi phục")] public int HealReducePercent;
+        public float RootSeconds, Cooldown, BreakSeconds;
+        public int BreakPercent;
+        public int ControlledBonusPercent;
         [Tooltip("Triệu Hoán: máu linh thú = % HP tối đa của chủ")] public int PetHpPercent;
         [Tooltip("Triệu Hoán: % sát thương chủ nhận được chia sang linh thú")] public int PetSharePercent;
     }
@@ -38,9 +41,12 @@ namespace MaPhap.Elements
         [Tooltip("% Công Lực")] public float HitPercent;
         [Tooltip("Tầm ném lưới / trói, pixel (0 = quanh mình hoặc quanh linh thú)")] public float RangePixels;
         [Tooltip("Bán kính vùng, pixel (0 = một mục tiêu)")] public float RadiusPixels;
-        [Tooltip("Tê liệt / trói / giam bao lâu, giây")] public float ControlDuration;
+        [Tooltip("Thời gian hiệu lực, giây")] public float ControlDuration;
+        public float Cooldown, MarkPercent, MarkSeconds, ShieldPower;
+        public int MaxMarks, PiercePercent;
+        public float PetLockScale;
         [Tooltip("Phong: đẩy lùi, pixel")] public float PushPixels;
-        [Tooltip("Lôi: % giảm tốc đánh sau tê liệt. Phong: % tốc chạy của mình")] public int AfterPercent;
+        [Tooltip("Triệu Hoán: % giảm sát thương nhận. Phong: % tốc chạy của mình")] public int AfterPercent;
         [Tooltip("Thời gian của hiệu ứng kèm ở trên, giây")] public float AfterDuration;
     }
 
@@ -92,6 +98,15 @@ namespace MaPhap.Elements
             _controlFrames = control;
         }
 
+        [Tooltip("Mỗi hệ gốc có 3 hệ số theo thứ tự Không Gian, Tâm Linh, Quang")]
+        [SerializeField] private float[] _factors;
+
+        public float Factor(ElementType element, DomainType domain)
+        {
+            int i = (int)element * 3 + (int)domain;
+            return _factors != null && i >= 0 && i < _factors.Length && _factors[i] > 0f ? _factors[i] : 1f;
+        }
+
         public VariantType Type => _type;
         public string DisplayName => _displayName;
         public Color Color => _color;
@@ -107,6 +122,7 @@ namespace MaPhap.Elements
         public void Setup(VariantType type, string displayName, Color color, int kiCostPercent, in VariantAttack attack, in VariantControl control)
         {
             _type = type;
+            _factors = VariantPresets.Factors(type);
             _displayName = displayName;
             _color = color;
             _kiCostPercent = kiCostPercent;
@@ -124,18 +140,18 @@ namespace MaPhap.Elements
 
         public string DescribeAttack() => _type switch
         {
-            VariantType.Loi => $"sét {_attack.HitPercent:0}% Công Lực, tầm {_attack.RangePixels:0} px, nảy {_attack.Bounces} lần, mỗi lần giảm {_attack.BounceFalloffPercent}%",
+            VariantType.Loi => $"tích 2 Điện Ấn, sét {_attack.HitPercent:0}% Công Lực, tầm {_attack.RangePixels:0} px, nảy {_attack.Bounces} lần, mỗi lần giảm {_attack.BounceFalloffPercent}%",
             VariantType.Phong => $"lốc đi {_attack.RangePixels:0} px trong {_attack.Duration:0.#} giây, {Mathf.RoundToInt(_attack.Duration / _attack.Interval)} nhịp × {_attack.TickPercent:0}% Công Lực, cuốn quái trong {_attack.PullPixels:0} px ngay khi tung chiêu",
-            VariantType.AmAnh => $"hắc khí {_attack.HitPercent:0}% rồi {_attack.TickPercent:0}% Công Lực mỗi giây trong {_attack.Duration:0.#} giây, giảm {_attack.HealReducePercent}% hồi phục, tầm {_attack.RangePixels:0} px",
-            _ => $"linh thú {_attack.Duration:0.#} giây, mỗi {_attack.Interval:0.#} giây đánh {_attack.TickPercent:0}% Công Lực, máu {_attack.PetHpPercent}% của chủ, chịu thay {_attack.PetSharePercent}% sát thương; hồi chiêu tính từ lúc linh thú biến mất",
+            VariantType.AmAnh => $"{_attack.HitPercent:0}% Công Lực, trói {_attack.RootSeconds:0.##} giây, giảm hồi phục {_attack.HealReducePercent}% trong {_attack.Duration} giây",
+            _ => $"linh thú {_attack.Duration:0.#} giây, mỗi {_attack.Interval:0.#} giây đánh {_attack.TickPercent:0}% Công Lực, máu {_attack.PetHpPercent}% của chủ, chịu thay {_attack.PetSharePercent}% sát thương, tăng {_attack.ControlledBonusPercent}% lực đánh khi chủ bị khống chế; hồi chiêu tính từ lúc linh thú biến mất",
         };
 
         public string DescribeControl() => _type switch
         {
-            VariantType.Loi => $"lưới điện {_control.RadiusPixels:0} px, tầm {_control.RangePixels:0} px, {_control.HitPercent:0}% Công Lực, tê liệt {_control.ControlDuration:0.#} giây, ngắt chiêu, sau đó giảm {_control.AfterPercent}% tốc đánh {_control.AfterDuration:0.#} giây",
+            VariantType.Loi => $"{_control.HitPercent}% Công Lực + {_control.MarkPercent}% mỗi Điện Ấn (tối đa {_control.MaxMarks}), xuyên phòng thủ và phá khiên",
             VariantType.Phong => $"gió {_control.RadiusPixels:0} px quanh mục tiêu đã khóa hoặc quanh mình, {_control.HitPercent:0}% Công Lực, đẩy {_control.PushPixels:0} px, bản thân +{_control.AfterPercent}% tốc chạy {_control.AfterDuration:0.#} giây",
-            VariantType.AmAnh => $"trói chân {_control.ControlDuration:0.#} giây, {_control.HitPercent:0}% Công Lực, tầm {_control.RangePixels:0} px (địch vẫn đánh được)",
-            _ => $"linh thú giam địch trong {_control.RadiusPixels:0} px quanh mục tiêu đã khóa hoặc quanh linh thú trong {_control.ControlDuration:0.#} giây, {_control.HitPercent:0}% Công Lực (cần có linh thú)",
+            VariantType.AmAnh => $"{_control.HitPercent}% Công Lực, ngắt chiêu, khóa kỹ năng {_control.ControlDuration:0.##} giây và phá tối đa {_control.MaxMarks} Điện Ấn",
+            _ => $"Giảm {_control.AfterPercent}% sát thương nhận trong {_control.ControlDuration} giây, linh thú khiêu khích trong {_control.AfterDuration} giây",
         };
     }
 }

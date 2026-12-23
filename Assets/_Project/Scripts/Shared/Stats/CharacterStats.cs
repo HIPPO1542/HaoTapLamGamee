@@ -255,15 +255,18 @@ namespace MaPhap.Stats
 
         /// <summary>Nhận sát thương thô (đã tính chí mạng). Giáp trừ thẳng, tối thiểu 1. Trả về HP thực mất (0 nếu khiên đỡ hết).</summary>
         /// <param name="giapIgnorePercent">% Giáp bị bỏ qua (hệ Kim xuyên giáp). 100 = bỏ qua hết Giáp.</param>
-        /// <param name="counterPercent">% khắc hệ (+12 / -10), nhân SAU khi trừ Giáp.</param>
-        public long TakeDamage(long rawDamage, int giapIgnorePercent = 0, int counterPercent = 0)
+        /// <param name="counterPercent">% khắc hệ, nhân SAU khi trừ Giáp.</param>
+        public long TakeDamage(long rawDamage, int giapIgnorePercent = 0, int counterPercent = 0, int piercePercent = 0, float shieldPower = 1f)
         {
             if (IsDead || rawDamage <= 0) return 0;
             long giap = DamageCalculator.PiercedGiap(Giap, giapIgnorePercent);
             long left = DamageCalculator.ApplyCounter(DamageCalculator.ApplyGiap(rawDamage, giap), counterPercent);
-            left = DamageCalculator.ApplyCounter(left, DamageTakenPercent);
-            long absorbed = Math.Min(Shield, left);
-            Shield -= absorbed;
+            int defense = DamageTakenPercent;
+            if (defense < 0) defense = defense * (100 - Math.Clamp(piercePercent, 0, 100)) / 100;
+            left = DamageCalculator.ApplyCounter(left, defense);
+            double power = Math.Max(1d, shieldPower);
+            long absorbed = Math.Min((long)Math.Ceiling(Shield / power), left);
+            Shield -= Math.Min(Shield, (long)Math.Round(absorbed * power));
             long dmg = Math.Min(Hp, left - absorbed);
             Hp -= dmg;
             HpChanged?.Invoke(Hp, MaxHp);

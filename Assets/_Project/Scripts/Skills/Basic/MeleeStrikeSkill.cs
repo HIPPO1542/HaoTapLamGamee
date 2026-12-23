@@ -160,7 +160,7 @@ namespace MaPhap.Skills
             Damageable target, float percent, bool canProc, ref int procs)
         {
             var spec = new SkillHitSpec { Percent = percent, ProcBonus = procBonus, CanProc = canProc };
-            SkillHitResult r = SkillHit.Deal(me, element, target, spec, _rng);
+            SkillHitResult r = ResolveHit(me, element, target, spec);
             if (r.Proc) procs++;
             RaiseHit(target, r);
             long dealt = r.Dealt;

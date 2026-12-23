@@ -76,7 +76,7 @@ namespace MaPhap.Skills
         public ElementDefinition CurrentElement => _element != null ? _element.Current : null;
         public bool Unlocked => _unlocks == null || _skill == null || _unlocks.IsUnlocked(_skill.Slot);
         /// <summary>Hồi chiêu ở cấp hiện tại (chưa tính bị làm chậm).</summary>
-        public float CurrentCooldown => _skill != null ? _skill.GetCooldown(_level) : 0f;
+        public virtual float CurrentCooldown => _skill != null ? _skill.GetCooldown(_level) : 0f;
         public float CooldownRemaining => _cooldown.Remaining(Time.time);
 
         /// <summary>% KI so với bảng chung theo hệ (Kim 85 ở ô 1–2).</summary>
@@ -105,9 +105,33 @@ namespace MaPhap.Skills
             return _level;
         }
 
+        private PlayerVariant _build;
+
+        protected SkillHitResult ResolveHit(CharacterStats me, ElementDefinition element, Damageable target, SkillHitSpec spec, float bonusPercent = 0f)
+        {
+            int slot = _skill.Slot;
+            if (_build)
+            {
+                float factor = _build.Factor();
+                spec.Percent *= factor;
+                spec.Flat = (long)Math.Round(spec.Flat * (double)factor);
+                if ((slot == 6 || slot == 7) && _build.Current && _build.Current.Type == VariantType.Loi)
+                {
+                    var c = _build.Current.Control;
+                    spec.PiercePercent = c.PiercePercent;
+                    spec.ShieldPower = c.ShieldPower;
+                    spec.NonCritical = ElementOnHit.PercentOf(me.CongLuc, bonusPercent * factor * SkillLevelRules.DamageMultiplier(_level) * (100 + me.Bonus.DamagePercent) / 100f);
+                }
+            }
+            var result = SkillHit.Deal(me, element, target, spec, _rng);
+            if (_build && slot <= 2 && result.Dealt > 0) _build.GainMarks(true);
+            return result;
+        }
+
         protected virtual void Awake()
         {
             if (_body != null) _idleSprite = _body.sprite;
+            _build = GetComponent<PlayerVariant>();
             _myStatus = GetComponent<StatusEffects>();
             _animator = GetComponent<PlayerAnimator>();
             _focus = GetComponent<PlayerFocus>();
@@ -132,7 +156,7 @@ namespace MaPhap.Skills
         /// <summary>Gây <paramref name="percent"/>% Công Lực (số cấp 1) lên một mục tiêu, đã nhân cấp và buff sát thương.</summary>
         /// <param name="canProc">Cho gieo hiệu ứng hệ. Chiêu nhiều nhịp chỉ gieo một lần cho mỗi mục tiêu.</param>
         /// <param name="direct">Đòn trúng trực tiếp thì chuyển mục tiêu đang chọn sang con này.</param>
-        protected SkillHitResult HitTarget(ElementDefinition element, int level, Damageable target, float percent, bool canProc, bool direct, int giapIgnorePercent = 0)
+        protected SkillHitResult HitTarget(ElementDefinition element, int level, Damageable target, float percent, bool canProc, bool direct, int giapIgnorePercent = 0, float bonusPercent = 0f)
         {
             using var measurement = MeasureHit.Auto();
             CharacterStats me = _stats.Stats;
@@ -143,7 +167,7 @@ namespace MaPhap.Skills
                 CanProc = canProc,
                 GiapIgnorePercent = giapIgnorePercent,
             };
-            SkillHitResult result = SkillHit.Deal(me, element, target, spec, _rng);
+            SkillHitResult result = ResolveHit(me, element, target, spec, bonusPercent);
             if (direct) RaiseDirectHit(target);
             RaiseHit(target, result);
             return result;
@@ -256,7 +280,7 @@ namespace MaPhap.Skills
         protected bool IsReady => Unlocked && CanAct && _cooldown.IsReady(Time.time);
 
         /// <summary>Không bị choáng, đóng băng hay tê liệt.</summary>
-        protected bool CanAct => _myStatus == null || _myStatus.CanAct;
+        protected bool CanAct => _myStatus == null || (_myStatus.CanAct && (_skill.Slot == 1 || !_myStatus.State.SkillsLocked(Time.time)));
 
         /// <summary>Kiểm mọi điều kiện, trừ KI và bắt đầu hồi chiêu. <paramref name="cooldown"/> = hồi chiêu thực tế.</summary>
         protected bool TryBegin(out float cooldown)
@@ -268,7 +292,7 @@ namespace MaPhap.Skills
             if (_unlocks != null && _unlocks.FreePreviewKi) cost = 0;
 #endif
             var result = SkillActivation.TryBegin(_stats.Stats, _cooldown, Time.time,
-                Unlocked && CanAct, cost, _skill.GetCooldown(_level), _skill.Slot,
+                Unlocked && CanAct, cost, CurrentCooldown, _skill.Slot,
                 _myStatus != null ? _myStatus.AttackSpeedMultiplier : 1f,
                 _buffs != null ? _buffs.AttackSpeedMultiplier : 1f, out cooldown);
             if (result == CastResult.NotEnoughKi) Notice("Không đủ KI");

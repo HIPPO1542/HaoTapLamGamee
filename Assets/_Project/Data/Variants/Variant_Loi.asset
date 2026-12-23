@@ -16,9 +16,26 @@ MonoBehaviour:
   _displayName: "L\xF4i"
   _color: {r: 0.6117647, g: 0.48235294, b: 1, a: 1}
   _kiCostPercent: 120
+  _factors:
+  - 1.024
+  - 1.011
+  - 1.008
+  - 1.035
+  - 1.055
+  - 1.021
+  - 1.025
+  - 1.023
+  - 0.997
+  - 1.007
+  - 1.01
+  - 1.018
+  - 1.028
+  - 1.024
+  - 0.994
   _attack:
+    Cooldown: 6
     Name: "Thi\xEAn L\xF4i Gi\xE1ng Th\u1EBF"
-    HitPercent: 400
+    HitPercent: 280
     TickPercent: 0
     RangePixels: 288
     Duration: 0
@@ -31,14 +48,20 @@ MonoBehaviour:
     PetHpPercent: 0
     PetSharePercent: 0
   _control:
-    Name: "L\xF4i Ng\u1EE5c T\xEA Li\u1EC7t"
-    HitPercent: 120
-    RangePixels: 192
-    RadiusPixels: 96
-    ControlDuration: 1.2
+    Cooldown: 15
+    Name: "Lôi Ấn Bộc Phá"
+    HitPercent: 320
+    RangePixels: 320
+    RadiusPixels: 0
+    ControlDuration: 0.4
+    MarkPercent: 60
+    MaxMarks: 5
+    MarkSeconds: 8
+    ShieldPower: 1.7
+    PiercePercent: 25
     PushPixels: 0
-    AfterPercent: 30
-    AfterDuration: 3
+    AfterPercent: 0
+    AfterDuration: 0
   _attackIcon: {fileID: 21300000, guid: 771de9ecbbdabb74fb373d4198ec94d3, type: 3}
   _controlIcon: {fileID: 21300000, guid: e6ef6b46be607d045b0ee31bfc138bcf, type: 3}
   _attackFx: {fileID: 21300000, guid: 2a7ab9f7112dc304a8afa23a542cba43, type: 3}

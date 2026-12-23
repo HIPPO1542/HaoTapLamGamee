@@ -5,7 +5,7 @@ using UnityEngine;
 
 namespace MaPhap.Skills
 {
-    /// <summary>Ô 7: chiêu khống chế Dị Biến (số liệu ở <see cref="VariantControl"/>). Siêu Quái miễn tê liệt, trói và giam.</summary>
+    /// <summary>Ô 7 tiêu ấn, khóa phép hoặc bảo vệ chủ theo dị biến.</summary>
     public class VariantControlSkill : ActiveSkill
     {
         [SerializeField] private Sprite _castSprite;
@@ -19,9 +19,12 @@ namespace MaPhap.Skills
 
         public override Sprite Icon => Current != null ? Current.ControlIcon : null;
         public override string Title => Current != null ? $"[{Current.DisplayName}] {Current.Control.Name}" : "";
-        public override string Describe() => Current != null ? Current.DescribeControl() : "";
+        public override string Describe() => Current == null ? "" : Current.DescribeControl()
+            + (Current.Type == VariantType.Loi ? $" · Điện Ấn {_variant.Marks}/{Current.Control.MaxMarks}" : "");
 
         protected override int KiCostPercent => Current != null ? Current.KiCostPercent : 100;
+
+        public override float CurrentCooldown => Current ? Current.Control.Cooldown * SkillLevelRules.CooldownMultiplier(_level) : base.CurrentCooldown;
 
         public override bool TryCast()
         {
@@ -50,7 +53,7 @@ namespace MaPhap.Skills
                 }
                 center = _summoner.Pet.transform.position;
             }
-            if (radius > 0f && c.RangePixels <= 0f && Chosen != null)
+            if (v.Type != VariantType.TrieuHoan && radius > 0f && c.RangePixels <= 0f && Chosen != null)
             {
                 if (Vector2.Distance(center, Chosen.transform.position) > radius)
                 {
@@ -60,7 +63,12 @@ namespace MaPhap.Skills
                 target = Chosen;
                 center = target.transform.position;
             }
+            int marks = _variant.Marks;
+            if (v.Type == VariantType.Loi && marks == 0) { Notice("Cần Điện Ấn"); return false; }
             if (!TryBegin(out _)) return false;
+            if (v.Type == VariantType.Loi) _variant.RemoveMarks(marks);
+            if (v.Type == VariantType.TrieuHoan && _buffs != null)
+                _buffs.Apply(new CombatBuff { Name = c.Name, Duration = c.ControlDuration, DamageTakenPercent = -c.AfterPercent });
             ShowPose(_castSprite);
             if (SkillLook.Tier(_level) == 0) CastFlare(v, true);
             else SkillLook.Rank(7, _level, target != null ? (Vector2)target.transform.position : center, v.Color, _motor.LightFx);
@@ -82,26 +90,29 @@ namespace MaPhap.Skills
 
             foreach (Damageable d in _found.ToArray())
             {
-                HitTarget(null, _level, d, c.HitPercent, false, d == target);
+                if (c.HitPercent > 0) HitTarget(null, _level, d, c.HitPercent, false, d == target, bonusPercent: marks * c.MarkPercent);
                 SpawnImpact(v, d.transform.position, 0.46f, _level);
                 if (d.Stats.IsDead) continue;
                 var status = d.GetComponent<StatusEffects>();
                 var body = d.GetComponent<ICrowdControl>();
                 switch (v.Type)
                 {
-                    case VariantType.Loi:
-                        body?.Interrupt(); // ngắt đòn cả với Siêu Quái, Boss
-                        if (status != null) status.ApplyParalyze(c.ControlDuration, c.AfterPercent, c.AfterDuration);
-                        break;
                     case VariantType.Phong:
                         float dx = d.transform.position.x - center.x;
                         body?.Push((dx >= 0f ? 1f : -1f) * c.PushPixels / 32f, 0.3f);
                         break;
                     case VariantType.AmAnh:
-                        if (status != null) status.ApplyRoot(c.ControlDuration);
+                        body?.Interrupt();
+                        if (status != null)
+                        {
+                            float duration = c.ControlDuration;
+                            if (d.TryGetComponent<VariantAttackSkill>(out var summon) && summon.Pet) duration *= c.PetLockScale;
+                            status.LockSkills(duration);
+                        }
+                        if (d.TryGetComponent<PlayerVariant>(out var other)) other.RemoveMarks(c.MaxMarks);
                         break;
                     case VariantType.TrieuHoan:
-                        body?.Confine(center.x, radius, c.ControlDuration);
+                        body?.Taunt(_summoner.Pet.Body, c.AfterDuration);
                         break;
                 }
             }

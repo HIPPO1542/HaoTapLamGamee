@@ -76,7 +76,7 @@ namespace MaPhap.Tests
             slots.PreviewSkills(true, true);
             Assert.IsTrue(element.enabled && variant.enabled && domain.enabled);
             Assert.AreEqual(5,element.Elements.Count);
-            Assert.AreEqual(4,variant.Choices.Count);
+            Assert.AreEqual(3,variant.Choices.Count);
             Assert.AreEqual(3,domain.Choices.Count);
             element.Next();
             variant.Select(2);

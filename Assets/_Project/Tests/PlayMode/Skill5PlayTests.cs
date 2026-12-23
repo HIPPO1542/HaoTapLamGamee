@@ -24,6 +24,32 @@ namespace MaPhap.Tests
             _skill = _rig.Skill<SupportSkill>();
         }
 
+        [UnityTest]
+        public IEnumerator Hoa_UsesCurrentHealthAndCannotKillCaster()
+        {
+            _rig.Element.Set(ElementType.Hoa);
+            _rig.Me.PayHp(_rig.Me.Hp - 1);
+            long ki = _rig.Me.Ki;
+            Assert.IsTrue(_skill.TryCast());
+            Assert.AreEqual(1, _rig.Me.Hp);
+            Assert.AreEqual(ki - _skill.CurrentKiCost, _rig.Me.Ki);
+            yield return null;
+        }
+
+        [UnityTest]
+        public IEnumerator Hoa_PartialHealth_AtFullScale()
+        {
+            _rig.Element.Set(ElementType.Hoa);
+            _rig.Me.ResetBase(new MaPhap.Stats.StatSettings { BaseHp = 500000, BaseKi = 500000 });
+            _rig.Me.PayHp(_rig.Me.Hp - 100000);
+            long ki = _rig.Me.Ki;
+            long cost = (long)System.Math.Round(_rig.Me.MaxKi * 0.05);
+            Assert.IsTrue(_skill.TryCast());
+            Assert.AreEqual(98000, _rig.Me.Hp);
+            Assert.AreEqual(ki - cost, _rig.Me.Ki);
+            yield return null;
+        }
+
         private IEnumerator Cast(ElementType type)
         {
             _rig.Element.Set(type);
@@ -57,7 +83,7 @@ namespace MaPhap.Tests
             _rig.Element.Set(ElementType.Moc);
             _rig.Me.TakeDamage(150, 100);
             long hp = _rig.Me.Hp, max = _rig.Me.MaxHp;
-            _rig.MyStatus.ApplyBurn(30f, 0f, 0);
+            _rig.MyStatus.ApplyBurn(30f, 0);
             _rig.MyStatus.ApplySlow(50, 30f);
             yield return Cast(ElementType.Moc);
             Assert.AreEqual(hp + System.Math.Round(max * 0.06), _rig.Me.Hp, 1);
@@ -86,15 +112,15 @@ namespace MaPhap.Tests
         }
 
         [UnityTest]
-        public IEnumerator Hoa_TradesHpForKiAndDamage()
+        public IEnumerator Hoa_PaysCurrentHpAndKi()
         {
             _rig.Element.Set(ElementType.Hoa);
             _rig.Me.TrySpendKi(_rig.Me.Ki - 20);
             long hp = _rig.Me.Hp, max = _rig.Me.MaxKi;
             float damage = _rig.Me.Bonus.DamagePercent;
             yield return Cast(ElementType.Hoa);
-            Assert.AreEqual(hp - hp / 10, _rig.Me.Hp, 1);
-            Assert.AreEqual(20 - 4 + System.Math.Round(max * 0.015), _rig.Me.Ki, 1);
+            Assert.AreEqual(hp - hp / 50, _rig.Me.Hp, 1);
+            Assert.AreEqual(20 - System.Math.Round(max * 0.05), _rig.Me.Ki, 1);
             Assert.AreEqual(damage + 14, _rig.Me.Bonus.DamagePercent);
         }
 

@@ -93,7 +93,15 @@ namespace MaPhap.Combat
         /// <param name="giapIgnorePercent">% Giáp bị bỏ qua (Kim xuyên giáp, đốt bỏ qua hết = 100).</param>
         /// <param name="attacker">Người gây sát thương, nhận TL/TN theo HP thực mất (kể cả sát thương theo giây).</param>
         /// <param name="counterPercent">% khắc hệ, nhân sau khi trừ Giáp.</param>
-        public long ReceiveHit(long rawDamage, bool critical, int giapIgnorePercent = 0, CharacterStats attacker = null, int counterPercent = 0)
+        public void DrainHealth(long amount, CharacterStats attacker)
+        {
+            long before = Stats.Hp;
+            Stats.PayHp(amount);
+            long lost = before - Stats.Hp;
+            if (lost > 0 && attacker != null) HitBy?.Invoke(attacker, lost);
+        }
+
+        public long ReceiveHit(long rawDamage, bool critical, int giapIgnorePercent = 0, CharacterStats attacker = null, int counterPercent = 0, int piercePercent = 0, float shieldPower = 1f)
         {
             float factor = Skills.DomainField.DamageFactor(attacker);
             if (factor < 1f) rawDamage = (long)Math.Round(rawDamage * (double)factor);
@@ -106,7 +114,7 @@ namespace MaPhap.Combat
                 if (poison > 0) giapIgnorePercent = 100 - (100 - giapIgnorePercent) * (100 - poison) / 100;
             }
             long shield = Stats.Shield;
-            long dealt = Stats.TakeDamage(rawDamage, giapIgnorePercent, counterPercent);
+            long dealt = Stats.TakeDamage(rawDamage, giapIgnorePercent, counterPercent, piercePercent, shieldPower);
             long absorbed = shield - Stats.Shield;
             if (absorbed > 0) CombatText.Show(transform.position + new Vector3(0f, 0.7f, 0f), "Đỡ " + absorbed, CombatText.Notice);
             if (absorbed > 0) Blocked?.Invoke(absorbed);

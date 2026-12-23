@@ -80,7 +80,7 @@ namespace MaPhap.Skills
                 CanProc = !cast.ProcRolled,
             };
             cast.ProcRolled = true;
-            SkillHitResult result = SkillHit.Deal(me, cast.Element, target, spec, _rng);
+            SkillHitResult result = ResolveHit(me, cast.Element, target, spec);
             RaiseDirectHit(target);
             RaiseHit(target, result);
         }

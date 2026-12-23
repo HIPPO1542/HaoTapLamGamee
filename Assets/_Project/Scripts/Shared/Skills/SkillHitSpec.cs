@@ -17,6 +17,9 @@ namespace MaPhap.Skills
         public bool CanProc;
         /// <summary>% Giáp bị bỏ qua (100 = sát thương chuẩn).</summary>
         public int GiapIgnorePercent;
+        public int PiercePercent;
+        public float ShieldPower;
+        public long NonCritical;
     }
 
     public readonly struct SkillHitResult

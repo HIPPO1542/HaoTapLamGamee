@@ -71,7 +71,7 @@ namespace MaPhap.Elements
             SupportKind.KillingIntent => $"{Duration:0.#} giây: chí mạng ×{v.CritMultiplier:0.##}, +{v.CritBonus:0.#}% chí mạng, +{v.AttackSpeedPercent}% tốc đánh ô 1–2, {v.GiapPercent}% Giáp",
             SupportKind.HealBarrier => $"mình và đồng đội trong {TeamRadius:0} px: hồi ngay {v.HealPercent:0.##}% HP, thêm {v.HealPerSecondPercent:0.##}% mỗi giây trong {Duration:0.#} giây, xóa 1 hiệu ứng xấu",
             SupportKind.WaterArmor => $"{Duration:0.#} giây: khiên {v.ShieldPercent:0.#}% HP, giảm {v.ReducePercent}% sát thương nhận, xóa chậm, +{v.MoveSpeedPercent}% tốc chạy",
-            SupportKind.InnerFire => $"mất {HpCostPercent:0}% HP hiện tại, hồi {v.KiRestorePercent:0.##}% KI một lần, +{v.DamagePercent:0.#}% sát thương trong {Duration:0.#} giây",
+            SupportKind.InnerFire => $"mất {HpCostPercent:0}% HP hiện tại, +{v.DamagePercent:0.#}% sát thương trong {Duration:0.#} giây",
             _ => $"{Duration:0.#} giây: khiên {v.ShieldPercent:0.#}% HP, +{v.GiapPercent}% Giáp, dội lại {v.ReflectPercent}% sát thương (trừ Boss), khiên đỡ đòn hồi {KiPercentPerBlock:0.#}% KI, tối đa {KiBlockLimit} lần",
         };
     }

@@ -80,9 +80,6 @@ namespace MaPhap.Skills
                     break;
                 case SupportKind.InnerFire:
                     me.PayHp((long)Math.Round(me.Hp * t.HpCostPercent / 100.0));
-                    long before = me.Ki;
-                    me.RestoreKi((long)Math.Round(me.MaxKi * (double)v.KiRestorePercent / 100.0));
-                    CombatText.Show(transform.position + new Vector3(0f, 0.6f, 0f), $"+{me.Ki - before} KI", CombatText.Ki);
                     break;
             }
             _buffs.Apply(buff);

@@ -30,7 +30,17 @@ namespace MaPhap.Combat
 
         private float _freezeImmuneUntil, _stunImmuneUntil, _paralyzeImmuneUntil, _rootImmuneUntil;
         // Vừa bị khống chế kiểu khác trong 6 giây thì lần này chỉ còn nửa thời gian.
-        private float _chainUntil;
+        private float _chainUntil, _immuneUntil;
+        private int _chainCount;
+        private float _lockUntil;
+        public bool SkillsLocked(float now) => now < _lockUntil;
+        public bool LockSkills(float duration, float now)
+        {
+            if (!TryControl(ref _lockImmuneUntil, ref duration, now)) return false;
+            _lockUntil = now + duration;
+            return true;
+        }
+        private float _lockImmuneUntil;
 
         // Chảy máu
         private float _bleedUntil, _bleedNextTick;
@@ -45,8 +55,7 @@ namespace MaPhap.Combat
         private float _slowBlockedUntil;
         // Thiêu đốt
         private float _burnUntil, _burnNextTick;
-        private float _burnMaxHpPercent;
-        private long _burnBossCap;
+        private long _burnTickDamage;
         // Choáng → mất bay
         private float _stunnedUntil, _noFlyUntil;
         // Dị Biến: tê liệt → chậm tốc đánh, trói chân, ăn mòn (giảm hồi phục)
@@ -85,7 +94,8 @@ namespace MaPhap.Combat
         /// <summary>Xóa một hiệu ứng xấu, nặng nhất trước. False nếu không có gì để xóa.</summary>
         public bool CleanseOne(float now)
         {
-            if (IsStunned(now)) _stunnedUntil = _noFlyUntil = now;
+            if (SkillsLocked(now)) _lockUntil = now;
+            else if (IsStunned(now)) _stunnedUntil = _noFlyUntil = now;
             else if (IsFrozen(now)) _frozenUntil = _slowUntil = now;
             else if (IsParalyzed(now)) _paralyzedUntil = _attackSlowUntil = now;
             else if (IsRooted(now)) _rootedUntil = now;
@@ -116,14 +126,12 @@ namespace MaPhap.Combat
             return true;
         }
 
-        /// <summary>Mỗi giây mất <paramref name="maxHpPercent"/>% máu tối đa; với Boss mỗi giây không quá <paramref name="bossCap"/> (0 = không giới hạn).</summary>
-        public void ApplyBurn(float duration, float maxHpPercent, long bossCap, float now)
+        public void ApplyBurn(float duration, long tickDamage, float now)
         {
             if (duration <= 0f) return;
             if (!IsBurning(now)) _burnNextTick = now + TickInterval;
             _burnUntil = now + duration;
-            _burnMaxHpPercent = Math.Max(0f, maxHpPercent);
-            _burnBossCap = Math.Max(0, bossCap);
+            _burnTickDamage = Math.Max(0, tickDamage);
         }
 
         /// <summary>Choáng <paramref name="duration"/> giây, sau đó không bay được trong <paramref name="noFlyDuration"/> giây.</summary>
@@ -175,8 +183,14 @@ namespace MaPhap.Combat
 
         private bool TryControl(ref float immuneUntil, ref float duration, float now)
         {
-            if (duration <= 0f || now < immuneUntil) return false;
-            if (now < _chainUntil) duration *= 0.5f;
+            if (duration <= 0f || now < immuneUntil || now < _immuneUntil) return false;
+            if (now >= _chainUntil) _chainCount = 0;
+            if (_chainCount > 0) duration *= _chainCount == 1 ? 0.5f : 0.25f;
+            if (++_chainCount == 3)
+            {
+                _immuneUntil = now + duration + HardControlImmunity / 2f;
+                _chainCount = 0;
+            }
             immuneUntil = _chainUntil = now + HardControlImmunity;
             return true;
         }
@@ -210,7 +224,7 @@ namespace MaPhap.Combat
             Math.Max(IsPoisoned(now) ? _poisonHealPercent : 0, IsWithered(now) ? _witherHealPercent : 0);
 
         /// <summary>Gọi mỗi khung hình: trả về sát thương chảy máu / thiêu đốt tới nhịp.</summary>
-        public DotDamage Tick(float now, long targetMaxHp, bool targetIsBoss)
+        public DotDamage Tick(float now)
         {
             long physical = 0, trueDmg = 0;
             while (_bleedNextTick > 0f && now >= _bleedNextTick && _bleedNextTick <= _bleedUntil + 1e-4f)
@@ -220,25 +234,19 @@ namespace MaPhap.Combat
             }
             while (_burnNextTick > 0f && now >= _burnNextTick && _burnNextTick <= _burnUntil + 1e-4f)
             {
-                trueDmg += BurnTickDamage(targetMaxHp, _burnMaxHpPercent, targetIsBoss, _burnBossCap);
+                trueDmg += _burnTickDamage;
                 _burnNextTick += TickInterval;
             }
             return new DotDamage(physical, trueDmg);
         }
 
-        public static long BurnTickDamage(long maxHp, float percent, bool isBoss, long bossCap)
-        {
-            if (maxHp <= 0 || percent <= 0f) return 0;
-            long dmg = Math.Max(1, MaPhap.Stats.DamageCalculator.RoundUp(maxHp * percent / 100.0));
-            if (isBoss && bossCap > 0) dmg = Math.Min(dmg, bossCap);
-            return dmg;
-        }
 
         /// <summary>Tên các hiệu ứng đang dính, cho giao diện. Rỗng nếu không có.</summary>
         public string Describe(float now)
         {
             string s = "";
             void Add(bool on, string name) { if (on) s += s.Length > 0 ? ", " + name : name; }
+            Add(SkillsLocked(now), "Khóa chiêu");
             Add(IsStunned(now), "Choáng");
             Add(IsFrozen(now), "Đóng băng");
             Add(IsParalyzed(now), "Tê liệt");
@@ -257,7 +265,8 @@ namespace MaPhap.Combat
         {
             _bleedUntil = _poisonUntil = _frozenUntil = _slowUntil = _burnUntil = _stunnedUntil = _noFlyUntil = 0f;
             _freezeImmuneUntil = _stunImmuneUntil = _slowBlockedUntil = 0f;
-            _paralyzeImmuneUntil = _rootImmuneUntil = _chainUntil = 0f;
+            _paralyzeImmuneUntil = _rootImmuneUntil = _chainUntil = _immuneUntil = _lockUntil = _lockImmuneUntil = 0f;
+            _chainCount = 0;
             _paralyzedUntil = _attackSlowUntil = _rootedUntil = _witherUntil = _confusedUntil = _giapBreakUntil = 0f;
             _bleedNextTick = _burnNextTick = 0f;
         }

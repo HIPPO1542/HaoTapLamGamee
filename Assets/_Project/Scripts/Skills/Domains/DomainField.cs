@@ -16,12 +16,13 @@ namespace MaPhap.Skills
         private SkillZone _zone;
         private DomainTrait _trait;
         private bool _friendly;
+        private MaPhap.Stats.CharacterStats _caster;
         private DomainStage _stage;
         private Sprite[] _frames;
         private Color _color;
 
         public static DomainField Open(SkillZone zone, in DomainTrait trait, bool friendly, DomainStage stage,
-            Sprite[] frames = null, Color color = default)
+            Sprite[] frames = null, Color color = default, MaPhap.Stats.CharacterStats caster = null)
         {
             for (int i = Active.Count - 1; i >= 0; i--)
             {
@@ -39,6 +40,7 @@ namespace MaPhap.Skills
             zone.Floor = stage != null ? stage.Floor : new DomainContour(zone.Center, zone.Radius);
             field._trait = trait;
             field._friendly = friendly;
+            field._caster = caster;
             field._stage = stage;
             field._frames = frames;
             field._color = color;
@@ -75,7 +77,7 @@ namespace MaPhap.Skills
                 {
                     int percent = _trait.DrainCurrentPercent * scale / 100;
                     var stats = foe.Stats;
-                    stats.PayHp((long)(stats.Hp * (decimal)percent / 100));
+                    foe.DrainHealth((long)(stats.Hp * (decimal)percent / 100), _caster);
                     stats.DrainKi((long)(stats.Ki * (decimal)percent / 100));
                     CombatText.Show(foe.transform.position + Vector3.up, $"-{percent}% HP/KI", CombatText.Notice);
                 }

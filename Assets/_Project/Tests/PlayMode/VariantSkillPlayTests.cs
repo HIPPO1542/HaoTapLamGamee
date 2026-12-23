@@ -45,7 +45,56 @@ namespace MaPhap.Tests
             Assert.That(visual.sprite.name, Does.Match(prefix + "(8|9|10|11)$"));
         }
 
-        private void Use(VariantType t) => _rig.Motor.GetComponent<PlayerVariant>().Select((int)t);
+        [UnityTest]
+        public IEnumerator FullRoster_ExcludesWind_AndMapsAll45Coefficients()
+        {
+            var actor = _rig.Motor;
+            var variants = actor.GetComponent<PlayerVariant>();
+            var domains = actor.GetComponent<PlayerDomain>();
+            Assert.AreEqual(3, variants.Choices.Count);
+            int count = 0;
+            foreach (var element in _rig.Element.Elements)
+            {
+                _rig.Element.Set(element.Type);
+                foreach (var v in variants.Choices)
+                {
+                    Use(v.Type);
+                    for (int i = 0; i < domains.Choices.Count; i++)
+                    {
+                        domains.Select(i);
+                        Assert.AreEqual(v.Factor(element.Type, domains.Current.Type), variants.Factor());
+                        count++;
+                    }
+                }
+            }
+            Assert.AreEqual(45, count);
+            actor.GetComponent<SkillUnlocks>().Set(8, false);
+            Assert.AreEqual(1f, variants.Factor());
+            yield return null;
+        }
+
+        [UnityTest]
+        public IEnumerator Pet_StrikesWhileOwnerIsStunned_AndCreditsOwner()
+        {
+            Use(VariantType.TrieuHoan);
+            yield return _rig.StandAt(2f);
+            var dummy = SkillTestRig.Dummy;
+            MaPhap.Stats.CharacterStats credit = null;
+            dummy.HitBy += (attacker, _) => credit = attacker;
+            Assert.IsTrue(_attack.TryCast());
+            Assert.IsTrue(_rig.MyStatus.ApplyStun(3f, 0f));
+            yield return new WaitForSeconds(1.4f);
+            Assert.IsFalse(_rig.MyStatus.CanAct);
+            Assert.AreSame(_rig.Me, credit);
+            Assert.AreEqual(_rig.Expected(65f * 1.4f), _rig.Hits.First().result.Dealt, 1);
+        }
+
+        private void Use(VariantType t)
+        {
+            var variants = _rig.Motor.GetComponent<PlayerVariant>();
+            variants.Select(variants.Choices.ToList().FindIndex(v => v.Type == t));
+            Assert.AreEqual(t, variants.Current.Type);
+        }
 
         /// <summary>Đặt quái đứng yên ở các vị trí cho trước (tắt AI).</summary>
         private void PlaceWolves(params float[] xs)
@@ -75,20 +124,6 @@ namespace MaPhap.Tests
                 _rig.Hits.Select(h => h.target.gameObject).ToArray());
         }
 
-        [UnityTest]
-        public IEnumerator LockedTornado_OnlyCarriesInitialGroup()
-        {
-            Use(VariantType.Phong);
-            yield return _rig.StandAt(11f);
-            PlaceWolves(15f, 16.5f, 20f, 30f);
-            Assert.IsTrue(_rig.Motor.GetComponent<MaPhap.Player.PlayerFocus>().Focus(_rig.Enemies[0].GetComponent<FocusTarget>()));
-            Assert.IsTrue(_attack.TryCast());
-            Assert.IsEmpty(Object.FindObjectsByType<SkillZone>());
-            yield return new WaitForSeconds(3.2f);
-            Assert.AreEqual(8, _rig.Hits.Count(h => h.target.gameObject == _rig.Enemies[0].gameObject));
-            Assert.AreEqual(8, _rig.Hits.Count(h => h.target.gameObject == _rig.Enemies[1].gameObject));
-            Assert.AreEqual(16, _rig.Hits.Count);
-        }
 
         [UnityTest]
         public IEnumerator Loi_BouncesThreeTimes_Costs20PercentMoreKi()
@@ -102,7 +137,7 @@ namespace MaPhap.Tests
             Assert.AreEqual(System.Math.Round(System.Math.Round(max * 0.04) * 1.2), ki - _rig.Me.Ki, 1);
             CollectionAssert.AreEqual(new[] { 0, 1, 2, 3 },
                 _rig.Hits.Select(h => System.Array.FindIndex(_rig.Enemies, e => e.Stats == h.target.Stats)).ToArray(), "Nảy lần lượt sang con gần nhất");
-            float[] percents = { 400f, 320f, 256f, 204.8f };
+            float[] percents = { 280f, 224f, 179.2f, 143.36f };
             for (int i = 0; i < 4; i++) Assert.AreEqual(_rig.Expected(percents[i]), _rig.Hits[i].result.Dealt, 2);
         }
 
@@ -120,25 +155,9 @@ namespace MaPhap.Tests
             Assert.AreEqual(0f, _attack.CooldownRemaining);
         }
 
-        [UnityTest]
-        public IEnumerator Phong_TornadoDragsEnemyAlong()
-        {
-            Use(VariantType.Phong);
-            EnemyController wolf = _rig.Enemies[0];
-            float x = wolf.transform.position.x;
-            wolf.Stats.ResetBase(new MaPhap.Stats.StatSettings { BaseHp = 100_000 });
-            yield return _rig.StandAt(x - 1.5f);
-            Assert.IsTrue(_attack.TryCast());
-            yield return new WaitForSeconds(3.2f);
-            // Chỉ các mục tiêu đã bị cuốn ngay lúc tung chiêu mới nhận đủ nhịp.
-            var hits = _rig.Hits.Where(h => h.target.gameObject == wolf.gameObject).ToArray();
-            Assert.AreEqual(8, hits.Length, "8 nhịp");
-            Assert.AreEqual(_rig.Expected(50f), hits[0].result.Dealt, 1);
-            Assert.Greater(wolf.transform.position.x, x + 2.5f, "Bị cuốn theo tâm bão");
-        }
 
         [UnityTest]
-        public IEnumerator AmAnh_HitThenFourTicks_ReducesHealing()
+        public IEnumerator AmAnh_OneHit_ReducesHealing()
         {
             Use(VariantType.AmAnh);
             yield return _rig.StandAt(0f);
@@ -147,9 +166,8 @@ namespace MaPhap.Tests
             yield return null;
             Assert.AreEqual(30, dummy.Stats.HealReductionPercent);
             yield return new WaitForSeconds(4.3f);
-            Assert.AreEqual(5, _rig.Hits.Count);
-            Assert.AreEqual(_rig.Expected(150f), _rig.Hits[0].result.Dealt, 1);
-            Assert.AreEqual(_rig.Expected(60f), _rig.Hits[4].result.Dealt, 1);
+            Assert.AreEqual(1, _rig.Hits.Count);
+            Assert.AreEqual(_rig.Expected(220f), _rig.Hits[0].result.Dealt, 1);
             Assert.AreEqual(0, dummy.Stats.HealReductionPercent);
         }
 
@@ -160,54 +178,39 @@ namespace MaPhap.Tests
             yield return _rig.StandAt(2f);
             Assert.IsTrue(_attack.TryCast());
             SpiritPet pet = _attack.Pet;
-            Assert.AreEqual(_rig.Me.MaxHp * 30 / 100, pet.Body.Stats.MaxHp);
+            Assert.AreEqual(_rig.Me.MaxHp * 35 / 100, pet.Body.Stats.MaxHp);
             long hp = _rig.Me.Hp;
             _rig.MyBody.ReceiveHit(20, false, 100);
-            Assert.AreEqual(17, hp - _rig.Me.Hp);
-            Assert.AreEqual(3, pet.Body.Stats.MaxHp - pet.Body.Stats.Hp, "Linh thú chịu thay 15%");
+            Assert.AreEqual(19, hp - _rig.Me.Hp);
+            Assert.AreEqual(1, pet.Body.Stats.MaxHp - pet.Body.Stats.Hp, "Linh thú chịu thay 6%");
             yield return new WaitForSeconds(5f);
-            Assert.That(_rig.Hits.Count, Is.InRange(4, 5), "Mỗi giây một đòn");
-            Assert.AreEqual(_rig.Expected(60f), _rig.Hits[0].result.Dealt, 1);
+            Assert.That(_rig.Hits.Count, Is.InRange(5, 6), "Mỗi 0,8 giây một đòn");
+            Assert.AreEqual(_rig.Expected(65f), _rig.Hits[0].result.Dealt, 1);
             Assert.Greater(_attack.CooldownRemaining, 14f, "Chưa đếm hồi chiêu khi linh thú còn");
             pet.Body.Stats.TakeDamage(1_000_000, 100);
             yield return null;
             yield return null;
             Assert.IsTrue(_attack.Pet == null);
-            Assert.AreEqual(14f, _attack.CooldownRemaining, 0.2f);
+            Assert.AreEqual(12f, _attack.CooldownRemaining, 0.2f);
             Assert.AreEqual(0, _rig.Me.DamageTakenPercent);
         }
 
         [UnityTest]
-        public IEnumerator Loi_ParalyzesAndInterrupts_ThenSlowsAttacks()
+        public IEnumerator Loi_ConsumesMarksAndRejectsEmptyCast()
         {
             Use(VariantType.Loi);
             yield return _rig.StandAt(0f);
-            StatusEffects dummy = SkillTestRig.Dummy.GetComponent<StatusEffects>();
+            var variant = _rig.Motor.GetComponent<PlayerVariant>();
+            Assert.IsFalse(variant.Choices.Any(x => x.Type == VariantType.Phong));
+            Assert.IsFalse(_control.TryCast());
+            Assert.IsTrue(_attack.TryCast());
+            Assert.AreEqual(2, variant.Marks);
+            _rig.Me.RestoreAll();
             Assert.IsTrue(_control.TryCast());
-            Assert.AreEqual(_rig.Expected(120f), _rig.Hits[0].result.Dealt, 1);
-            Assert.IsFalse(dummy.CanAct);
-            yield return new WaitForSeconds(1.35f);
-            Assert.IsTrue(dummy.CanAct);
-            Assert.AreEqual(0.7f, dummy.AttackSpeedMultiplier, 1e-3f);
-            Assert.AreEqual(1f, dummy.MoveSpeedMultiplier);
-            yield return new WaitForSeconds(3f);
-            Assert.AreEqual(1f, dummy.AttackSpeedMultiplier);
+            Assert.AreEqual(0, variant.Marks);
+            Assert.AreEqual(_rig.Expected(440f), _rig.Hits.Last().result.Dealt, 2);
         }
 
-        [UnityTest]
-        public IEnumerator Phong_PushesAwayAndSpeedsUp()
-        {
-            Use(VariantType.Phong);
-            EnemyController wolf = _rig.Enemies[0];
-            float x = wolf.transform.position.x;
-            yield return _rig.StandAt(x - 1.5f);
-            Assert.IsTrue(_control.TryCast());
-            yield return new WaitForSeconds(0.35f);
-            Assert.AreEqual(x + 5f, wolf.transform.position.x, 0.4f, "Đẩy 160 px");
-            _rig.Input.MoveValue = Vector2.left;
-            yield return new WaitForSeconds(0.6f);
-            Assert.AreEqual(-6.25f, _rig.Body.linearVelocity.x, 0.05f, "+25% tốc chạy");
-        }
 
         [UnityTest]
         public IEnumerator AmAnh_RootedEnemyCannotMoveButCanAttack()
@@ -215,11 +218,11 @@ namespace MaPhap.Tests
             Use(VariantType.AmAnh);
             EnemyController wolf = _rig.Enemies[0];
             yield return _rig.StandAt(wolf.transform.position.x - 4f);
-            Assert.IsTrue(_control.TryCast());
+            Assert.IsTrue(_attack.TryCast());
             yield return new WaitForFixedUpdate();
             yield return new WaitForFixedUpdate();
             float x = wolf.transform.position.x;
-            yield return new WaitForSeconds(1.5f);
+            yield return new WaitForSeconds(1.2f);
             Assert.AreEqual(x, wolf.transform.position.x, 0.02f, "Bị trói chân");
             Assert.IsTrue(wolf.GetComponent<StatusEffects>().CanAct);
             yield return new WaitForSeconds(1f);
@@ -227,7 +230,7 @@ namespace MaPhap.Tests
         }
 
         [UnityTest]
-        public IEnumerator TrieuHoan_CageHoldsEnemyInside()
+        public IEnumerator TrieuHoan_GuardsOwner()
         {
             Use(VariantType.TrieuHoan);
             EnemyController wolf = _rig.Enemies[0];
@@ -235,13 +238,10 @@ namespace MaPhap.Tests
             yield return _rig.StandAt(wolf.transform.position.x - 1.5f); // xa cọc tập để linh thú chọn Sói
             Assert.IsTrue(_attack.TryCast());
             while (Vector2.Distance(_attack.Pet.transform.position, wolf.transform.position) > 1.2f) yield return null;
-            float center = _attack.Pet.transform.position.x;
             _rig.Me.RestoreAll();
+            int before = _rig.Me.DamageTakenPercent;
             Assert.IsTrue(_control.TryCast());
-            yield return new WaitForFixedUpdate();
-            wolf.Push(-6f, 0.5f);
-            yield return new WaitForSeconds(0.6f);
-            Assert.GreaterOrEqual(wolf.transform.position.x, center - 2.1f, "Không ra khỏi lồng");
+            Assert.AreEqual(before - 6, _rig.Me.DamageTakenPercent);
         }
 
         [UnityTest]

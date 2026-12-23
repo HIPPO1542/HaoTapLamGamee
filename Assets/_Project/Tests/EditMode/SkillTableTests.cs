@@ -14,6 +14,41 @@ namespace MaPhap.Tests
         private static ElementDefinition Element(ElementType t) =>
             AssetDatabase.LoadAssetAtPath<ElementDefinition>($"Assets/_Project/Data/Elements/Element_{t}.asset");
 
+        [Test]
+        public void All45Builds_HaveMatchingRuntimeAndRebuildData()
+        {
+            int count = 0;
+            foreach (VariantType type in new[] { VariantType.Loi, VariantType.AmAnh, VariantType.TrieuHoan })
+            {
+                var data = Variant(type);
+                var expected = VariantPresets.Factors(type);
+                Assert.AreEqual(VariantPresets.Attack(type).Cooldown, data.Attack.Cooldown);
+                Assert.AreEqual(VariantPresets.Control(type).Cooldown, data.Control.Cooldown);
+                foreach (ElementType e in System.Enum.GetValues(typeof(ElementType)))
+                foreach (DomainType d in System.Enum.GetValues(typeof(DomainType)))
+                {
+                    float factor = data.Factor(e, d);
+                    Assert.AreEqual(expected[(int)e * 3 + (int)d], factor);
+                    Assert.That(factor, Is.InRange(0.94f, 1.06f));
+                    count++;
+                }
+            }
+            Assert.AreEqual(45, count);
+        }
+
+        [Test]
+        public void Hoa_MaxRank_MatchesCombatDesign()
+        {
+            var skill = Skill("Skill5_HoTro");
+            var buff = Element(ElementType.Hoa).Skill5;
+            Assert.AreEqual(4, buff.Duration);
+            Assert.AreEqual(8, skill.GetCooldown(7));
+            Assert.AreEqual(20, buff.At(7).DamagePercent);
+            Assert.AreEqual(8, buff.At(7).TeamPercent);
+            Assert.AreEqual(0, buff.At(7).KiRestorePercent);
+            Assert.AreEqual(30, Element(ElementType.Hoa).Combat.Value1);
+        }
+
         private static void AssertFixedKi(SkillDefinition def, int slot, float cooldown, params long[] ki)
         {
             Assert.IsNotNull(def);
@@ -47,7 +82,13 @@ namespace MaPhap.Tests
         }
 
         [Test]
-        public void Slot5_KiAndCooldown() => AssertFixedKi(Skill("Skill5_HoTro"), 5, 10f, 4, 20, 160, 800, 2_000, 3_200, 8_000);
+        public void Slot5_KiAndCooldown()
+        {
+            var skill = Skill("Skill5_HoTro");
+            Assert.AreEqual(10f, skill.Cooldown);
+            for (int level = 1; level <= 7; level++)
+                Assert.AreEqual(25000, skill.GetKiCost(level, 500000));
+        }
 
         [TestCase(ElementType.Kim, "Sát Ý Bộc Phát", 5f)]
         [TestCase(ElementType.Moc, "Kết Giới Mộc Linh", 4f)]
@@ -83,14 +124,14 @@ namespace MaPhap.Tests
             Row(ElementType.Thuy, v => v.TeamPercent, 8, 10, 12, 14, 16, 18, 20);
             Row(ElementType.Hoa, v => v.DamagePercent, 14, 15, 16, 17, 18, 19, 20);
             Row(ElementType.Hoa, v => v.TeamPercent, 5, 5.5f, 6, 6.5f, 7, 7.5f, 8);
-            Row(ElementType.Hoa, v => v.KiRestorePercent, 1.5f, 1.75f, 2, 2.25f, 2.5f, 2.75f, 3);
+            Row(ElementType.Hoa, v => v.KiRestorePercent, 0, 0, 0, 0, 0, 0, 0);
             Row(ElementType.Tho, v => v.ShieldPercent, 13, 15, 17, 19, 21, 23, 25);
             Row(ElementType.Tho, v => v.GiapPercent, 22, 25, 28, 31, 34, 37, 40);
             Row(ElementType.Tho, v => v.ReflectPercent, 4, 5, 6, 7, 8, 9, 10);
             Row(ElementType.Tho, v => v.TeamPercent, 6, 7, 8, 9, 10, 11, 12);
             Assert.AreEqual(0.5f, Element(ElementType.Tho).Skill5.KiPercentPerBlock);
             Assert.AreEqual(3, Element(ElementType.Tho).Skill5.KiBlockLimit);
-            Assert.AreEqual(10f, Element(ElementType.Hoa).Skill5.HpCostPercent);
+            Assert.AreEqual(2f, Element(ElementType.Hoa).Skill5.HpCostPercent);
         }
 
         private static VariantDefinition Variant(VariantType t) =>
@@ -108,10 +149,10 @@ namespace MaPhap.Tests
             Assert.AreEqual(cooldown, def.GetCooldown(1));
         }
 
-        [TestCase(VariantType.Loi, "Thiên Lôi Giáng Thế", "Lôi Ngục Tê Liệt", 120)]
+        [TestCase(VariantType.Loi, "Thiên Lôi Giáng Thế", "Lôi Ấn Bộc Phá", 120)]
         [TestCase(VariantType.Phong, "Cuồng Phong Trảm", "Bão Tố Đẩy Lùi", 100)]
         [TestCase(VariantType.AmAnh, "Ám Hồn Thực Tâm", "Xiềng Xích Bóng Tối", 100)]
-        [TestCase(VariantType.TrieuHoan, "Triệu Hồi Linh Thú", "Lồng Giam Hư Không", 100)]
+        [TestCase(VariantType.TrieuHoan, "Triệu Hồi Linh Thú", "Linh Thú Hộ Chủ", 100)]
         public void Variants_HaveNamesAndArt(VariantType t, string attack, string control, int kiPercent)
         {
             VariantDefinition v = Variant(t);

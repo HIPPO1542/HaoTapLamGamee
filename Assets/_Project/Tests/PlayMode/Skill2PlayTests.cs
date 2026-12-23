@@ -72,7 +72,7 @@ namespace MaPhap.Tests
         }
 
         private long Expected(float percent) =>
-            (long)System.Math.Round(_me.CongLuc * percent / 100.0 * (100 + _me.Bonus.DamagePercent) / 100.0);
+            (long)System.Math.Round(_me.CongLuc * percent * _skill.GetComponent<PlayerVariant>().Factor() / 100.0 * (100 + _me.Bonus.DamagePercent) / 100.0);
 
         [UnityTest]
         public IEnumerator EachElement_HitsDummyFromRange([Values] ElementType type)
@@ -175,7 +175,7 @@ namespace MaPhap.Tests
             long giap = _me.Giap;
             Assert.IsTrue(_skill.TryCast());
             yield return new WaitForSeconds(1f);
-            Assert.AreEqual(Expected(200f) + 30 * giap, _hits.Single().result.Dealt, 2);
+            Assert.AreEqual(Expected(200f) + System.Math.Round(30 * giap * _skill.GetComponent<PlayerVariant>().Factor()), _hits.Single().result.Dealt, 2);
         }
 
         [UnityTest]

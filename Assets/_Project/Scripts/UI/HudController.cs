@@ -289,7 +289,7 @@ namespace MaPhap.UI
             RefreshBars();
         }
 
-        private int _shownBuffCount;
+        private int _shownBuffCount, _shownMarks;
         private float _nextBuffText;
 
         private void Update()
@@ -304,12 +304,15 @@ namespace MaPhap.UI
                 else ToggleMenu();
             }
 
-            if (_buffs && _buffText && (_shownBuffCount != _buffs.Active.Count ||
+            int marks = _variant ? _variant.Marks : 0;
+            if (_buffs && _buffText && (marks != _shownMarks || _shownBuffCount != _buffs.Active.Count ||
                 (_shownBuffCount > 0 && Time.time >= _nextBuffText)))
             {
                 _shownBuffCount = _buffs.Active.Count;
                 _nextBuffText = Time.time + 0.1f;
-                _buffText.text = _buffs.Describe();
+                _shownMarks = marks;
+                string buffs = _buffs.Describe();
+                _buffText.text = marks > 0 ? $"Điện Ấn ×{marks}  {buffs}" : buffs;
             }
             ShowCooldown(_skill1);
             foreach (ActiveSkill s in _skills) ShowCooldown(s);
