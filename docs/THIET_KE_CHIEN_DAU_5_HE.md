@@ -1,5 +1,7 @@
 # Chiến đấu 5 hệ · Nhìn rõ đòn, chọn đúng lúc
 
+**Ghi chú 23/12/2026.** Tài liệu hình ảnh này lưu cả ý tưởng cũ. [Quy tắc chiến đấu hiện hành](HE_CHIEN_DAU.md) tạm khóa Phong và miễn ba lĩnh vực cho boss.
+
 Bản thiết kế để triển khai sau mốc `5dbf7b9`. Xem [thứ tự công việc và kiểm thử](KE_HOACH_CHIEN_DAU_VA_HIEU_NANG.md). Chưa thay đổi Unity. Giữ luật Hào đã chốt. Phần tạo hình, nhịp trình diễn và thử nghiệm mới bên dưới là **[ĐỀ XUẤT]**. Tách thay đổi hình ảnh khỏi thay đổi sức mạnh để đo được tác động riêng.
 
 ## 1. Một trận đánh nên diễn ra thế nào?

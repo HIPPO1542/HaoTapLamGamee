@@ -1,6 +1,18 @@
 # Kiểm tra cân bằng 45 tổ hợp
 
-Đối chiếu [hệ chiến đấu ngày 22/12](HE_CHIEN_DAU.md), [ô 5](BUFF_O_5.md) và [thưởng boss](THUONG_BOSS_CUM_1.md). Kết quả dưới đây từ mô hình ngoài Unity. Chưa có dữ liệu PK từ máy chủ thật.
+Đối chiếu [hệ chiến đấu ngày 23/12](HE_CHIEN_DAU.md), [ô 5](BUFF_O_5.md) và [thưởng boss](THUONG_BOSS_CUM_1.md). Kết quả dưới đây từ mô hình ngoài Unity. Chưa có dữ liệu PK từ máy chủ thật.
+
+## Phương án B đã chọn ngày 23/12/2026
+
+[Quy tắc hiện hành](HE_CHIEN_DAU.md) giữ 45 hệ số bên dưới và cộng hệ số theo mốc mở chiêu. Thử nghiệm giảm tự hồi Mộc cuối tài liệu đã loại. Các cột trước và sau ở bảng cũ thuộc lượt hiệu chỉnh ban đầu.
+
+Lượt mô phỏng cuối tính cả đối chứng có 178.200 trận đơn, 50.400 trận đội và 20.088 lượt boss. Khi mở đủ 8 ô cấp 7 có 41/45 tổ hợp đạt 45–55% điểm đấu đơn. Với 10 người đánh boss di chuyển, tỷ lệ hạ boss tăng từ 79,69% lên 85,62%, tỷ lệ phá gồng đạt 48,92%. Đây là mô hình tự đánh, không phải kết quả PlayMode.
+
+## Kiểm thử bản chính ngày 23/12/2026
+
+Đối chiếu với bảng bên dưới cho kết quả khớp 15/15 hệ số Lôi, 15/15 Ám Ảnh và 15/15 Triệu Hoán. Phong đã bị loại khỏi danh sách chọn. Ô 6–7 dùng hệ gốc để tính hệ số vai trò và vẫn giữ quy tắc không gieo hiệu ứng ngũ hành.
+
+Unity Editor trên dự án chính chạy đạt 182/182 bài EditMode và 94/94 bài PlayMode thuộc bảy nhóm chiến đấu trong [hướng dẫn kiểm thử](HE_CHIEN_DAU.md#kiểm-tra-trên-unity). Các bài kiểm tra bao gồm hai mốc gồng, phá gồng, giảm hồi bằng Thủy, sát thương Hỏa khi boss gồng và miễn lĩnh vực. Kết quả cục bộ lưu tại `Logs/CombatBEdit.xml` và `Logs/CombatBPlay.xml`. Các tỷ lệ thắng ở trên vẫn là số liệu mô phỏng.
 
 ## Mốc xuất phát của Hào
 
@@ -93,7 +105,7 @@ Mỗi dòng có 72 lượt chia đều cho boss vô hệ và năm hệ cố đ�
 ## Các quyết định khi tích hợp
 
 - Giữ mã Phong và tài nguyên cũ, loại khỏi danh sách lựa chọn kể cả cảnh đã dựng. Ô 1–2 trúng đích tích tối đa 1 Điện Ấn mỗi giây, ô 6 Lôi thêm 2, tối đa 5 trong 8 giây. Ô 7 dùng hết ấn. Phần cộng thêm mỗi ấn không chí mạng. Ám Ảnh phá tối đa 4 ấn và khóa kỹ năng, linh thú vẫn đánh và ghi công cho chủ. Thông số từng nhánh nằm trong Assets/_Project/Data/Variants.
-- Các mức khắc thử hiện tại là 2% khi PK, 1% với quái và 4% với boss có hệ. Cấu hình ở ElementDefinition. Mục tiêu vô hệ không chịu ảnh hưởng. Chưa gán hệ tự động hoặc đổi hệ cho từng loài. Giữ giới hạn Quang với boss ở 5% HP hiện tại và giảm thời lượng khống chế. Giữ miễn phản sát thương.
+- Các mức khắc thử hiện tại là 2% khi PK, 1% với quái và 4% với boss có hệ. Cấu hình ở ElementDefinition. Mục tiêu vô hệ không chịu ảnh hưởng. Chưa gán hệ tự động hoặc đổi hệ cho từng loài. Boss miễn cả ba lĩnh vực. Khống chế từ các ô khác vẫn áp dụng kháng của boss. Giữ miễn phản sát thương.
 - Sổ sát thương boss phát sự kiện BossMilestone cho người gây sát thương trong từng đoạn, kể cả đòn vượt nhiều mốc. Giá trị thưởng chưa chốt. Người kết liễu có 30 giây độc quyền với vàng rơi đang có. Chưa bổ sung bảng vật phẩm rơi mới hoặc tính công hỗ trợ không gây sát thương.
 - Tiến trình Cụm 1 hiện mở tối đa năm ô. Có thể thử đủ tám ô bằng chức năng thử chiêu trong Unity Editor. Không tự cấp đột phá, tạo vật phẩm xóa nhánh hoặc tự chuyển bản lưu cũ. Điều kiện học giai đoạn sau trong PLAN vẫn giữ nguyên.
 
@@ -112,6 +124,6 @@ Bảng ghi sức đánh ở cấp 1 theo % Công Lực, hồi chiêu tính bằn
 - Khống chế khác loại nối trong 6 giây lần lượt có 100%, 50%, 25% thời lượng, sau đó miễn khống chế thêm 3 giây. Giữ thời gian chống lặp cùng loại. Các lĩnh vực không nhận hệ số khắc lẫn nhau.
 - Mở Unity và chọn MaPhap → Chơi thử → Mở 8 ô và đổi hệ Q R T (F6). Q đổi hệ gốc trong chế độ thử, R xoay qua Lôi, Ám Ảnh, Triệu Hoán, T đổi lĩnh vực. F7 đổi cấp. Tắt tùy chọn KI tối đa, luôn đầy để kiểm tra chi phí. Tắt F6 để trở về khóa kỹ năng theo nhiệm vụ.
 
-## [ĐỀ XUẤT] Mộc trước khi mở lĩnh vực
+## Đối chứng đã loại · Giảm hồi Mộc trước khi mở lĩnh vực
 
 Thử riêng với đúng hai hạt giống cũ, giảm lượng tự hồi của Mộc trong mô hình về 70% khi mở năm ô và 90% khi mở bảy ô. Mộc còn 47,01–48,13% và 49,59–51,27%. Kim lên 58,13–58,92% ở mốc năm ô. Chưa đưa thử nghiệm này vào game. Cần kiểm tra lại các cặp đấu với Kim, khả năng trụ boss của Hỏa và vai trò hồi máu của Mộc trong đội.
