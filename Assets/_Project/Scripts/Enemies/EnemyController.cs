@@ -197,11 +197,18 @@ namespace MaPhap.Enemies
             }
         }
 
+        public event System.Action<CharacterStats, int> BossMilestone
+        {
+            add => _ledger.Earned += value;
+            remove => _ledger.Earned -= value;
+        }
+
         public bool HasContribution(CharacterStats actor) => _ledger.Of(actor) > 0;
 
         private void OnHitBy(CharacterStats attacker, long dealt)
         {
-            _ledger.Add(attacker, dealt);
+            if (_status.IsBoss) _ledger.AddBossHit(attacker, dealt, Stats.Hp, Stats.MaxHp);
+            else _ledger.Add(attacker, dealt);
             if (Stats.IsDead || State == EnemyState.Dead) return;
             if (State == EnemyState.Chase && _target != null) return; // đang đuổi người khác thì giữ mục tiêu
             Damageable who = Damageable.Find(attacker);
@@ -421,7 +428,14 @@ namespace MaPhap.Enemies
                 if (InReach(d, 1.15f))
                 {
                     DamageRoll roll = DamageCalculator.Roll(Stats.CongLuc, 100f, Stats.ChiMang, _rng);
-                    _target.ReceiveHit(roll.Amount, roll.Critical, 0, Stats);
+                    int counter = 0;
+                    if (TryGetComponent<Elements.ElementAffinity>(out var source) &&
+                        _target.TryGetComponent<Elements.PlayerElement>(out var player) && player.Current)
+                    {
+                        int strength = player.Current.CounterStrength(_status.IsBoss, false);
+                        counter = Elements.ElementCounter.DamagePercent(source.Type, player.Current.Type, strength);
+                    }
+                    _target.ReceiveHit(roll.Amount, roll.Critical, 0, Stats, counter);
                 }
                 return;
             }
@@ -462,7 +476,7 @@ namespace MaPhap.Enemies
             if (gold > 0)
             {
                 float feet = _collider != null ? _collider.bounds.min.y : transform.position.y;
-                GoldPickup.Spawn(new Vector3(transform.position.x, feet + 0.2f, 0f), gold, _ledger.Top, _definition.GoldSprite);
+                GoldPickup.Spawn(new Vector3(transform.position.x, feet + 0.2f, 0f), gold, _status.IsBoss ? _ledger.LastHit : _ledger.Top, _definition.GoldSprite, _status.IsBoss);
             }
             SetVisible(false);
         }

@@ -14,7 +14,7 @@ namespace MaPhap.World
         public long Amount { get; private set; }
         public LootRights Rights { get; private set; }
 
-        public static GoldPickup Spawn(Vector3 position, long amount, object owner, Sprite sprite)
+        public static GoldPickup Spawn(Vector3 position, long amount, object owner, Sprite sprite, bool boss = false)
         {
             var go = new GameObject("Vang");
             go.transform.position = position;
@@ -24,7 +24,7 @@ namespace MaPhap.World
             WorldLabel.Create(go.transform, $"{amount} Vàng [E]", new Vector3(0f, 0.42f, 0f), new Color(1f, 0.88f, 0.42f), 21);
             var pickup = go.AddComponent<GoldPickup>();
             pickup.Amount = amount;
-            pickup.Rights = new LootRights(owner, Time.time);
+            pickup.Rights = new LootRights(owner, Time.time, boss);
             return pickup;
         }
 

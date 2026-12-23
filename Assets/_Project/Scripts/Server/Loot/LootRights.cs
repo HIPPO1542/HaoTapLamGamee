@@ -10,11 +10,13 @@ namespace MaPhap.World
         public const float PublicSeconds = 45f;
 
         private readonly object _owner;
+        private readonly float _exclusive;
         private readonly float _droppedAt;
 
-        public LootRights(object owner, float droppedAt)
+        public LootRights(object owner, float droppedAt, bool boss = false)
         {
             _owner = owner;
+            _exclusive = boss ? 30f : OwnerSeconds;
             _droppedAt = droppedAt;
         }
 
@@ -23,7 +25,7 @@ namespace MaPhap.World
         public bool CanPick(object who, float now)
         {
             if (who == null || Expired(now)) return false;
-            return _owner == null || ReferenceEquals(_owner, who) || now >= _droppedAt + OwnerSeconds;
+            return _owner == null || ReferenceEquals(_owner, who) || now >= _droppedAt + _exclusive;
         }
     }
 }

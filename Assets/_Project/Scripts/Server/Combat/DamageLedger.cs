@@ -3,13 +3,35 @@ using MaPhap.Stats;
 
 namespace MaPhap.Combat
 {
-    /// <summary>Ghi ai đánh mất bao nhiêu HP của quái, để biết người có quyền nhặt đồ (Top 1 sát thương).</summary>
+    /// <summary>Quái thường ưu tiên sát thương. Boss xét từng đoạn HP và đòn kết liễu.</summary>
     public class DamageLedger
     {
         private readonly Dictionary<CharacterStats, long> _damage = new Dictionary<CharacterStats, long>();
 
         /// <summary>Người gây nhiều nhất. Bằng nhau thì giữ người đạt mức đó trước.</summary>
         public CharacterStats Top { get; private set; }
+
+        private HashSet<CharacterStats> _segment;
+        public int Milestone { get; private set; }
+        public CharacterStats LastHit { get; private set; }
+        public event System.Action<CharacterStats, int> Earned;
+
+        public void AddBossHit(CharacterStats who, long amount, long hp, long maxHp)
+        {
+            if (who == null || amount <= 0 || maxHp <= 0 || hp < 0) return;
+            _damage[who] = Of(who) + amount;
+            if (hp == 0) LastHit = who;
+            _segment ??= new HashSet<CharacterStats>();
+            _segment.Add(who);
+            while (Milestone < 10 && hp * 10m <= maxHp * (9m - Milestone))
+            {
+                Milestone++;
+                foreach (var member in _segment) Earned?.Invoke(member, Milestone);
+                _segment.Clear();
+                // Đòn vượt mốc còn sát thương trong đoạn sau.
+                if (hp * 10m < maxHp * (10m - Milestone)) _segment.Add(who);
+            }
+        }
 
         public void Add(CharacterStats who, long amount)
         {
@@ -24,7 +46,9 @@ namespace MaPhap.Combat
         public void Clear()
         {
             _damage.Clear();
-            Top = null;
+            Top = LastHit = null;
+            Milestone = 0;
+            _segment?.Clear();
         }
     }
 }
