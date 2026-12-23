@@ -62,6 +62,37 @@ namespace MaPhap.Tests
 
 #if UNITY_EDITOR
         [UnityTest]
+        public IEnumerator PreviewNoCooldownCanRecastAndReplacePet()
+        {
+            yield return StartProfile(new OriginProfile { Name="Mây", Element=ElementType.Kim, Map="Map_Nha" });
+            var j = Object.FindAnyObjectByType<OriginJourney>();
+            j.GetComponent<SkillUnlocks>().PreviewSkills(true, true);
+            var buff = j.GetComponent<SupportSkill>();
+            Assert.IsTrue(buff.TryCast());
+            Assert.IsFalse(buff.TryCast());
+            var skills = j.GetComponents<ActiveSkill>();
+            Assert.AreEqual(8, skills.Length);
+            foreach (var skill in skills) skill.PreviewNoCooldown = true;
+            Assert.IsTrue(skills.All(s => s.CurrentCooldown == 0f && s.CooldownRemaining == 0f));
+            Assert.IsTrue(buff.TryCast());
+            Assert.IsTrue(buff.TryCast());
+            var variants = j.GetComponent<PlayerVariant>();
+            variants.Select(variants.Choices.ToList().FindIndex(v => v.Type == VariantType.TrieuHoan));
+            var attack = j.GetComponent<VariantAttackSkill>();
+            Assert.IsTrue(attack.TryCast());
+            var previous = attack.Pet;
+            Assert.IsTrue(attack.TryCast());
+            Assert.AreNotSame(previous, attack.Pet);
+            Assert.AreEqual(0f, attack.CooldownRemaining);
+            yield return null;
+            Assert.IsTrue(previous == null && attack.Pet != null);
+            foreach (var skill in skills) skill.PreviewNoCooldown = false;
+            Assert.IsTrue(buff.TryCast());
+            Assert.Greater(buff.CooldownRemaining, 0f);
+            Assert.IsFalse(buff.TryCast());
+        }
+
+        [UnityTest]
         public IEnumerator PreviewAllSkillsKeepsCampaignLocksAndHome()
         {
             var profile = new OriginProfile { Name="Mây", Element=ElementType.Moc, Map="Map_Nha" };

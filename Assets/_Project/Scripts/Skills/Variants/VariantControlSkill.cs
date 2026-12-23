@@ -24,7 +24,7 @@ namespace MaPhap.Skills
 
         protected override int KiCostPercent => Current != null ? Current.KiCostPercent : 100;
 
-        public override float CurrentCooldown => Current ? Current.Control.Cooldown * SkillLevelRules.CooldownMultiplier(_level) : base.CurrentCooldown;
+        protected override float BaseCooldown => Current ? Current.Control.Cooldown * SkillLevelRules.CooldownMultiplier(_level) : base.BaseCooldown;
 
         public override bool TryCast()
         {

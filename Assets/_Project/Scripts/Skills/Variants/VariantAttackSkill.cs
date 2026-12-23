@@ -29,7 +29,7 @@ namespace MaPhap.Skills
 
         protected override int KiCostPercent => Current != null ? Current.KiCostPercent : 100;
 
-        public override float CurrentCooldown => Current ? Current.Attack.Cooldown * SkillLevelRules.CooldownMultiplier(_level) : base.CurrentCooldown;
+        protected override float BaseCooldown => Current ? Current.Attack.Cooldown * SkillLevelRules.CooldownMultiplier(_level) : base.BaseCooldown;
 
         public override bool TryCast()
         {
@@ -159,6 +159,10 @@ namespace MaPhap.Skills
             CharacterStats me = _stats.Stats;
             long hp = System.Math.Max(1, me.MaxHp * a.PetHpPercent / 100);
             // Hồi chiêu chỉ đếm sau khi linh thú biến mất.
+#if UNITY_EDITOR
+            // Khi thử lại ô 6, thu hồi linh thú trước để không giữ hai nguồn sát thương.
+            if (Pet != null) Pet.Dismiss();
+#endif
             _cooldown.Trigger(Time.time, a.Duration + cooldown);
             Pet = SpiritPet.Spawn(GetComponent<Damageable>(), _focus, v.AttackFx, hp, a.Duration, a.Interval,
                 target =>

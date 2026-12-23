@@ -34,6 +34,38 @@ namespace MaPhap.Editor
             return true;
         }
 
+        private const string CooldownPath = "MaPhap/Chơi thử/Bỏ hồi chiêu cho nhân vật này (F9)";
+        private const string CooldownKey = "MaPhap.Playtest.CooldownProfile";
+        private static string _profileKey;
+
+        // Chỉ nhân vật đầu tiên trong phiên Editor được bật sẵn. Không ghi vào save.
+        private static bool SkipCooldown => SessionState.GetString(CooldownKey, "") == _profileKey;
+
+        private static void ApplyCooldownMode()
+        {
+            bool skip = SkipCooldown;
+            foreach (var skill in _preview.GetComponents<ActiveSkill>())
+                skill.PreviewNoCooldown = skip;
+        }
+
+        [MenuItem(CooldownPath, priority = 3)]
+        private static void ToggleCooldown()
+        {
+            if (!_active || !_preview) return;
+            SessionState.SetString(CooldownKey, SkipCooldown ? "" : _profileKey);
+            ApplyCooldownMode();
+            CombatText.Show(_preview.transform.position + Vector3.up,
+                SkipCooldown ? "Đã bỏ hồi chiêu" : "Hồi chiêu bình thường", CombatText.Notice);
+        }
+
+        [MenuItem(CooldownPath, true)]
+        private static bool CheckCooldown()
+        {
+            bool available = Application.isPlaying && _active && _preview != null;
+            Menu.SetChecked(CooldownPath, available && SkipCooldown);
+            return available;
+        }
+
         private const string FullKiPath = "MaPhap/Chơi thử/KI tối đa, luôn đầy";
         private const string FullKiKey = "MaPhap.Playtest.FullKi";
 
@@ -67,16 +99,21 @@ namespace MaPhap.Editor
         {
             if (!Application.isPlaying || Time.frameCount == _keyFrame) return;
             _keyFrame = Time.frameCount;
-            if (_active && _preview == null && _bar == null && Time.frameCount % 15 == 0)
+            if (_active && _preview == null && Time.frameCount % 15 == 0)
             {
                 var journey = Object.FindAnyObjectByType<World.OriginJourney>();
                 if (journey != null && journey.Profile != null)
                 {
                     _preview = journey.GetComponent<SkillUnlocks>();
+                    _profileKey = $"{(int)journey.Profile.Element}:{journey.Profile.Name}";
+                    if (SessionState.GetString(CooldownKey, "unset") == "unset")
+                        SessionState.SetString(CooldownKey, _profileKey);
+                    ApplyCooldownMode();
                     _preview.PreviewSkills(AllSkills, FullKi);
                 }
             }
             if (_active && Keyboard.current != null && Keyboard.current.f6Key.wasPressedThisFrame) ToggleAll();
+            if (_active && Keyboard.current != null && Keyboard.current.f9Key.wasPressedThisFrame) ToggleCooldown();
             if (Keyboard.current != null && Keyboard.current.f8Key.wasPressedThisFrame) Restore();
             if (Keyboard.current != null && Keyboard.current.f7Key.wasPressedThisFrame) NextLevel();
             if (_trialLevel > 1 && _leveled == null && Time.frameCount % 15 == 0) ApplyLevel(false);

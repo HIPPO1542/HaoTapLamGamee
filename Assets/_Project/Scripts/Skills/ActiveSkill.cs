@@ -76,8 +76,14 @@ namespace MaPhap.Skills
         public ElementDefinition CurrentElement => _element != null ? _element.Current : null;
         public bool Unlocked => _unlocks == null || _skill == null || _unlocks.IsUnlocked(_skill.Slot);
         /// <summary>Hồi chiêu ở cấp hiện tại (chưa tính bị làm chậm).</summary>
-        public virtual float CurrentCooldown => _skill != null ? _skill.GetCooldown(_level) : 0f;
-        public float CooldownRemaining => _cooldown.Remaining(Time.time);
+        public float CurrentCooldown => PreviewNoCooldown ? 0f : BaseCooldown;
+#if UNITY_EDITOR
+        public bool PreviewNoCooldown { get; set; }
+#else
+        private const bool PreviewNoCooldown = false;
+#endif
+        protected virtual float BaseCooldown => _skill != null ? _skill.GetCooldown(_level) : 0f;
+        public float CooldownRemaining => PreviewNoCooldown ? 0f : _cooldown.Remaining(Time.time);
 
         /// <summary>% KI so với bảng chung theo hệ (Kim 85 ở ô 1–2).</summary>
         protected virtual int KiCostPercent => 100;
@@ -277,7 +283,7 @@ namespace MaPhap.Skills
         }
 
         /// <summary>Ô đã mở, hết hồi chiêu và không bị khống chế (chưa kiểm KI).</summary>
-        protected bool IsReady => Unlocked && CanAct && _cooldown.IsReady(Time.time);
+        protected bool IsReady => Unlocked && CanAct && CooldownRemaining <= 0f;
 
         /// <summary>Không bị choáng, đóng băng hay tê liệt.</summary>
         protected bool CanAct => _myStatus == null || (_myStatus.CanAct && (_skill.Slot == 1 || !_myStatus.State.SkillsLocked(Time.time)));
@@ -289,6 +295,7 @@ namespace MaPhap.Skills
             if (_skill == null || _stats == null) return false;
             long cost = CurrentKiCost;
 #if UNITY_EDITOR
+            if (PreviewNoCooldown) _cooldown.Trigger(Time.time, 0f);
             if (_unlocks != null && _unlocks.FreePreviewKi) cost = 0;
 #endif
             var result = SkillActivation.TryBegin(_stats.Stats, _cooldown, Time.time,

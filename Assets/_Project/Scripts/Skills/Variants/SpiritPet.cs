@@ -61,14 +61,20 @@ namespace MaPhap.Skills
             _renderer.sprite = form.Pose(Time.time, float.PositiveInfinity);
         }
 
+        internal void Dismiss()
+        {
+            if (_ended) return;
+            _ended = true;
+            _gone?.Invoke();
+            Destroy(gameObject);
+        }
+
         private void Update()
         {
             if (_ended) return;
             if (_owner == null || _owner.Stats.IsDead || Body.Stats.IsDead || Time.time >= _until)
             {
-                _ended = true;
-                _gone?.Invoke();
-                Destroy(gameObject);
+                Dismiss();
                 return;
             }
 
