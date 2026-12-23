@@ -39,12 +39,12 @@ namespace MaPhap.World
         {
             // sceneLoaded đã dựng xong tuyến thật. Cũng chạy khi mở trực tiếp scene map trong Editor.
             string scene = gameObject.scene.name;
+            var journey = FindAnyObjectByType<OriginJourney>();
             if (scene == "Map_Nha" || scene == "Map_Lang" || OriginRoute.IsField(scene))
             {
-                var journey = FindAnyObjectByType<OriginJourney>();
                 gameObject.AddComponent<MapAmbience>().Build(journey);
-                if (!journey || !journey.Town) gameObject.AddComponent<MapDepth>().Build(journey);
             }
+            gameObject.AddComponent<MapDepth>().Build(journey);
             _filter = new MapSpriteFilter(gameObject);
         }
 

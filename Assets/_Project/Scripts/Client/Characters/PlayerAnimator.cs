@@ -11,7 +11,7 @@ namespace MaPhap.Player
     [RequireComponent(typeof(PlayerMotor2D))]
     public class PlayerAnimator : MonoBehaviour
     {
-        private const float RunThreshold = 0.2f, LandDuration = 0.1f, HoverSpeed = 1.5f;
+        private const float LandDuration = 0.1f, HoverSpeed = 1.5f;
         private const float AirGrace = 0.07f, RunSpeed = 5f; // hụt chân một chút khi qua mép đất thì vẫn chạy; tốc độ ứng với nhịp chạy gốc
 
         [SerializeField] private SpriteRenderer _visual;
@@ -26,13 +26,13 @@ namespace MaPhap.Player
         private PlayerAnim _state;
         private PlayerAnimationSet.Clip _action;
         private float _stateTime, _landUntil, _groundedAt;
-        private bool _acting, _wasGrounded = true;
+        private bool _wasGrounded = true;
 
         public PlayerAnim Current => _state;
         public float DisplayScale => _set != null ? _set.DisplayScale : 1f;
         public bool IntegratedFlightTrail => _set != null && _set.IntegratedFlightTrail;
         /// <summary>Đang diễn động tác chiêu hoặc trúng đòn.</summary>
-        public bool Acting => _acting;
+        public bool Acting => _motor != null && _motor.ActionState.HasValue;
 
         /// <summary>Có bộ khung hình thì tư thế tạm một hình của chiêu không dùng nữa.</summary>
         public bool Ready => _set != null && _set.Get(PlayerAnim.Idle) != null;
@@ -64,6 +64,7 @@ namespace MaPhap.Player
 
         private void OnDisable()
         {
+            _motor.ActionState = null;
             foreach (ActiveSkill s in _skills) s.Used -= OnUsed;
             if (_melee != null) _melee.Struck -= OnStruck;
             if (_me != null) _me.Damaged -= OnDamaged;
@@ -79,18 +80,19 @@ namespace MaPhap.Player
 
         private void OnDamaged(long dealt, bool critical)
         {
-            if (!_acting) Act(PlayerAnim.Hurt); // đang ra đòn thì không bị ngắt hình
+            if (!Acting) Act(PlayerAnim.Hurt); // đang ra đòn thì không bị ngắt hình
         }
 
         private void Act(PlayerAnim anim, ActiveSkill skill = null)
         {
-            if (_set == null) return;
+            if (!Ready || !_visual) return;
             // Chốt dáng lúc ra đòn để đổi hệ giữa chiêu không đổi hình hoặc thời lượng.
             var element = skill != null ? skill.CurrentElement : null;
-            _action = element != null ? _set.Skill(element.Type, anim, skill.Definition.Slot) : null;
-            _action ??= _set.Get(anim);
-            if (_action == null) return;
-            _acting = true;
+            var clip = element != null ? _set.Skill(element.Type, anim, skill.Definition.Slot) : null;
+            clip ??= _set.Get(anim);
+            if (clip?.Frames == null || clip.Frames.Length == 0 || clip.Fps <= 0f) return;
+            _action = clip;
+            _motor.ActionState = anim == PlayerAnim.Hurt ? PlayerState.Hurt : PlayerState.Attack;
             _state = anim;
             _stateTime = 0f;
             Apply();
@@ -98,7 +100,11 @@ namespace MaPhap.Player
 
         private void LateUpdate()
         {
-            if (!Ready || _visual == null) return;
+            if (!Ready || !_visual)
+            {
+                _motor.ActionState = null;
+                return;
+            }
             bool frozen = _status != null && !_status.CanAct;
             if (!frozen) _stateTime += Time.deltaTime;
 
@@ -106,12 +112,10 @@ namespace MaPhap.Player
             _wasGrounded = _motor.IsGrounded;
             if (_motor.IsGrounded) _groundedAt = Time.time;
 
-            if (_acting)
-            {
-                PlayerAnimationSet.Clip clip = _action;
-                if (clip == null || _stateTime * clip.Fps >= clip.Frames.Length) _acting = false;
-            }
-            if (!_acting)
+            // Lướt ưu tiên vận tốc của ô 3 nhưng vẫn phát đủ dáng riêng của hệ.
+            if (Acting && _stateTime * _action.Fps >= _action.Frames.Length)
+                _motor.ActionState = null;
+            if (!Acting)
             {
                 PlayerAnim next = Locomotion();
                 if (next != _state)
@@ -128,12 +132,17 @@ namespace MaPhap.Player
 
         private PlayerAnim Locomotion()
         {
-            if (_motor.IsDashing && _set.Get(PlayerAnim.Fly) != null) return PlayerAnim.Fly;
-            if (_motor.IsFlying) return Flight(_body.linearVelocity);
-            bool slipped = _state == PlayerAnim.Run && _body.linearVelocity.y < 0.1f && Time.time - _groundedAt < AirGrace;
-            if (!_motor.IsGrounded && !slipped) return PlayerAnim.Air;
-            if (Mathf.Abs(_body.linearVelocity.x) > RunThreshold) return PlayerAnim.Run;
-            return Time.time < _landUntil ? PlayerAnim.Air : PlayerAnim.Idle;
+            switch (_motor.State)
+            {
+                case PlayerState.Dash: return _set.Get(PlayerAnim.Fly) != null ? PlayerAnim.Fly : PlayerAnim.Air;
+                case PlayerState.Fly: return Flight(_motor.Velocity);
+                case PlayerState.Jump: return PlayerAnim.Air;
+                case PlayerState.Fall:
+                    // Qua khe nhỏ giữa hai nền thì giữ nhịp chân.
+                    return _state == PlayerAnim.Run && Time.time - _groundedAt < AirGrace ? PlayerAnim.Run : PlayerAnim.Air;
+                case PlayerState.Run: return PlayerAnim.Run;
+                default: return Time.time < _landUntil ? PlayerAnim.Air : PlayerAnim.Idle;
+            }
         }
 
         /// <summary>Dáng bay theo hướng: gần đứng yên thì lơ lửng, lên thẳng thì vươn người, còn lại thì lao đi.</summary>
@@ -146,11 +155,11 @@ namespace MaPhap.Player
 
         private void Apply()
         {
-            PlayerAnimationSet.Clip clip = _acting ? _action : _set.Get(_state) ?? _set.Get(PlayerAnim.Idle);
+            PlayerAnimationSet.Clip clip = Acting ? _action : _set.Get(_state) ?? _set.Get(PlayerAnim.Idle);
             if (clip == null || clip.Frames == null || clip.Frames.Length == 0 || _visual == null) return;
             int n = clip.Frames.Length, i;
             if (_state == PlayerAnim.Air) i = Mathf.Min(n - 1, AirFrame(n));
-            else if (_acting) i = Mathf.Min(n - 1, (int)(_stateTime * clip.Fps));
+            else if (Acting) i = Mathf.Min(n - 1, (int)(_stateTime * clip.Fps));
             else i = (int)(_stateTime * clip.Fps) % n;
             if (clip.Frames[i] != null && _visual.sprite != clip.Frames[i]) _visual.sprite = clip.Frames[i];
         }

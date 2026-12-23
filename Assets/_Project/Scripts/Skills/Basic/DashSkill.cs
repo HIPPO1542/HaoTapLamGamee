@@ -36,7 +36,7 @@ namespace MaPhap.Skills
             if (!TryBegin(out _)) return false;
 
             float dir = _motor.FacingRight ? 1f : -1f;
-            float range = t.DistancePixels / 32f * RangeMultiplier;
+            float range = _motor.DashRange(t.DistancePixels) * RangeMultiplier;
             Vector2 from = _rigidbody.position;
             if (input.sqrMagnitude < 0.01f)
             {

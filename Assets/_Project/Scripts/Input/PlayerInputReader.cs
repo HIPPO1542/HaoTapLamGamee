@@ -23,6 +23,8 @@ namespace MaPhap.Input
 
         public Vector2 Move => _move != null ? Vector2.ClampMagnitude(_move.ReadValue<Vector2>(), 1f) : Vector2.zero;
 
+        public bool HoldAltitude => _jump != null && _jump.IsPressed();
+
         internal bool KeyboardMove => _move?.activeControl?.device is Keyboard;
 
         private void Awake()

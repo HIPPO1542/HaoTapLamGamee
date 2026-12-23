@@ -278,6 +278,7 @@ namespace MaPhap.UI
             mode.text = Core.CombatDetail.Label;
             mode.color = Brown;
             var cycle = quality.gameObject.AddComponent<Button>();
+            cycle.navigation = new Navigation { mode = Navigation.Mode.None };
             cycle.targetGraphic = quality.GetComponent<Image>();
             cycle.targetGraphic.raycastTarget = true;
             cycle.onClick.AddListener(() =>
@@ -300,6 +301,7 @@ namespace MaPhap.UI
             }
             RefreshOption();
             var optionButton = option.gameObject.AddComponent<Button>();
+            optionButton.navigation = new Navigation { mode = Navigation.Mode.None };
             optionButton.targetGraphic = option.GetComponent<Image>();
             optionButton.targetGraphic.raycastTarget = true;
             optionButton.onClick.AddListener(() =>

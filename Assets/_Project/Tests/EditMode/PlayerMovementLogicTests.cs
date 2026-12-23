@@ -16,6 +16,30 @@ namespace MaPhap.Tests
         }
 
         [Test]
+        public void FallOnlyAcceleratesAfterApexAndRespectsSpeedLimit()
+        {
+            Assert.AreEqual(S.GravityScale, PlayerMovementLogic.GravityScale(2f, false, S, -10f, Dt));
+            Assert.AreEqual(S.GravityScale, PlayerMovementLogic.GravityScale(-2f, true, S, -10f, Dt));
+            Assert.AreEqual(S.GravityScale * S.FallGravityMultiplier,
+                PlayerMovementLogic.GravityScale(-2f, false, S, -10f, Dt));
+            float v = -S.MaxFallSpeed + .1f;
+            float scale = PlayerMovementLogic.GravityScale(v, false, S, -10f, Dt);
+            Assert.AreEqual(-S.MaxFallSpeed, v - 10f * scale * Dt, .0001f);
+        }
+
+        [Test]
+        public void GroundInputTakesOneTickAndKiCanBeFixed()
+        {
+            var v = Run(Vector2.zero, Vector2.right, true, false, 1);
+            Assert.AreEqual(S.WalkSpeed, v.x);
+            Assert.AreEqual(-S.WalkSpeed, Run(v, Vector2.left, true, false, 1).x);
+            Assert.AreEqual(0f, Run(v, Vector2.zero, true, false, 1).x);
+            var settings = S;
+            settings.KiDrainPerSecond = 7;
+            Assert.AreEqual(7, PlayerMovementLogic.FlyKiPerSecond(500000, settings));
+        }
+
+        [Test]
         public void RunAndFlightRespondWithinShortInputBursts()
         {
             var walk=Run(Vector2.zero,Vector2.right,true,false,4);

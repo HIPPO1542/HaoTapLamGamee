@@ -57,9 +57,10 @@ namespace MaPhap.Player
         private float _groundGap;
         private bool _followGround;
 
-        // Dùng lại tiếp xúc đã tính trong bước vật lý cho bóng chân.
-        internal Vector2 GroundNormal => _groundNormal;
-        internal float GroundGap => Mathf.Max(0, _groundGap);
+        internal PlayerState? ActionState { get; set; }
+        public PlayerState State => IsDashing ? PlayerState.Dash :
+            ActionState ?? PlayerMovementLogic.Locomotion(Velocity, IsGrounded, IsFlying);
+        internal float DashRange(float pixels) => Settings.DashDistance > 0f ? Settings.DashDistance : pixels / 32f;
         public bool IsGrounded { get; private set; }
         public bool IsFlying { get; private set; }
         public bool FacingRight { get; private set; } = true;
@@ -131,7 +132,7 @@ namespace MaPhap.Player
         {
             if (_input == null) return;
             if (_input.ConsumeJump()) { _jumpQueued = true; JumpSequence++; }
-            if (IsDead || IsDashing) return;
+            if (IsDead || IsDashing || State == PlayerState.Attack) return;
 
             float x = MoveInput.x;
             if (x > 0.01f) FacingRight = true;
@@ -183,7 +184,14 @@ namespace MaPhap.Player
                 _jumpQueued = false;
                 canFly = false;
             }
-            _hoverIdle = move.sqrMagnitude > 0.01f ? 0f : _hoverIdle + Time.fixedDeltaTime;
+            bool attacking = ActionState == PlayerState.Attack && !IsDead;
+            if (attacking)
+            {
+                move = Vector2.zero;
+                _jumpQueued = false;
+            }
+            bool holding = IsFlying && (attacking || _input?.HoldAltitude == true);
+            _hoverIdle = holding || move.sqrMagnitude > 0.01f ? 0f : _hoverIdle + Time.fixedDeltaTime;
             bool nextFlying = canFly && PlayerMovementLogic.NextFlying(IsFlying, IsGrounded, move, _jumpQueued, _hoverIdle, Settings);
             if (nextFlying && !PayFlight()) // hết KI thì rơi, không cất cánh được
             {
@@ -201,7 +209,10 @@ namespace MaPhap.Player
             }
             _body.linearVelocity = PlayerMovementLogic.Step(_body.linearVelocity, move, IsGrounded, IsFlying,
                 _jumpQueued, settings, Time.fixedDeltaTime);
-            FollowSlope(IsGrounded && !IsFlying && !_jumpQueued, settings);
+            if (attacking)
+                _body.linearVelocity = IsFlying ? Vector2.zero : new Vector2(0f, _body.linearVelocity.y);
+            if (_jumpQueued && IsGrounded && !IsFlying) IsGrounded = false;
+            FollowSlope(IsGrounded && !IsFlying, settings);
             if (takeoff)
             {
                 Vector2 v = _body.linearVelocity;
@@ -218,7 +229,8 @@ namespace MaPhap.Player
         {
             _followGround = walking;
             bool sloped = walking && (_groundNormal.y < 0.999f || _groundGap > _groundCheckDistance);
-            _body.gravityScale = IsFlying || sloped ? 0f : settings.GravityScale;
+            _body.gravityScale = IsFlying || sloped ? 0f : PlayerMovementLogic.GravityScale(
+                _body.linearVelocity.y, IsGrounded, settings, Physics2D.gravity.y, Time.fixedDeltaTime);
             if (!sloped) return;
             float vx = _body.linearVelocity.x;
             float down = Mathf.Min(Mathf.Max(0f, _groundGap - 0.02f) / Time.fixedDeltaTime, 6f);

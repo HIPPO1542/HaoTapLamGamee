@@ -20,6 +20,7 @@ namespace MaPhap.Tests
         {
             public Vector2 MoveValue;
             public bool Jump;
+            public bool HoldAltitude { get; set; }
             public int Slot;
             public Vector2 Move => MoveValue;
             public bool ConsumeJump() { bool v = Jump; Jump = false; return v; }
