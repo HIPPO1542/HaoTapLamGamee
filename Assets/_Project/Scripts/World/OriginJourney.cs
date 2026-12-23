@@ -117,7 +117,7 @@ namespace MaPhap.World
             {
                 map.gameObject.AddComponent<OriginStation>().Build(Data);
             }
-            if (OriginRoute.IsField(Here) || Home || Town)
+            if (OriginRoute.IsField(Here) || Home || WorldAtlas.Number(Here)!=0)
                 map.gameObject.AddComponent<OriginLandscape>().Build(this);
             string place = Station ? "Trạm Vân Môn" : Home ? "Nhà của " + Profile.Name : OriginRoute.Name(Profile.Local, Here);
             _hud.SetMapName(place);

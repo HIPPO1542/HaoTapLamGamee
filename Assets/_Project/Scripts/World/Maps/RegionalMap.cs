@@ -8,6 +8,7 @@ namespace MaPhap.World
     public sealed class RegionalMap : MonoBehaviour
     {
         [SerializeField] private Vector3 _entry;
+        internal Vector3 Entry => _entry;
         public void SetEntry(Vector3 entry) => _entry = entry;
         public const float WoodForestRight = 80f;
 
@@ -23,6 +24,8 @@ namespace MaPhap.World
 
         public static bool Install(MapInfo map, OriginProfile profile, string scene)
         {
+            int zone = WorldAtlas.Number(scene);
+            if (zone!=0) return AtlasStage.Install(map,zone);
             // Cần dời cổng trước khi MapTravel đọc ArrivePosition.
             if (scene == "Map_Lang" && !profile.AtStation)
                 VillageStage.MoveGate(map.transform);

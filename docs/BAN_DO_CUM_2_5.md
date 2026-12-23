@@ -1,0 +1,26 @@
+# Bản đồ Cụm 2–5 trong Unity
+
+## Vào game
+
+Từ Đường Mòn của một trong năm tuyến, trả MQ-06 cho Đạo Sư rồi qua cổng phải. Cổng trái Thác Bạc quay về đúng tuyến vừa đi. Tiến trình thật hiện dừng ở cổng yêu cầu MQ-12. Các điều kiện mới chưa được nối với nhiệm vụ và đột phá. Bản lưu được phép tiếp tục ở map 7–12 sau MQ-06.
+
+Để duyệt toàn bộ tuyến, Play tại Map_KhoiDau. Khi còn ở màn hình chọn nhân vật, dùng **MaPhap > Thử bản đồ từ Thác Bạc đến cuối game**. Nhân vật Khách dùng hồ sơ tạm, không ghi vào ô nhân vật. Dừng Play để thoát. Cổng mép bản đồ cho phép đi bộ hoặc bay qua. Đứng gần cửa trong map và nhấn S hoặc bấm cửa.
+
+| Cụm | Tuyến | Lối khác |
+|---|---|---|
+| 2 | 7 Thác Bạc → 8 Hạ Lưu → 9 Rừng Trúc → 10 Vách Đá → 11 Chân Thác | Cửa cao 9 ↔ 10, đường về 10 → 8, 11 ↔ 12 Động Sau Thác |
+| 3 | 11 → 13 Pháo Đài → 14 Hẻm Núi → 15 Đầu Cầu → 16 Cầu Gãy → 17 Đài Canh | Năm nhịp tách rời ở map 16. Rơi xuống mất 5% HP hiện tại và trở về nhịp cầu |
+| 4 | 17 → 18 Trạm Gác → 19 Rừng Rậm → 20 Đầm Lầy → 21 Đất Chết → 22 Đền Cổ → 23 Lõi Rừng | 21 ↔ 23, từ 18 và 22 tới Lôi Trì, Khe Vực Ám Ảnh, Tế Đàn Khế Ước. Phong vẫn khóa |
+| 5 | 23 → 24 Cổng Thành → 25 Ngoại Ô → 27 Đại Lộ → 28 Quảng Trường | Từ 24 hoặc 25 xuống ga 26, từ ga vào Khoang Dịch Chuyển. Từ 27 tới Tháp Chuông hoặc Đài Kính |
+
+## Dữ liệu và hiệu năng
+
+- [WorldAtlas](../Assets/_Project/Scripts/Shared/World/WorldAtlas.cs) lưu tên, kích thước, sơ đồ nối và điều kiện. Mã nội bộ 29–34 dành cho sáu nhánh. Bốn map 7, 13, 18, 24 an toàn.
+- [AtlasBuilder](../Assets/_Project/Scripts/Editor/AtlasBuilder.cs) dùng bộ dựng Cụm 1 cho mặt đất, cầu, cổng và quái. Menu dựng lại chỉ dùng khi sửa dữ liệu. Tên và HP, Công Lực của 37 cấu hình chính theo bảng quái. 18 cấu hình nhánh đang dùng chỉ số mẫu. Chưa chốt kinh tế hay giá trị rơi mới.
+- Scene Map_BiaRung cung cấp camera, HUD, điều khiển. Khi chuyển map, hệ thống tắt địa hình, quái và cổng mẫu rồi nạp prefab đích trong Prefabs/Resources/Atlas. Ba lớp nền được vẽ trước bằng [AtlasArt](../Assets/_Project/Scripts/Placeholder/AtlasArt.cs). Ảnh nền dùng 32 PPU, Point, không nén. Để thay ảnh, ghi đè PNG cùng tên và giữ .meta.
+- Mỗi khu dùng chung bộ cánh cho quái bay. Hiệu ứng môi trường dùng giới hạn 48 đối tượng của Cụm 1. Mức chi tiết thấp cập nhật tối đa 30 lần mỗi giây. Chưa đo FPS hay bộ nhớ trên thiết bị đích.
+- Hình còn là placeholder. Cần duyệt cảnh, hoàn thiện tạo hình từng loài, các hiệu ứng địa hình đặc thù, AI riêng, pha boss, NPC, nhiệm vụ và lối vào phó bản. Chưa chốt tốc độ mạnh lên trước khi có kinh tế và trang bị.
+
+## Kiểm tra ngày 23/12/2026
+
+Unity chạy đạt 184/184 bài EditMode. PlayMode chọn hai bài VisitEveryZone và RouteGateNeedsTurnInAndReturnsToVisitedTrail, cả hai đạt. Kiểm tra đi qua cổng theo dữ liệu, vị trí đáp, rơi cầu, vùng an toàn, quái bay và trở về tuyến gốc. Vẫn cần chơi thủ công để duyệt đường chạy, nhảy, bay và hình ảnh từng khu.

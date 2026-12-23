@@ -89,7 +89,7 @@ namespace MaPhap.Editor
             finally { _map = previous; _enemyRoot = enemies; }
         }
 
-        private sealed class RegionalBuilder
+        private sealed partial class RegionalBuilder
         {
             private ElementType Region { get; }
             private readonly EnemyDefinition[] _fauna;

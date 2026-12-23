@@ -3,6 +3,22 @@
 MMORPG 2D cuộn ngang, Unity 6 LTS (Universal 2D, C#). Folder: `H:\Game`.
 Thiết kế đã chốt nằm trong file bàn giao. Không tự ý đổi lối chơi; ý tưởng mới ghi rõ **[ĐỀ XUẤT]** và chờ Hào duyệt.
 
+## Lộ trình bám sát từ 23/12/2026
+
+Thứ tự ưu tiên dưới đây cập nhật thứ tự thực hiện các mục chi tiết bên dưới. Dấu [~] là đang làm.
+
+- [x] Chốt chiến đấu V1 với 45 tổ hợp, tạm khóa Phong, boss gồng hồi máu. Giữ kết quả mô phỏng làm mốc so sánh.
+- [~] [Thế giới mở](docs/BAN_DO_CUM_2_5.md). Giữ năm tuyến Cụm 1, dựng map 7–28 và các nhánh thức tỉnh. Kiểm tra hai chiều, địa hình, quái, camera, chuyển cảnh, tải tài nguyên và hiệu năng trước khi duyệt hình chính thức.
+- [ ] Hoàn thiện NPC, quái đặc thù, nhiệm vụ và điều kiện đi tiếp. Phân biệt đường thử trong Editor với tiến trình thật.
+- [ ] Chốt kinh tế trước trang bị. Xác định nguồn thu, khoản chi, tiền tệ, vật liệu, giá mua bán và giá trị thưởng boss.
+- [ ] Hoàn thiện hành trang, kho, cửa hàng, trang bị, chế tạo và nâng cấp theo dữ liệu kinh tế.
+- [ ] Hoàn thiện tăng trưởng, thông thạo, đột phá, nội tại và thú. Đo thời gian đạt từng mốc khi đã có trang bị.
+- [ ] Kiểm chứng hai người chơi chung map, đánh cùng quái và nhận thưởng trước khi nhân rộng nội dung tổ đội. Tách xử lý ở Shared/Server xuyên suốt.
+- [ ] Phó bản, hoạt động, sự kiện và trải nghiệm chơi xuyên suốt.
+- [ ] Hoàn thiện client và server độc lập, đăng nhập, lưu trữ, đồng bộ, tổ đội, bang hội, PK.
+- [ ] Khi các hệ thống ổn định, tối ưu và cân bằng tổng thể lần nữa theo dữ liệu chơi thật. Đo cả tốc độ mạnh lên, kinh tế, trang bị, PK và săn boss.
+- [ ] Android, cảm ứng và tối ưu thiết bị.
+
 Ký hiệu: `[ ]` chưa làm · `[~]` đang làm · `[x]` xong (đã kiểm thử và commit).
 
 ## Giai đoạn 0 — Chuẩn bị

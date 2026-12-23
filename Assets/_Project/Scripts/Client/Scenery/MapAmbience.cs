@@ -11,7 +11,7 @@ namespace MaPhap.World
     public sealed class MapAmbience : MonoBehaviour
     {
         private static readonly Unity.Profiling.ProfilerMarker MeasureAmbience = new Unity.Profiling.ProfilerMarker("MaPhap.Ambience");
-        private enum Motion { Leaf, Ember, Smoke, Fire, Glint, Reflection, Drop, Firefly, Orbit, Butterfly, Swallow, Bat, Fish, Sand, Torch }
+        private enum Motion { Leaf, Ember, Smoke, Fire, Glint, Reflection, Drop, Firefly, Orbit, Butterfly, Swallow, Bat, Fish, Sand, Torch, Cascade, Mist }
 
         private struct Particle
         {
@@ -34,7 +34,8 @@ namespace MaPhap.World
         internal void Build(OriginJourney journey)
         {
             _camera = Camera.main;
-            _region = journey == null ? ElementType.Moc : journey.Town ? ElementType.Tho : journey.Profile.Local;
+            int zone=journey ? WorldAtlas.Number(journey.Here) : 0;
+            _region = zone!=0 ? WorldAtlas.Theme(zone) : journey ? journey.Profile.Local : ElementType.Moc;
             _art = new AmbientArt();
             _root = new GameObject("Không khí").transform;
             _root.SetParent(transform,false);
@@ -71,19 +72,36 @@ namespace MaPhap.World
                     Water(journey.Layout.Span.x,journey.Layout.Span.y,VillageGround.WaterLevel);
                 if(journey.Village && _region==ElementType.Hoa)
                     Cluster(Motion.Ember,_art.Spark,new Vector2(25,0.55f),2.6f,1.45f,new Color32(255,173,64,244),5,2.6f);
-                float right=RegionalMap.RightEdge(scene);
+                float right=zone!=0 ? WorldAtlas.Right(zone) : RegionalMap.RightEdge(scene);
                 for(float x=0;x<right;x+=17)
                 {
-                    if(scene=="Map_TanTich")
+                    if(zone!=0 && _region==ElementType.Moc || scene=="Map_TanTich")
                         Cluster(Motion.Firefly,_art.Spark,new Vector2(x,1),7,4,new Color32(161,231,255,197),3,6);
                     else if(_region==ElementType.Hoa)
                         Cluster(Motion.Ember,_art.Spark,new Vector2(x,1),7,4,new Color32(255,165,80,212),3,4);
                     else if(_region==ElementType.Tho)
                         Cluster(Motion.Sand,_art.Needle,new Vector2(x,2),9,1,new Color32(246,208,129,178),3,6);
-                    else if(_region!=ElementType.Moc && scene=="Map_BiaRung")
+                    else if(!journey.Town && _region!=ElementType.Moc && scene=="Map_BiaRung")
                         Cluster(Motion.Swallow,_art.Swallow(false),new Vector2(x,6),8,1,new Color32(147,161,174,224),2,10);
                 }
             }
+            if (zone is 7 or 10 or 11)
+            {
+                float x=zone==7?19:zone==10?18:46;
+                float bottom=zone==7?2:zone==10?3:0;
+                Cluster(Motion.Cascade,_art.Drop,new Vector2(x,13),zone==11?4:2,13-bottom,
+                    new Color32(192,240,255,170),16,1.15f);
+                Cluster(Motion.Mist,_art.Glow,new Vector2(x,bottom+.15f),3,1.1f,
+                    new Color32(205,247,255,118),6,2.3f);
+            }
+            if (zone is 9 or 18 or 20 or 23 or 26)
+            {
+                for(int x=0;x<WorldAtlas.Right(zone);x+=16)
+                    Cluster(Motion.Mist,_art.Glow,new Vector2(x,.4f),7,1.4f,
+                        zone==20 ? new Color32(172,241,88,112) : new Color32(168,210,233,94),3,5);
+            }
+            if (zone is 12 or 20 or 29)
+                Water(zone==20?25:zone==29?2:16,zone==20?44:zone==29?15:36,zone==20?.25f:zone==29?-.3f:-.45f);
             bool river = false;
             foreach (var sr in scenery)
                 if (sr.name == "Nuoc") river = true;
@@ -244,6 +262,16 @@ namespace MaPhap.World
                 at.x += (seed*2-1)*p.Spread;
                 switch (p.Kind)
                 {
+                    case Motion.Cascade:
+                        at.y-=p.Travel*(.42f*t+.58f*t*t);
+                        scaleY*=3+9*t;
+                        break;
+                    case Motion.Mist:
+                        at.y+=p.Travel*t;
+                        at.x+=t*2;
+                        scaleX*=6+3*t;
+                        scaleY*=1.3f+t;
+                        break;
                     case Motion.Butterfly:
                         float wing = time*19+angle;
                         at.x += Mathf.Sin(t*Tau+angle)*0.55f;

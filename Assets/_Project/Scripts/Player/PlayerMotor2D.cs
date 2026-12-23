@@ -68,6 +68,7 @@ namespace MaPhap.Player
         public event System.Action TookOff;
         /// <summary>Hướng tự đi (tự đánh). Người chơi bấm phím di chuyển thì phím được ưu tiên.</summary>
         public Vector2 AutoMove { get; set; }
+        internal float TerrainSpeed { get; set; } = 1f;
         internal int JumpSequence { get; private set; }
 
         private Vector2 MoveInput => _input != null && _input.Move.sqrMagnitude > 0.0001f ? _input.Move : AutoMove;
@@ -192,6 +193,7 @@ namespace MaPhap.Player
             bool takeoff = nextFlying && !IsFlying;
             if (nextFlying != IsFlying) SetFlying(nextFlying);
             MovementSettings settings = Settings;
+            settings.WalkSpeed *= TerrainSpeed;
             if (_buffs != null)
             {
                 settings.WalkSpeed *= _buffs.MoveSpeedMultiplier;

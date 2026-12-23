@@ -1,3 +1,4 @@
+using MaPhap.World;
 using MaPhap.Elements;
 
 namespace MaPhap.Core
@@ -27,7 +28,8 @@ namespace MaPhap.Core
 
         public static string Name(ElementType region, string map)
         {
-            if (map == Town) return "Thị Trấn Thác Bạc";
+            int zone = WorldAtlas.Number(map);
+            if (zone!=0) return WorldAtlas.Name(zone);
             if (map == "Map_HangSoi") return region switch
             {
                 ElementType.Kim => "Hang Bạch Hổ",

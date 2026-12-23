@@ -16,11 +16,12 @@ namespace MaPhap.World
 
         public void Build(OriginJourney journey)
         {
-            var level = journey.Town ? transform : GetComponentInChildren<RegionalMap>().transform;
+            var level = GetComponentInChildren<RegionalMap>().transform;
+            int zone=WorldAtlas.Number(journey.Here);
             _scenery = level.Find("Canh");
             string map = journey.Here;
             _layered = !journey.Town;
-            ElementType region = journey.Town ? ElementType.Thuy : journey.Profile.Local;
+            ElementType region = zone!=0 ? WorldAtlas.Theme(zone) : journey.Profile.Local;
             var art = journey.Data.Village(region);
             Color tint = region switch
             {
@@ -46,7 +47,7 @@ namespace MaPhap.World
 
             transform.Find("Parallax").gameObject.SetActive(false);
             _camera = Camera.main;
-            _center = journey.Home || OriginRoute.IsField(map) ? (RegionalMap.RightEdge(map)-10)*0.5f : 15;
+            _center = zone!=0 ? (WorldAtlas.Right(zone)-10)*.5f : journey.Home || OriginRoute.IsField(map) ? (RegionalMap.RightEdge(map)-10)*0.5f : 15;
             bool forest = region == ElementType.Moc && map == "Map_BiaRung";
 
             _zoom = map switch
@@ -54,13 +55,21 @@ namespace MaPhap.World
                 "Map_Nha" => 1.35f, "Map_BiaRung" => 1.18f, "Map_DuongMon" => 1.08f,
                 "Map_TanTich" => 1.4f, _ => 1
             };
-            _sky = Place("Phong cảnh", art.panorama, _center, 0, 1, -100);
-            if (forest) _sky.color = new Color32(166,201,193,255);
-            if (map == "Map_TanTich") _sky.color = new Color32(160, 185, 205, 255);
-            if (journey.Town)
+            if (zone==0)
             {
-                BuildTown(journey.Data);
-                return;
+                _sky = Place("Phong cảnh", art.panorama, _center, 0, 1, -100);
+                if (forest) _sky.color = new Color32(166,201,193,255);
+                if (map == "Map_TanTich") _sky.color = new Color32(160, 185, 205, 255);
+            }
+            else
+            {
+                if (zone==7)
+                {
+                    Place("Trúc",journey.Data.Bamboo,-4,0,5,-27);
+                    Place("Trúc",journey.Data.Bamboo,28,1.3f,4,-27);
+                }
+                enabled=false;
+                level.GetComponentInParent<AtlasStage>().Backdrop(_camera);
             }
 
             foreach (var sr in _scenery.GetComponentsInChildren<SpriteRenderer>())
@@ -82,29 +91,6 @@ namespace MaPhap.World
                 else if (sr.name.StartsWith("Buc_") || sr.name == "CayCoThu" ||
                     sr.name == "CuaHang" || sr.name == "TanTich") sr.color *= tint;
             }
-        }
-
-        // Chỗ đáp chung đầu Cụm 2. Không mang quầy, rương hay sân tập của làng mẫu sang.
-        private void BuildTown(OriginSettings data)
-        {
-            _scenery.Find("Cau").SetParent(transform, true);
-            _scenery.Find("Cau_Mat").SetParent(transform, true);
-            _scenery.gameObject.SetActive(false);
-            var west = transform.Find("Exits/Exit_Nha").GetComponent<MapExit>();
-            west.Redirect("Về Đường Mòn", "Map_DuongMon", "Exit_Cum2");
-            transform.Find("Exits/Exit_CongLang").gameObject.SetActive(false);
-            var shore = data.Village(ElementType.Thuy);
-            var stone = data.Village(ElementType.Tho);
-            _sky.sprite = stone.panorama;
-            Place("Thông", stone.tree, -8, -0.12f, 5.4f, -27);
-            Place("Cổng trấn", stone.landmark, -3, -0.1f, 5.4f, -15);
-            Place("Trúc", data.Bamboo, 3, -0.1f, 6.4f, -27);
-            Place("Nhà ven sông", shore.shop, 6, -0.1f, 4.5f, -15);
-            Place("Guồng nước", shore.hall, 17, 1.48f, 5.6f, -15);
-            Place("Trúc", data.Bamboo, 29.6f, 1.32f, 5.3f, -27);
-            Place("Tháp", stone.hall, 34, 1.68f, 6.5f, -15);
-            Place("Thông", stone.tree, 39.5f, 1.68f, 5.6f, -27);
-            WorldLabel.Create(transform, "Thị Trấn Thác Bạc", new Vector3(-3,3.7f), Color.white, 24);
         }
 
         private SpriteRenderer Place(string label, Sprite sprite, float x, float y, float height, int order)
