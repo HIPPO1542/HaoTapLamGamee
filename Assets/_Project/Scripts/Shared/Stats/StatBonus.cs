@@ -1,5 +1,7 @@
 using System;
+#if UNITY_5_3_OR_NEWER
 using UnityEngine;
+#endif
 
 namespace MaPhap.Stats
 {
@@ -10,12 +12,30 @@ namespace MaPhap.Stats
     [Serializable]
     public struct StatBonus
     {
-        [Tooltip("% HP gốc")] public int HpPercent;
-        [Tooltip("% KI gốc")] public int KiPercent;
-        [Tooltip("% Công Lực gốc")] public int CongLucPercent;
-        [Tooltip("% Giáp gốc")] public int GiapPercent;
-        [Tooltip("Điểm Chí Mạng cộng thẳng (3 = +3%)")] public float ChiMangFlat;
-        [Tooltip("% sát thương gây ra (mọi kỹ năng)")] public float DamagePercent;
+#if UNITY_5_3_OR_NEWER
+        [Tooltip("% HP gốc")]
+#endif
+        public int HpPercent;
+#if UNITY_5_3_OR_NEWER
+        [Tooltip("% KI gốc")]
+#endif
+        public int KiPercent;
+#if UNITY_5_3_OR_NEWER
+        [Tooltip("% Công Lực gốc")]
+#endif
+        public int CongLucPercent;
+#if UNITY_5_3_OR_NEWER
+        [Tooltip("% Giáp gốc")]
+#endif
+        public int GiapPercent;
+#if UNITY_5_3_OR_NEWER
+        [Tooltip("Điểm Chí Mạng cộng thẳng (3 = +3%)")]
+#endif
+        public float ChiMangFlat;
+#if UNITY_5_3_OR_NEWER
+        [Tooltip("% sát thương gây ra (mọi kỹ năng)")]
+#endif
+        public float DamagePercent;
 
         public static readonly StatBonus None = default;
 

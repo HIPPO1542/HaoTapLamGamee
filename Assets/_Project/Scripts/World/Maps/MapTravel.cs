@@ -36,9 +36,10 @@ namespace MaPhap.World
         public static bool Go(PlayerMotor2D player, string scene, string exit = null, bool evenIfDead = false)
         {
             if (Busy || player == null || !Application.CanStreamedLevelBeLoaded(OriginRoute.Template(scene))) return false;
-            if (scene == OriginRoute.Town && (!player.TryGetComponent<OriginJourney>(out var journey) ||
-                journey.Here != "Map_DuongMon" || !journey.Profile.CanEnterClusterTwo)) return false;
-            if (player.IsDashing || !evenIfDead && player.GetComponent<CharacterStatsComponent>().Stats.IsDead) return false;
+            var journey = scene == OriginRoute.Town ? player.GetComponent<OriginJourney>() : null;
+            if (!Server.World.MapAccess.CanTravel(scene, journey != null ? journey.Here : null,
+                journey != null && journey.Profile.CanEnterClusterTwo, player.IsDashing,
+                !evenIfDead && player.GetComponent<CharacterStatsComponent>().Stats.IsDead, evenIfDead)) return false;
             var go = new GameObject("MapTravel");
             DontDestroyOnLoad(go);
             _running = go.AddComponent<MapTravel>();

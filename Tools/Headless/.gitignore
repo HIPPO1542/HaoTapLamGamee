@@ -1,0 +1,3 @@
+**/bin/
+**/obj/
+!**/MaPhap.*.csproj

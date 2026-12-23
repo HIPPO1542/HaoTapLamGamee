@@ -2,6 +2,9 @@
     "name": "MaPhap.Editor",
     "rootNamespace": "MaPhap.Editor",
     "references": [
+        "MaPhap.Client",
+        "MaPhap.Shared",
+        "MaPhap.Server",
         "MaPhap.Runtime",
         "UnityEngine.UI",
         "Unity.InputSystem",

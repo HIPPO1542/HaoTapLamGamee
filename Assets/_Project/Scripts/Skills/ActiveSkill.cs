@@ -1,3 +1,4 @@
+using MaPhap.Server.Skills;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -88,9 +89,7 @@ namespace MaPhap.Skills
             {
                 if (_skill == null || _stats == null) return 0;
                 long cost = _skill.GetKiCost(_level, _stats.Stats.MaxKi);
-                int pct = KiCostPercent;
-                if (pct <= 0 || pct == 100 || cost <= 0) return cost;
-                return Math.Max(1, (long)Math.Round(cost * pct / 100.0));
+                return SkillCost.Adjust(cost, KiCostPercent);
             }
         }
 
@@ -263,22 +262,17 @@ namespace MaPhap.Skills
         protected bool TryBegin(out float cooldown)
         {
             cooldown = 0f;
-            if (_skill == null || _stats == null || !Unlocked || !CanAct) return false;
-            if (!_cooldown.IsReady(Time.time)) return false;
+            if (_skill == null || _stats == null) return false;
             long cost = CurrentKiCost;
 #if UNITY_EDITOR
             if (_unlocks != null && _unlocks.FreePreviewKi) cost = 0;
 #endif
-            if (!_stats.Stats.TrySpendKi(cost))
-            {
-                if (!_stats.Stats.IsDead) Notice("Không đủ KI");
-                return false;
-            }
-            // Bị chậm tốc đánh thì hồi chiêu lâu hơn.
-            float attackSpeed = _myStatus != null ? Mathf.Max(0.1f, _myStatus.AttackSpeedMultiplier) : 1f;
-            if (_buffs != null && _skill.Slot <= 2) attackSpeed *= _buffs.AttackSpeedMultiplier; // buff tốc đánh chỉ cho đòn đánh thường và ô 2
-            cooldown = _skill.GetCooldown(_level) / attackSpeed;
-            _cooldown.Trigger(Time.time, cooldown);
+            var result = SkillActivation.TryBegin(_stats.Stats, _cooldown, Time.time,
+                Unlocked && CanAct, cost, _skill.GetCooldown(_level), _skill.Slot,
+                _myStatus != null ? _myStatus.AttackSpeedMultiplier : 1f,
+                _buffs != null ? _buffs.AttackSpeedMultiplier : 1f, out cooldown);
+            if (result == CastResult.NotEnoughKi) Notice("Không đủ KI");
+            if (result != CastResult.Started) return false;
             if (_motor != null) _motor.KeepHovering();
             CastTarget = Chosen;
             if (CastTarget != null && _motor != null && _skill.Slot != 5 && _skill.Slot != 3 && _skill.Slot != 8)

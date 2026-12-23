@@ -1,3 +1,4 @@
+using MaPhap.Server.Commerce;
 using System;
 using MaPhap.Elements;
 using MaPhap.Player;
@@ -106,16 +107,15 @@ namespace MaPhap.Core
             return Used(p) + (count+amount+98)/99 - (count+98)/99 <= Size;
         }
 
-        public static bool Served(OriginProfile p) => !p.AtStation && p.Local == p.Element;
+        public static bool Served(OriginProfile p) => VillageShop.Serves(p.Element, p.Local, p.AtStation);
 
-        public int BoughtToday(int id, long now) => Day != (now+7*3600)/86400 ? 0 : id == Guard ? Guards : Hammers;
+        public int BoughtToday(int id, long now) => Day != VillageShop.TradingDay(now) ? 0 : id == Guard ? Guards : Hammers;
 
         public string Buy(OriginProfile p, OriginSettings data, PlayerWallet wallet, int id, bool smith, bool crystal, long now)
         {
             if (!Served(p)) return "Chỉ bán cho người trong làng.";
             if (now < p.CombatUntil) return "Đang giao chiến.";
-            if (id < 0 || id > Hammer || smith != (id < Orb) || smith && id/4 != (int)p.Local ||
-                crystal && id < Guard) return "Quầy này không bán món đó.";
+            if (!VillageShop.Offers(p.Local, id, smith, crystal, Orb, Guard, Hammer)) return "Quầy này không bán món đó.";
             int item = crystal ? id+2 : id;
             if (!Fits(p,item)) return "Túi đã đầy.";
             if (crystal)
@@ -129,7 +129,7 @@ namespace MaPhap.Core
                 if (id >= Guard && BoughtToday(id,now) >= data.Limit(id)) return "Hết lượt mua bằng Vàng hôm nay.";
                 int cost = data.Price(id);
                 if (!wallet.Spend(cost)) return $"Thiếu {cost-wallet.Gold:N0} Vàng để mua {Name(id)}.";
-                long today = (now+7*3600)/86400;
+                long today = VillageShop.TradingDay(now);
                 if (Day != today) { Day = today; Guards = Hammers = 0; }
                 if (id == Guard) Guards++;
                 if (id == Hammer) Hammers++;

@@ -1,5 +1,7 @@
 using System;
+#if UNITY_5_3_OR_NEWER
 using UnityEngine;
+#endif
 
 namespace MaPhap.Stats
 {
@@ -16,11 +18,26 @@ namespace MaPhap.Stats
     [Serializable]
     public struct StatSettings
     {
-        [Tooltip("HP gốc ban đầu")] public long BaseHp;
-        [Tooltip("KI gốc ban đầu")] public long BaseKi;
-        [Tooltip("Công Lực gốc ban đầu")] public long BaseCongLuc;
-        [Tooltip("Giáp gốc ban đầu (trừ thẳng vào sát thương nhận)")] public long BaseGiap;
-        [Tooltip("Chí Mạng gốc ban đầu (%)")] public long BaseChiMang;
+#if UNITY_5_3_OR_NEWER
+        [Tooltip("HP gốc ban đầu")]
+#endif
+        public long BaseHp;
+#if UNITY_5_3_OR_NEWER
+        [Tooltip("KI gốc ban đầu")]
+#endif
+        public long BaseKi;
+#if UNITY_5_3_OR_NEWER
+        [Tooltip("Công Lực gốc ban đầu")]
+#endif
+        public long BaseCongLuc;
+#if UNITY_5_3_OR_NEWER
+        [Tooltip("Giáp gốc ban đầu (trừ thẳng vào sát thương nhận)")]
+#endif
+        public long BaseGiap;
+#if UNITY_5_3_OR_NEWER
+        [Tooltip("Chí Mạng gốc ban đầu (%)")]
+#endif
+        public long BaseChiMang;
 
         public static StatSettings Default => new StatSettings
         {
@@ -36,11 +53,23 @@ namespace MaPhap.Stats
     [Serializable]
     public struct UpgradeCostSettings
     {
-        [Tooltip("HP/KI: mỗi lần +20, giá = chỉ số gốc hiện tại + giá trị này")] public long HpKiCostOffset;
-        [Tooltip("Công Lực: mỗi lần +1, giá = Công Lực gốc × hệ số này")] public long CongLucCostMultiplier;
-        [Tooltip("Giáp: mỗi lần +1, giá = giá cơ bản + Giáp gốc × giá mỗi điểm")] public long GiapCostBase;
+#if UNITY_5_3_OR_NEWER
+        [Tooltip("HP/KI: mỗi lần +20, giá = chỉ số gốc hiện tại + giá trị này")]
+#endif
+        public long HpKiCostOffset;
+#if UNITY_5_3_OR_NEWER
+        [Tooltip("Công Lực: mỗi lần +1, giá = Công Lực gốc × hệ số này")]
+#endif
+        public long CongLucCostMultiplier;
+#if UNITY_5_3_OR_NEWER
+        [Tooltip("Giáp: mỗi lần +1, giá = giá cơ bản + Giáp gốc × giá mỗi điểm")]
+#endif
+        public long GiapCostBase;
         public long GiapCostPerPoint;
-        [Tooltip("Chí Mạng: mỗi lần +1%, giá = giá cơ bản × (hệ số tăng ^ Chí Mạng gốc)")] public long ChiMangCostBase;
+#if UNITY_5_3_OR_NEWER
+        [Tooltip("Chí Mạng: mỗi lần +1%, giá = giá cơ bản × (hệ số tăng ^ Chí Mạng gốc)")]
+#endif
+        public long ChiMangCostBase;
         public long ChiMangCostGrowth;
 
         public static UpgradeCostSettings Default => new UpgradeCostSettings
