@@ -1,5 +1,13 @@
 # Bản đồ Cụm 2–5 trong Unity
 
+## Xem và chỉnh bản đồ trong Unity
+
+Mở **Assets > _Project > Scenes** rồi chọn **Cum2** (7–12), **Cum3** (13–17), **Cum4** (18–23 và 29–31) hoặc **Cum5** (24–28 và 32–34). Nhấp đúp Scene, bật 2D, chọn gốc bản đồ trong Hierarchy rồi nhấn F để xem toàn cảnh.
+
+Mỗi Scene liên kết với một Prefab ở [Prefabs/Resources/Atlas](../Assets/_Project/Prefabs/Resources/Atlas). Để áp dụng thay đổi vào game, mở Prefab gốc hoặc dùng **Overrides** và **Apply** riêng các thay đổi muốn giữ. Tránh **Apply All** vì vị trí và tỉ lệ ba lớp nền trong Scene chỉ dùng để xem toàn cảnh. Lưu riêng Scene chỉ thay đổi bản xem.
+
+Các Scene này nằm ngoài danh sách build. Bắt đầu chơi từ **Map_KhoiDau**. Menu **MaPhap > Tạo Scene còn thiếu cho Cụm 2–5** chỉ tạo file chưa có. Menu dựng lại bản đồ có thể ghi đè Prefab nguồn.
+
 ## Vào game
 
 Từ Đường Mòn của một trong năm tuyến, trả MQ-06 cho Đạo Sư rồi qua cổng phải. Cổng trái Thác Bạc quay về đúng tuyến vừa đi. Tiến trình thật hiện dừng ở cổng yêu cầu MQ-12. Các điều kiện mới chưa được nối với nhiệm vụ và đột phá. Bản lưu được phép tiếp tục ở map 7–12 sau MQ-06.
