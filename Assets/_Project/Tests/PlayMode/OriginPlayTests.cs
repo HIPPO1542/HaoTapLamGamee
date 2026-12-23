@@ -560,6 +560,16 @@ namespace MaPhap.Tests
                 yield return null;
                 var village = Object.FindAnyObjectByType<OriginVillage>();
                 Assert.IsTrue(village);
+                var posts = Object.FindObjectsByType<Damageable>()
+                    .Where(target => target.name.StartsWith("Mộc nhân ")).ToArray();
+                Assert.IsNotEmpty(posts, type.ToString());
+                var positions = posts.Select(post => post.transform.position).ToArray();
+                for (int sample = 0; sample < 5; sample++)
+                {
+                    yield return new WaitForSeconds(0.32f);
+                    for (int index = 0; index < posts.Length; index++)
+                        Assert.AreEqual(positions[index], posts[index].transform.position, type.ToString());
+                }
                 var stage = village.GetComponent<VillageStage>();
                 Assert.AreEqual(art.panorama,stage.Panorama);
                 Assert.IsTrue(art.smith && art.shop && art.hall && art.landmark && art.tree && art.prop);

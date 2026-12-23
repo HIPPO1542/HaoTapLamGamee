@@ -106,8 +106,6 @@ namespace MaPhap.World
             _open = Mathf.Repeat(t, 3.2f) < 2f;
             if (_p.Local == ElementType.Thuy)
             {
-                float moving = Layout.Yard + Mathf.Clamp(Mathf.Sin(t*1.4f)*2.3f,-1.6f,1.6f);
-                _posts[0].transform.position = new Vector3(moving,Layout.Height(moving)+0.75f);
                 _float.gameObject.SetActive(_p.Step == Lesson.Collect);
                 float buoy = Mathf.Lerp(Layout.First,Layout.Second,Mathf.Repeat(t*0.25f,1));
                 _float.position = new Vector3(buoy,-0.57f+0.04f*Mathf.Sin(4*t));
