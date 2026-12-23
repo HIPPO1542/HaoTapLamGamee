@@ -15,7 +15,8 @@ namespace MaPhap.Skills
 
         public override Sprite Icon => CurrentElement != null ? CurrentElement.Skill3Icon : null;
         public override string Title => CurrentElement != null ? CurrentElement.Skill3.Name : "";
-        public override string Describe() => CurrentElement != null ? CurrentElement.Skill3.Describe() : "";
+        public override string Describe() => CurrentElement != null ? CurrentElement.Skill3.Describe()
+            + (CurrentElement.Type == ElementType.Thuy ? " Khóa ô 2–8 tối đa 0,7 giây nếu địch đã chậm, cách 8 giây mỗi mục tiêu. Giảm 25% hồi máu khi boss gồng." : "") : "";
 
         protected override void Awake()
         {

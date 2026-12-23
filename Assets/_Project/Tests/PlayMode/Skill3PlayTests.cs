@@ -98,6 +98,22 @@ namespace MaPhap.Tests
         }
 
         [UnityTest]
+        public IEnumerator Thuy_OnlyLocksPreviouslySlowedTarget([Values] bool slow)
+        {
+            _rig.Element.Set(ElementType.Thuy);
+            yield return _rig.StandAt(1f);
+            var status = SkillTestRig.Dummy.GetComponent<StatusEffects>();
+            if (slow) status.ApplySlow(35, 2f);
+            Assert.IsTrue(_skill.TryCast());
+            Assert.IsTrue(status.State.IsSlowed(Time.time));
+            Assert.AreEqual(slow, status.State.SkillsLocked(Time.time));
+            Assert.IsTrue(status.CanAct);
+            yield return new WaitForSeconds(0.8f);
+            Assert.IsFalse(status.State.SkillsLocked(Time.time));
+            if (slow) Assert.IsFalse(status.TryWaterLock());
+        }
+
+        [UnityTest]
         public IEnumerator Thuy_IgnoresSlowWhileDashing()
         {
             _rig.Element.Set(ElementType.Thuy);

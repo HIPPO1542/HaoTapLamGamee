@@ -32,7 +32,39 @@ namespace MaPhap.Combat
         public float CritTakenMultiplier => _state.CritTakenMultiplier(Time.time);
         public int GiapReducePercent => _state.GiapReducePercent(Time.time);
 
-        private void Awake() => _damageable = GetComponent<Damageable>();
+        private float _waterReady, _exposureStart, _exposureEnd;
+        private Elements.PlayerElement _element;
+        private Skills.SkillUnlocks _skills;
+
+        private void Awake()
+        {
+            _damageable = GetComponent<Damageable>();
+            _element = GetComponent<Elements.PlayerElement>();
+            _skills = GetComponent<Skills.SkillUnlocks>();
+        }
+
+        public void ScheduleExposure(float buffDuration)
+        {
+            _exposureStart = Time.time + buffDuration;
+            _exposureEnd = _exposureStart + CombatTuning.Current.ExposureSeconds;
+        }
+
+        public float IncomingFactor()
+        {
+            float factor = _element && _element.Current
+                ? CombatTuning.Current.Taken(_element.Current.Type, CombatTuning.Stage(_skills)) : 1f;
+            return Time.time >= _exposureStart && Time.time < _exposureEnd
+                ? factor * CombatTuning.Current.Exposure : factor;
+        }
+
+        public bool TryWaterLock()
+        {
+            float now = Time.time;
+            if (IsBoss || now < _waterReady) return false;
+            if (!LockSkills(CombatTuning.Current.LockSeconds)) return false;
+            _waterReady = now + CombatTuning.Current.LockCooldown;
+            return true;
+        }
 
         public void ApplyBleed(float duration, int critTakenPercent, long tickDamage, CharacterStats source = null)
         {
@@ -57,7 +89,7 @@ namespace MaPhap.Combat
             _state.ApplyBurn(duration, tickDamage, Time.time);
         }
         public bool ApplyDomainStun(float duration) =>
-            (IsBoss || !ImmuneHardControl) && _state.ApplyStun(duration, 0f, Time.time);
+            !IsBoss && !ImmuneHardControl && _state.ApplyStun(duration, 0f, Time.time);
 
         public bool ApplyStun(float duration, float noFlyDuration) =>
             !ImmuneHardControl && _state.ApplyStun(ControlTime(duration), ControlTime(noFlyDuration), Time.time);
@@ -77,6 +109,7 @@ namespace MaPhap.Combat
             if (_damageable == null) return;
             if (_damageable.Stats.IsDead)
             {
+                _waterReady = _exposureEnd = 0f;
                 _state.Clear();
                 SyncHealReduction();
                 return;

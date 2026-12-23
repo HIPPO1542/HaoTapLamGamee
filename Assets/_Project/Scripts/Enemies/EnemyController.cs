@@ -38,6 +38,11 @@ namespace MaPhap.Enemies
         private bool _closingIn;
         private const float Accel = 16f, Brake = 22f, LungeTime = 0.22f, LungeReach = 0.24f;
         private float _patrolX, _patrolPauseUntil;
+        private readonly BossChannel _channel = new BossChannel();
+        private int _channelTenths;
+        public bool Healing => _channel.Active;
+        public void ChillChannel() => _channel.Chill(Time.time);
+
         private float _nextAttack, _hitAt = -1f, _lungeUntil;
         private float _respawnAt;
         private int _pushSteps;
@@ -143,11 +148,15 @@ namespace MaPhap.Enemies
         private void OnHpChanged(long hp, long max)
         {
             if (_nameplate != null) _nameplate.Refresh(Stats);
+            if (!Healing || !_channel.Break(CombatTuning.Current, hp, max)) return;
+            RestoreName();
+            if (hp > 0) CombatText.Show(transform.position + Vector3.up, "Phá gồng!", CombatText.Notice);
         }
 
         /// <summary>Quái xuất hiện ở chỗ ở với chỉ số mới. Siêu Quái: HP ×5, miễn đóng băng và choáng.</summary>
         public void Spawn(bool isSuper)
         {
+            _channel.Reset();
             IsSuper = isSuper;
             _ledger.Clear();
             _beforeTaunt = null;
@@ -219,6 +228,41 @@ namespace MaPhap.Enemies
             _nextAttack = Mathf.Max(_nextAttack, Time.time + 0.4f);
         }
 
+        private void RestoreName()
+        {
+            if (_nameplate) _nameplate.SetName(_definition.DisplayName, IsSuper);
+        }
+
+        private bool UpdateChannel(float now)
+        {
+            if (_hitAt >= 0f) return false;
+            var rules = CombatTuning.Current;
+            if (!Healing)
+            {
+                if (!_channel.Begin(rules, Stats.Hp, Stats.MaxHp, now)) return false;
+                _channelTenths = -1;
+                _speedX = 0f;
+                _lungeUntil = 0f;
+                CombatText.Show(transform.position + Vector3.up, "Gồng hồi máu!", CombatText.Notice);
+            }
+            long amount = _channel.Complete(rules, Stats.MaxHp, now);
+            if (amount > 0)
+            {
+                RestoreName();
+                long before = Stats.Hp;
+                Stats.Heal(amount);
+                CombatText.Show(transform.position + Vector3.up, "+" + (Stats.Hp - before), CombatText.Heal);
+                return false;
+            }
+            int left = Mathf.CeilToInt(_channel.Remaining(now) * 10f);
+            if (_nameplate && left != _channelTenths)
+            {
+                _channelTenths = left;
+                _nameplate.SetName($"Gồng hồi máu {left / 10f:0.0}s", false);
+            }
+            return true;
+        }
+
         private void Update()
         {
             float now = Time.time;
@@ -235,6 +279,7 @@ namespace MaPhap.Enemies
             }
 
             _velocityX = 0f;
+            if (_status.IsBoss && UpdateChannel(now)) return;
             if (_tauntUntil > 0f && (now >= _tauntUntil || _target == null || _target.Stats.IsDead))
             {
                 if (_beforeTaunt != null && !_beforeTaunt.Stats.IsDead &&
@@ -359,7 +404,7 @@ namespace MaPhap.Enemies
 
         private float FlySpeed()
         {
-            if (State == EnemyState.Dead || !_status.CanAct || _hitAt >= 0) return 0f;
+            if (State == EnemyState.Dead || Healing || !_status.CanAct || _hitAt >= 0) return 0f;
             bool chase = State == EnemyState.Chase && _target;
             float y = chase
                 ? Mathf.Clamp(_target.transform.position.y, _home.y - Dive, _home.y + Rise)
@@ -427,7 +472,7 @@ namespace MaPhap.Enemies
                 // Rời tầm trong lúc quái vung thì né được đòn.
                 if (InReach(d, 1.15f))
                 {
-                    DamageRoll roll = DamageCalculator.Roll(Stats.CongLuc, 100f, Stats.ChiMang, _rng);
+                    DamageRoll roll = DamageCalculator.Roll(Stats.CongLuc, _status.IsBoss ? 100f * CombatTuning.Current.BossAttack : 100f, Stats.ChiMang, _rng);
                     int counter = 0;
                     if (TryGetComponent<Elements.ElementAffinity>(out var source) &&
                         _target.TryGetComponent<Elements.PlayerElement>(out var player) && player.Current)
@@ -466,6 +511,7 @@ namespace MaPhap.Enemies
 
         private void Die(float now)
         {
+            _channel.Reset();
             State = EnemyState.Dead;
             _target = null;
             _hitAt = -1f;

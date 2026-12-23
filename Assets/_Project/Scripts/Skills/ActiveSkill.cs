@@ -116,11 +116,22 @@ namespace MaPhap.Skills
         protected SkillHitResult ResolveHit(CharacterStats me, ElementDefinition element, Damageable target, SkillHitSpec spec, float bonusPercent = 0f)
         {
             int slot = _skill.Slot;
+            float factor = _build ? _build.Factor() : 1f;
+            // Dị biến không gieo hiệu ứng ngũ hành nhưng vẫn nhận hệ số vai trò của chủ.
+            var origin = element ? element : CurrentElement;
+            if (origin)
+            {
+                var rules = CombatTuning.Current;
+                factor *= rules.Damage(origin.Type, CombatTuning.Stage(_unlocks));
+                if (slot == 4 && origin.Type == ElementType.Hoa &&
+                    ((target.TryGetComponent(out Enemies.EnemyController enemy) && (enemy.Healing || enemy.WindingUp)) ||
+                     (target.TryGetComponent(out DomainSkill domain) && domain.Casting)))
+                    factor *= rules.FireMultiplier;
+            }
+            spec.Percent *= factor;
+            spec.Flat = (long)Math.Round(spec.Flat * (double)factor);
             if (_build)
             {
-                float factor = _build.Factor();
-                spec.Percent *= factor;
-                spec.Flat = (long)Math.Round(spec.Flat * (double)factor);
                 if ((slot == 6 || slot == 7) && _build.Current && _build.Current.Type == VariantType.Loi)
                 {
                     var c = _build.Current.Control;
@@ -129,7 +140,19 @@ namespace MaPhap.Skills
                     spec.NonCritical = ElementOnHit.PercentOf(me.CongLuc, bonusPercent * factor * SkillLevelRules.DamageMultiplier(_level) * (100 + me.Bonus.DamagePercent) / 100f);
                 }
             }
+            StatusEffects waterTarget = null;
+            if (slot == 3 && element && element.Type == ElementType.Thuy)
+                target.TryGetComponent(out waterTarget);
+            bool slowed = waterTarget && waterTarget.State.IsSlowed(Time.time);
             var result = SkillHit.Deal(me, element, target, spec, _rng);
+            if (waterTarget && result.Dealt > 0)
+            {
+                if (waterTarget.IsBoss)
+                {
+                    if (target.TryGetComponent(out Enemies.EnemyController boss)) boss.ChillChannel();
+                }
+                else if (slowed) waterTarget.TryWaterLock();
+            }
             if (_build && slot <= 2 && result.Dealt > 0) _build.GainMarks(true);
             return result;
         }

@@ -122,6 +122,11 @@ namespace MaPhap.Tests
             Assert.AreEqual(hp - hp / 50, _rig.Me.Hp, 1);
             Assert.AreEqual(20 - System.Math.Round(max * 0.05), _rig.Me.Ki, 1);
             Assert.AreEqual(damage + 14, _rig.Me.Bonus.DamagePercent);
+            Assert.AreEqual(1f, _rig.MyStatus.IncomingFactor());
+            yield return new WaitForSeconds(4.1f);
+            Assert.AreEqual(1.03f, _rig.MyStatus.IncomingFactor(), 0.0001f);
+            yield return new WaitForSeconds(3f);
+            Assert.AreEqual(1f, _rig.MyStatus.IncomingFactor());
         }
 
         [UnityTest]

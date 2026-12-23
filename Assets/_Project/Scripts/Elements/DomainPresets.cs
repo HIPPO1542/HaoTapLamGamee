@@ -8,17 +8,17 @@ namespace MaPhap.Elements
             DomainType.KhongGian => new DomainTrait
             {
                 Name = "Hư Không Đoạn Tuyệt", RadiusPixels = 192f, Duration = 5f, CastTime = 0.6f,
-                DamageCutPercent = 30, SlowPercent = 40, BossEffectPercent = 10,
+                DamageCutPercent = 30, SlowPercent = 40, BossEffectPercent = 0,
             },
             DomainType.TamLinh => new DomainTrait
             {
                 Name = "Huyễn Cảnh Mê Tâm", RadiusPixels = 224f, Duration = 5f, CastTime = 0.6f,
-                StunSeconds = 2, BossEffectPercent = 10,
+                StunSeconds = 2, BossEffectPercent = 0,
             },
             _ => new DomainTrait
             {
                 Name = "Thánh Quang Thẩm Phán", RadiusPixels = 128f, Duration = 5f, CastTime = 0.6f,
-                DrainCurrentPercent = 50, BossEffectPercent = 10,
+                DrainCurrentPercent = 50, BossEffectPercent = 0,
             },
         };
 

@@ -24,7 +24,8 @@ namespace MaPhap.Skills
 
         public override Sprite Icon => CurrentElement != null ? CurrentElement.Skill5Icon : null;
         public override string Title => CurrentElement != null ? CurrentElement.Skill5.Name : "";
-        public override string Describe() => CurrentElement != null ? CurrentElement.Skill5.Describe(_level) : "";
+        public override string Describe() => CurrentElement != null ? CurrentElement.Skill5.Describe(_level)
+            + (CurrentElement.Type == ElementType.Hoa ? " Khi hết buff, nhận thêm 3% sát thương trong 3 giây." : "") : "";
 
         protected override void Update()
         {
@@ -79,6 +80,7 @@ namespace MaPhap.Skills
                     _myStatus?.ClearSlow();
                     break;
                 case SupportKind.InnerFire:
+                    if (_myStatus) _myStatus.ScheduleExposure(t.Duration);
                     me.PayHp((long)Math.Round(me.Hp * t.HpCostPercent / 100.0));
                     break;
             }

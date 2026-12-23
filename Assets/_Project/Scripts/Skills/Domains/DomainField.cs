@@ -66,16 +66,16 @@ namespace MaPhap.Skills
             {
                 if (!_zone.Rolled.Add(foe)) continue;
                 foe.TryGetComponent(out StatusEffects status);
-                int scale = status != null && status.IsBoss ? _trait.BossEffectPercent : 100;
+                if (status && status.IsBoss) continue;
                 if (_trait.StunSeconds > 0 && status != null)
                 {
-                    float duration = _trait.StunSeconds * scale / 100f;
+                    float duration = _trait.StunSeconds;
                     if (!status.ApplyDomainStun(duration)) continue;
                     CombatText.Show(foe.transform.position + Vector3.up, $"Choáng {duration:0.#}s", CombatText.Notice);
                 }
                 if (_trait.DrainCurrentPercent > 0)
                 {
-                    int percent = _trait.DrainCurrentPercent * scale / 100;
+                    int percent = _trait.DrainCurrentPercent;
                     var stats = foe.Stats;
                     foe.DrainHealth((long)(stats.Hp * (decimal)percent / 100), _caster);
                     stats.DrainKi((long)(stats.Ki * (decimal)percent / 100));
@@ -96,8 +96,8 @@ namespace MaPhap.Skills
             foreach (DomainField f in Active)
             {
                 if (actor.gameObject.scene != f.gameObject.scene || !f._zone.Allows(actor) || actor.Friendly == f._friendly || !f._zone.Contains(actor.transform.position)) continue;
-                float scale = actor.TryGetComponent(out StatusEffects status) && status.IsBoss ? f._trait.BossEffectPercent / 100f : 1f;
-                return 1f - (damage ? f._trait.DamageCutPercent : f._trait.SlowPercent) * scale / 100f;
+                if (actor.TryGetComponent(out StatusEffects status) && status.IsBoss) return 1f;
+                return 1f - (damage ? f._trait.DamageCutPercent : f._trait.SlowPercent) / 100f;
             }
             return 1f;
         }

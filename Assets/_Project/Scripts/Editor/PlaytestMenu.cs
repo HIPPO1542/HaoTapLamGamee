@@ -97,7 +97,8 @@ namespace MaPhap.Editor
 
         private static void CheckKey()
         {
-            if (!Application.isPlaying || Time.frameCount == _keyFrame) return;
+            if (!Application.isPlaying || Time.frameCount == _keyFrame ||
+                SessionState.GetBool("MaPhap.TestArena.Active", false)) return;
             _keyFrame = Time.frameCount;
             if (_active && _preview == null && Time.frameCount % 15 == 0)
             {

@@ -12,6 +12,7 @@ namespace MaPhap.Skills
         [SerializeField] private PlayerDomain _domain;
 
         private bool _casting;
+        public bool Casting => _casting;
 
         private DomainDefinition Current => _domain != null ? _domain.Current : null;
 

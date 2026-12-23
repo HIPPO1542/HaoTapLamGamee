@@ -13,7 +13,8 @@ namespace MaPhap.Skills
 
         public override Sprite Icon => CurrentElement != null ? CurrentElement.Skill4Icon : null;
         public override string Title => CurrentElement != null ? CurrentElement.Skill4.Name : "";
-        public override string Describe() => CurrentElement != null ? CurrentElement.Skill4.Describe() : "";
+        public override string Describe() => CurrentElement != null ? CurrentElement.Skill4.Describe()
+            + (CurrentElement.Type == ElementType.Hoa ? " +40% sát thương khi địch đang vận chiêu." : "") : "";
 
         protected override int KiCostPercent => CurrentElement != null ? CurrentElement.Skill4.KiCostPercent : 100;
 

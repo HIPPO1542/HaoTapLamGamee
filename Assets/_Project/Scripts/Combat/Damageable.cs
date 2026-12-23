@@ -108,6 +108,8 @@ namespace MaPhap.Combat
             var status = GetComponent<StatusEffects>();
             if (status != null)
             {
+                float incoming = status.IncomingFactor();
+                if (incoming != 1f) rawDamage = (long)Math.Round(rawDamage * (double)incoming);
                 if (critical) rawDamage = DamageCalculator.RoundUp(rawDamage * (double)status.CritTakenMultiplier);
                 // Trúng độc giảm Giáp: gộp với phần xuyên giáp sẵn có.
                 int poison = status.GiapReducePercent;
