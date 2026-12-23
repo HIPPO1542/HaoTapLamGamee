@@ -2,12 +2,13 @@ using UnityEngine;
 
 namespace MaPhap.Placeholder
 {
-    // Atlas tạm của hồ ly. Gốc hình nằm ở ngực, đuôi xòe về sau khi tiến hóa.
+    // Chung dáng và màu lông với hồ ly nhỏ. Mỗi mốc thêm một đôi đuôi.
     internal sealed class FoxArt
     {
         private const int W = 80, H = 64;
-        private const int Ink = 0x141433, Deep = 0x203660, Blue = 0x14638b, Jade = 0x00acb2,
-            Ice = 0x4ff9e0, White = 0xe4fffa, Gold = 0xffb740, Light = 0xfff49d, Red = 0xf33942;
+        private const int Ink = 0x0b436a, Shade = 0x106080, Deep = 0x0b9693,
+            Teal = 0x07d9b9, Mint = 0x51e7d4, Ice = 0x90f1ea, Snow = 0xcdfcfd,
+            White = 0xf4ffff, Honey = 0xffb954, Gold = 0xffec98;
         private readonly Sprite[] _frames = new Sprite[12];
         private readonly Texture2D _atlas;
         private readonly Color32[] _pixels = new Color32[W*H];
@@ -22,14 +23,13 @@ namespace MaPhap.Placeholder
             {
                 System.Array.Clear(_pixels, 0, _pixels.Length);
                 Draw(tier, i);
-                Outline();
                 _atlas.SetPixels32(i%4*W, i/4*H, W, H, _pixels);
             }
             _atlas.Apply(false, true);
             for (int i = 0; i < _frames.Length; i++)
             {
                 _frames[i] = Sprite.Create(_atlas, new Rect(i%4*W, i/4*H, W, H),
-                    new Vector2(46f/W, 30f/H), 32, 0, SpriteMeshType.FullRect);
+                    new Vector2(38f/W, 32f/H), 32, 0, SpriteMeshType.FullRect);
                 _frames[i].name = $"HoLy_{tier}_{i}";
             }
         }
@@ -43,123 +43,202 @@ namespace MaPhap.Placeholder
             Object.Destroy(_atlas);
         }
 
-        private void Dot(int x, int y, int c)
+        // Điểm ảnh tính từ góc trên trái. Chừa chỗ bên phải cho cú vồ.
+        private void Dot(int x, int y, int color)
         {
             if ((uint)x < W && (uint)y < H)
-                _pixels[y*W+x] = new Color32((byte)(c>>16), (byte)(c>>8), (byte)c, 255);
+                _pixels[(H-1-y)*W+x] = new Color32((byte)(color>>16), (byte)(color>>8), (byte)color, 255);
         }
 
-        private void Oval(int x, int y, int w, int h, int c)
+        private void Stamp(int x, int y, string[] rows)
         {
-            for (int j = -h; j <= h; j++)
-            for (int i = -w; i <= w; i++)
-                if (i*i*h*h + j*j*w*w <= w*w*h*h) Dot(x+i,y+j,c);
-        }
-
-        private void Fang(int x, int y, int dx, int dy, int r, int c)
-        {
-            int n = Mathf.Max(1, Mathf.Abs(dx)+Mathf.Abs(dy));
-            for (int i = 0; i <= n; i++)
+            for (int j = 0; j < rows.Length; j++)
+            for (int i = 0; i < rows[j].Length; i++)
             {
-                int s = r*(n-i)/n;
-                Oval(x+i*dx/n, y+i*dy/n, s, s, c);
+                int color = rows[j][i] switch
+                {
+                    '#' => Ink, 's' => Shade, 'd' => Deep, 't' => Teal, 'm' => Mint,
+                    'i' => Ice, 'w' => Snow, '*' => White, 'g' => Gold, 'h' => Honey, _ => 0
+                };
+                if (color != 0) Dot(x+i, y+j, color);
             }
         }
 
-        private void Outline()
+        // Tách tai, má và mõm để khi cắn không kéo giãn cả mặt.
+        private static readonly string[] Head =
         {
-            bool Solid(int p) => _pixels[p].a == 255;
-            for (int p = W; p < _pixels.Length-W; p++)
-                if (!Solid(p) && (Solid(p-1) || Solid(p+1) || Solid(p-W) || Solid(p+W)))
-                    _pixels[p] = new Color32(13, 16, 44, 254);
-        }
+            "   ##",
+            "   #im##       ##",
+            "   #witt#     #mt#",
+            "   #siwmt#    #tt#",
+            "   #dswwmt#  #dmt#",
+            "   #tdiwwtt# #dwt#",
+            "   #tdiw*itt#dmit#",
+            "   #tdiw*witddtms#",
+            "   #ttdiwwwmtdd##",
+            "    #tdiwwwitttmm#",
+            "    #ttmwwwmtttiim#",
+            "    #tttmimttttmimt#",
+            "     #tttmttttttmmt#",
+            "#####dtttttttttttmt#",
+            " #mttttttmttttt##ttd#",
+            "  #dttttttmttt#*##tm#",
+            "   ##dtttttmit#s##tim#",
+            "     #dtttmiiimddmiwwi#",
+            "    #diimiiwwwwwwwwwws#",
+            "     ##iwwww******wii#",
+            "       ##siwwwwwiis##",
+            "         #########"
+        };
+
+        private static readonly string[] Body =
+        {
+            "     ######   ####",
+            "   ##mttttt##diwwi#",
+            "  #mittmtttttiw**wi#",
+            " #miimtttttttiw**ww#",
+            " #timtttttttdiw*wwi#",
+            " #tmttttttdtdmiwwis#",
+            " #tttttttmiddtmwis#",
+            " #dttttdiiwdttdis#",
+            "  #dtttd##sdttd##",
+            "   #ttd#  #ttd#",
+            "   #mi#   #mi#",
+            "    #s#    ##",
+            "     #"
+        };
+
+        private static readonly string[] Paw = { " #dd#", "#tti#", "#mi#", " #s#", "  #" };
+        private static readonly string[] HindLeg = { " ####", "#mittmtt", "#diwwii#", " ######" };
+        private static readonly string[] Foreleg =
+        {
+            "   ttd#",
+            "  dttd#",
+            "  #ttmi####",
+            "  #dttmiwww#",
+            "   #diiiww#",
+            "    ######"
+        };
+        private static readonly string[] Muzzle = { "wwww##", "**ww##", "iiis#", "###" };
+        private static readonly string[] Bite = { "www###", "**ww##", "#w###", "#h#", "wi#", "##" };
+        private static readonly string[] Charm = { " # ", "#g#", "#h#", " # " };
 
         private void Draw(int tier, int frame)
         {
-            bool bite = frame >= 8;
-            int reach = frame switch { 8 => 5, 9 => 7, 10 => 4, 11 => 2, _ => 0 };
             float phase = frame * Mathf.PI / 4;
+            int reach = frame switch { 8 => 2, 9 => 6, 10 => 5, 11 => 2, _ => 0 };
             int bob = Mathf.RoundToInt(Mathf.Sin(phase));
-            int y = 30 + bob;
-            int accent = tier == 3 ? Gold : Ice;
-
-            // Đuôi lửa cuộn lệch pha, duỗi khi lao tới.
-            for (int k = 1-tier; k <= tier-1; k++)
-            for (int i = 0; i <= 28; i++)
+            int x = 34 + reach;
+            int y = 34 + bob - reach/3;
+            // Lớp xa đậm hơn. Mỗi đuôi có một nhịp riêng và giữ gốc ở hông.
+            if (tier == 3)
             {
-                float t = i/28f;
-                int u = 39 - i - tier + k*k;
-                int v = y + Mathf.RoundToInt((k*10 + (bite ? 0 : 5))*t +
-                    4*Mathf.Sin(phase - t*5 + k*.6f)*t + 2*Mathf.Sin(t*6));
-                int r = Mathf.RoundToInt((1-t)*2 + Mathf.Sin(t*Mathf.PI)*3);
-                int c = i > 22 ? White : i > 17 ? Ice : k%2 == 0 ? Jade : Blue;
-                for (int j = -r; j <= r; j++)
-                    Dot(u,v+j, j == -r && r > 0 ? Deep : j > r/2 ? Ice : c);
-                if (i == 19) Fang(u,v+1,-7,5,1,accent);
-            }
-
-            // Chân sau, ngực và móng vuốt.
-            Fang(37,y-3,-11,-6,4,Deep);
-            Fang(36,y,-8,-9+bob,4,Blue);
-            Fang(31,y-6,-6,-4+bob,2,Ice);
-            Fang(48,y-3,6+reach,-9,4,Deep);
-            Oval(42,y,12+reach,7,Deep);
-            Oval(42,y+2,12+reach,5,Jade);
-            Fang(41,y+5,-10,2,2,Ice);
-            int x = 52 + reach;
-            int paw = x + (bite ? 10 : 0);
-            int low = y - (bite ? 5 : 11) + bob;
-            Fang(x-5,y-2,paw-x+5,low-y+1,5,Blue);
-            Oval(paw,low,4,2,Jade);
-            for (int i = 0; i < 3; i++) Fang(paw+i*2,low,1,-3,1,White);
-
-            // Bờm nhiều lớp và giáp vai.
-            for (int j = 0; j < 3+tier; j++)
-            {
-                int h = y + 9 - j*3;
-                int dx = -8-tier*2+j%2*3;
-                Fang(x-4,h,dx,6-j*2,5,Deep);
-                Fang(x-4,h+1,dx+1,6-j*2,3,j%2 == 0 ? Ice : Jade);
+                Tail(x,y,-2,phase,reach);
+                Tail(x,y,2,phase,reach);
             }
             if (tier >= 2)
             {
-                Oval(x-6,y,6,6,Ink);
-                Fang(x-5,y+2,-9,4,4,accent);
-                Fang(x-6,y+1,-7,3,3,Deep);
-                Fang(x-6,y,-1,-6,3,accent);
-                Oval(x-6,y,2,2,Ink);
-                Oval(x-6,y,1,1,Red);
+                Tail(x,y,-1,phase,reach);
+                Tail(x,y,1,phase,reach);
             }
+            Tail(x,y,0,phase,reach);
 
-            int b = y + 5 - reach/2;
-            Fang(x+5,b+5,-2,10,4,Blue);
-            Oval(x+3,b,8,7,Jade);
-            Fang(x,b+4,-9,11,5,Ice);
-            Fang(x,b+3,-7,9,3,Deep);
-            Fang(x+4,b-3,-7,-6,4,White);
-            Fang(x+2,b-1,-8,0,3,Ice);
-            int jaw = bite ? 5 : 2;
-            Fang(x+6,b-5,7,-jaw,3,Ice);
-            Fang(x+6,b-4,7,1-jaw,2,Ink);
-            if (bite) Fang(x+7,b-5,4,-3,1,Red);
-            Fang(x+8,b-2,6,1,3,White);
-            Fang(x+11,b-3,0,-jaw,1,White);
-            Oval(x+13,b-1,2,1,Ink);
-            Fang(x+7,b+1,-7,3,3,Ink);
-            Fang(x+6,b+1,-5,2,1,Red);
-            Dot(x+6,b+1,Light);
+            if (reach == 0)
+            {
+                Stamp(x+5,y+6-bob,Paw);
+                Stamp(x+13,y+6+bob,Paw);
+            }
+            Stamp(x,y,Body);
+            // Lông hông nối liền gốc đuôi.
+            Dot(x+1,y+3,Mint);
+            Dot(x+1,y+4,Teal);
+            Dot(x+1,y+5,Deep);
+            if (reach > 0)
+            {
+                Stamp(x-5,y+7,HindLeg);
+                Stamp(x+9,y+7,Foreleg);
+            }
+            int hx = x+1+reach/2;
+            int hy = y-19+reach/2;
+            Stamp(hx,hy,Head);
+            Stamp(hx+20,hy+17,reach >= 5 ? Bite : Muzzle);
             if (tier >= 2)
             {
-                Fang(x+7,b+4,-8,9,3,Deep);
-                Fang(x+7,b+5,-8,9,2,accent);
-                Fang(x+7,b+5,2,5,1,Light);
+                Stamp(x+13,y+6,Charm);
+                Dot(hx+16,hy+10,Gold);
+                Dot(hx+16,hy+11,Honey);
             }
             if (tier == 3)
             {
-                Fang(x+6,b+6,-2,11,2,Gold);
-                Fang(x+6,b+7,-2,10,1,Light);
-                Oval(x+6,b+5,1,2,Red);
-                Fang(x-4,y+6,-12,12,2,Gold);
+                // Viền tai và ấn ngôi sao chỉ xuất hiện khi đủ năm đuôi.
+                Dot(hx+5,hy+8,Honey);
+                Dot(hx+6,hy+8,Gold);
+                Dot(hx+6,hy+9,Honey);
+                Dot(hx+7,hy+9,Gold);
+                Dot(hx+15,hy+11,Gold);
+                Dot(hx+17,hy+11,Gold);
+                Dot(hx+16,hy+12,Gold);
+                Dot(hx+16,hy+11,White);
+                Dot(x+11,y+4,Honey);
+                Dot(x+12,y+5,Gold);
+                Dot(x+16,y+5,Gold);
+                Dot(x+17,y+4,Honey);
+            }
+        }
+
+        private void Tail(int x, int y, int index, float phase, int reach)
+        {
+            // Hai cung nối nhau ở phần lông dày nhất, chóp đuôi uốn ngược.
+            (Vector2 bend, Vector2 middle, Vector2 curl, Vector2 tip) = index switch
+            {
+                -2 => (new Vector2(0,-4), new Vector2(-6,-16), new Vector2(-11,-27), new Vector2(-19,-28)),
+                -1 => (new Vector2(-4,-1), new Vector2(-12,-12), new Vector2(-22,-24), new Vector2(-26,-13)),
+                 1 => (new Vector2(-5,5), new Vector2(-15,10), new Vector2(-26,16), new Vector2(-29,7)),
+                 2 => (new Vector2(-1,11), new Vector2(-9,17), new Vector2(-16,23), new Vector2(-22,18)),
+                 _ => (new Vector2(-7,9), new Vector2(-15,-2), new Vector2(-25,-15), new Vector2(-30,0))
+            };
+            Vector2 root = new Vector2(4,4);
+            int layer = Mathf.Abs(index);
+            float wave = phase + index*1.15f;
+            middle.y += Mathf.Sin(wave)*2;
+            curl.y += Mathf.Sin(wave-.6f)*3;
+            tip.y += Mathf.Sin(wave-1.3f)*3;
+            tip.x -= reach*.6f;
+            float fold = 1-reach*.035f;
+            // Tô chồng các lát tròn, giữ đường viền 1 px quanh từng đuôi.
+            for (int pass = 0; pass < 2; pass++)
+            for (int i = 0; i <= 56; i++)
+            {
+                float t = i/56f;
+                float a = i < 28 ? t*2 : t*2-1, b = 1-a;
+                Vector2 p = i < 28
+                    ? root*(b*b) + bend*(2*b*a) + middle*(a*a)
+                    : middle*(b*b) + curl*(2*b*a) + tip*(a*a);
+                int cx = x + Mathf.RoundToInt(p.x);
+                int cy = y + Mathf.RoundToInt(4+(p.y-4)*fold);
+                float width = 4.9f-layer*.54f;
+                float slope = t/.55f;
+                float radius = t < .55f ? 1.5f + (width-1.5f)*slope*slope : width*(1-t)/.45f;
+                int size = Mathf.CeilToInt(radius+1);
+                float r = radius + 1-pass;
+                for (int j = -size; j <= size; j++)
+                for (int k = -size; k <= size; k++)
+                {
+                    if (k*k+j*j > r*r) continue;
+                    int c = Ink;
+                    if (pass == 1)
+                    {
+                        c = layer == 2 ? Deep : Teal;
+                        if (j > radius*.45f) c = layer == 2 ? Shade : Deep;
+                        if (j < -radius*.25f) c = layer == 2 ? Teal : Mint;
+                        if (t > .42f && j < -radius*.62f) c = Ice;
+                        if (t > .58f && k < -1 && j < 0) c = Snow;
+                        if (t > .62f + j*.025f) c = j < 0 ? Ice : Mint;
+                        if (t > .71f + j*.018f) c = j < 0 ? Snow : Ice;
+                        if (t > .86f) c = White;
+                    }
+                    Dot(cx+k,cy+j,c);
+                }
             }
         }
     }
