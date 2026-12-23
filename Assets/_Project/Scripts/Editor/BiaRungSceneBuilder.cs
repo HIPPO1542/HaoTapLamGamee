@@ -28,7 +28,8 @@ namespace MaPhap.Editor
     [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
     public static partial class BiaRungSceneBuilder
     {
-        public const string ScenePath = "Assets/_Project/Scenes/Map_BiaRung.unity";
+        internal const string Cum1SceneDir = "Assets/_Project/Scenes/Cum1";
+        public const string ScenePath = Cum1SceneDir + "/Map_BiaRung.unity";
         private const string ArtDir = "Assets/_Project/Art/Placeholder/BiaRung";
         private const string UiArtDir = "Assets/_Project/Art/Placeholder/UI";
         private const string DataDir = "Assets/_Project/Data";

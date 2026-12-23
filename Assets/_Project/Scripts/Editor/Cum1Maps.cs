@@ -25,7 +25,7 @@ namespace MaPhap.Editor
 
         private sealed class MapSpec
         {
-            public string Scene, DisplayName, Folder = "Assets/_Project/Scenes";
+            public string Scene, DisplayName, Folder = Cum1SceneDir;
             public bool InBuild = true;
             public float MinX = -10f, MaxX = 70f, CameraMaxY = 20f;
             public Vector3 Start = new Vector3(0f, 1f, 0f);
@@ -145,7 +145,7 @@ namespace MaPhap.Editor
             int before = scenes.Count;
             foreach (MapSpec m in Cum1Maps())
             {
-                string path = $"Assets/_Project/Scenes/{m.Scene}.unity";
+                string path = $"{m.Folder}/{m.Scene}.unity";
                 if (File.Exists(path) && !scenes.Exists(s => s.path == path)) scenes.Add(new EditorBuildSettingsScene(path, true));
             }
             if (scenes.Count != before) EditorBuildSettings.scenes = scenes.ToArray();
