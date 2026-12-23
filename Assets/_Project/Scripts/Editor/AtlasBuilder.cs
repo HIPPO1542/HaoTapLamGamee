@@ -10,7 +10,6 @@ namespace MaPhap.Editor
 {
     public static partial class BiaRungSceneBuilder
     {
-        private const string AtlasArtDir = "Assets/_Project/Art/Placeholder/Atlas";
         private const string AtlasData = EnemyDataDir + "/Atlas";
         private const string AtlasPrefabs = RegionalPrefabs + "/Atlas";
 
@@ -19,7 +18,6 @@ namespace MaPhap.Editor
         {
             if (EditorApplication.isPlayingOrWillChangePlaymode) return;
             EnsureFolder(AtlasData);
-            EnsureFolder(AtlasArtDir);
             EnsureFolder(AtlasPrefabs);
             var previous = _map;
             var enemies = _enemyRoot;
@@ -161,19 +159,17 @@ namespace MaPhap.Editor
                 if (Region!=ElementType.Moc) _map.Ground="L6_DatSoi";
                 if (i is 12 or 21 or 26 or 30 or 32) { _map.Ground="L6_DatHang"; _map.GroundRow=17; }
                 var layers=Group(root,"AtlasLayers");
-                var art=new MaPhap.Placeholder.AtlasArt(i);
-                for(int n=0;n<3;n++)
+                foreach (string layer in new[]{"Chân trời","Cảnh xa","Cảnh gần"})
                 {
-                    string path=$"{AtlasArtDir}/Zone{i}_{n}.png";
-                    if (!System.IO.File.Exists(path)) System.IO.File.WriteAllBytes(path,art.Layers[n].EncodeToPNG());
-                    var sprite=ImportPixelSprite(path,Vector2.one*.5f);
-                    CreateSprite(n==0?"Chân trời":n==1?"Cảnh xa":"Cảnh gần",sprite,layers,-105+n*10);
+                    var image=Group(layers,layer).gameObject.AddComponent<SpriteRenderer>();
+                    image.sortingOrder=-105+(layers.childCount-1)*10;
                 }
                 Terrain(i);
                 Routes(i);
                 Populate(i,species);
                 root.gameObject.AddComponent<RegionalMap>().SetEntry(new Vector3(-7,i==16?2.8f:Floor(-7)+.8f));
                 BuildTerrain(root);
+                new AtlasIllustration(i).Apply(root);
             }
 
             private void Routes(int i)

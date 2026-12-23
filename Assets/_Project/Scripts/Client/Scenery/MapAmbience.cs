@@ -85,14 +85,21 @@ namespace MaPhap.World
                         Cluster(Motion.Swallow,_art.Swallow(false),new Vector2(x,6),8,1,new Color32(147,161,174,224),2,10);
                 }
             }
-            if (zone is 7 or 10 or 11)
+            if (zone==7)
             {
-                float x=zone==7?19:zone==10?18:46;
-                float bottom=zone==7?2:zone==10?3:0;
+                Cluster(Motion.Glint,_art.Glint,new Vector2(17.5f,2.45f),1.1f,.3f,
+                    new Color32(208,251,255,204),4,2.5f);
+                Cluster(Motion.Butterfly,_art.Butterfly,new Vector2(27,3),3,1.4f,
+                    new Color32(255,209,121,232),3,4.6f);
+            }
+            if (zone is 10 or 11)
+            {
+                float x=zone==10?18:46;
+                float bottom=zone==10?3:0;
                 Cluster(Motion.Cascade,_art.Drop,new Vector2(x,13),zone==11?4:2,13-bottom,
                     new Color32(192,240,255,170),16,1.15f);
                 Cluster(Motion.Mist,_art.Glow,new Vector2(x,bottom+.15f),3,1.1f,
-                    new Color32(205,247,255,118),6,2.3f);
+                    new Color32(205,247,255,70),6,2.3f);
             }
             if (zone is 9 or 18 or 20 or 23 or 26)
             {
@@ -269,7 +276,7 @@ namespace MaPhap.World
                     case Motion.Mist:
                         at.y+=p.Travel*t;
                         at.x+=t*2;
-                        scaleX*=6+3*t;
+                        scaleX*=3+2*t;
                         scaleY*=1.3f+t;
                         break;
                     case Motion.Butterfly:

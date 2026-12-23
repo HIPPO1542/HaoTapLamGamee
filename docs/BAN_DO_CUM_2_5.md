@@ -25,10 +25,14 @@ Từ Đường Mòn của một trong năm tuyến, trả MQ-06 cho Đạo Sư r
 
 - [WorldAtlas](../Assets/_Project/Scripts/Shared/World/WorldAtlas.cs) lưu tên, kích thước, sơ đồ nối và điều kiện. Mã nội bộ 29–34 dành cho sáu nhánh. Bốn map 7, 13, 18, 24 an toàn.
 - [AtlasBuilder](../Assets/_Project/Scripts/Editor/AtlasBuilder.cs) dùng bộ dựng Cụm 1 cho mặt đất, cầu, cổng và quái. Menu dựng lại chỉ dùng khi sửa dữ liệu. Tên và HP, Công Lực của 37 cấu hình chính theo bảng quái. 18 cấu hình nhánh đang dùng chỉ số mẫu. Chưa chốt kinh tế hay giá trị rơi mới.
-- Scene Map_BiaRung cung cấp camera, HUD, điều khiển. Khi chuyển map, hệ thống tắt địa hình, quái và cổng mẫu rồi nạp prefab đích trong Prefabs/Resources/Atlas. Ba lớp nền được vẽ trước bằng [AtlasArt](../Assets/_Project/Scripts/Placeholder/AtlasArt.cs). Ảnh nền dùng 32 PPU, Point, không nén. Để thay ảnh, ghi đè PNG cùng tên và giữ .meta.
-- Mỗi khu dùng chung bộ cánh cho quái bay. Hiệu ứng môi trường dùng giới hạn 48 đối tượng của Cụm 1. Mức chi tiết thấp cập nhật tối đa 30 lần mỗi giây. Chưa đo FPS hay bộ nhớ trên thiết bị đích.
-- Hình còn là placeholder. Cần duyệt cảnh, hoàn thiện tạo hình từng loài, các hiệu ứng địa hình đặc thù, AI riêng, pha boss, NPC, nhiệm vụ và lối vào phó bản. Chưa chốt tốc độ mạnh lên trước khi có kinh tế và trang bị.
+- Scene Map_BiaRung cung cấp camera, HUD, điều khiển. Khi chuyển map, hệ thống tắt địa hình, quái và cổng mẫu rồi nạp prefab đích trong Prefabs/Resources/Atlas. [AtlasIllustration](../Assets/_Project/Scripts/Editor/AtlasIllustration.cs) gắn hình vào prefab trong Editor. Trong game, nền toàn cảnh, tia sáng và sương di chuyển theo ba tốc độ. Khung nhìn khi bay và khi đổi tỉ lệ cửa sổ được tính trong [AtlasStage](../Assets/_Project/Scripts/World/Maps/AtlasStage.cs).
+- [Bộ hình thế giới](../Assets/_Project/Art/World) có 7 tấm Vista, mỗi tấm 4 toàn cảnh theo thứ tự từ trên xuống. Hai tấm Scenery chứa 32 vật trang trí. 11 tấm Bestiary có 5 loài mỗi tấm và 4 tư thế mỗi loài. Ảnh nhập ở 32 PPU, Point, không nén. Giữ .meta và các vùng cắt khi thay tấm hình.
+- Dữ liệu từng loài trong Data/Enemies/Atlas gắn tư thế đứng, di chuyển, ra đòn, trúng đòn và gục. Mỗi loài dùng lại một số tư thế giữa các trạng thái. Quái bay lấy hình từ chính dữ liệu của loài. Phần hoạt động của quái, chỉ số và vùng va chạm tách khỏi hình mới.
+- Cầu, mặt đất và nước vẫn dùng bộ dựng địa hình Cụm 1. Hiệu ứng môi trường giới hạn 48 đối tượng mỗi khu. Chế độ chi tiết thấp cập nhật hiệu ứng tối đa 30 lần mỗi giây. Chưa đo FPS hay bộ nhớ trên thiết bị đích.
+- Phần việc tiếp theo gồm hiệu ứng địa hình đặc thù, AI riêng, pha boss, NPC, nhiệm vụ và lối vào phó bản. Chưa chốt tốc độ mạnh lên trước khi có kinh tế và trang bị.
 
 ## Kiểm tra ngày 23/12/2026
 
-Unity chạy đạt 184/184 bài EditMode. PlayMode chọn hai bài VisitEveryZone và RouteGateNeedsTurnInAndReturnsToVisitedTrail, cả hai đạt. Kiểm tra đi qua cổng theo dữ liệu, vị trí đáp, rơi cầu, vùng an toàn, quái bay và trở về tuyến gốc. Vẫn cần chơi thủ công để duyệt đường chạy, nhảy, bay và hình ảnh từng khu.
+Unity chạy đạt 186/186 bài EditMode. PlayMode chọn hai bài VisitEveryZone và RouteGateNeedsTurnInAndReturnsToVisitedTrail, cả hai đạt. Kiểm tra đi qua cổng theo dữ liệu, vị trí đáp, rơi cầu, vùng an toàn, quái bay và trở về tuyến gốc. Vẫn cần chơi thủ công để duyệt đường chạy, nhảy, bay và hình ảnh từng khu.
+
+Bản cập nhật hình ảnh kiểm tra riêng 28 toàn cảnh và 55 bộ hình quái qua AtlasArtTests. Lượt PlayMode có thêm WorldArtCapture trên bản sao để chụp hình 28 khu, đạt tổng cộng 3/3. Ảnh xem cục bộ trong `Logs/WorldArt/index.html`, không đóng gói vào game.

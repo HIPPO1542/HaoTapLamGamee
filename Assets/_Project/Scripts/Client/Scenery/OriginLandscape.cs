@@ -63,13 +63,9 @@ namespace MaPhap.World
             }
             else
             {
-                if (zone==7)
-                {
-                    Place("Trúc",journey.Data.Bamboo,-4,0,5,-27);
-                    Place("Trúc",journey.Data.Bamboo,28,1.3f,4,-27);
-                }
                 enabled=false;
                 level.GetComponentInParent<AtlasStage>().Backdrop(_camera);
+                return;
             }
 
             foreach (var sr in _scenery.GetComponentsInChildren<SpriteRenderer>())

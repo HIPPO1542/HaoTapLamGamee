@@ -1,5 +1,4 @@
 using MaPhap.Enemies;
-using MaPhap.Placeholder;
 using MaPhap.Player;
 using UnityEngine;
 
@@ -17,8 +16,6 @@ namespace MaPhap.World
 #endif
         }
         private int _zone;
-        private RaptorArt _wings;
-        private EnemyDefinition _bird;
         private Transform _planes;
         private float _middle;
         private Camera _camera;
@@ -40,7 +37,7 @@ namespace MaPhap.World
             stage._zone=i;
             var terrain=Instantiate(prefab,stage.transform,false);
             foreach(var enemy in terrain.GetComponentsInChildren<EnemyController>(true))
-                if (enemy.name=="Flight") stage.Flight(enemy);
+                if (enemy.name=="Flight") Flight(enemy);
             foreach(var gate in terrain.GetComponentsInChildren<MapExit>(true))
             {
                 string condition=WorldAtlas.Requirement(i,WorldAtlas.Number(gate.TargetScene));
@@ -52,20 +49,11 @@ namespace MaPhap.World
             return true;
         }
 
-        private void Flight(EnemyController enemy)
+        private static void Flight(EnemyController enemy)
         {
-            if (!_bird)
-            {
-                _wings=new RaptorArt(WorldAtlas.Theme(_zone));
-                var f=_wings.Frames;
-                _bird=Instantiate(enemy.Definition);
-                _bird.SetRegionalForm(enemy.Definition,enemy.Definition.DisplayName,f,1.5f);
-                var flap=new Sprite[12];
-                System.Array.Copy(f,flap,12);
-                _bird.SetupFrames(flap,flap,new[]{f[0],f[12],f[13],f[14],f[7]},new[]{f[7],f[9]},new[]{f[3],f[5],f[6]});
-            }
-            enemy.name=_bird.DisplayName;
-            enemy.ConfigureFlight(_bird,enemy.transform.position.x);
+            var form = enemy.Definition;
+            enemy.name = form.DisplayName;
+            enemy.ConfigureFlight(form,enemy.transform.position.x);
         }
 
         internal void Backdrop(Camera camera)
@@ -83,13 +71,21 @@ namespace MaPhap.World
         {
             if (!_camera || !_planes) return;
             var at=_camera.transform.position;
-            float scale=Mathf.Max(1.76f,2*_camera.orthographicSize*_camera.aspect/27+1.06f);
-            for(int i=0;i<3;i++)
+            float viewH = _camera.orthographicSize*2;
+            float viewW = viewH*_camera.aspect;
+            float pan = Mathf.Clamp((at.x-_middle)/Mathf.Max(1,_middle+10-viewW*.5f),-1,1);
+            for (int i=0;i<3;i++)
             {
-                float delta=i==0?0:i==1?.09f:.21f;
-                var plane=_planes.GetChild(i);
-                plane.position=new Vector3(at.x+(_middle-at.x)*delta,at.y+(4-at.y)*delta);
-                plane.localScale=Vector3.one*scale;
+                // Mép ảnh luôn ngoài khung hình kể cả khi đổi tỉ lệ màn hình và bay sát trần.
+                var plane = _planes.GetChild(i);
+                float width = i==0 ? 47.75f : 32;
+                float height = i==0 ? 7.6875f : 12;
+                float scale = Mathf.Max((viewH+1.7f)/height,(viewW+3)/width);
+                float room = Mathf.Max(0,(width*scale-viewW)*.5f-.12f);
+                float x = pan*room*(i==0?.77f:i==1?.87f:.97f);
+                float y = Mathf.Clamp((at.y-4)*.13f,-.65f,.65f);
+                plane.position = new Vector3(at.x-x,at.y-y);
+                plane.localScale = Vector3.one*scale;
             }
         }
 
@@ -112,8 +108,6 @@ namespace MaPhap.World
         private void OnDestroy()
         {
             if (_player && _zone==8) _player.TerrainSpeed=1f;
-            _wings?.Dispose();
-            if (_bird) Destroy(_bird);
         }
     }
 }

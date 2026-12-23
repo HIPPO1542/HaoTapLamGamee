@@ -14,28 +14,28 @@ MonoBehaviour:
   m_EditorClassIdentifier: MaPhap.Runtime::MaPhap.Enemies.EnemyDefinition
   _displayName: "Ma Nh\xE2n B\xF3ng T\u1ED1i"
   _archetype: {fileID: 0}
-  _sprite: {fileID: 21300016, guid: b11ebaf3796c412ab5d6c19b49e627ec, type: 3}
+  _sprite: {fileID: 21300032, guid: 37e491c3016856f5a5570b8953c599b7, type: 3}
   _idleFrames:
-  - {fileID: 21300016, guid: b11ebaf3796c412ab5d6c19b49e627ec, type: 3}
+  - {fileID: 21300032, guid: 37e491c3016856f5a5570b8953c599b7, type: 3}
   _moveFrames:
-  - {fileID: 21300018, guid: b11ebaf3796c412ab5d6c19b49e627ec, type: 3}
-  - {fileID: 21300016, guid: b11ebaf3796c412ab5d6c19b49e627ec, type: 3}
-  - {fileID: 21300020, guid: b11ebaf3796c412ab5d6c19b49e627ec, type: 3}
-  - {fileID: 21300016, guid: b11ebaf3796c412ab5d6c19b49e627ec, type: 3}
+  - {fileID: 21300032, guid: 37e491c3016856f5a5570b8953c599b7, type: 3}
+  - {fileID: 21300034, guid: 37e491c3016856f5a5570b8953c599b7, type: 3}
+  - {fileID: 21300032, guid: 37e491c3016856f5a5570b8953c599b7, type: 3}
+  - {fileID: 21300036, guid: 37e491c3016856f5a5570b8953c599b7, type: 3}
   _attackFrames:
-  - {fileID: 21300016, guid: b11ebaf3796c412ab5d6c19b49e627ec, type: 3}
-  - {fileID: 21300020, guid: b11ebaf3796c412ab5d6c19b49e627ec, type: 3}
-  - {fileID: 21300022, guid: b11ebaf3796c412ab5d6c19b49e627ec, type: 3}
-  - {fileID: 21300022, guid: b11ebaf3796c412ab5d6c19b49e627ec, type: 3}
-  - {fileID: 21300018, guid: b11ebaf3796c412ab5d6c19b49e627ec, type: 3}
+  - {fileID: 21300032, guid: 37e491c3016856f5a5570b8953c599b7, type: 3}
+  - {fileID: 21300036, guid: 37e491c3016856f5a5570b8953c599b7, type: 3}
+  - {fileID: 21300038, guid: 37e491c3016856f5a5570b8953c599b7, type: 3}
+  - {fileID: 21300038, guid: 37e491c3016856f5a5570b8953c599b7, type: 3}
+  - {fileID: 21300032, guid: 37e491c3016856f5a5570b8953c599b7, type: 3}
   _hurtFrames:
-  - {fileID: 21300020, guid: b11ebaf3796c412ab5d6c19b49e627ec, type: 3}
-  - {fileID: 21300016, guid: b11ebaf3796c412ab5d6c19b49e627ec, type: 3}
+  - {fileID: 21300036, guid: 37e491c3016856f5a5570b8953c599b7, type: 3}
+  - {fileID: 21300032, guid: 37e491c3016856f5a5570b8953c599b7, type: 3}
   _dieFrames:
-  - {fileID: 21300018, guid: b11ebaf3796c412ab5d6c19b49e627ec, type: 3}
-  - {fileID: 21300020, guid: b11ebaf3796c412ab5d6c19b49e627ec, type: 3}
+  - {fileID: 21300036, guid: 37e491c3016856f5a5570b8953c599b7, type: 3}
+  - {fileID: 21300034, guid: 37e491c3016856f5a5570b8953c599b7, type: 3}
   _rank: 0
-  _bodyScale: 0.29276597
+  _bodyScale: 0.281806816
   _aggroRange: 0
   _hpMin: 750000
   _hpMax: 900000

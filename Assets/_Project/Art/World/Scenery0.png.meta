@@ -1,0 +1,269 @@
+fileFormatVersion: 2
+guid: fa82cc429f71596e9a041eeaf8d39001
+TextureImporter:
+  serializedVersion: 13
+  mipmaps:
+    enableMipMap: 0
+    sRGBTexture: 1
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    wrapU: 1
+    wrapV: 1
+  nPOTScale: 0
+  spriteMode: 2
+  spriteMeshType: 0
+  spritePixelsToUnits: 32
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  textureType: 8
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    textureFormat: -1
+    textureCompression: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Prop0
+      rect:
+        serializedVersion: 2
+        x: 21
+        y: 948
+        width: 285
+        height: 246
+      alignment: 9
+      pivot: {x: 0.5, y: 0.50000000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: 02305410000000000800000000000000
+      internalID: 21300000
+    - serializedVersion: 2
+      name: Prop1
+      rect:
+        serializedVersion: 2
+        x: 331
+        y: 950
+        width: 277
+        height: 239
+      alignment: 9
+      pivot: {x: 0.5, y: 0.50000000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: 22305410000000000800000000000000
+      internalID: 21300002
+    - serializedVersion: 2
+      name: Prop2
+      rect:
+        serializedVersion: 2
+        x: 635
+        y: 948
+        width: 294
+        height: 294
+      alignment: 9
+      pivot: {x: 0.5, y: 0.50000000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: 42305410000000000800000000000000
+      internalID: 21300004
+    - serializedVersion: 2
+      name: Prop3
+      rect:
+        serializedVersion: 2
+        x: 977
+        y: 948
+        width: 245
+        height: 237
+      alignment: 9
+      pivot: {x: 0.5, y: 0.50000000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: 62305410000000000800000000000000
+      internalID: 21300006
+    - serializedVersion: 2
+      name: Prop4
+      rect:
+        serializedVersion: 2
+        x: 12
+        y: 646
+        width: 295
+        height: 269
+      alignment: 9
+      pivot: {x: 0.5, y: 0.50000000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: 82305410000000000800000000000000
+      internalID: 21300008
+    - serializedVersion: 2
+      name: Prop5
+      rect:
+        serializedVersion: 2
+        x: 335
+        y: 645
+        width: 257
+        height: 280
+      alignment: 9
+      pivot: {x: 0.5, y: 0.50000000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: a2305410000000000800000000000000
+      internalID: 21300010
+    - serializedVersion: 2
+      name: Prop6
+      rect:
+        serializedVersion: 2
+        x: 632
+        y: 644
+        width: 293
+        height: 272
+      alignment: 9
+      pivot: {x: 0.5, y: 0.50000000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: c2305410000000000800000000000000
+      internalID: 21300012
+    - serializedVersion: 2
+      name: Prop7
+      rect:
+        serializedVersion: 2
+        x: 956
+        y: 644
+        width: 286
+        height: 279
+      alignment: 9
+      pivot: {x: 0.5, y: 0.50000000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: e2305410000000000800000000000000
+      internalID: 21300014
+    - serializedVersion: 2
+      name: Prop8
+      rect:
+        serializedVersion: 2
+        x: 17
+        y: 341
+        width: 281
+        height: 272
+      alignment: 9
+      pivot: {x: 0.5, y: 0.50000000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: 03305410000000000800000000000000
+      internalID: 21300016
+    - serializedVersion: 2
+      name: Prop9
+      rect:
+        serializedVersion: 2
+        x: 330
+        y: 334
+        width: 280
+        height: 280
+      alignment: 9
+      pivot: {x: 0.5, y: 0.50000000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: 23305410000000000800000000000000
+      internalID: 21300018
+    - serializedVersion: 2
+      name: Prop10
+      rect:
+        serializedVersion: 2
+        x: 655
+        y: 333
+        width: 251
+        height: 284
+      alignment: 9
+      pivot: {x: 0.5, y: 0.50000000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: 43305410000000000800000000000000
+      internalID: 21300020
+    - serializedVersion: 2
+      name: Prop11
+      rect:
+        serializedVersion: 2
+        x: 1003
+        y: 329
+        width: 183
+        height: 289
+      alignment: 9
+      pivot: {x: 0.5, y: 0.50000000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: 63305410000000000800000000000000
+      internalID: 21300022
+    - serializedVersion: 2
+      name: Prop12
+      rect:
+        serializedVersion: 2
+        x: 13
+        y: 55
+        width: 283
+        height: 175
+      alignment: 9
+      pivot: {x: 0.5, y: 0.50000000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: 83305410000000000800000000000000
+      internalID: 21300024
+    - serializedVersion: 2
+      name: Prop13
+      rect:
+        serializedVersion: 2
+        x: 327
+        y: 33
+        width: 266
+        height: 259
+      alignment: 9
+      pivot: {x: 0.5, y: 0.50000000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: a3305410000000000800000000000000
+      internalID: 21300026
+    - serializedVersion: 2
+      name: Prop14
+      rect:
+        serializedVersion: 2
+        x: 631
+        y: 32
+        width: 284
+        height: 227
+      alignment: 9
+      pivot: {x: 0.5, y: 0.50000000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: c3305410000000000800000000000000
+      internalID: 21300028
+    - serializedVersion: 2
+      name: Prop15
+      rect:
+        serializedVersion: 2
+        x: 946
+        y: 31
+        width: 305
+        height: 268
+      alignment: 9
+      pivot: {x: 0.5, y: 0.50000000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: e3305410000000000800000000000000
+      internalID: 21300030
+    nameFileIdTable:
+      Prop0: 21300000
+      Prop1: 21300002
+      Prop2: 21300004
+      Prop3: 21300006
+      Prop4: 21300008
+      Prop5: 21300010
+      Prop6: 21300012
+      Prop7: 21300014
+      Prop8: 21300016
+      Prop9: 21300018
+      Prop10: 21300020
+      Prop11: 21300022
+      Prop12: 21300024
+      Prop13: 21300026
+      Prop14: 21300028
+      Prop15: 21300030
