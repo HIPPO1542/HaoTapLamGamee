@@ -21,7 +21,7 @@ namespace MaPhap.Player
 
         internal WallStep ClearWall(float dx, float delay = 0.12f)
         {
-            bool stuck = Mathf.Abs(dx) > 0.25f && Mathf.Abs(_motor.AutoMove.x) > 0.2f &&
+            bool stuck = _motor.State != PlayerState.Attack && Mathf.Abs(dx) > 0.25f && Mathf.Abs(_motor.AutoMove.x) > 0.2f &&
                 Mathf.Abs(_motor.Velocity.x) < 0.3f;
             _blocked = stuck ? _blocked + Time.deltaTime : 0f;
             if (!_climbing)

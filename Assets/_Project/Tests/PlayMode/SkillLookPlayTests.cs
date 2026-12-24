@@ -58,6 +58,35 @@ namespace MaPhap.Tests
         }
 
         [UnityTest]
+        public IEnumerator Milestones_OneAccentPerCast([Values(3, 5, 7)] int level)
+        {
+            SetLevel(level);
+            _rig.Element.Set(ElementType.Thuy);
+            _rig.Motor.GetComponent<PlayerVariant>().Select((int)VariantType.Loi);
+            _rig.Motor.GetComponent<PlayerDomain>().Select((int)DomainType.KhongGian);
+            yield return _rig.StandAt(2f);
+            ActiveSkill[] skills = { _rig.Skill<MeleeStrikeSkill>(), _rig.Skill<RangedStrikeSkill>(),
+                _rig.Skill<DashSkill>(), _rig.Skill<AreaSkill>(), _rig.Skill<SupportSkill>(),
+                _rig.Skill<VariantAttackSkill>(), _rig.Skill<VariantControlSkill>(), _rig.Skill<DomainSkill>() };
+            for (int slot = 1; slot <= skills.Length; slot++)
+            {
+                _rig.Me.RestoreAll();
+                bool ok = slot == 1 ? ((MeleeStrikeSkill)skills[0]).TryStrike() : skills[slot-1].TryCast();
+                Assert.IsTrue(ok, $"Ô {slot}");
+                string name = slot == 2 ? "Skill2_Fins" : "Skill_Rank";
+                float until = Time.time + 1.5f;
+                while (!GameObject.Find(name) && Time.time < until) yield return null;
+                var mark = GameObject.Find(name);
+                Assert.IsNotNull(mark, $"Ô {slot}");
+                var image = mark.GetComponent<SpriteRenderer>();
+                StringAssert.StartsWith($"Rank_{slot}_{SkillLook.Tier(level)}_", image.sprite.name);
+                Assert.Less(image.color.a, 1f);
+                yield return new WaitForSeconds(.8f);
+                Assert.IsNull(GameObject.Find(name), $"Ô {slot} còn hình sau khi kết thúc");
+            }
+        }
+
+        [UnityTest]
         public IEnumerator HighLevelLook_LeavesNothingBehind()
         {
             SetLevel(7);

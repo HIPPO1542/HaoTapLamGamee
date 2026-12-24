@@ -1,0 +1,89 @@
+fileFormatVersion: 2
+guid: 270714a0c68f558c9208f8dbeaedbfd1
+TextureImporter:
+  serializedVersion: 13
+  mipmaps:
+    enableMipMap: 0
+    sRGBTexture: 1
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    wrapU: 1
+    wrapV: 1
+  nPOTScale: 0
+  spriteMode: 2
+  spriteMeshType: 0
+  spritePixelsToUnits: 32
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  textureType: 8
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    textureFormat: -1
+    textureCompression: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Zone19
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 773
+        width: 1528
+        height: 246
+      alignment: 9
+      pivot: {x: 0.5, y: 0.50000000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: 02305410000000000800000000000000
+      internalID: 21300000
+    - serializedVersion: 2
+      name: Zone20
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 517
+        width: 1528
+        height: 246
+      alignment: 9
+      pivot: {x: 0.5, y: 0.50000000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: 22305410000000000800000000000000
+      internalID: 21300002
+    - serializedVersion: 2
+      name: Zone21
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 261
+        width: 1528
+        height: 246
+      alignment: 9
+      pivot: {x: 0.5, y: 0.50000000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: 42305410000000000800000000000000
+      internalID: 21300004
+    - serializedVersion: 2
+      name: Zone22
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 5
+        width: 1528
+        height: 246
+      alignment: 9
+      pivot: {x: 0.5, y: 0.50000000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: 62305410000000000800000000000000
+      internalID: 21300006
+    nameFileIdTable:
+      Zone19: 21300000
+      Zone20: 21300002
+      Zone21: 21300004
+      Zone22: 21300006

@@ -3,14 +3,6 @@ using UnityEngine;
 
 namespace MaPhap.Skills
 {
-    public enum KiCostMode
-    {
-        /// <summary>Ô 1–5: số KI cố định theo cấp (cộng điểm KI = đánh được nhiều lần hơn).</summary>
-        Fixed = 0,
-        /// <summary>Ô 6–8: % KI tối đa, tăng theo hệ số cấp.</summary>
-        PercentOfMaxKi = 1,
-    }
-
     /// <summary>Dữ liệu một kỹ năng (phím 1–8), 7 cấp. Số liệu chỉnh trong Inspector, asset trong Data/.</summary>
     [CreateAssetMenu(menuName = "MaPhap/Skill Definition", fileName = "Skill")]
     public class SkillDefinition : ScriptableObject
@@ -21,9 +13,9 @@ namespace MaPhap.Skills
 
         [Header("Tiêu hao KI")]
         [SerializeField] private KiCostMode _kiCostMode = KiCostMode.Fixed;
-        [Tooltip("Ô 1–5: KI tốn ở cấp 1 → 7")]
+        [Tooltip("Ô 1–4: KI tốn ở cấp 1 → 7")]
         [SerializeField] private long[] _kiCostByLevel = { 1, 2, 8, 40, 100, 160, 400 };
-        [Tooltip("Ô 6–8: % KI tối đa ở cấp 1 (cấp cao nhân hệ số 100% → 140%)")]
+        [Tooltip("Ô 5 cố định, ô 6–8: % KI tối đa ở cấp 1 (cấp cao nhân hệ số 100% → 140%)")]
         [SerializeField] private float _kiPercentOfMax;
 
         [Header("Cấp 1 (cấp cao nhân hệ số trong SkillLevelRules)")]
@@ -79,17 +71,8 @@ namespace MaPhap.Skills
         public float DamagePercent => _damagePercent;
         public int DataVersion => _dataVersion;
 
-        public long GetKiCost(int level, long maxKi)
-        {
-            level = SkillLevelRules.Clamp(level);
-            if (_kiCostMode == KiCostMode.PercentOfMaxKi)
-            {
-                double pct = _kiPercentOfMax * SkillLevelRules.KiPercentMultiplier(level);
-                return Math.Max(1, (long)Math.Round(maxKi * pct / 100.0));
-            }
-            if (_kiCostByLevel == null || _kiCostByLevel.Length == 0) return 0;
-            return _kiCostByLevel[Math.Min(level, _kiCostByLevel.Length) - 1];
-        }
+        public long GetKiCost(int level, long maxKi) =>
+            SkillCost.BaseCost(_kiCostMode, _kiCostByLevel, _kiPercentOfMax, _slot == 5 ? 1 : level, maxKi);
 
         public float GetCooldown(int level) => _cooldown * SkillLevelRules.CooldownMultiplier(level);
         public float GetDamagePercent(int level) => _damagePercent * SkillLevelRules.DamageMultiplier(level);

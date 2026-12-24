@@ -120,7 +120,7 @@ namespace MaPhap.UI
             for (int i=0;i<count;i++)
             {
                 int id=_smith ? OriginBag.GearId(P.Element,i) : OriginBag.Orb+i;
-                var row=Row(_left,"Product"+id,i,151,OriginCounter.ItemIcon(id),OriginBag.Name(id),OriginBag.Detail(id,Data),202);
+                var row=Row(_left,"Product"+id,i,151,id,OriginBag.Name(id),OriginBag.Detail(id,Data),202);
                 if (id>=OriginBag.Guard)
                 {
                     _limits[id-OriginBag.Guard]=row.Find("Detail").GetComponent<Text>();
@@ -144,7 +144,7 @@ namespace MaPhap.UI
             }
         }
 
-        private Transform Row(Transform parent,string name,int i,float top,HudIcon icon,string title,string detail,int width)
+        private Transform Row(Transform parent,string name,int i,float top,int itemId,string title,string detail,int width)
         {
             var row=Box(parent,name,0,top-i*67,406,65,i%2==0?Paper:new Color32(244,220,178,255)).transform;
             if (parent==_list)
@@ -153,7 +153,7 @@ namespace MaPhap.UI
                 rect.anchorMin=rect.anchorMax=new Vector2(.5f,1);
             }
             var cell=Plate(row,"Cell",-170,0,54,54,Skin.Well);
-            Box(cell,"Icon",0,0,43,43,Color.white,_hud.Icons[icon]).preserveAspect=true;
+            Box(cell,"Icon",0,0,43,43,Color.white,InventoryIcons.Bag(itemId, _hud.Icons)).preserveAspect=true;
             Label(row,title,width/2f-135,14,width,28,17,Green,TextAnchor.MiddleLeft);
             Label(row,detail,width/2f-135,-14,width,33,15,Ink,TextAnchor.MiddleLeft).name="Detail";
             return row;
@@ -192,7 +192,7 @@ namespace MaPhap.UI
             int n=0;
             if (!second)
             {
-                for(int id=0;id<=OriginBag.BoundOrb;id++)
+                for(int id=0;id<=OriginBag.LastGem;id++)
                 {
                     int count=Bag.Count(P,id);
                     if (count<=0) continue;
@@ -203,6 +203,15 @@ namespace MaPhap.UI
                     }
                     if (count>0) Item(id,n++,false,count,false);
                 }
+#if UNITY_EDITOR
+                if (P.IsTrial)
+                    foreach (int sample in Bag.TrialSamples)
+                    {
+                        var entry = MaPhap.Player.CharacterCatalog.Shared.Item(sample);
+                        if (entry != null)
+                            Row(_list, "Sample"+sample, n++, -34, sample, entry.name, "Mẫu thử", 320);
+                    }
+#endif
                 if(n==0) Empty(_list,"Túi đang trống",_trade?"Bạn có thể đưa Vàng.":"Món vừa mua sẽ hiện ở đây.");
             }
             else if (_trade)
@@ -215,11 +224,18 @@ namespace MaPhap.UI
                 for(int slot=0;slot<5;slot++)
                 {
                     int id=OriginBag.GearId(P.Element,slot);
+                    if (Bag.SampleAt(slot) is MaPhap.Player.CharacterItem sample)
+                    {
+                        Row(_list, "Worn"+slot, n++, -34, sample.id, sample.name, sample.GearDetail, 320);
+                        continue;
+                    }
                     bool on=Bag.Worn[slot];
                     bool special=on && (Bag.StoredMask & (1<<slot))==0;
-                    Row(_list,"Worn"+slot,n++,-34,OriginCounter.ItemIcon(id),Bag.Label(id,special),
+                    Row(_list,"Worn"+slot,n++,-34,id,Bag.Label(id,special),
                         on ? OriginBag.Detail(id,Data,Bag.Upgraded(slot)) : "Chưa trang bị",320);
                 }
+                if (Bag.SampleAt(5) is MaPhap.Player.CharacterItem costume)
+                    Row(_list, "Worn5", n++, -34, costume.id, costume.name, costume.GearDetail, 320);
             }
             _list.sizeDelta=new Vector2(410,Mathf.Max(478,n*67));
             if (_trade) UpdateOffer();
@@ -237,7 +253,7 @@ namespace MaPhap.UI
             int available=Bag.Transferable(P,id,special);
             string detail=OriginBag.Detail(id,Data,special && (Bag.UpgradedMask & (1<<(id%4)))!=0);
             string label=Bag.Label(id,special);
-            var row=Row(_list,"Item"+id,index,-34,OriginCounter.ItemIcon(id),
+            var row=Row(_list,"Item"+id,index,-34,id,
                 label+(count>1?"  ×"+count:""),detail,221);
             if (available==0)
             {
@@ -273,7 +289,7 @@ namespace MaPhap.UI
             shield.raycastTarget=true;
             var card=Plate(shield.transform,"Card",0,0,400,316,Skin.Paper);
             var cell=Plate(card,"Cell",0,103,76,76,Skin.Active);
-            Box(cell,"Item",0,0,57,57,Color.white,_hud.Icons[OriginCounter.ItemIcon(id)]).preserveAspect=true;
+            Box(cell,"Item",0,0,57,57,Color.white,InventoryIcons.Bag(id, _hud.Icons)).preserveAspect=true;
             string name=Bag.Label(id,special);
             Label(card,name,0,42,364,32,22,Green);
             bool upgraded=special && (Bag.UpgradedMask & (1<<(id%4)))!=0;

@@ -98,6 +98,38 @@ namespace MaPhap.Tests
         }
 
         [Test]
+        public void Boss_SegmentsAndLastHit()
+        {
+            var a = new CharacterStats(StatSettings.Default);
+            var b = new CharacterStats(StatSettings.Default);
+            var ledger = new DamageLedger();
+            int first = 0, second = 0;
+            ledger.Earned += (actor, _) => { if (actor == a) first++; else second++; };
+            ledger.AddBossHit(a, 5, 95, 100);
+            ledger.AddBossHit(b, 25, 70, 100);
+            Assert.AreEqual(1, first);
+            Assert.AreEqual(3, second);
+            ledger.AddBossHit(a, 5, 75, 100);
+            Assert.AreEqual(3, ledger.Milestone);
+            ledger.AddBossHit(a, 74, 1, 100);
+            ledger.AddBossHit(b, 1, 0, 100);
+            Assert.AreEqual(8, first);
+            Assert.AreEqual(4, second);
+            Assert.IsNull(ledger.Top);
+            Assert.AreSame(b, ledger.LastHit);
+            var rights = new LootRights(ledger.LastHit, 0, true);
+            Assert.IsFalse(rights.CanPick(a, 29.9f));
+            Assert.IsTrue(rights.CanPick(a, 30));
+            ledger.Clear();
+            Assert.AreEqual(0, ledger.Milestone);
+            Assert.IsNull(ledger.LastHit);
+            second = 0;
+            ledger.AddBossHit(b, 100, 0, 100);
+            Assert.AreEqual(10, second, "Đòn kết liễu vượt nhiều mốc vẫn được tính đủ");
+            Assert.AreSame(b, ledger.LastHit);
+        }
+
+        [Test]
         public void ResetBase_RevivesWithNewStats()
         {
             var s = new CharacterStats(StatSettings.Default);

@@ -18,13 +18,36 @@ namespace MaPhap.Skills
 
         public event Action Changed;
 
+#if UNITY_EDITOR
+        public bool PreviewAll { get; private set; }
+        public bool FreePreviewKi { get; private set; }
+
+        // Overlay the campaign locks. A quest may still update _open while previewing.
+        public void PreviewSkills(bool enabled, bool freeKi)
+        {
+            FreePreviewKi = enabled && freeKi;
+            if (PreviewAll == enabled) return;
+            PreviewAll = enabled;
+            var element = GetComponent<Elements.PlayerElement>();
+            element.enabled = enabled;
+            GetComponent<Elements.PlayerVariant>().enabled = enabled;
+            GetComponent<Elements.PlayerDomain>().enabled = enabled;
+            if (!enabled) element.Set(GetComponent<World.OriginJourney>().Profile.Element);
+            Changed?.Invoke();
+        }
+#endif
+
         /// <summary>Tool Editor đặt số ô mở sẵn.</summary>
         public void Setup(int openFromStart) => _openFromStart = openFromStart;
 
         public bool IsUnlocked(int slot)
         {
             Ensure();
-            return slot >= 1 && slot <= SlotCount && _open[slot - 1];
+            if (slot < 1 || slot > SlotCount) return false;
+#if UNITY_EDITOR
+            if (PreviewAll) return true;
+#endif
+            return _open[slot - 1];
         }
 
         /// <summary>Mở hoặc khóa một ô.</summary>

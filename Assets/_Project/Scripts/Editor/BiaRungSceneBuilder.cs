@@ -28,7 +28,8 @@ namespace MaPhap.Editor
     [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
     public static partial class BiaRungSceneBuilder
     {
-        public const string ScenePath = "Assets/_Project/Scenes/Map_BiaRung.unity";
+        internal const string Cum1SceneDir = "Assets/_Project/Scenes/Cum1";
+        public const string ScenePath = Cum1SceneDir + "/Map_BiaRung.unity";
         private const string ArtDir = "Assets/_Project/Art/Placeholder/BiaRung";
         private const string UiArtDir = "Assets/_Project/Art/Placeholder/UI";
         private const string DataDir = "Assets/_Project/Data";
@@ -144,7 +145,7 @@ namespace MaPhap.Editor
             SkillDefinition skill2 = EnsureSkill(Skill2Path, "Tầm xa một mục tiêu", 2, 3.5f, 2, 6, 50, 240, 600, 1_000, 2_400);
             SkillDefinition skill3 = EnsureSkill(Skill3Path, "Cơ động", 3, 2f, 2, 6, 50, 240, 600, 1_000, 2_400);
             SkillDefinition skill4 = EnsureSkill(Skill4Path, "Chuyên biệt", 4, 5f, 3, 15, 120, 600, 1_500, 2_400, 6_000);
-            SkillDefinition skill5 = EnsureSkill(Skill5Path, "Hỗ trợ", 5, 10f, 4, 20, 160, 800, 2_000, 3_200, 8_000);
+            SkillDefinition skill5 = EnsureSkill(Skill5Path, "Hỗ trợ", 5, 10f, KiCostMode.PercentOfMaxKi, new long[0], 5f);
             // Ô 6–8 tốn % KI tối đa.
             SkillDefinition skill6 = EnsureSkill(Skill6Path, "Dị Biến tấn công", 6, 14f, KiCostMode.PercentOfMaxKi, new long[0], 4f);
             SkillDefinition skill7 = EnsureSkill(Skill7Path, "Dị Biến khống chế", 7, 19f, KiCostMode.PercentOfMaxKi, new long[0], 5f);
@@ -803,7 +804,7 @@ namespace MaPhap.Editor
             return frames.ToArray();
         }
 
-        /// <summary>4 hệ Dị Biến. Asset đã có thì giữ nguyên.</summary>
+        /// <summary>Giữ cả tài nguyên Phong. PlayerVariant lọc lựa chọn khi gắn vào nhân vật.</summary>
         private static List<VariantDefinition> EnsureVariants()
         {
             EnsureFolder(VariantDataDir);
@@ -888,14 +889,18 @@ namespace MaPhap.Editor
             foreach (PlayerAnim anim in (PlayerAnim[])Enum.GetValues(typeof(PlayerAnim)))
             {
                 var frames = new List<Sprite>();
-                for (int i = 0; File.Exists($"{dir}/M1_{anim}_{i}.png"); i++)
+                string prefix = File.Exists($"{dir}/Smooth_{anim}_0.png") ? "Smooth" : "M1";
+                for (int i = 0; File.Exists($"{dir}/{prefix}_{anim}_{i}.png"); i++)
                 {
-                    string path = $"{dir}/M1_{anim}_{i}.png";
+                    string path = $"{dir}/{prefix}_{anim}_{i}.png";
                     // Điểm neo: chân nằm đúng đáy collider (-0,75 unit = 24px dưới tâm nhân vật).
                     frames.Add(ImportPixelSprite(path, new Vector2(0.5f, (feet + 24f) / frame)));
                 }
                 PlayerAnimationSet.Clip old = set.Get(anim);
-                clips.Add(new PlayerAnimationSet.Clip { Anim = anim, Fps = old != null ? old.Fps : fps[(int)anim], Frames = frames.ToArray() });
+                float rate = old != null ? old.Fps : fps[(int)anim];
+                if (prefix == "Smooth" && old != null && old.Frames.Length != frames.Count)
+                    rate *= frames.Count / (float)old.Frames.Length;
+                clips.Add(new PlayerAnimationSet.Clip { Anim = anim, Fps = rate, Frames = frames.ToArray() });
             }
             set.Setup(clips.ToArray());
             EditorUtility.SetDirty(set);

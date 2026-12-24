@@ -21,8 +21,8 @@ MonoBehaviour:
     ProcChance: 15
     Effect: 13
     Duration: 4
-    Value1: 1.5
-    Value2: 200
+    Value1: 30
+    Value2: 0
     AfterDuration: 0
   _bonus:
     HpPercent: 0
@@ -98,7 +98,7 @@ MonoBehaviour:
     Name: "Cu\u1ED3ng Vi\xEAm N\u1ED9i T\u1EE9c"
     Kind: 3
     Duration: 4
-    HpCostPercent: 10
+    HpCostPercent: 2
     KiPercentPerBlock: 0
     KiBlockLimit: 0
     TeamRadius: 192
@@ -112,7 +112,7 @@ MonoBehaviour:
       ShieldPercent: 0
       ReducePercent: 0
       MoveSpeedPercent: 0
-      KiRestorePercent: 1.5
+      KiRestorePercent: 0
       DamagePercent: 14
       ReflectPercent: 0
       TeamPercent: 5
@@ -125,7 +125,7 @@ MonoBehaviour:
       ShieldPercent: 0
       ReducePercent: 0
       MoveSpeedPercent: 0
-      KiRestorePercent: 1.75
+      KiRestorePercent: 0
       DamagePercent: 15
       ReflectPercent: 0
       TeamPercent: 5.5
@@ -138,7 +138,7 @@ MonoBehaviour:
       ShieldPercent: 0
       ReducePercent: 0
       MoveSpeedPercent: 0
-      KiRestorePercent: 2
+      KiRestorePercent: 0
       DamagePercent: 16
       ReflectPercent: 0
       TeamPercent: 6
@@ -151,7 +151,7 @@ MonoBehaviour:
       ShieldPercent: 0
       ReducePercent: 0
       MoveSpeedPercent: 0
-      KiRestorePercent: 2.25
+      KiRestorePercent: 0
       DamagePercent: 17
       ReflectPercent: 0
       TeamPercent: 6.5
@@ -164,7 +164,7 @@ MonoBehaviour:
       ShieldPercent: 0
       ReducePercent: 0
       MoveSpeedPercent: 0
-      KiRestorePercent: 2.5
+      KiRestorePercent: 0
       DamagePercent: 18
       ReflectPercent: 0
       TeamPercent: 7
@@ -177,7 +177,7 @@ MonoBehaviour:
       ShieldPercent: 0
       ReducePercent: 0
       MoveSpeedPercent: 0
-      KiRestorePercent: 2.75
+      KiRestorePercent: 0
       DamagePercent: 19
       ReflectPercent: 0
       TeamPercent: 7.5
@@ -190,7 +190,7 @@ MonoBehaviour:
       ShieldPercent: 0
       ReducePercent: 0
       MoveSpeedPercent: 0
-      KiRestorePercent: 3
+      KiRestorePercent: 0
       DamagePercent: 20
       ReflectPercent: 0
       TeamPercent: 8

@@ -13,12 +13,12 @@ Số liệu nằm trong `Assets/_Project/Data/Elements/Element_*.asset` (chỉnh
 - **Chảy máu (4s):** +25% sát thương chí mạng nhận vào; mỗi giây mất máu vật lý (bị Giáp trừ).
 - **Trúng độc (4s):** -25% Giáp, -30% hồi phục.
 - **Đóng băng (1,5s):** tê cứng (không đi, không đánh), hết băng thì chậm 35% tốc chạy và tốc đánh trong 2,5s.
-- **Thiêu đốt (4s):** mỗi giây mất 1,5% máu tối đa, bỏ qua Giáp; với Boss có giới hạn.
+- **Thiêu đốt (4s):** mỗi giây chịu sát thương gốc bằng 30% Công Lực người gây, bỏ qua Giáp. Xem [chốt ngày 22/12](HE_CHIEN_DAU.md).
 - **Choáng (1,2s):** không cử động, không dùng kỹ năng; hết choáng thì không bay được trong 2,5s.
 
 ## Thông số dùng cho bản thử Cụm 1
 - Chảy máu mỗi giây: **10% Công Lực người đánh**.
-- Giới hạn thiêu đốt lên Boss: **mỗi giây tối đa 200% Công Lực người đánh**.
+- Boss dùng cùng công thức thiêu đốt. Unity còn dùng công thức cũ cho đến khi triển khai.
 
 ## Quy tắc
 - Cùng hiệu ứng không cộng dồn, trúng lại thì làm mới thời gian.

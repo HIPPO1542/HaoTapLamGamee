@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using MaPhap.Combat;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using Unity.Scripting.LifecycleManagement;
 
 namespace MaPhap.Skills
@@ -9,6 +10,7 @@ namespace MaPhap.Skills
     [NoAutoStaticsCleanup]
     public static class SkillTargets
     {
+        private static readonly Unity.Profiling.ProfilerMarker MeasureTargets = new Unity.Profiling.ProfilerMarker("MaPhap.Targets");
         private static readonly List<Collider2D> Overlaps = new List<Collider2D>();
 
         // Unity coi đối tượng đã hủy là null. Không cho phép chiêu đang bay đổi sang mục tiêu khác.
@@ -25,40 +27,48 @@ namespace MaPhap.Skills
         public static bool IsFoe(Damageable d) => d != null && !d.Friendly && !d.Stats.IsDead;
         public static bool IsAlly(Damageable d) => d != null && d.Friendly && !d.Stats.IsDead;
 
-        public static void InCircle(Vector2 center, float radius, bool allies, List<Damageable> result)
+        public static void InCircle(Vector2 center, float radius, bool allies, List<Damageable> result, Component source = null)
         {
+            Scene scene = source ? source.gameObject.scene : SceneManager.GetActiveScene();
             Overlaps.Clear();
-            Physics2D.OverlapCircle(center, radius, ContactFilter2D.noFilter, Overlaps);
-            Collect(allies, result);
+            scene.GetPhysicsScene2D().OverlapCircle(center, radius, ContactFilter2D.noFilter, Overlaps);
+            Collect(allies, result, scene);
         }
 
-        public static void InBox(Vector2 center, Vector2 size, bool allies, List<Damageable> result)
+        public static void InBox(Vector2 center, Vector2 size, bool allies, List<Damageable> result, Component source = null)
         {
+            Scene scene = source ? source.gameObject.scene : SceneManager.GetActiveScene();
             Overlaps.Clear();
-            Physics2D.OverlapBox(center, size, 0f, ContactFilter2D.noFilter, Overlaps);
-            Collect(allies, result);
+            scene.GetPhysicsScene2D().OverlapBox(center, size, 0f, ContactFilter2D.noFilter, Overlaps);
+            Collect(allies, result, scene);
         }
 
-        private static void Collect(bool allies, List<Damageable> result)
+        private static void Collect(bool allies, List<Damageable> result, Scene scene)
         {
+            using var measurement = MeasureTargets.Auto();
             result.Clear();
             foreach (Collider2D col in Overlaps)
             {
-                Damageable d = col.GetComponentInParent<Damageable>();
+                if (col.gameObject.scene != scene) continue;
+                if (!col.TryGetComponent(out Damageable d) && col.transform.parent)
+                    d = col.transform.parent.GetComponentInParent<Damageable>();
                 if ((allies ? IsAlly(d) : IsFoe(d)) && !result.Contains(d)) result.Add(d);
             }
         }
 
         /// <summary>Địch gần <paramref name="from"/> nhất trong bán kính, bỏ qua những con trong <paramref name="except"/>.</summary>
-        public static Damageable Nearest(Vector2 from, float radius, ICollection<Damageable> except = null)
+        public static Damageable Nearest(Vector2 from, float radius, ICollection<Damageable> except = null, Component source = null)
         {
+            Scene scene = source ? source.gameObject.scene : SceneManager.GetActiveScene();
             Overlaps.Clear();
-            Physics2D.OverlapCircle(from, radius, ContactFilter2D.noFilter, Overlaps);
+            scene.GetPhysicsScene2D().OverlapCircle(from, radius, ContactFilter2D.noFilter, Overlaps);
             Damageable best = null;
             float bestDistance = float.MaxValue;
             foreach (Collider2D col in Overlaps)
             {
-                Damageable d = col.GetComponentInParent<Damageable>();
+                if (col.gameObject.scene != scene) continue;
+                if (!col.TryGetComponent(out Damageable d) && col.transform.parent)
+                    d = col.transform.parent.GetComponentInParent<Damageable>();
                 if (!IsFoe(d) || (except != null && except.Contains(d))) continue;
                 float distance = Vector2.Distance(from, d.transform.position);
                 if (distance >= bestDistance) continue;

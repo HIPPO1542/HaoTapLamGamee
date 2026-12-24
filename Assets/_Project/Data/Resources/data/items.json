@@ -1,0 +1,271 @@
+{
+  "items": [
+    {
+      "id": 0,
+      "name": "Áo Vân Đồng",
+      "slot": "body",
+      "element": "kim",
+      "partId": 201,
+      "stats": {
+        "hp": 0,
+        "ki": 0,
+        "attack": 0,
+        "armor": 0
+      },
+      "description": "Ngoại hình Áo Vân Đồng",
+      "code": "body_0",
+      "iconPath": "assets/parts/1003.png",
+      "rarity": "common"
+    },
+    {
+      "id": 1,
+      "name": "Quần Vân Đồng",
+      "slot": "leg",
+      "element": "kim",
+      "partId": 301,
+      "stats": {
+        "hp": 0,
+        "ki": 0,
+        "attack": 0,
+        "armor": 0
+      },
+      "description": "Ngoại hình Quần Vân Đồng",
+      "code": "leg_1",
+      "iconPath": "assets/parts/1005.png",
+      "rarity": "common"
+    },
+    {
+      "id": 4,
+      "name": "Áo Diệp Bì",
+      "slot": "body",
+      "element": "moc",
+      "partId": 200,
+      "stats": {
+        "hp": 0,
+        "ki": 0,
+        "attack": 0,
+        "armor": 0
+      },
+      "description": "Ngoại hình Áo Diệp Bì",
+      "code": "body_4",
+      "iconPath": "assets/parts/1002.png",
+      "rarity": "common"
+    },
+    {
+      "id": 5,
+      "name": "Quần Diệp Bì",
+      "slot": "leg",
+      "element": "moc",
+      "partId": 300,
+      "stats": {
+        "hp": 0,
+        "ki": 0,
+        "attack": 0,
+        "armor": 0
+      },
+      "description": "Ngoại hình Quần Diệp Bì",
+      "code": "leg_5",
+      "iconPath": "assets/parts/1004.png",
+      "rarity": "common"
+    },
+    {
+      "id": 8,
+      "name": "Áo Triều Lam",
+      "slot": "body",
+      "element": "thuy",
+      "partId": 200,
+      "stats": {
+        "hp": 0,
+        "ki": 0,
+        "attack": 0,
+        "armor": 0
+      },
+      "description": "Ngoại hình Áo Triều Lam",
+      "code": "body_8",
+      "iconPath": "assets/parts/1002.png",
+      "rarity": "common"
+    },
+    {
+      "id": 9,
+      "name": "Quần Triều Lam",
+      "slot": "leg",
+      "element": "thuy",
+      "partId": 300,
+      "stats": {
+        "hp": 0,
+        "ki": 0,
+        "attack": 0,
+        "armor": 0
+      },
+      "description": "Ngoại hình Quần Triều Lam",
+      "code": "leg_9",
+      "iconPath": "assets/parts/1004.png",
+      "rarity": "common"
+    },
+    {
+      "id": 12,
+      "name": "Áo Hồng Nham",
+      "slot": "body",
+      "element": "hoa",
+      "partId": 201,
+      "stats": {
+        "hp": 0,
+        "ki": 0,
+        "attack": 0,
+        "armor": 0
+      },
+      "description": "Ngoại hình Áo Hồng Nham",
+      "code": "body_12",
+      "iconPath": "assets/parts/1003.png",
+      "rarity": "common"
+    },
+    {
+      "id": 13,
+      "name": "Quần Hồng Nham",
+      "slot": "leg",
+      "element": "hoa",
+      "partId": 301,
+      "stats": {
+        "hp": 0,
+        "ki": 0,
+        "attack": 0,
+        "armor": 0
+      },
+      "description": "Ngoại hình Quần Hồng Nham",
+      "code": "leg_13",
+      "iconPath": "assets/parts/1005.png",
+      "rarity": "common"
+    },
+    {
+      "id": 16,
+      "name": "Áo Sơn Giáp",
+      "slot": "body",
+      "element": "tho",
+      "partId": 201,
+      "stats": {
+        "hp": 0,
+        "ki": 0,
+        "attack": 0,
+        "armor": 0
+      },
+      "description": "Ngoại hình Áo Sơn Giáp",
+      "code": "body_16",
+      "iconPath": "assets/parts/1003.png",
+      "rarity": "common"
+    },
+    {
+      "id": 17,
+      "name": "Quần Sơn Giáp",
+      "slot": "leg",
+      "element": "tho",
+      "partId": 301,
+      "stats": {
+        "hp": 0,
+        "ki": 0,
+        "attack": 0,
+        "armor": 0
+      },
+      "description": "Ngoại hình Quần Sơn Giáp",
+      "code": "leg_17",
+      "iconPath": "assets/parts/1005.png",
+      "rarity": "common"
+    },
+    {
+      "id": 100,
+      "name": "Mắt biển",
+      "slot": "head",
+      "element": "",
+      "partId": 101,
+      "stats": {
+        "hp": 0,
+        "ki": 0,
+        "attack": 0,
+        "armor": 0
+      },
+      "description": "Ngoại hình Mắt biển",
+      "code": "head_100",
+      "iconPath": "assets/parts/1001.png",
+      "rarity": "rare"
+    },
+    {
+      "id": 101,
+      "name": "Áo son",
+      "slot": "body",
+      "element": "",
+      "partId": 201,
+      "stats": {
+        "hp": 0,
+        "ki": 0,
+        "attack": 0,
+        "armor": 0
+      },
+      "description": "Ngoại hình Áo son",
+      "code": "body_101",
+      "iconPath": "assets/parts/1003.png",
+      "rarity": "rare"
+    },
+    {
+      "id": 102,
+      "name": "Quần mận",
+      "slot": "leg",
+      "element": "",
+      "partId": 301,
+      "stats": {
+        "hp": 0,
+        "ki": 0,
+        "attack": 0,
+        "armor": 0
+      },
+      "description": "Ngoại hình Quần mận",
+      "code": "leg_102",
+      "iconPath": "assets/parts/1005.png",
+      "rarity": "rare"
+    },
+    {
+      "id": 103,
+      "name": "Tóc bạc",
+      "slot": "head",
+      "element": "",
+      "partId": 401,
+      "stats": {
+        "hp": 0,
+        "ki": 0,
+        "attack": 0,
+        "armor": 0
+      },
+      "description": "Ngoại hình Tóc bạc",
+      "code": "hair_103",
+      "iconPath": "assets/parts/1007.png",
+      "rarity": "rare"
+    },
+    {
+      "id": 104,
+      "name": "Ngọc bội",
+      "slot": "weapon",
+      "element": "",
+      "partId": 501,
+      "stats": {
+        "hp": 0,
+        "ki": 0,
+        "attack": 0,
+        "armor": 0
+      },
+      "description": "Ngoại hình Ngọc bội",
+      "code": "weapon_104",
+      "iconPath": "assets/parts/1009.png",
+      "rarity": "rare"
+    },
+    {
+      "id": 105,
+      "code": "costume_sunset",
+      "name": "Hoàng hôn",
+      "slot": "costume",
+      "element": "hoa",
+      "rarity": "epic",
+      "iconPath": "assets/parts/1003.png",
+      "partId": 600,
+      "stats": {},
+      "description": "Trang phục hoàng hôn"
+    }
+  ]
+}

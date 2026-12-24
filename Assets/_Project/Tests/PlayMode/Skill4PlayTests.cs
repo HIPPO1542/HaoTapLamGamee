@@ -33,6 +33,22 @@ namespace MaPhap.Tests
         }
 
         [UnityTest]
+        public IEnumerator Hoa_AmplifiesBurstDuringBossChannel()
+        {
+            var boss = _rig.Enemies[0];
+            var definition = Object.Instantiate(boss.Definition);
+            definition.SetupRank(EnemyRank.Boss, 1f, 0f, 10f, 0.5f, 2f);
+            boss.Setup(definition, null, boss.GetComponent<Collider2D>(), boss.Nameplate);
+            boss.Spawn(false);
+            boss.Stats.ResetBase(new MaPhap.Stats.StatSettings { BaseHp = 10000, BaseKi = 100 });
+            boss.Stats.PayHp(3500);
+            yield return CastAt(ElementType.Hoa, boss.transform.position.x - 3f);
+            Assert.IsTrue(boss.Healing);
+            Assert.AreEqual(_rig.Expected(350f * 1.4f), _rig.Hits[0].result.Dealt, 2);
+            Object.Destroy(definition);
+        }
+
+        [UnityTest]
         public IEnumerator Kim_EightTicksInFront()
         {
             yield return CastAt(ElementType.Kim, 3f);
@@ -171,6 +187,10 @@ namespace MaPhap.Tests
             var late = Object.Instantiate(_rig.Motor, new Vector3(-5f, 0.75f), Quaternion.identity);
             first.SetInput(new SkillTestRig.TestInput());
             late.SetInput(new SkillTestRig.TestInput());
+            // Cùng đội từ trước lúc tung chiêu. Chỉ vị trí thay đổi giữa các nhịp.
+            _rig.Skill<SupportSkill>().SetParty(7);
+            first.GetComponent<SupportSkill>().SetParty(7);
+            late.GetComponent<SupportSkill>().SetParty(7);
             yield return null;
             var a = first.GetComponent<Damageable>().Stats;
             var b = late.GetComponent<Damageable>().Stats;

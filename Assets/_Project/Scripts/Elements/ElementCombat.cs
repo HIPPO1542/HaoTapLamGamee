@@ -12,7 +12,7 @@ namespace MaPhap.Elements
         Poison = 11,
         /// <summary>Thủy — Đóng băng: tê cứng, hết băng thì chậm tốc chạy và tốc đánh.</summary>
         Freeze = 12,
-        /// <summary>Hỏa — Thiêu đốt: mỗi giây mất % máu tối đa (giới hạn với Boss).</summary>
+        /// <summary>Hỏa — Thiêu đốt: mỗi giây gây % Công Lực.</summary>
         Burn = 13,
         /// <summary>Thổ — Choáng: không cử động, không dùng kỹ năng; hết choáng thì mất bay một lúc.</summary>
         Stun = 14,
@@ -27,9 +27,9 @@ namespace MaPhap.Elements
         public ElementEffectKind Effect;
         [Tooltip("Thời gian hiệu ứng chính (giây)")]
         public float Duration;
-        [Tooltip("Chảy máu: % sát thương chí mạng nhận thêm. Trúng độc: % giảm Giáp. Đóng băng: % chậm sau băng. Thiêu đốt: % máu tối đa mỗi giây")]
+        [Tooltip("Chảy máu: % sát thương chí mạng nhận thêm. Trúng độc: % giảm Giáp. Đóng băng: % chậm sau băng. Thiêu đốt: % Công Lực mỗi giây")]
         public float Value1;
-        [Tooltip("Chảy máu: sát thương mỗi giây = % Công Lực người đánh. Trúng độc: % giảm hồi phục. Thiêu đốt: với Boss mỗi giây tối đa = % Công Lực người đánh")]
+        [Tooltip("Chảy máu: sát thương mỗi giây = % Công Lực người đánh. Trúng độc: % giảm hồi phục")]
         public float Value2;
         [Tooltip("Đóng băng: thời gian bị chậm sau băng. Choáng: thời gian mất bay sau choáng (giây)")]
         public float AfterDuration;
@@ -60,7 +60,7 @@ namespace MaPhap.Elements
             ElementEffectKind.Bleed => $"Chảy máu {Duration:0.#}s: +{Value1:0.#}% sát thương chí mạng nhận vào, mỗi giây mất máu vật lý {Value2:0.#}% Công Lực người đánh",
             ElementEffectKind.Poison => $"Trúng độc {Duration:0.#}s: -{Value1:0.#}% Giáp, -{Value2:0.#}% hồi phục",
             ElementEffectKind.Freeze => $"Đóng băng {Duration:0.#}s, sau đó chậm {Value1:0.#}% tốc chạy và tốc đánh trong {AfterDuration:0.#}s",
-            ElementEffectKind.Burn => $"Thiêu đốt {Duration:0.#}s: mỗi giây mất {Value1:0.#}% máu tối đa (Boss có giới hạn)",
+            ElementEffectKind.Burn => $"Thiêu đốt {Duration:0.#}s: {Value1:0.#}% Công Lực mỗi giây, bỏ qua Giáp",
             ElementEffectKind.Stun => $"Choáng {Duration:0.#}s, sau đó mất khả năng bay {AfterDuration:0.#}s",
             _ => "Không",
         };

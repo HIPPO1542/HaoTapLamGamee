@@ -1,0 +1,269 @@
+fileFormatVersion: 2
+guid: 0dd625f499bc50129161947b65056fd8
+TextureImporter:
+  serializedVersion: 13
+  mipmaps:
+    enableMipMap: 0
+    sRGBTexture: 1
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    wrapU: 1
+    wrapV: 1
+  nPOTScale: 0
+  spriteMode: 2
+  spriteMeshType: 0
+  spritePixelsToUnits: 32
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  textureType: 8
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    textureFormat: -1
+    textureCompression: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: HoLy_0_0
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 167
+        width: 43
+        height: 37
+      alignment: 9
+      pivot: {x: 0.5, y: 0.48648649}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: 02305410000000000800000000000000
+      internalID: 21300000
+    - serializedVersion: 2
+      name: HoLy_0_1
+      rect:
+        serializedVersion: 2
+        x: 56
+        y: 165
+        width: 43
+        height: 39
+      alignment: 9
+      pivot: {x: 0.5, y: 0.51282051}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: 22305410000000000800000000000000
+      internalID: 21300002
+    - serializedVersion: 2
+      name: HoLy_0_8
+      rect:
+        serializedVersion: 2
+        x: 109
+        y: 166
+        width: 42
+        height: 32
+      alignment: 9
+      pivot: {x: 0.5, y: 0.59375000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: 42305410000000000800000000000000
+      internalID: 21300004
+    - serializedVersion: 2
+      name: HoLy_0_9
+      rect:
+        serializedVersion: 2
+        x: 158
+        y: 169
+        width: 48
+        height: 28
+      alignment: 9
+      pivot: {x: 0.5, y: 0.57142857}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: 62305410000000000800000000000000
+      internalID: 21300006
+    - serializedVersion: 2
+      name: HoLy_1_0
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 117
+        width: 44
+        height: 35
+      alignment: 9
+      pivot: {x: 0.5, y: 0.48571429}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: 82305410000000000800000000000000
+      internalID: 21300008
+    - serializedVersion: 2
+      name: HoLy_1_1
+      rect:
+        serializedVersion: 2
+        x: 56
+        y: 114
+        width: 44
+        height: 38
+      alignment: 9
+      pivot: {x: 0.5, y: 0.52631579}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: a2305410000000000800000000000000
+      internalID: 21300010
+    - serializedVersion: 2
+      name: HoLy_1_8
+      rect:
+        serializedVersion: 2
+        x: 107
+        y: 115
+        width: 45
+        height: 37
+      alignment: 9
+      pivot: {x: 0.5, y: 0.51351351}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: c2305410000000000800000000000000
+      internalID: 21300012
+    - serializedVersion: 2
+      name: HoLy_1_9
+      rect:
+        serializedVersion: 2
+        x: 157
+        y: 117
+        width: 49
+        height: 28
+      alignment: 9
+      pivot: {x: 0.5, y: 0.60714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: e2305410000000000800000000000000
+      internalID: 21300014
+    - serializedVersion: 2
+      name: HoLy_2_0
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 65
+        width: 44
+        height: 36
+      alignment: 9
+      pivot: {x: 0.5, y: 0.47222222}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: 03305410000000000800000000000000
+      internalID: 21300016
+    - serializedVersion: 2
+      name: HoLy_2_1
+      rect:
+        serializedVersion: 2
+        x: 54
+        y: 62
+        width: 46
+        height: 39
+      alignment: 9
+      pivot: {x: 0.5, y: 0.53846154}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: 23305410000000000800000000000000
+      internalID: 21300018
+    - serializedVersion: 2
+      name: HoLy_2_8
+      rect:
+        serializedVersion: 2
+        x: 105
+        y: 64
+        width: 48
+        height: 37
+      alignment: 9
+      pivot: {x: 0.5, y: 0.48648649}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: 43305410000000000800000000000000
+      internalID: 21300020
+    - serializedVersion: 2
+      name: HoLy_2_9
+      rect:
+        serializedVersion: 2
+        x: 156
+        y: 64
+        width: 51
+        height: 32
+      alignment: 9
+      pivot: {x: 0.5, y: 0.56250000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: 63305410000000000800000000000000
+      internalID: 21300022
+    - serializedVersion: 2
+      name: HoLy_3_0
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 12
+        width: 47
+        height: 39
+      alignment: 9
+      pivot: {x: 0.5, y: 0.48717949}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: 83305410000000000800000000000000
+      internalID: 21300024
+    - serializedVersion: 2
+      name: HoLy_3_1
+      rect:
+        serializedVersion: 2
+        x: 53
+        y: 10
+        width: 47
+        height: 40
+      alignment: 9
+      pivot: {x: 0.5, y: 0.52500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: a3305410000000000800000000000000
+      internalID: 21300026
+    - serializedVersion: 2
+      name: HoLy_3_8
+      rect:
+        serializedVersion: 2
+        x: 104
+        y: 11
+        width: 49
+        height: 40
+      alignment: 9
+      pivot: {x: 0.5, y: 0.50000000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: c3305410000000000800000000000000
+      internalID: 21300028
+    - serializedVersion: 2
+      name: HoLy_3_9
+      rect:
+        serializedVersion: 2
+        x: 155
+        y: 10
+        width: 52
+        height: 36
+      alignment: 9
+      pivot: {x: 0.5, y: 0.58333333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: e3305410000000000800000000000000
+      internalID: 21300030
+    nameFileIdTable:
+      HoLy_0_0: 21300000
+      HoLy_0_1: 21300002
+      HoLy_0_8: 21300004
+      HoLy_0_9: 21300006
+      HoLy_1_0: 21300008
+      HoLy_1_1: 21300010
+      HoLy_1_8: 21300012
+      HoLy_1_9: 21300014
+      HoLy_2_0: 21300016
+      HoLy_2_1: 21300018
+      HoLy_2_8: 21300020
+      HoLy_2_9: 21300022
+      HoLy_3_0: 21300024
+      HoLy_3_1: 21300026
+      HoLy_3_8: 21300028
+      HoLy_3_9: 21300030

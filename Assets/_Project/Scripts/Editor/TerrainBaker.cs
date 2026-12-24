@@ -246,6 +246,12 @@ namespace MaPhap.Editor
             UnityEngine.Object.DestroyImmediate(texture);
             File.WriteAllBytes(path, png);
             AssetDatabase.ImportAsset(path, ImportAssetOptions.ForceSynchronousImport | ImportAssetOptions.ForceUpdate);
+            var importer = (TextureImporter)AssetImporter.GetAtPath(path);
+            if (importer.maxTextureSize < w)
+            {
+                importer.maxTextureSize = Mathf.NextPowerOfTwo(w);
+                importer.SaveAndReimport();
+            }
             Sprite sprite = ImportPixelSprite(path, new Vector2(0.5f, 0.5f));
             if (sprite.texture.width != w) throw new InvalidOperationException($"{path}: hình bị thu nhỏ khi nhập");
             SpriteRenderer sr = CreateSprite(kind, sprite, parent, order);

@@ -72,7 +72,7 @@ namespace MaPhap.Tests
         }
 
         private long Expected(float percent) =>
-            (long)System.Math.Round(_me.CongLuc * percent / 100.0 * (100 + _me.Bonus.DamagePercent) / 100.0);
+            (long)System.Math.Round(_me.CongLuc * percent * _skill.GetComponent<PlayerVariant>().Factor() / 100.0 * (100 + _me.Bonus.DamagePercent) / 100.0);
 
         [UnityTest]
         public IEnumerator EachElement_HitsDummyFromRange([Values] ElementType type)
@@ -175,7 +175,7 @@ namespace MaPhap.Tests
             long giap = _me.Giap;
             Assert.IsTrue(_skill.TryCast());
             yield return new WaitForSeconds(1f);
-            Assert.AreEqual(Expected(200f) + 30 * giap, _hits.Single().result.Dealt, 2);
+            Assert.AreEqual(Expected(200f) + System.Math.Round(30 * giap * _skill.GetComponent<PlayerVariant>().Factor()), _hits.Single().result.Dealt, 2);
         }
 
         [UnityTest]
@@ -198,11 +198,17 @@ namespace MaPhap.Tests
         public IEnumerator Hud_Slot2IconFollowsElement()
         {
             var hud = Object.FindAnyObjectByType<HudController>();
+            Sprite previous=null;
             foreach (ElementType t in new[] { ElementType.Kim, ElementType.Tho })
             {
                 _element.Set(t);
                 yield return null;
                 Assert.AreSame(_element.Current.ShotFrames[0], hud.Slots[1].IconSprite);
+                var stamp=hud.Slots[1].DisplayIcon;
+                Assert.IsNotNull(stamp);
+                Assert.AreNotSame(previous,stamp);
+                Assert.AreEqual(32,stamp.rect.width);
+                previous=stamp;
                 StringAssert.Contains(_element.Current.Skill2.Name, hud.SkillInfoText);
             }
         }

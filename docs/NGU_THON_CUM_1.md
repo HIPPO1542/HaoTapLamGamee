@@ -33,7 +33,7 @@ Mỗi làng có trọn một Cụm 1 gồm Nhà cá nhân, làng và năm bản 
 
 **Nhịp mở đầu.** Xuất hiện gần Trưởng làng, tìm vật chứng, gặp Đạo Sư, đánh mộc nhân rồi về Nhà hái Linh Thảo. Trong 3–5 phút đầu chỉ cần học cách đánh, chọn mục tiêu và hồi phục. Sau chuyến đi săn đầu tiên mới giới thiệu trạm. Khi chọn “Về nhà” sau khi chết, trở về Nhà ở quê mình, đầy HP/KI và giữ TL/TN.
 
-**Tên trên HUD** ghép loại bản đồ với tên vùng, ví dụ Cánh Đồng Bích Hải. Hang mang tên boss địa phương, như Động Giao Long ở Bích Hải. Xem [địa hình, cửa ẩn, quái và boss của năm tuyến](DIA_HINH_VA_QUAI_CUM_1.md) để tra bố cục đang chơi và tên hiển thị cho từng nhiệm vụ. Sơ đồ và bảng dưới mô tả các điểm nối, tên mẫu cân bằng và nội dung nhiệm vụ dự kiến. Các làng không có rương vàng hay quái. Ở Cánh Đồng, Đường Mòn, hang và Tàn Tích, mỗi rương vàng đặt sẵn đã được thay bằng một quái thường của tuyến. Hồi sinh boss theo tuyến, map và khu. Tại Thác Bạc, cửa trái đưa người chơi về Đường Mòn của tuyến vừa rời.
+**Tên trên HUD** ghép loại bản đồ với tên vùng, ví dụ Cánh Đồng Bích Hải. Hang mang tên boss địa phương, như Động Giao Long ở Bích Hải. Xem [địa hình, cửa ẩn, quái và boss của năm tuyến](DIA_HINH_VA_QUAI_CUM_1.md) để tra bố cục đang chơi và tên hiển thị cho từng nhiệm vụ. Sơ đồ và bảng dưới mô tả các điểm nối, tên mẫu cân bằng và nội dung nhiệm vụ dự kiến. Các làng không có rương vàng hay quái. Ở Cánh Đồng, Đường Mòn, hang và Tàn Tích, mỗi rương vàng đặt sẵn đã được thay bằng một quái thường của tuyến. Tàn Tích chuyển quái sang Tinh Anh và Thủ Lĩnh. [Lịch săn trùm map thường và cổng TL](MAP_AN.md). Tại Thác Bạc, cửa trái đưa người chơi về Đường Mòn của tuyến vừa rời.
 
 | Địa điểm hiện có | Bố trí và công dụng | Điều người chơi làm tại đây |
 |---|---|---|
@@ -43,7 +43,7 @@ Mỗi làng có trọn một Cụm 1 gồm Nhà cá nhân, làng và năm bản 
 | 04 · Bìa Rừng · Map_BiaRung | Giữ cây cổ thụ, cửa hang và thềm đá. Bố trí trạm kiểm lâm trước cây, ngoài tầm quái. | Lấy nanh Sói Xám Mắt Đỏ, quan sát Gấu Rừng Độc Giáp. Rẽ vào Hang Sói, đi phải lên Đường Mòn hoặc khám phá lối ẩn ở gốc cây. |
 | 05 · Đường Mòn Đá Cuội · Map_DuongMon | Đỉnh núi đặt cọc dẫn chuông, dưới hầm đặt van nước. Giữ hai tuyến trên và dưới. | Sửa đường tiếp tế, ghép chứng cứ. Đường bay về Cánh Đồng, khe nứt xuống Hang Sói, cổng phải dẫn sang Thị Trấn Thác Bạc khi đủ điều kiện. |
 | 06 · Hang Sói Hoang · Map_HangSoi | Từ cửa cao xuống sảnh Hắc Lang Vương. Trước sảnh có bia đọc dấu chân. | Sói Đầu Đàn giữ lối. Trận cuối chương diễn ra tại đây. Có đường về Bìa Rừng, lối sang Đường Mòn và đường bí mật sau tảng đá sang Tàn Tích. |
-| Ẩn · Tàn Tích Rêu Phong · Map_TanTich | Giữ sân trũng của Gấu Cổ Thụ, bệ cao và hầm mộ. Bia ký nằm ngoài tầm đánh của boss. | Giải bí mật người dựng phong ấn, mở ngoại truyện và trang trí Nhà. Có thể bỏ qua mà vẫn sang Cụm 2. |
+| Ẩn · Tàn Tích Rêu Phong · Map_TanTich | Giữ sân trũng của Gấu Cổ Thụ, bệ cao và hầm mộ. Bia ký nằm ngoài tầm đánh của Thủ Lĩnh. | Giải bí mật người dựng phong ấn, mở ngoại truyện và trang trí Nhà. Có thể bỏ qua mà vẫn sang Cụm 2. |
 
 Đường tắt giúp di chuyển và khám phá. Qua lối bay hoặc khe nứt sớm vẫn phải hoàn thành điều kiện mở Thác Bạc. Không đưa điểm giao nhiệm vụ bắt buộc lên vị trí chỉ bay tới được khi người mới đã cạn KI.
 
@@ -200,7 +200,7 @@ Bốn món cấp 1 mua tại lò đều +0, không lỗ khảm, chỉ số cố 
 | MQ-05A–C · [ĐỀ XUẤT] | Lần dấu mạch đen, Đoàn xe qua dốc, Dấu răng trong đá tại 1, 4 và 9 triệu TL. | Tổng 4.900.000 TL và 4.900.000 TN, mỗi chặng nhận một lần. Không khóa MQ-06. |
 | MQ-06 · Săn Lùng Đầu Đàn | Xong MQ-05 và đạt 15 triệu TL. Hạ 5 Sói Đầu Đàn và tham chiến hạ Hắc Lang Vương. | Xem cảnh cuối hồi, về báo Đạo Sư rồi qua cổng Đường Mòn đến Thác Bạc. Tại đó mới giới thiệu tổ đội. |
 
-**Ngoại truyện · Khoảng trống trên bệ đá.** Sau MQ-03, Vân Chi đưa giấy than. Vào Tàn Tích từ gốc cây hoặc sau tảng đá, chà bản khắc ở hầm mộ rồi đem về trạm. Dấu đáy chuông vừa khít khoảng trống trên bản vẽ. Nhận tranh treo Nhà. Hạ Gấu Cổ Thụ là thử thách săn thưởng riêng.
+**Ngoại truyện · Khoảng trống trên bệ đá.** Sau MQ-03, Vân Chi đưa giấy than. Vào Tàn Tích từ gốc cây hoặc sau tảng đá, chà bản khắc ở hầm mộ rồi đem về trạm. Dấu đáy chuông vừa khít khoảng trống trên bản vẽ. Nhận tranh treo Nhà. Gấu Cổ Thụ là Thủ Lĩnh bãi ẩn. Mục tiêu hang MQ-06 cũng là Thủ Lĩnh, độc lập với đợt săn trùm thế giới.
 
 ### 7. Năm chuyến liên làng
 
@@ -216,36 +216,16 @@ Sau MQ-02, Vân Chi cho chọn bất kỳ chuyến nào, mọi hệ đều nhậ
 
 **Đủ năm dấu** mở cuộc gặp tại trạm. Năm trưởng làng hiện qua quả cầu, mỗi người thú nhận đã giấu một sự cố vì sợ bị quy trách nhiệm. Người chơi ráp năm dấu theo chiều tương sinh, mở bản vẽ hoàn chỉnh và nhận danh hiệu **Sứ Giả Ngũ Thôn**. Nếu đã qua MQ-06, thoại chuyển sang truy tìm người nối đường ống. Ở Thác Bạc, năm NPC gửi vật tư dựng trại đầu tiên. Người chơi đã hiểu vì sao từng làng cần nhau trước khi được mời bạn vào đội.
 
-### 8. Quyền nhặt đồ và thưởng boss — ĐÃ CHỐT 17/12/2026
+### 8. Quyền nhặt đồ và thưởng boss · 22/12/2026
 
-Xem [bảng đã duyệt cho từng boss Cụm 1](THUONG_BOSS_CUM_1.md) để tra vật phẩm, số lượng và tỷ lệ của từng nguồn thưởng.
+Boss khu vực và thế giới áp dụng [thưởng tăng dần mỗi 10% HP mất](THUONG_BOSS_CUM_1.md). Người kết liễu độc quyền nhặt đồ đất 30 giây. Không xếp hạng sát thương boss. Quái thường và tinh anh vẫn dành quyền nhặt cho Top 1 sát thương trong 15 giây.
 
-Áp dụng cho boss khu vực và boss thế giới. Mục này thay thế quy định chia thưởng boss ngày 15/12. Quái thường và tinh anh vẫn dành quyền nhặt cho Top 1 sát thương trong 15 giây.
-
-| Điều kiện | Quyền lợi |
-|---|---|
-| Last Hit · Đòn hợp lệ đưa HP boss về 0 | Độc quyền nhặt toàn bộ đồ boss rơi trên đất trong 30 giây kể từ khi boss chết, kể cả khi gây dưới 5% HP boss. Sau 30 giây, ai cũng có thể nhặt đồ còn lại. |
-| Top 1 · Tổng sát thương cao nhất | Nhận riêng một **Rương Chiến Công** vào hành trang. |
-| Gây ít nhất 5% HP gốc của boss và còn ở map khi boss chết | Nhận thưởng tham gia. |
-| Trực tiếp tham chiến, còn tại map và đang làm nhiệm vụ săn boss Cụm 1 | Được tính tiến độ dù chưa đạt 5% hoặc không kết liễu. |
-
-Các quyền lợi cộng dồn. Người vừa Top 1 vừa Last Hit được cả rương riêng và quyền nhặt đồ. Nếu đủ điều kiện tham gia thì nhận thêm thưởng tham gia. Bỏ gói thưởng phụ và lượt quay đồ riêng cho Last Hit.
-
-| Vật phẩm có thể nhận | Đồ rơi trên đất | Rương Chiến Công |
-|---|:---:|:---:|
-| Vàng, Đá Cường Hóa, Tinh Thạch | Có | Có |
-| Trang bị hiếm | Có | Có |
-| Trang bị cực phẩm | Có | Không |
-| Vật phẩm độc quyền boss | Có | Không |
-
-**Ví dụ** — Hắc Lang Vương có 18.000 HP. Kim gây 12.000 sát thương, Thổ gây 5.700, Mộc đánh 300 HP cuối. Mộc độc quyền nhặt đồ trong 30 giây. Kim nhận Rương Chiến Công. Kim và Thổ vượt ngưỡng 900 HP nên nhận thêm thưởng tham gia. Cả ba được tính MQ-06 nếu đang ở bước đó và còn tại map.
-
-Áp dụng [bảng thưởng](THUONG_BOSS_CUM_1.md) và [quy tắc trận boss tại mục 4](CUM_1.md) cho hòa sát thương, người rời khu, túi đầy và thời hạn đồ.
+Xem [mục 4 bản điều phối](CUM_1.md) về nhiệm vụ, khu và thời hạn đồ.
 
 ### 9. Kiểm tra khi dựng bản chơi thử
 
 - Tạo năm nhân vật. Mỗi người xuất hiện đúng quê, tự xong hai bài đầu và đi ra đúng Cánh Đồng của mình. Sau MQ-02 thử qua bến, đổi tuyến và vào lại game. Rương và boss của hai tuyến phải độc lập.
-- Hai người đánh cùng cọc, cùng quái, cùng boss. So số đòn, tiến độ, sát thương và ba phần thưởng. Thử thêm người đứng xem, người rời map và hai đòn đến cùng lúc.
+- Hai người đánh cùng cọc, cùng quái, cùng boss. So số đòn, tiến độ, sát thương, thưởng mốc và Last Hit. Thử thêm người đứng xem, người rời map và hai đòn đến cùng lúc.
 - Đi đủ năm bến bằng một nhân vật. Kiểm tra cả hai quầy từ chối người khác hệ, số dư và túi không đổi, đường về quê, lối vườn và hồi sinh. Không thể sang Thác Bạc bằng trạm.
 - Làm năm chuyến theo thứ tự ngược, kiểm tra cả trường hợp bỏ hết ngoại truyện. Thử hai đường vào Tàn Tích và cổng trước, sau mốc 15 triệu TL.
 - Kiểm tra thời gian mặc đủ bốn món và nâng +1, thời gian lên 15 triệu TL và thời gian chờ boss. Đây là ba điểm có thể làm đứt mạch truyện. Đo riêng phần hỗ trợ của lò.

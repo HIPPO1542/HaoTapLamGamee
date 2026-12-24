@@ -89,7 +89,7 @@ namespace MaPhap.Editor
             finally { _map = previous; _enemyRoot = enemies; }
         }
 
-        private sealed class RegionalBuilder
+        private sealed partial class RegionalBuilder
         {
             private ElementType Region { get; }
             private readonly EnemyDefinition[] _fauna;
@@ -124,6 +124,7 @@ namespace MaPhap.Editor
                     _map.Ground = "L6_DatHang";
                     _map.GroundRow = 17;
                 }
+                _map.MaxX = RegionalMap.RightEdge(scene);
                 switch (scene)
                 {
                     case "Map_Nha": HouseGarden(); break;
@@ -151,6 +152,7 @@ namespace MaPhap.Editor
                     if (Mathf.Abs(step.y) > step.x * 0.5f + 0.001f)
                         throw new InvalidOperationException($"{_map.Scene} quá dốc ở {floor[i]}");
                 }
+                if (_cave) floor[floor.Length-1].x = _map.MaxX+2;
                 _map.Solids = new[] { new Solid(floor) };
             }
             private float Floor(float x) => Solid.At(_map.Solids[0].Top,x,true);
@@ -260,7 +262,46 @@ namespace MaPhap.Editor
                 DoorExit(id,_gates,new Vector2(x,Floor(x)+0.8f),text,1.9f,scene,exit,1.55f);
             }
             private void Edge(string id, bool right, string text, string target, string arrival)
-                => SideExit(id,_gates,right,text,target,arrival);
+            {
+                if (right && !_cave) ExtendRoute();
+                SideExit(id,_gates,right,text,target,arrival);
+            }
+
+            // Extend the road beyond the original quest landmarks. Keep the same roster.
+            private void ExtendRoute()
+            {
+                var path = _map.Solids[0].Top.ToList();
+                Vector2 start = path.Last();
+                float length = _map.MaxX+2-start.x;
+                if (length<10) return;
+                int n = Mathf.RoundToInt(length/12f);
+                float step=length/n;
+                var movers=_residents.Where(r=>!r.Rare && r.Role!=5 && r.Role!=6)
+                    .OrderByDescending(r=>r.X).Take(Mathf.Max(1,n-1)).ToArray();
+                for (int i=0;i<n;i++)
+                {
+                    float x=start.x+i*step;
+                    float rise=Mathf.Sin((i+1)*1.67f+(int)Region)*1.8f;
+                    float h=Mathf.Clamp(path.Last().y+rise,0,4.5f);
+                    h=Mathf.Clamp(h,path.Last().y-2,path.Last().y+2);
+                    path.Add(new Vector2(x+4,h));
+                    path.Add(new Vector2(x+step,h));
+                }
+                _map.Solids[0]=new Solid(path.ToArray());
+                for(int i=0;i<n;i++)
+                {
+                    float x=start.x+i*step;
+                    float mid=x+step*0.5f+1;
+                    if(i<movers.Length)
+                    {
+                        _residents.Remove(movers[i]);
+                        At(movers[i].Role,mid);
+                    }
+                    Tree(x+1+(i%2)*3);
+                    Underbrush(x+0.5f,x+4,x+step-2);
+                    if(i%2==0) Shelf(-1,x+2,Mathf.Max(Floor(x),Floor(x+4))+3.2f);
+                }
+            }
 
             private void HouseGarden()
             {
@@ -274,8 +315,8 @@ namespace MaPhap.Editor
                         Pool(-5,1,-0.25f); Bridge(_decor,-4.9f,-0.6f,0.15f);
                         Tree(-8,11,17); Underbrush(-5,1,14); break;
                     case ElementType.Thuy:
-                        Land(-12,0,-4,0,-1,1.4f,10,1.4f,14,-0.6f,14.5f,-0.6f,16,0,20,0);
-                        Pool(11,15.5f,-0.2f); Bridge(_decor,11.9f,15.5f,0.12f);
+                        Land(-12,0,-5,0,-3.8f,-0.6f,-3,-0.6f,1,1.4f,10,1.4f,13,0,20,0);
+                        Pool(-5,0,-0.2f); Bridge(_decor,-4.9f,-1.5f,0.15f);
                         Tree(-9,-2,17.7f); Underbrush(-4,11,16.8f); break;
                     case ElementType.Hoa:
                         Land(-12,1.4f,-10,1.4f,-7,0,-5,0,-2,1.4f,10.5f,1.4f,14,-0.15f,15,-0.15f,18,1.25f,20,1.25f);
@@ -288,7 +329,7 @@ namespace MaPhap.Editor
                 Scatter(_decor,3,("LinhThao",-6.6f),("LinhThao",-5.6f),("RuongDo",9.6f));
                 NameTag(_decor,-6.1f,1.6f,"Cây Linh Thảo");
                 NameTag(_decor,9.6f,1.3f,"Rương Đồ Cá Nhân");
-                Decor("Gieng",_decor,Region==ElementType.Thuy ? -2 : 13.5f,-6);
+                Decor("Gieng",_decor,11.7f,-6);
                 Edge("Exit_Lang",true,"Làng","Map_Lang","Exit_Nha");
                 Edge("Exit_VuonSau",false,"Cánh Đồng","Map_CanhDong","Exit_VuonNha");
             }
@@ -357,10 +398,15 @@ namespace MaPhap.Editor
                         At(2,0,12.6f,21.35f); At(3,6,33.5f); Shelf(3,14,4.5f); Shelf(3,31,8,true);
                         Shelf(3,8,6.2f); break;
                     case ElementType.Moc:
-                        Land(-12,0,15,0,18,-0.8f,21,-0.8f,24,0.6f,35,0.6f,39,2.35f,42,2.35f);
-                        hidden=6; den=29;
+                        _map.MaxX = RegionalMap.WoodForestRight;
+                        Land(-12,0,15,0,18,-0.8f,21,-0.8f,24,0.6f,35,0.6f,39,2.35f,
+                            47,2.35f,53,0,63,0,68,2,74,2,79,0,82,0);
+                        hidden=6; den=43;
                         Pool(14,24,-0.28f); var creek = Bridge(_decor,14.9f,22.6f,0.05f);
-                        Tree(-9,-3,16,24,35,40); Underbrush(-6,1,5,12,15,22,25,32,38);
+                        Tree(-9,-3,16,24,35,48,55,63,73,79);
+                        Underbrush(-6,1,5,12,15,22,25,32,38,47,50,56,61,67,72,78);
+                        Shelf(-1,32,3.8f);
+                        Shelf(-1,58,4.4f);
                         BigDecor("CayCoThu",_decor,hidden-232*Px,TreeBase,-11);
                         foreach (var ledge in new[] {TreeLeft,TreeRight,TreeTop})
                         {
@@ -368,7 +414,7 @@ namespace MaPhap.Editor
                             LedgeCollider("Cành "+ledge.Y,_decor,branch);
                             SpawnOnFlat(3,(branch.MinX+branch.MaxX)*0.5f,branch,rare:ledge.Y==TreeTop.Y);
                         }
-                        At(2,-2,10.5f,25); SpawnOnFlat(3,18.5f,creek); At(3,33.5f); Shelf(-1,18.4f,3.6f);
+                        At(2,-2,29,70); SpawnOnFlat(3,18.5f,creek); At(3,58); Shelf(-1,18.4f,3.6f);
                         break;
                     case ElementType.Thuy:
                         Land(-12,1,3.5f,1,7.5f,-0.8f,13,-0.8f,17,1,20,1,23.5f,-0.7f,29.5f,-0.7f,33.5f,1,42,1);
@@ -459,11 +505,12 @@ namespace MaPhap.Editor
                         OnRoof(8,0,19);
                         Shelf(7,21,10.1f); Shelf(-1,12,5.1f); break;
                 }
-                Decor("Cong_PhongAn",_decor,30.5f,-12);
+
                 Decor("Da_Nhon",_gates,crack,-6,false,Floor(crack)+0.15f);
                 Door("Exit_KheNut",crack,"Khe nứt","Map_HangSoi","Exit_KheNut");
                 Edge("Exit_BiaRung",false,"Bìa Rừng","Map_BiaRung","Exit_DuongMon");
                 Edge("Exit_Cum2",true,"Cổng Thác Bạc","","");
+                Decor("Cong_PhongAn",_decor,_map.MaxX-1.5f,-12);
                 TopExit("Exit_Troi",_gates,flight,"Cánh Đồng","Map_CanhDong","Exit_Troi");
             }
 
@@ -509,7 +556,9 @@ namespace MaPhap.Editor
                         At(7,-3); At(4,11.3f); Shelf(4,8,5.4f); OnRoof(4,1); Shelf(4,15,6.5f);
                         break;
                 }
-                Span(new float[]{-12,17,32,17},roof);
+                roof[roof.Length-2]=_map.MaxX+2;
+                Span(new float[]{-12,17,_map.MaxX+2,17},roof);
+                Underbrush(31,33);
                 foreach(float x in new[]{-6f,5f,13f,26f})
                     Hanging(_decor,"ThachNhu",x,Solid.At(Line(roof),x,false)+0.22f);
                 Scatter(_decor,-8,("PhaLe_Lon",-8f),("MangDa",7),("PhaLe_Lon",boss+2),("PhaLe_Nho",27));

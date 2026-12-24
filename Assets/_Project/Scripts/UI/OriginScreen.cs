@@ -69,7 +69,13 @@ namespace MaPhap.UI
             _submit = Action(card, "Begin", "", 170, -143, 540, 60, Amber, Enter);
             _submitLabel = _submit.GetComponentInChildren<Text>();
             _error = Label(canvas, "", 0, -268, 980, 44, 20, Amber);
+#if UNITY_EDITOR
+            Label(canvas, "Lưu trên máy này   •   Mỗi hệ có một nhân vật riêng", -185, -314, 540, 38, 16, Paper);
+            Action(canvas, "TrialAccount", "Hào Test  •  Không lưu", 290, -312, 310, 48, Mint,
+                () => StartSession(TrialPanel.CreateProfile(_chosen), false));
+#else
             Label(canvas, "Lưu trên máy này   •   Mỗi hệ có một nhân vật riêng", 0, -314, 950, 38, 16, Paper);
+#endif
             Select((ElementType)Mathf.Clamp(PlayerPrefs.GetInt("MaPhap.LastOrigin", 0), 0, 4));
         }
 
@@ -120,9 +126,9 @@ namespace MaPhap.UI
         {
             if (_loading) return;
             _loading = true;
-            _persistent = persistent;
+            _persistent = persistent && !profile.IsTrial;
             _profile = profile;
-            MapMemory.BeginCharacter();
+            MapMemory.BeginCharacter(profile.IsTrial);
             if (profile.OpenedChests != null)
                 foreach (string key in profile.OpenedChests)
                     if (!string.IsNullOrEmpty(key)) MapMemory.MarkOpened(OriginRoute.RestoreChest(profile.Element,key));

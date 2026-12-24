@@ -7,7 +7,8 @@ namespace MaPhap.Placeholder
     /// <summary>Vẽ một lần ở 32 px/unit theo chính đường gấp khúc của collider.</summary>
     public sealed class VillageGround : MonoBehaviour
     {
-        private const int Unit = 32, Width = 54*Unit, Height = 11*Unit, Base = 5*Unit;
+        private const int Unit = 32, Height = 11*Unit, Base = 5*Unit;
+        private int Width { get; set; }
         private Texture2D _texture;
         private Sprite _sprite;
         private Color32[] _pixels;
@@ -18,6 +19,7 @@ namespace MaPhap.Placeholder
         public void Draw(VillageLayout map)
         {
             _map = map;
+            Width = X(map.Path[map.Path.Length-1].x);
             _left = X(map.Span.x);
             _right = X(map.Span.y);
             _pixels = new Color32[Width*Height];
@@ -33,6 +35,19 @@ namespace MaPhap.Placeholder
             if (map.Type == ElementType.Tho) Arch();
             else Deck();
             if (map.Type == ElementType.Thuy || map.Type == ElementType.Moc) Ripples();
+            if (map.Type==ElementType.Hoa)
+            {
+                // A separate lava bed, safely below the lowest plank of the bridge.
+                int line=Base+Unit/2;
+                for(int x=_left;x<_right;x++)
+                for(int y=0;y<=line;y++)
+                {
+                    int depth=line-y;
+                    int fleck=Noise(x/9,y/3);
+                    Dot(x,y,depth==0 ? C(0xffdc78) : depth<4 ? C(0xf89039) :
+                        depth<16 && fleck>143 ? C(0xd4552e) : depth<26 ? C(0x982f29) : C(0x531f2a));
+                }
+            }
             _texture = new Texture2D(Width,Height,TextureFormat.RGBA32,false)
                 { filterMode=FilterMode.Point, wrapMode=TextureWrapMode.Clamp };
             _texture.SetPixels32(_pixels);

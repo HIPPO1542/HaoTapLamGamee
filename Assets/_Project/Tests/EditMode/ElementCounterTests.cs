@@ -17,16 +17,13 @@ namespace MaPhap.Tests
         }
 
         [Test]
-        public void Damage_Plus12_Minus10_NeutralZero_BossZero()
+        public void CounterStrength_IsSymmetricAndOptional()
         {
-            Assert.AreEqual(12, ElementCounter.DamagePercent(ElementType.Kim, ElementType.Moc, false));
-            Assert.AreEqual(-10, ElementCounter.DamagePercent(ElementType.Moc, ElementType.Kim, false));
-            Assert.AreEqual(0, ElementCounter.DamagePercent(ElementType.Kim, ElementType.Thuy, false));
-            Assert.AreEqual(0, ElementCounter.DamagePercent(ElementType.Kim, ElementType.Kim, false));
-            Assert.AreEqual(0, ElementCounter.DamagePercent(ElementType.Kim, ElementType.Moc, true), "Không áp lên Boss");
-            Assert.AreEqual(5, ElementCounter.ProcBonus(ElementType.Hoa, ElementType.Kim, false));
-            Assert.AreEqual(0, ElementCounter.ProcBonus(ElementType.Kim, ElementType.Hoa, false));
-            Assert.AreEqual(0, ElementCounter.ProcBonus(ElementType.Hoa, ElementType.Kim, true));
+            Assert.AreEqual(2, ElementCounter.DamagePercent(ElementType.Kim, ElementType.Moc, 2));
+            Assert.AreEqual(-2, ElementCounter.DamagePercent(ElementType.Moc, ElementType.Kim, 2));
+            Assert.AreEqual(0, ElementCounter.DamagePercent(ElementType.Kim, ElementType.Thuy, 4));
+            Assert.AreEqual(0, ElementCounter.DamagePercent(ElementType.Kim, ElementType.Kim, 4));
+            Assert.AreEqual(4, ElementCounter.DamagePercent(ElementType.Kim, ElementType.Moc, 4));
         }
 
         [Test]

@@ -99,11 +99,13 @@ namespace MaPhap.Tests
             yield return StartAt("Map_Nha");
             yield return new WaitForSeconds(0.3f);
             Vector2 start = _motor.transform.position;
+            // Nhà rộng 24 unit. Đi về trái để cả vách lẫn điểm đáp cách xa cổng phải.
+            float goal=start.x-6f;
             var wall = new GameObject("TestWall");
-            wall.transform.position = start + new Vector2(2.4f, 1.5f);
+            wall.transform.position = start + new Vector2(-2.4f, 1.5f);
             wall.AddComponent<BoxCollider2D>().size = new Vector2(1, 6);
             Physics2D.SyncTransforms();
-            _focus.ClickAt(new Vector2(start.x + 6, 0));
+            _focus.ClickAt(new Vector2(goal, 1.4f));
             bool flew = false;
             float until = Time.time + 4;
             while (Time.time < until && _motor.AutoMove != Vector2.zero)
@@ -115,7 +117,8 @@ namespace MaPhap.Tests
             yield return new WaitForSeconds(0.5f);
             Assert.IsTrue(flew);
             Assert.IsTrue(_motor.IsGrounded);
-            Assert.AreEqual(start.x + 6, _motor.transform.position.x, 0.25f);
+            Assert.AreEqual("Map_Nha",_journey.Here);
+            Assert.AreEqual(goal, _motor.transform.position.x, 0.25f);
             Assert.AreEqual(Vector2.zero, _motor.AutoMove);
         }
 

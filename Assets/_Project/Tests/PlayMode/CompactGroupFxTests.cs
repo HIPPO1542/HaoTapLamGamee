@@ -26,6 +26,7 @@ namespace MaPhap.Tests
             yield return null;
             for (int i = 0; i < actors.Length; i++)
             {
+                actors[i].GetComponent<SupportSkill>().SetParty(1);
                 actors[i].GetComponent<PlayerElement>().Set((ElementType)i);
                 Assert.IsTrue(actors[i].GetComponent<AreaSkill>().TryCast());
             }
@@ -50,7 +51,8 @@ namespace MaPhap.Tests
                 int count = 0;
                 foreach (Transform child in actor.transform)
                     if (child.name == "Hit_Spark") count++;
-                Assert.AreEqual(12, count);
+                // Khi đông, nhân vật chính vẫn đủ tia, đồng đội dùng giới hạn thấp hơn.
+                Assert.AreEqual(actor == rig.Motor ? 12 : 8, count, actor.name);
             }
             yield return new WaitForSeconds(6.5f);
             Assert.IsEmpty(Object.FindObjectsByType<StagedFx>());

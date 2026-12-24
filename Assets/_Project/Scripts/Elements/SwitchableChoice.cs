@@ -26,13 +26,19 @@ namespace MaPhap.Elements
         /// <summary>Tool Editor gán danh sách và phím đổi.</summary>
         public void Setup(List<T> choices, string switchKey)
         {
-            _choices = choices;
+            _choices = choices.FindAll(Available);
+            _index = 0;
             _switchKey = switchKey;
         }
 
+        protected virtual bool Available(T item) => item != null;
+
         private void Awake()
         {
+            _choices.RemoveAll(item => !Available(item));
+#if UNITY_EDITOR
             if (!string.IsNullOrEmpty(_switchKey)) _switchAction = new InputAction("Switch" + typeof(T).Name, InputActionType.Button, _switchKey);
+#endif
         }
 
         private void OnEnable() => _switchAction?.Enable();
@@ -47,7 +53,7 @@ namespace MaPhap.Elements
         /// <summary>Chọn theo số thứ tự, quá cuối thì quay lại đầu.</summary>
         public void Select(int index)
         {
-            if (_choices.Count == 0) return;
+            if (_choices.Count == 0 || index < 0) return;
             _index = index % _choices.Count;
             Changed?.Invoke();
         }

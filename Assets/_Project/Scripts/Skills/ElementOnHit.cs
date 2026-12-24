@@ -43,7 +43,7 @@ namespace MaPhap.Skills
                 case ElementEffectKind.Freeze:
                     return status.ApplyFreeze(c.Duration, (int)c.Value1, c.AfterDuration);
                 case ElementEffectKind.Burn:
-                    status.ApplyBurn(c.Duration, c.Value1, PercentOf(congLuc, c.Value2), attacker);
+                    status.ApplyBurn(c.Duration, PercentOf(congLuc, c.Value1), attacker);
                     return true;
                 case ElementEffectKind.Stun:
                     return status.ApplyStun(c.Duration, c.AfterDuration);

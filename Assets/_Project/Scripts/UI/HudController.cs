@@ -19,6 +19,7 @@ namespace MaPhap.UI
     /// </summary>
     public class HudController : MonoBehaviour
     {
+        private static readonly Unity.Profiling.ProfilerMarker MeasureHUD = new Unity.Profiling.ProfilerMarker("MaPhap.HUD");
         [Header("Nguồn dữ liệu")]
         [SerializeField] private CharacterStatsComponent _player;
         [SerializeField] private MeleeStrikeSkill _skill1;
@@ -107,6 +108,7 @@ namespace MaPhap.UI
         private string _characterName;
         internal NpcDialogue Dialogue { get; set; }
         internal OriginCounter Counter { get; set; }
+        internal event System.Action QuestOpened;
         public Transform QuestPage => _tabPages[0].transform;
         public Transform BagPage => _tabPages[1].transform;
         public void SetCharacterName(string value)
@@ -223,6 +225,7 @@ namespace MaPhap.UI
         private void OnDisable() => _menuAction.Disable();
         private void OnDestroy()
         {
+            if (PlayerMotor2D.Local == _player) PlayerMotor2D.Local = null;
             _menuAction?.Dispose();
             Frames?.Release();
         }
@@ -231,6 +234,7 @@ namespace MaPhap.UI
         {
             if (_player != null)
             {
+                PlayerMotor2D.Local = _player;
                 _stats = _player.Stats;
                 _stats.HpChanged += (_, __) => RefreshBars();
                 _stats.KiChanged += (_, __) => RefreshBars();
@@ -285,8 +289,12 @@ namespace MaPhap.UI
             RefreshBars();
         }
 
+        private int _shownBuffCount, _shownMarks;
+        private float _nextBuffText;
+
         private void Update()
         {
+            using var measurement = MeasureHUD.Auto();
             if (_menuAction.WasPressedThisFrame())
             {
                 if (Dialogue?.Open==true) Dialogue.Close();
@@ -296,7 +304,16 @@ namespace MaPhap.UI
                 else ToggleMenu();
             }
 
-            if (_buffs != null && _buffText != null && (_buffs.Active.Count > 0 || _buffText.text.Length > 0)) _buffText.text = _buffs.Describe();
+            int marks = _variant ? _variant.Marks : 0;
+            if (_buffs && _buffText && (marks != _shownMarks || _shownBuffCount != _buffs.Active.Count ||
+                (_shownBuffCount > 0 && Time.time >= _nextBuffText)))
+            {
+                _shownBuffCount = _buffs.Active.Count;
+                _nextBuffText = Time.time + 0.1f;
+                _shownMarks = marks;
+                string buffs = _buffs.Describe();
+                _buffText.text = marks > 0 ? $"Điện Ấn ×{marks}  {buffs}" : buffs;
+            }
             ShowCooldown(_skill1);
             foreach (ActiveSkill s in _skills) ShowCooldown(s);
         }
@@ -305,7 +322,7 @@ namespace MaPhap.UI
         {
             if (skill == null || skill.Definition == null || skill.Definition.Slot > _slots.Count) return;
             float cd = skill.CurrentCooldown;
-            _slots[skill.Definition.Slot - 1].SetCooldown(cd > 0f ? skill.CooldownRemaining / cd : 0f);
+            _slots[skill.Definition.Slot - 1].SetCooldown(cd > 0f ? skill.CooldownRemaining / cd : 0f, skill.CooldownRemaining);
         }
 
         private void RefreshLocks()
@@ -354,6 +371,7 @@ namespace MaPhap.UI
             if (_currentTab == SkillTab) RefreshSkills();
             for (int i = 0; i < _tabPages.Count; i++) _tabPages[i].SetActive(i == _currentTab);
             for (int i = 0; i < _tabButtons.Count; i++) _tabButtons[i].interactable = i != _currentTab;
+            if (_currentTab == 0 && MenuOpen) QuestOpened?.Invoke();
             var list = _currentTab == SkillTab ? _skillScroll : _currentTab == BagTab ? _bagScroll : null;
             if (list != null)
             {
@@ -407,11 +425,22 @@ namespace MaPhap.UI
 
         private void RefreshSkills()
         {
-            foreach (ActiveSkill s in _skills)
-                if (s != null && s.Definition != null && s.Definition.Slot <= _slots.Count) _slots[s.Definition.Slot - 1].SetIcon(s.Icon);
+            for (int slot=0;slot<_slots.Count;slot++)
+            {
+                int stamp=slot switch
+                {
+                    <5 when _element && _element.Current => 5*(int)_element.Current.Type+slot,
+                    5 or 6 when _variant && _variant.Current => 25+2*(int)_variant.Current.Type+slot-5,
+                    7 when _domain && _domain.Current => 33+(int)_domain.Current.Type,
+                    _ => -1
+                };
+                var skill=SkillAt(slot);
+                Sprite source=slot==0 ? _slots[slot].IconSprite : skill ? skill.Icon : null;
+                _slots[slot].SetIcon(source,stamp>=0 ? Frames.Skill(stamp) : null);
+            }
             for (int i = 0; i < _icons.Count; i++)
             {
-                _icons[i].sprite = _slots[i].IconSprite;
+                _icons[i].sprite = _slots[i].DisplayIcon;
                 _icons[i].enabled = _icons[i].sprite != null;
                 ActiveSkill skill = SkillAt(i);
                 _levels[i].text = skill == null || _slots[i].Locked ? "Khóa" : $"Cấp {skill.Level}/7";
@@ -448,16 +477,22 @@ namespace MaPhap.UI
             if (_goldText != null) _goldText.text = $"Vàng: {NumberFormat.Full(gold)}";
         }
 
+        private long _lastHp=-1, _lastMaxHp=-1, _lastKi=-1, _lastMaxKi=-1, _lastShield=-1, _lastTinh=-1;
+
         private void RefreshBars()
         {
             if (_stats == null) return;
             if (MenuOpen) _menuTinhText.text = CharacterHeader();
-            if (_deathPanel != null) _deathPanel.SetActive(_stats.IsDead);
+            if (_deathPanel && _deathPanel.activeSelf != _stats.IsDead) _deathPanel.SetActive(_stats.IsDead);
             if (_hpFill != null) _hpFill.fillAmount = _stats.MaxHp > 0 ? (float)_stats.Hp / _stats.MaxHp : 0f;
             if (_kiFill != null) _kiFill.fillAmount = _stats.MaxKi > 0 ? (float)_stats.Ki / _stats.MaxKi : 0f;
-            if (_hpText != null) _hpText.text = $"{NumberFormat.Full(_stats.Hp)}/{NumberFormat.Full(_stats.MaxHp)}" + (_stats.Shield > 0 ? $"  +{NumberFormat.Full(_stats.Shield)} khiên" : "");
-            if (_kiText != null) _kiText.text = $"{NumberFormat.Full(_stats.Ki)}/{NumberFormat.Full(_stats.MaxKi)}";
-            if (_tinhLucText != null) _tinhLucText.text = $"Tinh Lực: {NumberFormat.Short(_stats.TinhLuc)}"; // số đầy đủ ở menu K
+            if (_hpText && (_lastHp != _stats.Hp || _lastMaxHp != _stats.MaxHp || _lastShield != _stats.Shield))
+                _hpText.text = $"{NumberFormat.Full(_stats.Hp)}/{NumberFormat.Full(_stats.MaxHp)}" + (_stats.Shield > 0 ? $"  +{NumberFormat.Full(_stats.Shield)} khiên" : "");
+            if (_kiText && (_lastKi != _stats.Ki || _lastMaxKi != _stats.MaxKi))
+                _kiText.text = $"{NumberFormat.Full(_stats.Ki)}/{NumberFormat.Full(_stats.MaxKi)}";
+            if (_tinhLucText && _lastTinh != _stats.TinhLuc) _tinhLucText.text = $"Tinh Lực: {NumberFormat.Short(_stats.TinhLuc)}"; // số đầy đủ ở menu K
+            _lastHp = _stats.Hp; _lastMaxHp = _stats.MaxHp; _lastShield = _stats.Shield;
+            _lastKi = _stats.Ki; _lastMaxKi = _stats.MaxKi; _lastTinh = _stats.TinhLuc;
         }
 
         public static string HeaderText(CharacterStats s, int tab)

@@ -1,0 +1,57 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0ca380b1fafb421ca615a01a8d31de9a, type: 3}
+  m_Name: CombatTuning
+  m_EditorClassIdentifier:
+  _damage:
+  - 1.085
+  - 1
+  - 1.07
+  - 1.1
+  - 1
+  - 1.017
+  - 1
+  - 1.018
+  - 1.022
+  - 1
+  - 1.003
+  - 1
+  - 1.003
+  - 1.003
+  - 1
+  _guard:
+  - 0
+  - 0
+  - 0.04
+  - 0
+  - 0.09
+  - 0
+  - 0
+  - 0.009
+  - 0
+  - 0.016
+  - 0
+  - 0
+  - 0.001
+  - 0
+  - 0.003
+  _lockSeconds: 0.7
+  _lockCooldown: 8
+  _fireMultiplier: 1.4
+  _exposure: 1.03
+  _exposureSeconds: 3
+  _bossAttack: 1.35
+  _channelSeconds: 2.5
+  _thresholds: 410000001e000000
+  _breakPermille: 65
+  _healPermille: 80
+  _chilledPermille: 60

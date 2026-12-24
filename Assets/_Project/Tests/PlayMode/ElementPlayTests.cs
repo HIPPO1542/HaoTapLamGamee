@@ -130,24 +130,24 @@ namespace MaPhap.Tests
         }
 
         [UnityTest]
-        public IEnumerator Hoa_Burn_LosesMaxHpPercentPerSecond()
+        public IEnumerator Hoa_Burn_Is30PercentAttackPerTick()
         {
             Assert.IsTrue(ElementOnHit.Apply(Def(ElementType.Hoa).Combat, _me, _dummyDmg));
             long hp = _dummy.Hp;
             yield return new WaitForSeconds(1.1f);
-            Assert.AreEqual(hp - 1500, _dummy.Hp, "1,5% của 100.000 máu tối đa mỗi giây");
+            Assert.AreEqual(hp - 3, _dummy.Hp, "30% Công Lực mỗi giây");
             yield return new WaitForSeconds(3.2f);
-            Assert.AreEqual(hp - 6000, _dummy.Hp, "4 giây = 4 lần");
+            Assert.AreEqual(hp - 12, _dummy.Hp, "4 giây = 4 lần");
         }
 
         [UnityTest]
-        public IEnumerator Hoa_Burn_CappedOnBoss()
+        public IEnumerator Hoa_Burn_UsesSameAttackOnBoss()
         {
             DummyStatus.IsBoss = true;
             Assert.IsTrue(ElementOnHit.Apply(Def(ElementType.Hoa).Combat, _me, _dummyDmg));
             long hp = _dummy.Hp;
             yield return new WaitForSeconds(1.1f);
-            Assert.AreEqual(hp - 20, _dummy.Hp, "Boss: mỗi giây tối đa 200% Công Lực người đánh (10)");
+            Assert.AreEqual(hp - 3, _dummy.Hp, "Boss cũng mất 30% Công Lực của người đánh");
         }
 
         [UnityTest]

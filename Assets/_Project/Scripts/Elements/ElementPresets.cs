@@ -20,8 +20,8 @@ namespace MaPhap.Elements
             ElementType.Moc => new ElementCombat(15, ElementEffectKind.Poison, 4f, 25f, 30f, 0f),
             // Thủy: 12% đóng băng 1,5s, sau đó chậm 35% tốc chạy/tốc đánh 2,5s
             ElementType.Thuy => new ElementCombat(12, ElementEffectKind.Freeze, 1.5f, 35f, 0f, 2.5f),
-            // Hỏa: 15% thiêu đốt 4s, mỗi giây 1,5% máu tối đa; Boss mỗi giây tối đa 200% Công Lực người đánh (tạm)
-            ElementType.Hoa => new ElementCombat(15, ElementEffectKind.Burn, 4f, 1.5f, 200f, 0f),
+            // Hỏa: 15% thiêu đốt, 30% Công Lực mỗi giây.
+            ElementType.Hoa => new ElementCombat(15, ElementEffectKind.Burn, 4f, 30f, 0f, 0f),
             // Thổ: 15% choáng 1,2s, sau đó mất bay 2,5s (Hào đổi từ 12% sang 15%)
             _ => new ElementCombat(15, ElementEffectKind.Stun, 1.2f, 0f, 0f, 2.5f),
         };
@@ -109,8 +109,8 @@ namespace MaPhap.Elements
                 { HealPercent = 6 + i, HealPerSecondPercent = new[] { 1f, 1f, 1.25f, 1.5f, 1.5f, 1.75f, 2f }[i] }) },
             ElementType.Thuy => new Skill5Trait { Name = "Thủy Giáp Hộ Thể", Kind = SupportKind.WaterArmor, Duration = 5f, TeamRadius = 192, Levels = SevenLevels(i => new Skill5Level
                 { ShieldPercent = 8 + i, ReducePercent = 4 + i, MoveSpeedPercent = 8 + 2 * i, TeamPercent = 8 + 2 * i }) },
-            ElementType.Hoa => new Skill5Trait { Name = "Cuồng Viêm Nội Tức", Kind = SupportKind.InnerFire, Duration = 4f, HpCostPercent = 10f, TeamRadius = 192, Levels = SevenLevels(i => new Skill5Level
-                { KiRestorePercent = 1.5f + 0.25f * i, DamagePercent = 14 + i, TeamPercent = 5f + 0.5f * i }) },
+            ElementType.Hoa => new Skill5Trait { Name = "Cuồng Viêm Nội Tức", Kind = SupportKind.InnerFire, Duration = 4f, HpCostPercent = 2f, TeamRadius = 192, Levels = SevenLevels(i => new Skill5Level
+                { DamagePercent = 14 + i, TeamPercent = 5f + 0.5f * i }) },
             _ => new Skill5Trait { Name = "Bất Hoại Kim Thân", Kind = SupportKind.GoldenBody, Duration = 6f, KiPercentPerBlock = 0.5f, KiBlockLimit = 3, TeamRadius = 192, Levels = SevenLevels(i => new Skill5Level
                 { ShieldPercent = 13 + 2 * i, GiapPercent = 22 + 3 * i, ReflectPercent = 4 + i, TeamPercent = 6 + i }) },
         };

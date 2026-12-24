@@ -7,6 +7,59 @@ namespace MaPhap.Tests
 {
     public class OriginTests
     {
+        [TestCase("Map_TanTich", 1_000_000L, 20_000_000L)]
+        [TestCase("Map_W12", 15_000_000L, 150_000_000L)]
+        public void HiddenGateUsesInclusivePowerOnly(string map, long min, long max)
+        {
+            var p = new OriginProfile { Map = map, Step = Lesson.Complete, Mq06TurnedIn = true };
+            p.Tl = min - 1;
+            Assert.AreEqual("Map_Lang", OriginRoute.Resume(p));
+            p.Tl = min;
+            Assert.AreEqual(map, OriginRoute.Resume(p));
+            p.Tl = max;
+            Assert.AreEqual(map, OriginRoute.Resume(p));
+            Assert.IsNull(MaPhap.World.HiddenMaps.Denial(map, max, 9));
+            Assert.IsNotNull(MaPhap.World.HiddenMaps.Denial(map, max, 12));
+            p.Tl++;
+            Assert.AreEqual("Map_Lang", OriginRoute.Resume(p));
+            Assert.IsNull(MaPhap.World.HiddenMaps.Denial("Map_HangSoi", long.MaxValue));
+        }
+
+        [Test]
+        public void HuntWindowsUseVietnamTime()
+        {
+            foreach (int hour in new[] { 4, 12, 20 })
+            {
+                long start = 86400L + (hour - 7) * 3600L;
+                Assert.AreEqual(0, MaPhap.World.BossHunt.Window(start - 1));
+                long window = MaPhap.World.BossHunt.Window(start);
+                Assert.Greater(window, 0);
+                Assert.AreEqual(window, MaPhap.World.BossHunt.Window(start + 3599));
+                Assert.AreEqual(0, MaPhap.World.BossHunt.Window(start + 3600));
+            }
+            for (int i = 1; i < 2000; i++)
+            {
+                var pick = MaPhap.World.BossHunt.Pick(i);
+                Assert.AreEqual(pick.id, MaPhap.World.BossHunt.Pick(i).id);
+                string key = pick.id.Substring(pick.id.LastIndexOf('/') + 1);
+                Assert.IsNull(MaPhap.World.HiddenMaps.Find(key));
+                Assert.IsFalse(MaPhap.World.WorldAtlas.Safe(MaPhap.World.WorldAtlas.Number(key)));
+                Assert.IsFalse(key is "Map_Nha" or "Map_Lang");
+            }
+        }
+
+        [Test]
+        public void HiddenGemsPersistAndStack()
+        {
+            var p = new OriginProfile();
+            int used = p.Inventory.Used(p);
+            for (int i=OriginBag.FirstGem; i<=OriginBag.LastGem; ++i)
+                Assert.IsTrue(p.Inventory.GiveDrop(p, i));
+            var copy = JsonUtility.FromJson<OriginProfile>(JsonUtility.ToJson(p));
+            Assert.AreEqual(used + 9, copy.Inventory.Used(copy));
+            Assert.AreEqual(1, copy.Inventory.Count(copy, OriginBag.LastGem));
+        }
+
         [Test]
         public void FiveRoutesHaveDistinctLocationsUntilTheSharedTown()
         {
@@ -14,7 +67,7 @@ namespace MaPhap.Tests
             var titles = new System.Collections.Generic.HashSet<string>();
             for (int i=0; i<5; i++)
             {
-                var p = new OriginProfile { Element=(ElementType)i, Step=Lesson.Complete };
+                var p = new OriginProfile { Element=(ElementType)i, Step=Lesson.Complete, Tl=1_000_000 };
                 foreach (var map in new[] { "Map_Nha","Map_Lang","Map_CanhDong","Map_BiaRung",
                     "Map_DuongMon","Map_HangSoi","Map_TanTich" })
                 {

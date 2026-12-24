@@ -1,3 +1,4 @@
+using MaPhap.Player;
 using MaPhap.Combat;
 using MaPhap.Core;
 using MaPhap.Placeholder;
@@ -52,7 +53,7 @@ namespace MaPhap.World
                     if (guarding && !Q.Defending)
                     {
                         SetQuestMarker(_level);
-                        _view.Notify(Q.SideReady ? "Đoàn xe đã an toàn. Về bến quê xác nhận." : $"Đã giữ chốt {Q.Posts}. Đến chốt kế tiếp.");
+                        _view.Notify(Q.SideReady ? "Đoàn xe thoát nạn rồi. Về bến quê xác nhận." : $"Đã dọn sạch chốt {Q.Posts}. Tiến tới chốt kế tiếp.");
                     }
                     else if (retry && !Q.Retrying) _view.Notify($"Đã cấp lại {Q.Stones} đá và phí rèn. Gặp {Lore.Smith}.");
                     else if (form == _targets.boss)
@@ -73,6 +74,7 @@ namespace MaPhap.World
             if (Now < Profile.CombatUntil) return "Đang giao chiến.";
             string reply = slot == -1 ? Q.Outfit(Profile,Data) : Q.Practice(Profile,Data,slot,Random.Range(0,100));
             Profile.Inventory.Apply(Profile.Element,Stats,Data);
+            GetComponent<CharacterEquipment>()?.SyncInventory(Profile);
             Save();
             return reply;
         }
@@ -120,7 +122,7 @@ namespace MaPhap.World
             if (!mentor) return false;
             if (CanAccept && Q.AcceptDen(Stats.TinhLuc,Data))
             {
-                _view.Reply($"Đã nhận MQ-06. Vào {DenName} hạ {Data.EliteGoal} {_targets.elite.DisplayName} và {_targets.boss.DisplayName}.");
+                _view.Reply($"Đã nhận MQ-06. Vào {DenName} hạ {Data.EliteGoal} {_targets.elite.DisplayName} và {_targets.boss.DisplayName} — bước vào là sinh tử tự chịu.");
                 Save();
                 return true;
             }
@@ -132,7 +134,7 @@ namespace MaPhap.World
             Chapter chapter = Q.Stage;
             if (!Q.Report(Profile,Data))
             {
-                _view.Reply("Dọn một ô để nhận Đá Hộ Thể rồi gặp lại Đạo Sư.");
+                _view.Reply("Túi đã đầy. Dọn một ô để nhận Đá Hộ Thể rồi quay lại gặp Đạo Sư.");
                 return true;
             }
             int gold = Data.QuestGold(chapter), tinh = Data.QuestTinh(chapter);

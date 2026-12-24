@@ -1,4 +1,5 @@
 using MaPhap.Core;
+using MaPhap.Player;
 using MaPhap.Elements;
 using MaPhap.World;
 using UnityEngine;
@@ -14,12 +15,13 @@ namespace MaPhap.UI
         private RectTransform _window;
         private string _npc;
         private Text _feedback, _balance, _capacity;
-        private readonly Text[] _equipment = new Text[5], _items = new Text[OriginBag.Maximum];
-        private readonly Text[] _gearTitles = new Text[5], _numbers = new Text[OriginBag.Maximum];
-        private readonly Image[] _symbols = new Image[OriginBag.Maximum];
-        private static readonly string[] GearLabels = { "Áo", "Quần", "Găng", "Giày", "Ngọc Tinh Cầu" };
-        private readonly int[] _ids = new int[OriginBag.Maximum];
-        private readonly bool[] _special = new bool[OriginBag.Maximum];
+        private readonly Text[] _equipment = new Text[6], _items = new Text[OriginBag.Maximum + 1];
+        private readonly Text[] _gearTitles = new Text[6], _numbers = new Text[OriginBag.Maximum + 1];
+        private readonly Image[] _wornIcons = new Image[6];
+        private readonly Image[] _symbols = new Image[OriginBag.Maximum + 1];
+        private static readonly string[] GearLabels = { "Áo", "Quần", "Găng", "Giày", "Ngọc Tinh Cầu", "Cải Trang" };
+        private readonly int[] _ids = new int[OriginBag.Maximum + 1];
+        private readonly bool[] _special = new bool[OriginBag.Maximum + 1];
         private RectTransform _bag;
         private int _rows;
         private CounterPanels _panels;
@@ -33,7 +35,7 @@ namespace MaPhap.UI
             _hud = hud;
             _hud.Counter=this;
             var options=hud.transform.Find("MenuPanel/Win_ChucNang");
-            var preview=Action(options,"Trade","Giao dịch   •   Xem thử",0,-129,412,53,Paper,()=>
+            var preview=Action(options,"Trade","Giao dịch   •   Xem thử",-106,-129,202,53,Paper,()=>
             {
                 _hud.SetMenuOpen(false);
                 Show(null);
@@ -49,11 +51,18 @@ namespace MaPhap.UI
                     _rows = Mathf.Max(_rows,row+1);
                     BindSlot(child,row);
                 }
-                if (name.StartsWith("Equipment_") && int.TryParse(name.Substring(10),out int slot) && slot < 5)
+                if (name.StartsWith("Equipment_") && int.TryParse(name.Substring(10),out int slot) && slot < GearLabels.Length)
                 {
+                    _wornIcons[slot] = child.Find("Slot/Symbol").GetComponent<Image>();
                     _equipment[slot] = child.Find("State").GetComponent<Text>();
                     _gearTitles[slot] = child.Find("Item").GetComponent<Text>();
-                    Click(child, () => Use(OriginBag.GearId(P.Element,slot),false));
+                    Click(child, () =>
+                    {
+#if UNITY_EDITOR
+                        if (P.Inventory.SampleAt(slot) is CharacterItem sample) { _j.TrySample(sample); return; }
+#endif
+                        if (slot < 5) Use(OriginBag.GearId(P.Element,slot),false);
+                    });
                 }
             }
         }
@@ -101,6 +110,24 @@ namespace MaPhap.UI
         private void Use(int id, bool equip, bool special = false)
         {
             if (id < 0 || !_hud.MenuOpen) return;
+#if UNITY_EDITOR
+            if (P.IsTrial && id > OriginBag.AwakenedContract)
+            {
+                ShowSample(CharacterCatalog.Shared.Item(id));
+                return;
+            }
+#endif
+            if (id == OriginBag.AwakenedContract)
+            {
+                if (!P.Pass.Pet.Owned) { GetComponent<CompanionPanel>().Open(4); return; }
+                if (P.Inventory.TogglePet(id))
+                {
+                    _j.SyncPet();
+                    _j.Save();
+                    RefreshBag();
+                }
+                return;
+            }
             if (id <= OriginBag.Orb)
             {
                 int slot = id==OriginBag.Orb ? 4 : id%4;
@@ -120,31 +147,56 @@ namespace MaPhap.UI
         {
             if (_capacity == null) return;
             var bag = P.Inventory;
-            ExpandBag(bag.Size);
+            int contracts = bag.Count(P, OriginBag.AwakenedContract);
+            ExpandBag(bag.Size + contracts);
             int row = 0;
-            for (int slot=0;slot<5;slot++)
+            for (int slot=0;slot<GearLabels.Length;slot++)
             {
+                if (!_equipment[slot]) continue;
+                if (bag.SampleAt(slot) is CharacterItem worn)
+                {
+                    _wornIcons[slot].sprite = InventoryIcons.Bag(worn.id, _hud.Icons);
+                    _gearTitles[slot].text = worn.name;
+                    _equipment[slot].text = worn.GearDetail + " • Tháo";
+                    continue;
+                }
+                if (slot == 5)
+                {
+                    _wornIcons[slot].sprite = InventoryIcons.ByCode("cai_trang_thuong", _hud.Icons[HudIcon.Mask]);
+                    _gearTitles[slot].text = GearLabels[slot];
+                    _equipment[slot].text = "Chưa trang bị";
+                    continue;
+                }
                 int id = OriginBag.GearId(P.Element,slot);
+                _wornIcons[slot].sprite = InventoryIcons.Bag(id, _hud.Icons);
+                _wornIcons[slot].preserveAspect = true;
                 _gearTitles[slot].text=bag.Worn[slot] ? bag.Label(id,(bag.StoredMask & (1 << slot)) == 0) : GearLabels[slot];
                 _equipment[slot].text = bag.Worn[slot] ? OriginBag.Detail(id,Data,bag.Upgraded(slot))+" • Tháo" : "Chưa trang bị";
             }
-            for (int id=0;id<=OriginBag.BoundOrb;id++)
+#if UNITY_EDITOR
+            if (P.IsTrial)
+            {
+                foreach (int sample in bag.TrialSamples)
+                {
+                    var item = CharacterCatalog.Shared.Item(sample);
+                    if (item == null || row >= _rows) continue;
+                    string hint = bag.SampleAt(item.GearSlot) == item ? "Đang mặc" : item.GearSlot >= 0 ? "Mặc thử" : "Xem mẫu";
+                    FillRow(row++, sample, false, $"{item.name}  •  {hint}\n{item.GearDetail}");
+                }
+            }
+#endif
+            for (int id=0;id<=OriginBag.AwakenedContract;id++)
             {
                 int stack = id<=OriginBag.Orb ? 1 : 99;
                 for (int n=bag.Count(P,id); n>0 && row<_rows; n-=stack)
                 {
-                    string hint = id<=OriginBag.Orb ? " • Mặc" : id is OriginBag.Potion or OriginBag.Fruit ? " • Dùng" : "";
+                    string hint = id >= OriginBag.AwakenedContract ? (bag.ActiveContract == id ? " • Thu về" : " • Gọi") : id<=OriginBag.Orb ? " • Mặc" : id is OriginBag.Potion or OriginBag.Fruit ? " • Dùng" : "";
                     bool special = id < OriginBag.Orb && id/4 == (int)P.Element &&
                         (bag.StoredMask & (1 << (id%4))) != 0 && n == bag.Count(P,id);
-                    _special[row] = special;
-                    _ids[row] = id;
-                    _numbers[row].enabled=false;
-                    _symbols[row].enabled=true;
-                    _symbols[row].sprite=_hud.Icons[ItemIcon(id)];
-                    _items[row++].text = $"{bag.Label(id,special)}  ×{Mathf.Min(n,stack)}{hint}\n{OriginBag.Detail(id,Data,special && (bag.UpgradedMask & (1 << (id%4))) != 0)}";
+                    FillRow(row++, id, special, $"{bag.Label(id,special)}  ×{Mathf.Min(n,stack)}{hint}\n{OriginBag.Detail(id,Data,special && (bag.UpgradedMask & (1 << (id%4))) != 0)}");
                 }
             }
-            _capacity.text = $"Túi đồ     {row} / {bag.Size} ô";
+            _capacity.text = $"Túi đồ     {row - contracts} / {bag.Size} ô";
             while (row<_rows)
             {
                 _ids[row] = -1;
@@ -154,15 +206,66 @@ namespace MaPhap.UI
             }
         }
 
-        internal static HudIcon ItemIcon(int id) => id switch
+        private void FillRow(int row, int id, bool special, string caption)
         {
-            < OriginBag.Orb => HudIcon.Coat + id%4,
-            OriginBag.Orb => HudIcon.Orb,
-            OriginBag.Potion => HudIcon.Potion,
-            OriginBag.Fruit => HudIcon.Fruit,
-            OriginBag.Hammer or 28 => HudIcon.Hammer,
-            _ => HudIcon.Gem
-        };
+            _special[row] = special;
+            _ids[row] = id;
+            _numbers[row].enabled = false;
+            _symbols[row].enabled = true;
+            _symbols[row].sprite = InventoryIcons.Bag(id, _hud.Icons);
+            _items[row].text = caption;
+        }
+
+#if UNITY_EDITOR
+        private GameObject _sampleCard;
+
+        internal void OpenSamples()
+        {
+            if (!P.IsTrial) return;
+            _hud.SetMenuOpen(true);
+            _hud.ShowTab(1);
+            RefreshBag();
+            _hud.BagPage.Find("Items").GetComponent<Button>().onClick.Invoke();
+        }
+
+        private void ShowSample(CharacterItem item)
+        {
+            if (item == null || _sampleCard) return;
+            var card = Box(_hud.BagPage, "SampleDetail", 0, -20, 436, 440, Night);
+            card.raycastTarget = true;
+            _sampleCard = card.gameObject;
+            Color rim = item.rarity switch
+            {
+                "legendary" => Amber,
+                "epic" => new Color32(201, 147, 255, 255),
+                "rare" => new Color32(110, 196, 255, 255),
+                _ => new Color32(166, 180, 192, 255)
+            };
+            Box(card.transform, "Rim", 0, 109, 124, 124, rim);
+            Box(card.transform, "Inset", 0, 109, 120, 120, Ink);
+            Box(card.transform, "Item", 0, 109, 96, 96, Color.white,
+                InventoryIcons.Bag(item.id, _hud.Icons)).preserveAspect = true;
+            Label(card.transform, item.name, 0, 5, 405, 45, 23, rim);
+            Label(card.transform, item.GearDetail, 0, -48, 405, 54, 17, Paper);
+            Label(card.transform, "Mẫu thử  •  Không lưu", 0, -102, 400, 30, 16, Mint);
+            bool wearable = item.GearSlot >= 0;
+            Action(card.transform, "CloseSample", "Đóng", wearable ? -94 : 0, -162, 158, 46, Paper, CloseSample);
+            if (!wearable) return;
+            bool on = P.Inventory.SampleAt(item.GearSlot) == item;
+            Action(card.transform, "WearSample", on ? "Tháo" : "Mặc thử", 94, -162, 158, 46, Mint, () =>
+            {
+                if (!_j.TrySample(item)) return;
+                CloseSample();
+            });
+        }
+
+        private void CloseSample()
+        {
+            _sampleCard.SetActive(false);
+            Destroy(_sampleCard);
+            _sampleCard = null;
+        }
+#endif
 
         public void Close()
         {
@@ -181,6 +284,9 @@ namespace MaPhap.UI
 
         private void Update()
         {
+#if UNITY_EDITOR
+            if (_sampleCard && !_sampleCard.activeInHierarchy) CloseSample();
+#endif
             if (Open && (!_j.Available || _npc!=null && _j.ActionText()!=_npc)) Close();
         }
 

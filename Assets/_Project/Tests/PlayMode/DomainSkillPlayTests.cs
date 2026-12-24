@@ -67,9 +67,9 @@ namespace MaPhap.Tests
             var status = dummy.GetComponent<StatusEffects>();
             status.IsBoss = boss;
             yield return Open(DomainType.KhongGian);
-            Assert.AreEqual(boss ? 0.96f : 0.6f, status.MoveSpeedMultiplier, 0.001f);
+            Assert.AreEqual(boss ? 1f : 0.6f, status.MoveSpeedMultiplier, 0.001f);
             Assert.AreEqual(1f, _rig.MyStatus.MoveSpeedMultiplier);
-            Assert.AreEqual(boss ? 97 : 70, _rig.MyBody.ReceiveHit(100, false, 100, dummy.Stats));
+            Assert.AreEqual(boss ? 100 : 70, _rig.MyBody.ReceiveHit(100, false, 100, dummy.Stats));
             var original = dummy.transform.position;
             dummy.transform.position = Zone.Center + Vector2.right * 7f;
             Assert.AreEqual(1f, status.MoveSpeedMultiplier);
@@ -85,7 +85,7 @@ namespace MaPhap.Tests
             var status = SkillTestRig.Dummy.GetComponent<StatusEffects>();
             status.IsBoss = boss;
             yield return Open(DomainType.TamLinh);
-            Assert.IsFalse(status.CanAct);
+            Assert.AreEqual(boss, status.CanAct);
             yield return new WaitForSeconds(0.35f);
             Assert.AreEqual(boss, status.CanAct);
             yield return new WaitForSeconds(1.8f);
@@ -109,8 +109,8 @@ namespace MaPhap.Tests
                 Physics2D.SyncTransforms();
                 yield return null;
                 yield return null;
-                Assert.AreEqual(boss ? 950 : 500, dummy.Stats.Hp);
-                Assert.AreEqual(boss ? 475 : 250, dummy.Stats.Ki);
+                Assert.AreEqual(boss ? 1000 : 500, dummy.Stats.Hp);
+                Assert.AreEqual(boss ? 500 : 250, dummy.Stats.Ki);
                 dummy.transform.position = Zone.Center + Vector2.right * 7f;
                 Physics2D.SyncTransforms();
                 yield return null;

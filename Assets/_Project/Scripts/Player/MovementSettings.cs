@@ -22,19 +22,24 @@ namespace MaPhap.Player
         [Tooltip("Đang bay mà không bấm gì và không ra chiêu quá chừng này giây thì rơi xuống")] public float HoverTime;
         [Tooltip("Bay tốn bao nhiêu % KI tối đa mỗi giây (ít nhất 1 KI), trả trước từng giây")] public float FlyKiPercentPerSecond;
 
+        [Min(1f), Tooltip("Nhân trọng lực khi đã qua đỉnh nhảy")] public float FallGravityMultiplier;
+        [Min(0f), Tooltip("KI cố định mỗi giây. 0 dùng % KI tối đa ở trên")] public int KiDrainPerSecond;
+        [Min(0f), Tooltip("Tầm lướt ô 3 (unit) trước thưởng tầm. 0 dùng tầm từng hệ")] public float DashDistance;
+
         public static MovementSettings Default => new MovementSettings
         {
             WalkSpeed = 5f,
-            GroundAcceleration = 38f,
-            GroundBrake = 48f,
+            GroundAcceleration = 250f,
+            GroundBrake = 350f,
             TurnBoost = 2f,
-            AirAcceleration = 30f,
-            JumpVelocity = 12f,
-            GravityScale = 3f,
+            AirAcceleration = 100f,
+            JumpVelocity = 13f,
+            GravityScale = 3.5f,
+            FallGravityMultiplier = 1.25f,
             MaxFallSpeed = 20f,
             FlySpeed = 8f,
-            FlyAcceleration = 36f,
-            FlyBrake = 24f,
+            FlyAcceleration = 100f,
+            FlyBrake = 160f,
             TakeoffVelocity = 7f,
             HoverTime = 1f,
             FlyKiPercentPerSecond = 1f,

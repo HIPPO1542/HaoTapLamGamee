@@ -53,6 +53,32 @@ namespace MaPhap.Tests
             yield return null;
         }
 
+        [UnityTest]
+        public IEnumerator Boss_ChannelsTwice_ChillAndBreak()
+        {
+            var definition = Object.Instantiate(_wolf.Definition);
+            definition.SetupRank(EnemyRank.Boss, 1f, 0f, 10f, 0.5f, 2f);
+            _wolf.Setup(definition, null, _wolf.GetComponent<Collider2D>(), _wolf.Nameplate);
+            _wolf.Spawn(false);
+            var stats = _wolf.Stats;
+            stats.ResetBase(new StatSettings { BaseHp = 10000, BaseKi = 100 });
+            stats.PayHp(3500);
+            yield return null;
+            Assert.IsTrue(_wolf.Healing);
+            _wolf.ChillChannel();
+            yield return new WaitForSeconds(2.65f);
+            Assert.AreEqual(7100, stats.Hp);
+            stats.PayHp(4100);
+            yield return null;
+            Assert.IsTrue(_wolf.Healing);
+            stats.PayHp(650);
+            Assert.IsFalse(_wolf.Healing);
+            yield return new WaitForSeconds(2.65f);
+            Assert.AreEqual(2350, stats.Hp);
+            Assert.IsFalse(_wolf.Healing);
+            Object.Destroy(definition);
+        }
+
         private IEnumerator StandNextToWolf()
         {
             _body.position = (Vector2)_wolf.transform.position + new Vector2(-0.9f, 0.3f);

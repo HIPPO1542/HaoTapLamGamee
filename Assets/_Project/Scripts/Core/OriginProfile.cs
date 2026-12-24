@@ -11,10 +11,18 @@ namespace MaPhap.Core
     [Serializable]
     public sealed class OriginProfile
     {
+#if UNITY_EDITOR
+        public bool IsTrial { get; internal set; }
+#else
+        public bool IsTrial => false;
+#endif
         public string Name;
         public ElementType Element;
         // 0 là quê mặc định của các bản lưu cũ. 1–5 là làng vừa ghé.
         public int LastVillage;
+        public int Zone = 1;
+        public HuntProgress Hunting = new HuntProgress();
+        public HuntProgress Pass => Hunting ??= new HuntProgress();
         public bool AtStation;
         // Lesson.Complete chỉ xác nhận trả MQ-02. Quyền qua cổng do bước trả MQ-06 cấp.
         public bool Mq06TurnedIn;
@@ -45,7 +53,7 @@ namespace MaPhap.Core
             return name;
         }
 
-        public int OpenSlots => Step != Lesson.Complete ? (Step >= Lesson.Harvest ? 2 : 1) :
+        public int OpenSlots => IsTrial ? 8 : Step != Lesson.Complete ? (Step >= Lesson.Harvest ? 2 : 1) :
             Mq06TurnedIn || Quests.Stage >= Chapter.Road ? 5 : Quests.Stage == Chapter.Forge ? 4 : 3;
 
         public bool Advance(Lesson expected)
@@ -123,6 +131,7 @@ namespace MaPhap.Core
 
         public void Save()
         {
+            if (IsTrial) return;
             PlayerPrefs.SetString(Key(Element), JsonUtility.ToJson(this));
             PlayerPrefs.Save();
         }

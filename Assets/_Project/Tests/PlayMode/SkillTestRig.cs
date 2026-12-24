@@ -20,6 +20,7 @@ namespace MaPhap.Tests
         {
             public Vector2 MoveValue;
             public bool Jump;
+            public bool HoldAltitude { get; set; }
             public int Slot;
             public Vector2 Move => MoveValue;
             public bool ConsumeJump() { bool v = Jump; Jump = false; return v; }
@@ -85,6 +86,6 @@ namespace MaPhap.Tests
         public static Damageable Dummy => GameObject.Find("CocTap").GetComponent<Damageable>(); // x = 4
 
         public long Expected(float percent) =>
-            (long)System.Math.Round(Me.CongLuc * percent / 100.0 * (100 + Me.Bonus.DamagePercent) / 100.0);
+            (long)System.Math.Round(Me.CongLuc * percent * Motor.GetComponent<PlayerVariant>().Factor() / 100.0 * (100 + Me.Bonus.DamagePercent) / 100.0);
     }
 }

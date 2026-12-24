@@ -6,8 +6,11 @@ using UnityEngine;
 namespace MaPhap.Skills
 {
     /// <summary>Vùng kỹ năng nằm lại trên sân: cứ mỗi nhịp gọi lại một lần, hết giờ thì tự hủy. Hình tròn hoặc hình chữ nhật.</summary>
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
     public class SkillZone : MonoBehaviour
     {
+        private static readonly Core.ScenePool<SkillZone> Domains = new(12);
+        private bool _pooled;
         private readonly List<Damageable> _found = new List<Damageable>();
         private UnityEngine.Object _owner;
         private Damageable _locked;
@@ -35,9 +38,15 @@ namespace MaPhap.Skills
 
         private static SkillZone Spawn(UnityEngine.Object owner, string name, Vector2 center, Vector2 size, bool circle, float duration, float interval, Action<SkillZone> onTick)
         {
-            var go = new GameObject(name);
+            bool pooled = owner is DomainSkill && name == "Skill8_Domain";
+            var z = pooled ? Domains.Rent(name) : new GameObject(name).AddComponent<SkillZone>();
+            z._pooled = pooled;
+            var go = z.gameObject;
+            var source = owner is Component component ? component.gameObject : owner as GameObject;
+            if (source && source.scene != go.scene)
+                UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(go, source.scene);
             go.transform.position = center;
-            var z = go.AddComponent<SkillZone>();
+            z._elapsed = z._done = 0;
             z._owner = owner;
             if (owner is ActiveSkill skill) z._locked = skill.CastTarget;
             z._size = size;
@@ -76,12 +85,12 @@ namespace MaPhap.Skills
             if (Floor != null)
             {
                 // Quét cả hai sườn dốc rồi lọc lại theo tâm mục tiêu.
-                SkillTargets.InBox(Center, _size, allies, _found);
+                SkillTargets.InBox(Center, _size, allies, _found, source: this);
                 for (int i = _found.Count - 1; i >= 0; i--)
                     if (!Contains(_found[i].transform.position)) _found.RemoveAt(i);
             }
-            else if (_circle) SkillTargets.InCircle(Center, Radius, allies, _found);
-            else SkillTargets.InBox(Center, _size, allies, _found);
+            else if (_circle) SkillTargets.InCircle(Center, Radius, allies, _found, source: this);
+            else SkillTargets.InBox(Center, _size, allies, _found, source: this);
             if (!allies) SkillTargets.Restrict(_found, _locked);
             return _found;
         }
@@ -90,21 +99,35 @@ namespace MaPhap.Skills
             ? Vector2.Distance(point, Center) <= Radius || (Floor != null && Floor.OnSlope(point))
             : Mathf.Abs(point.x - Center.x) <= _size.x * 0.5f && Mathf.Abs(point.y - Center.y) <= _size.y * 0.5f;
 
+        internal void Expire()
+        {
+            if (!_pooled) { Destroy(gameObject); return; }
+            if (!gameObject.activeSelf) return;
+            Domains.Return(this);
+            _found.Clear();
+            Rolled.Clear();
+            _locked = null;
+            _owner = null;
+            _onTick = null;
+            Floor = null;
+            Velocity = Vector2.zero;
+        }
+
         private void Update()
         {
             if (_owner == null)
             {
-                Destroy(gameObject);
+                Expire();
                 return;
             }
             _elapsed += Time.deltaTime;
-            transform.position += (Vector3)(Velocity * Time.deltaTime);
+            if (Velocity != Vector2.zero) transform.position += (Vector3)(Velocity * Time.deltaTime);
             while (_done < _ticks && _elapsed >= (_done + 1) * _interval - 1e-3f)
             {
                 _done++;
                 _onTick?.Invoke(this);
             }
-            if (_elapsed >= _duration) Destroy(gameObject);
+            if (_elapsed >= _duration) Expire();
         }
     }
 }

@@ -1,0 +1,269 @@
+fileFormatVersion: 2
+guid: f39c9b2a938e54b79f74ae3b4b5ea1f7
+TextureImporter:
+  serializedVersion: 13
+  mipmaps:
+    enableMipMap: 0
+    sRGBTexture: 1
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    wrapU: 1
+    wrapV: 1
+  nPOTScale: 0
+  spriteMode: 2
+  spriteMeshType: 0
+  spritePixelsToUnits: 32
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  textureType: 8
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    textureFormat: -1
+    textureCompression: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: HuyenQuy_0_0
+      rect:
+        serializedVersion: 2
+        x: 7
+        y: 168
+        width: 38
+        height: 25
+      alignment: 9
+      pivot: {x: 0.5, y: 0.48000000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: 02305410000000000800000000000000
+      internalID: 21300000
+    - serializedVersion: 2
+      name: HuyenQuy_0_1
+      rect:
+        serializedVersion: 2
+        x: 59
+        y: 168
+        width: 38
+        height: 25
+      alignment: 9
+      pivot: {x: 0.5, y: 0.48000000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: 22305410000000000800000000000000
+      internalID: 21300002
+    - serializedVersion: 2
+      name: HuyenQuy_0_2
+      rect:
+        serializedVersion: 2
+        x: 111
+        y: 168
+        width: 38
+        height: 25
+      alignment: 9
+      pivot: {x: 0.5, y: 0.48000000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: 42305410000000000800000000000000
+      internalID: 21300004
+    - serializedVersion: 2
+      name: HuyenQuy_0_3
+      rect:
+        serializedVersion: 2
+        x: 163
+        y: 168
+        width: 38
+        height: 25
+      alignment: 9
+      pivot: {x: 0.5, y: 0.48000000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: 62305410000000000800000000000000
+      internalID: 21300006
+    - serializedVersion: 2
+      name: HuyenQuy_1_0
+      rect:
+        serializedVersion: 2
+        x: 3
+        y: 114
+        width: 46
+        height: 30
+      alignment: 9
+      pivot: {x: 0.5, y: 0.50000000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: 82305410000000000800000000000000
+      internalID: 21300008
+    - serializedVersion: 2
+      name: HuyenQuy_1_1
+      rect:
+        serializedVersion: 2
+        x: 55
+        y: 114
+        width: 46
+        height: 30
+      alignment: 9
+      pivot: {x: 0.5, y: 0.50000000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: a2305410000000000800000000000000
+      internalID: 21300010
+    - serializedVersion: 2
+      name: HuyenQuy_1_2
+      rect:
+        serializedVersion: 2
+        x: 107
+        y: 114
+        width: 46
+        height: 30
+      alignment: 9
+      pivot: {x: 0.5, y: 0.50000000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: c2305410000000000800000000000000
+      internalID: 21300012
+    - serializedVersion: 2
+      name: HuyenQuy_1_3
+      rect:
+        serializedVersion: 2
+        x: 159
+        y: 114
+        width: 46
+        height: 30
+      alignment: 9
+      pivot: {x: 0.5, y: 0.50000000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: e2305410000000000800000000000000
+      internalID: 21300014
+    - serializedVersion: 2
+      name: HuyenQuy_2_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 61
+        width: 50
+        height: 36
+      alignment: 9
+      pivot: {x: 0.5, y: 0.47222222}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: 03305410000000000800000000000000
+      internalID: 21300016
+    - serializedVersion: 2
+      name: HuyenQuy_2_1
+      rect:
+        serializedVersion: 2
+        x: 53
+        y: 61
+        width: 49
+        height: 36
+      alignment: 9
+      pivot: {x: 0.5, y: 0.47222222}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: 23305410000000000800000000000000
+      internalID: 21300018
+    - serializedVersion: 2
+      name: HuyenQuy_2_2
+      rect:
+        serializedVersion: 2
+        x: 105
+        y: 61
+        width: 50
+        height: 36
+      alignment: 9
+      pivot: {x: 0.5, y: 0.47222222}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: 43305410000000000800000000000000
+      internalID: 21300020
+    - serializedVersion: 2
+      name: HuyenQuy_2_3
+      rect:
+        serializedVersion: 2
+        x: 158
+        y: 62
+        width: 48
+        height: 35
+      alignment: 9
+      pivot: {x: 0.5, y: 0.48571429}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: 63305410000000000800000000000000
+      internalID: 21300022
+    - serializedVersion: 2
+      name: HuyenQuy_3_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 7
+        width: 51
+        height: 44
+      alignment: 9
+      pivot: {x: 0.5, y: 0.47727273}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: 83305410000000000800000000000000
+      internalID: 21300024
+    - serializedVersion: 2
+      name: HuyenQuy_3_1
+      rect:
+        serializedVersion: 2
+        x: 53
+        y: 7
+        width: 50
+        height: 44
+      alignment: 9
+      pivot: {x: 0.5, y: 0.47727273}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: a3305410000000000800000000000000
+      internalID: 21300026
+    - serializedVersion: 2
+      name: HuyenQuy_3_2
+      rect:
+        serializedVersion: 2
+        x: 104
+        y: 7
+        width: 51
+        height: 44
+      alignment: 9
+      pivot: {x: 0.5, y: 0.47727273}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: c3305410000000000800000000000000
+      internalID: 21300028
+    - serializedVersion: 2
+      name: HuyenQuy_3_3
+      rect:
+        serializedVersion: 2
+        x: 156
+        y: 8
+        width: 51
+        height: 43
+      alignment: 9
+      pivot: {x: 0.5, y: 0.48837209}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: e3305410000000000800000000000000
+      internalID: 21300030
+    nameFileIdTable:
+      HuyenQuy_0_0: 21300000
+      HuyenQuy_0_1: 21300002
+      HuyenQuy_0_2: 21300004
+      HuyenQuy_0_3: 21300006
+      HuyenQuy_1_0: 21300008
+      HuyenQuy_1_1: 21300010
+      HuyenQuy_1_2: 21300012
+      HuyenQuy_1_3: 21300014
+      HuyenQuy_2_0: 21300016
+      HuyenQuy_2_1: 21300018
+      HuyenQuy_2_2: 21300020
+      HuyenQuy_2_3: 21300022
+      HuyenQuy_3_0: 21300024
+      HuyenQuy_3_1: 21300026
+      HuyenQuy_3_2: 21300028
+      HuyenQuy_3_3: 21300030

@@ -34,7 +34,7 @@ MonoBehaviour:
   _dieFrames:
   - {fileID: 21300050, guid: 01a52d8578114f7dbfb1bfa89794d7df, type: 3}
   - {fileID: 21300052, guid: 01a52d8578114f7dbfb1bfa89794d7df, type: 3}
-  _rank: 2
+  _rank: 3
   _bodyScale: 0.44528303
   _aggroRange: 7.8125
   _hpMin: 8000
