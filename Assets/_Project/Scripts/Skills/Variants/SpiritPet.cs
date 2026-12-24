@@ -13,6 +13,8 @@ namespace MaPhap.Skills
 
         private Damageable _owner;
         private PlayerFocus _focus;
+        private PlayerMotor2D _motor;
+        private World.ContractPet _companion;
         private SpriteRenderer _renderer;
         private Action<Damageable> _attack;
         private Action _gone;
@@ -42,6 +44,8 @@ namespace MaPhap.Skills
             var pet = go.AddComponent<SpiritPet>();
             pet._owner = owner;
             pet._focus = focus;
+            pet._motor = owner.GetComponent<PlayerMotor2D>();
+            pet._companion = owner.GetComponent<World.ContractPet>();
             pet._renderer = sr;
             pet._attack = attack;
             pet._gone = gone;
@@ -80,9 +84,11 @@ namespace MaPhap.Skills
 
             Vector2 at = transform.position, home = _owner.transform.position;
             Damageable target = FindTarget(home);
+            // Pet khế ước theo sau, hồ ly giữ phía trước khi cả hai cùng có mặt.
+            float offset = _companion && _companion.Active && _motor ? (_motor.FacingRight ? 1.46f : -1.46f) : -.8f;
             Vector2 goal = target != null
                 ? (Vector2)target.transform.position + new Vector2(home.x < target.transform.position.x ? -0.8f : 0.8f, 0.3f)
-                : home + new Vector2(-0.8f, 1.1f + 0.1f * Mathf.Sin(Time.time * 3f));
+                : home + new Vector2(offset, 1.1f + 0.1f * Mathf.Sin(Time.time * 3f));
             if (Vector2.Distance(at, home) > SeekRange * 2f) at = home; // chủ đi quá xa thì về ngay
             at = Vector2.MoveTowards(at, goal, Speed * Time.deltaTime);
             transform.position = at;

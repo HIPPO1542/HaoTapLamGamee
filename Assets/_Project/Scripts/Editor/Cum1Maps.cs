@@ -176,11 +176,11 @@ namespace MaPhap.Editor
             3200, 3200, 65, 65, 60, 90, 3.6f, 1.6f), "SoiDauDan"), EnemyRank.TinhAnh, 1.4f, 250f / 32f, 20f, 0.35f, 1.5f);
 
         private static EnemyDefinition BlackWolfKing() => Ranked(Animated(EnsureEnemy("Enemy_HacLangVuong", "Hắc Lang Vương", "Enemy_HacLang", PlaceholderEnemyArt.Wolf,
-            18000, 18000, 140, 140, 400, 600, 4f, 2.6f), "HacLang"), EnemyRank.Boss, 1f, 250f / 32f, 1800f, 0.6f, 2.4f);
+            18000, 18000, 140, 140, 400, 600, 4f, 2.6f), "HacLang"), EnemyRank.ThuLinh, 1f, 250f / 32f, 300f, 0.6f, 2.4f);
 
         /// <summary>Boss nhỏ của map ẩn. Tài liệu chưa có số: tên, HP, Công Lực, Vàng, 5 phút hồi sinh đều là SỐ TẠM.</summary>
         private static EnemyDefinition AncientBear() => Ranked(Animated(EnsureEnemy("Enemy_GauCoThu", "Gấu Cổ Thụ", "Enemy_GauCoThu", PlaceholderEnemyArt.Bear,
-            8000, 8000, 90, 90, 150, 250, 2.6f, 2.4f), "GauCoThu"), EnemyRank.Boss, 1f, 250f / 32f, 300f, 0.55f, 2.2f);
+            8000, 8000, 90, 90, 150, 250, 2.6f, 2.4f), "GauCoThu"), EnemyRank.ThuLinh, 1f, 250f / 32f, 300f, 0.55f, 2.2f);
 
         private static EnemyDefinition Animated(EnemyDefinition def, string frames)
         {

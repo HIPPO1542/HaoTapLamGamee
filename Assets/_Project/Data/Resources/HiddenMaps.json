@@ -1,0 +1,134 @@
+{
+  "maps": [
+    {
+      "key": "Map_TanTich",
+      "isHiddenMap": true,
+      "minPower": 1000000,
+      "maxPower": 20000000,
+      "safeRadius": 2.5,
+      "aggroRange": 4,
+      "leash": 7
+    },
+    {
+      "key": "Map_W12",
+      "isHiddenMap": true,
+      "minPower": 15000000,
+      "maxPower": 150000000,
+      "safeRadius": 2.5,
+      "aggroRange": 5,
+      "leash": 8,
+      "leaderName": "Thủ Lĩnh Động Sau Thác"
+    }
+  ],
+  "zoneCapacity": 12,
+  "worldBossHours": [
+    4,
+    12,
+    20
+  ],
+  "huntMinutes": 60,
+  "elite": {
+    "respawn": 45,
+    "minGold": 30,
+    "upgrade": 8,
+    "gem": 3,
+    "gear": 1,
+    "hammer": 0.3,
+    "guard": 0.05
+  },
+  "leader": {
+    "respawn": 300,
+    "minGold": 150,
+    "upgrade": 35,
+    "gem": 15,
+    "gear": 8,
+    "hammer": 3,
+    "guard": 0.5
+  },
+  "seed": 74263,
+  "forms": [
+    {
+      "name": "Thủy Quái Chúa",
+      "template": 12,
+      "hp": 320000,
+      "attack": 2400,
+      "contract": 0
+    },
+    {
+      "name": "Thanh Long Non",
+      "template": 29,
+      "hp": 1000000,
+      "attack": 800,
+      "armor": 300,
+      "young": true
+    },
+    {
+      "name": "Thanh Long Thức Tỉnh",
+      "template": 29,
+      "hp": 12000000,
+      "attack": 12000,
+      "armor": 1500,
+      "contract": 42
+    },
+    {
+      "name": "Bạch Hổ Non",
+      "template": 30,
+      "hp": 900000,
+      "attack": 1000,
+      "armor": 250,
+      "young": true
+    },
+    {
+      "name": "Bạch Hổ Thức Tỉnh",
+      "template": 30,
+      "hp": 10000000,
+      "attack": 15000,
+      "armor": 1200,
+      "contract": 42
+    },
+    {
+      "name": "Huyền Quy Non",
+      "template": 31,
+      "hp": 1500000,
+      "attack": 600,
+      "armor": 500,
+      "young": true
+    },
+    {
+      "name": "Huyền Quy Thức Tỉnh",
+      "template": 31,
+      "hp": 18000000,
+      "attack": 9000,
+      "armor": 2500,
+      "contract": 42
+    },
+    {
+      "name": "Phượng Hoàng Non",
+      "template": 12,
+      "hp": 950000,
+      "attack": 750,
+      "armor": 280,
+      "young": true
+    },
+    {
+      "name": "Phượng Hoàng Thức Tỉnh",
+      "template": 12,
+      "hp": 11000000,
+      "attack": 11000,
+      "armor": 1400,
+      "contract": 42
+    }
+  ],
+  "petGrowthHits": 10,
+  "petRespawnSeconds": 300,
+  "zones": 10,
+  "limit": 50,
+  "lifetime": 1800,
+  "recover": 10,
+  "trigger": 20,
+  "rearm": 90,
+  "nightStart": 23,
+  "nightMinutes": 120,
+  "nightInterval": 15,
+  "nightCount": 2
+}

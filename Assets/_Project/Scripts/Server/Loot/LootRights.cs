@@ -20,6 +20,7 @@ namespace MaPhap.World
             _droppedAt = droppedAt;
         }
 
+        public bool OwnedBy(object who) => ReferenceEquals(_owner,who);
         public bool Expired(float now) => now >= _droppedAt + OwnerSeconds + PublicSeconds;
 
         public bool CanPick(object who, float now)

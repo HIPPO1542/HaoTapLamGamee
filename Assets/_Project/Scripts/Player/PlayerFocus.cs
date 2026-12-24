@@ -191,7 +191,7 @@ namespace MaPhap.Player
             float bestDistance = _acquireRange;
             foreach (FocusTarget t in FocusTarget.Active)
             {
-                if (t.gameObject.scene != gameObject.scene || !t.Alive) continue;
+                if (t.gameObject.scene != gameObject.scene || !t.Alive || t.Damageable.GrowingBeast) continue;
                 float d = DistanceTo(t);
                 if (d > bestDistance) continue;
                 best = t;

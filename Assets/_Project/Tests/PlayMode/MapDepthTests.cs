@@ -23,7 +23,7 @@ namespace MaPhap.Tests
                 var screen = Object.FindAnyObjectByType<OriginScreen>();
                 screen.StartSession(new OriginProfile
                 {
-                    Name = "Mai", Element = element, Map = map, Step = Lesson.Complete
+                    Name = "Mai", Element = element, Map = map, Step = Lesson.Complete, Tl = 1_000_000
                 }, false);
                 float until = Time.realtimeSinceStartup + 15;
                 while (screen && Time.realtimeSinceStartup < until) yield return null;

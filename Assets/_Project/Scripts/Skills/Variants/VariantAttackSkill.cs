@@ -146,12 +146,7 @@ namespace MaPhap.Skills
         }
 
 
-        private readonly Placeholder.FoxArt[] _foxForms = new Placeholder.FoxArt[3];
-
-        private void OnDestroy()
-        {
-            foreach (var form in _foxForms) form?.Release();
-        }
+        private readonly Placeholder.FoxArt[] _foxForms = new Placeholder.FoxArt[4];
 
         private void Summon(VariantDefinition v, int level, float cooldown)
         {
@@ -180,9 +175,7 @@ namespace MaPhap.Skills
                 });
             Pet.transform.localScale *= SkillLook.Size(level);
             int tier = SkillLook.Tier(level);
-            if (tier > 0)
-                Pet.ShowForm(_foxForms[tier-1] ??= new Placeholder.FoxArt(tier));
-            else if (v.AttackFrames.Length > 0) FrameFx.Attach(Pet.GetComponent<SpriteRenderer>(), v.AttackFrames, 8f, true);
+            Pet.ShowForm(_foxForms[tier] ??= new Placeholder.FoxArt(tier));
             if (_buffs != null)
                 _buffs.Apply(new CombatBuff
                 {

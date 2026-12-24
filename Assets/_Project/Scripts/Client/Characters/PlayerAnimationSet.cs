@@ -21,6 +21,9 @@ namespace MaPhap.Player
         [SerializeField] private Clip[] _clips = new Clip[0];
 
         [SerializeField] private PlayerAnimationSet _outfit;
+        [SerializeField, Tooltip("Đấm thẳng bằng tay xa, đấm chéo bằng tay gần.")]
+        private bool _alternateHands;
+        internal bool AlternateHands => _alternateHands;
         [SerializeField] private bool _integratedFlightTrail;
         public bool IntegratedFlightTrail => _integratedFlightTrail;
         [SerializeField, Min(0.01f)] private float _displayScale = 1f;

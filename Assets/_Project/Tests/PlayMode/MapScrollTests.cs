@@ -29,6 +29,7 @@ namespace MaPhap.Tests
             var player = Object.FindAnyObjectByType<PlayerMotor2D>();
             var visual = player.transform.Find("Visual").GetComponent<SpriteRenderer>();
             CheckMaterial(visual);
+            player.GetComponent<MaPhap.Stats.CharacterStatsComponent>().Stats.GainTinh(1_000_000);
             foreach (string map in new[] { "Map_BiaRung", "Map_HangSoi", "Map_TanTich" })
             {
                 Assert.IsTrue(MapTravel.Go(player, map));

@@ -25,6 +25,40 @@ namespace MaPhap.Tests
         }
 
         [UnityTest]
+        public IEnumerator ComboAlternatesHandsAndRecovers()
+        {
+            var rig = new SkillTestRig();
+            yield return rig.Load();
+            foreach (var enemy in rig.Enemies) enemy.enabled = false;
+            yield return rig.StandAt(0);
+            rig.Element.Set(ElementType.Kim);
+            var animator = rig.Motor.GetComponent<PlayerAnimator>();
+            var strike = rig.Skill<MeleeStrikeSkill>();
+            var idle = rig.MyBody.Visual.sprite;
+            foreach (var move in new[] { PlayerAnim.Punch, PlayerAnim.Kick, PlayerAnim.Finisher })
+            {
+                float limit = Time.time + 2;
+                while (strike.CooldownRemaining > 0 && Time.time < limit) yield return null;
+                Assert.IsTrue(strike.TryStrike());
+                Assert.AreEqual(move, animator.Current);
+                var seen = new System.Collections.Generic.HashSet<string>();
+                while (animator.Acting && Time.time < limit)
+                {
+                    seen.Add(rig.MyBody.Visual.sprite.name);
+                    yield return null;
+                }
+                Assert.AreSame(idle, rig.MyBody.Visual.sprite);
+                string[] contacts = move switch
+                {
+                    PlayerAnim.Punch => new[] { "VanThuy_68", "VanThuy_79" },
+                    PlayerAnim.Kick => new[] { "VanThuy_74" },
+                    _ => new[] { "VanThuy_69", "VanThuy_77", "VanThuy_78" }
+                };
+                Assert.IsTrue(seen.Overlaps(contacts), move + " " + string.Join(", ",seen));
+            }
+        }
+
+        [UnityTest]
         public IEnumerator WaterCastsUseDistinctFramesAndOtherElementsKeepTheirOwnPose()
         {
             var rig = new SkillTestRig();

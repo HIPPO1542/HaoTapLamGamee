@@ -32,6 +32,33 @@ namespace MaPhap.World
         }
 
         private MapSpriteFilter _filter;
+        internal MapDefinition Hidden { get; private set; }
+        internal Vector2 CombatBounds { get; private set; }
+        internal string RoomId { get; private set; }
+
+        // Các cửa map ẩn nằm ở hai mép. Bảo vệ cả chiều cao để người đang bay cũng đáp an toàn.
+        internal void PrepareRoom()
+        {
+            if (RoomId != null) return;
+            var journey = FindAnyObjectByType<OriginJourney>();
+            string key = journey ? journey.Here : gameObject.scene.name;
+            RoomId = journey ? journey.LocationId : key;
+            Hidden = HiddenMaps.Find(key);
+            if (Hidden == null) return;
+            if (journey && journey.Profile.Zone>1) RoomId += "/K"+journey.Profile.Zone;
+            // Cùng địa điểm và tuyến dùng chung đồng hồ hồi sinh trong khu.
+            float left = StartPosition.x, right = float.PositiveInfinity;
+            foreach (var gate in FindObjectsByType<MapExit>())
+            {
+                if (gate.gameObject.scene != gameObject.scene) continue;
+                float x = gate.ArrivePosition.x;
+                if (x <= StartPosition.x + Hidden.safeRadius) left = Mathf.Max(left, x);
+                else right = Mathf.Min(right, x);
+            }
+            CombatBounds = new Vector2(left + Hidden.safeRadius, right - Hidden.safeRadius);
+        }
+
+        internal bool SafeAt(float x) => x <= CombatBounds.x || x >= CombatBounds.y;
 
         private void OnDestroy() => _filter?.Dispose();
 
@@ -45,6 +72,11 @@ namespace MaPhap.World
                 gameObject.AddComponent<MapAmbience>().Build(journey);
             }
             gameObject.AddComponent<MapDepth>().Build(journey);
+            if (journey && journey.Profile != null)
+            {
+                PrepareRoom();
+                gameObject.AddComponent<BossHunt>().Setup(this, journey);
+            }
             _filter = new MapSpriteFilter(gameObject);
         }
 

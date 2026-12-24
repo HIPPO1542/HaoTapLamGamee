@@ -1,0 +1,270 @@
+fileFormatVersion: 2
+guid: aa36aaa7365d5610898185b3f74a66ae
+TextureImporter:
+  serializedVersion: 13
+  mipmaps:
+    enableMipMap: 0
+    sRGBTexture: 1
+  isReadable: 1
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    wrapU: 1
+    wrapV: 1
+  nPOTScale: 0
+  spriteMode: 2
+  spriteMeshType: 0
+  spritePixelsToUnits: 32
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  textureType: 8
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    textureFormat: -1
+    textureCompression: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: ThanhLong_0_0
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 208
+        width: 56
+        height: 28
+      alignment: 9
+      pivot: {x: 0.5, y: 0.46428571}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: 02305410000000000800000000000000
+      internalID: 21300000
+    - serializedVersion: 2
+      name: ThanhLong_0_1
+      rect:
+        serializedVersion: 2
+        x: 67
+        y: 209
+        width: 57
+        height: 25
+      alignment: 9
+      pivot: {x: 0.5, y: 0.48000000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: 22305410000000000800000000000000
+      internalID: 21300002
+    - serializedVersion: 2
+      name: ThanhLong_0_2
+      rect:
+        serializedVersion: 2
+        x: 132
+        y: 204
+        width: 56
+        height: 30
+      alignment: 9
+      pivot: {x: 0.5, y: 0.56666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: 42305410000000000800000000000000
+      internalID: 21300004
+    - serializedVersion: 2
+      name: ThanhLong_0_3
+      rect:
+        serializedVersion: 2
+        x: 195
+        y: 209
+        width: 57
+        height: 25
+      alignment: 9
+      pivot: {x: 0.5, y: 0.48000000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: 62305410000000000800000000000000
+      internalID: 21300006
+    - serializedVersion: 2
+      name: ThanhLong_1_0
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 148
+        width: 62
+        height: 30
+      alignment: 9
+      pivot: {x: 0.5, y: 0.50000000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: 82305410000000000800000000000000
+      internalID: 21300008
+    - serializedVersion: 2
+      name: ThanhLong_1_1
+      rect:
+        serializedVersion: 2
+        x: 65
+        y: 149
+        width: 62
+        height: 28
+      alignment: 9
+      pivot: {x: 0.5, y: 0.46428571}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: a2305410000000000800000000000000
+      internalID: 21300010
+    - serializedVersion: 2
+      name: ThanhLong_1_2
+      rect:
+        serializedVersion: 2
+        x: 130
+        y: 143
+        width: 61
+        height: 33
+      alignment: 9
+      pivot: {x: 0.5, y: 0.57575758}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: c2305410000000000800000000000000
+      internalID: 21300012
+    - serializedVersion: 2
+      name: ThanhLong_1_3
+      rect:
+        serializedVersion: 2
+        x: 194
+        y: 148
+        width: 61
+        height: 28
+      alignment: 9
+      pivot: {x: 0.5, y: 0.50000000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: e2305410000000000800000000000000
+      internalID: 21300014
+    - serializedVersion: 2
+      name: ThanhLong_2_0
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 83
+        width: 62
+        height: 34
+      alignment: 9
+      pivot: {x: 0.5, y: 0.50000000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: 03305410000000000800000000000000
+      internalID: 21300016
+    - serializedVersion: 2
+      name: ThanhLong_2_1
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 85
+        width: 64
+        height: 31
+      alignment: 9
+      pivot: {x: 0.5, y: 0.45161290}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: 23305410000000000800000000000000
+      internalID: 21300018
+    - serializedVersion: 2
+      name: ThanhLong_2_2
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 78
+        width: 64
+        height: 37
+      alignment: 9
+      pivot: {x: 0.5, y: 0.59459459}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: 43305410000000000800000000000000
+      internalID: 21300020
+    - serializedVersion: 2
+      name: ThanhLong_2_3
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 84
+        width: 64
+        height: 32
+      alignment: 9
+      pivot: {x: 0.5, y: 0.46875000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: 63305410000000000800000000000000
+      internalID: 21300022
+    - serializedVersion: 2
+      name: ThanhLong_3_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 16
+        width: 64
+        height: 40
+      alignment: 9
+      pivot: {x: 0.5, y: 0.50000000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: 83305410000000000800000000000000
+      internalID: 21300024
+    - serializedVersion: 2
+      name: ThanhLong_3_1
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 18
+        width: 64
+        height: 37
+      alignment: 9
+      pivot: {x: 0.5, y: 0.45945946}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: a3305410000000000800000000000000
+      internalID: 21300026
+    - serializedVersion: 2
+      name: ThanhLong_3_2
+      rect:
+        serializedVersion: 2
+        x: 127
+        y: 9
+        width: 65
+        height: 44
+      alignment: 9
+      pivot: {x: 0.5, y: 0.59090909}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: c3305410000000000800000000000000
+      internalID: 21300028
+    - serializedVersion: 2
+      name: ThanhLong_3_3
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 17
+        width: 64
+        height: 37
+      alignment: 9
+      pivot: {x: 0.5, y: 0.48648649}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: e3305410000000000800000000000000
+      internalID: 21300030
+    nameFileIdTable:
+      ThanhLong_0_0: 21300000
+      ThanhLong_0_1: 21300002
+      ThanhLong_0_2: 21300004
+      ThanhLong_0_3: 21300006
+      ThanhLong_1_0: 21300008
+      ThanhLong_1_1: 21300010
+      ThanhLong_1_2: 21300012
+      ThanhLong_1_3: 21300014
+      ThanhLong_2_0: 21300016
+      ThanhLong_2_1: 21300018
+      ThanhLong_2_2: 21300020
+      ThanhLong_2_3: 21300022
+      ThanhLong_3_0: 21300024
+      ThanhLong_3_1: 21300026
+      ThanhLong_3_2: 21300028
+      ThanhLong_3_3: 21300030

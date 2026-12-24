@@ -44,6 +44,9 @@ namespace MaPhap.Skills
 
         private readonly List<Collider2D> _overlaps = new List<Collider2D>();
         private readonly HashSet<Damageable> _hitThisStrike = new HashSet<Damageable>();
+        // Giới hạn lớp sáng khi thử liên tục, không chặn xử lý đòn.
+        internal const float FxInterval = .12f;
+        private float _nextEnergy;
         private readonly ComboCounter _combo = new ComboCounter(3);
         private readonly List<Damageable> _directHits = new List<Damageable>();
         private readonly List<Collider2D> _splash = new List<Collider2D>();
@@ -193,16 +196,20 @@ namespace MaPhap.Skills
 
         private void SpawnEnergy(bool facingRight, bool kick, bool finisher)
         {
+            if (Time.time < _nextEnergy) return;
             Sprite sprite = CurrentStrikeSprite;
             if (sprite == null) return;
+            _nextEnergy = Time.time + FxInterval;
             float dir = facingRight ? 1f : -1f;
             // Nắm đấm ngang ngực, cú đá thấp hơn.
             Vector3 pos = transform.position + new Vector3(dir * _skill.RangeUnits * 0.75f, kick ? -0.3f : 0.05f, 0f);
             // Hình riêng của hệ đã có màu sẵn; hình chung (trắng) thì tô màu hệ.
             Sprite[] frames = _element != null && _element.Current != null ? _element.Current.HitFrames : null;
-            SkillLook.Rank(1, _level, pos, CurrentEnergyColor, _motor && _motor.LightFx);
+            bool light = _motor && _motor.LightFx;
+            if (!light || finisher) SkillLook.Rank(1, _level, pos, CurrentEnergyColor, light);
+            float size = finisher ? .59f : kick ? .46f : .40f;
             SkillLook.Snap("Strike_Energy", frames, sprite, sprite == _energySprite ? CurrentEnergyColor : Color.white, pos,
-                finisher ? 1.02f : kick ? 0.75f : 0.65f, 18, _level);
+                light ? size * .8f : size, 18, _level, finisher ? .105f : .085f);
         }
     }
 }

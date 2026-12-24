@@ -25,10 +25,16 @@ namespace MaPhap.Player
         private MeleeStrikeSkill _melee;
         private PlayerAnim _state;
         private PlayerAnimationSet.Clip _action;
+        private Sprite[] _actionFrames;
+        private bool _crossNext;
         private float _stateTime, _landUntil, _groundedAt;
         private bool _wasGrounded = true;
 
         public PlayerAnim Current => _state;
+        internal SpriteRenderer Visual => _visual;
+        internal int AirPoseIndex => AirFrame(8);
+        internal float PoseTime => _stateTime;
+        internal float ActionProgress => _action == null ? 0f : Mathf.Clamp01(_stateTime * _action.Fps / _action.Frames.Length);
         public float DisplayScale => _set != null ? _set.DisplayScale : 1f;
         public bool IntegratedFlightTrail => _set != null && _set.IntegratedFlightTrail;
         /// <summary>Đang diễn động tác chiêu hoặc trúng đòn.</summary>
@@ -65,6 +71,7 @@ namespace MaPhap.Player
         private void OnDisable()
         {
             _motor.ActionState = null;
+            _crossNext = false;
             foreach (ActiveSkill s in _skills) s.Used -= OnUsed;
             if (_melee != null) _melee.Struck -= OnStruck;
             if (_me != null) _me.Damaged -= OnDamaged;
@@ -75,8 +82,16 @@ namespace MaPhap.Player
             if (skill != _melee) Act(PlayerAnim.Cast, skill); // ô 1 chờ OnStruck mới biết đấm, đá hay đòn kết
         }
 
-        private void OnStruck(StrikeResult r) =>
+        private void OnStruck(StrikeResult r)
+        {
+#if UNITY_EDITOR
+            // Tự đánh khi tắt hồi chiêu có thể gửi một đòn mỗi khung hình.
+            if (_melee.PreviewNoCooldown && Acting && _set.AlternateHands &&
+                _state is PlayerAnim.Punch or PlayerAnim.Kick or PlayerAnim.Finisher && ActionProgress < .8f)
+                return;
+#endif
             Act(r.Step >= 3 ? PlayerAnim.Finisher : r.Kick ? PlayerAnim.Kick : PlayerAnim.Punch, _melee);
+        }
 
         private void OnDamaged(long dealt, bool critical)
         {
@@ -92,6 +107,16 @@ namespace MaPhap.Player
             clip ??= _set.Get(anim);
             if (clip?.Frames == null || clip.Frames.Length == 0 || clip.Fps <= 0f) return;
             _action = clip;
+            _actionFrames = clip.Frames;
+            // Đổi tay cả khi đánh lẻ. Thời lượng khóa di chuyển vẫn theo clip của bước combo thật.
+            if (_set.AlternateHands && anim is PlayerAnim.Punch or PlayerAnim.Finisher)
+            {
+                var hand = _crossNext ? PlayerAnim.Finisher : PlayerAnim.Punch;
+                var visual = element ? _set.Skill(element.Type, hand, 1) : null;
+                visual ??= _set.Get(hand);
+                if (visual?.Frames?.Length > 0) _actionFrames = visual.Frames;
+                _crossNext = !_crossNext;
+            }
             _motor.ActionState = anim == PlayerAnim.Hurt ? PlayerState.Hurt : PlayerState.Attack;
             _state = anim;
             _stateTime = 0f;
@@ -157,11 +182,12 @@ namespace MaPhap.Player
         {
             PlayerAnimationSet.Clip clip = Acting ? _action : _set.Get(_state) ?? _set.Get(PlayerAnim.Idle);
             if (clip == null || clip.Frames == null || clip.Frames.Length == 0 || _visual == null) return;
-            int n = clip.Frames.Length, i;
+            var frames = Acting ? _actionFrames : clip.Frames;
+            int n = frames.Length, i;
             if (_state == PlayerAnim.Air) i = Mathf.Min(n - 1, AirFrame(n));
-            else if (Acting) i = Mathf.Min(n - 1, (int)(_stateTime * clip.Fps));
+            else if (Acting) i = Mathf.Min(n - 1, (int)(ActionProgress * n));
             else i = (int)(_stateTime * clip.Fps) % n;
-            if (clip.Frames[i] != null && _visual.sprite != clip.Frames[i]) _visual.sprite = clip.Frames[i];
+            if (frames[i] != null && _visual.sprite != frames[i]) _visual.sprite = frames[i];
         }
 
         /// <summary>0 bật nhảy, 1 đang lên, 2 đang rơi, 3 chạm đất.</summary>

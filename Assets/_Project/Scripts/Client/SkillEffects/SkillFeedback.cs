@@ -33,6 +33,7 @@ namespace MaPhap.Skills
         private PlayerVariant _variant;
         private PlayerDomain _domain;
         private Damageable _me;
+        private float _nextSwing, _nextMeleeSpark;
         private float _lunge, _lungeTime = LungeDuration, _nextHitSound;
 
         /// <summary>Số lần đã phản hồi trúng đòn (test).</summary>
@@ -132,6 +133,8 @@ namespace MaPhap.Skills
 
         private void OnStruck(StrikeResult r)
         {
+            if (Time.time < _nextSwing) return;
+            _nextSwing = Time.time + MeleeStrikeSkill.FxInterval;
             bool finisher = r.Step >= 3;
             Lunge(finisher ? _config.FinisherLunge : _config.StrikeLunge);
             Play(r.Kick || finisher ? Sfx.Kick : Sfx.Swing, 0.6f);
@@ -149,7 +152,15 @@ namespace MaPhap.Skills
             float dx = target.transform.position.x - transform.position.x;
             float dir = Mathf.Abs(dx) > 0.1f ? Mathf.Sign(dx) : Facing;
             Vector2 point = (Vector2)target.transform.position + new Vector2(-dir * 0.2f, 0.1f);
-            _sparks.Emit(_pixel, point, dir, ColorOf(slot), heavy ? _config.HeavySparks : Mathf.Min(2, _config.LightSparks), heavy ? 5f : 3.5f);
+            if (slot != 1)
+                _sparks.Emit(_pixel, point, dir, ColorOf(slot), heavy ? _config.HeavySparks : Mathf.Min(2, _config.LightSparks), heavy ? 5f : 3.5f);
+            else if (Time.time >= _nextMeleeSpark && (!_motor || !_motor.LightFx))
+            {
+                // Một cụm tia cho cả cú đánh, kể cả khi trúng nhiều quái.
+                _nextMeleeSpark = Time.time + MeleeStrikeSkill.FxInterval;
+                int count = heavy ? Mathf.Min(2, _config.HeavySparks) : Mathf.Min(1, _config.LightSparks);
+                _sparks.Emit(_pixel, point, dir, ColorOf(slot), count, heavy ? 3.2f : 2.4f, .06f);
+            }
             HitFlinch.Play(target, dir, heavy ? _config.HeavyFlinch : _config.LightFlinch);
             if (Time.time < _nextHitSound) return; // trúng nhiều con một lúc thì chỉ kêu một tiếng
             _nextHitSound = Time.time + SoundGap;

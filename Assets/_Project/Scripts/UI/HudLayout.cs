@@ -235,8 +235,12 @@ namespace MaPhap.UI
             }
             var wallet=_menu.Find("Wallet");
             HudFrames.Paint(wallet.GetComponent<Image>(),_frames.Wood);
-            wallet.Find("Coin").GetComponent<Image>().sprite=_icons[HudIcon.Gold];
-            wallet.Find("Gem").GetComponent<Image>().sprite=_icons[HudIcon.Gem];
+            var coin = wallet.Find("Coin").GetComponent<Image>();
+            coin.sprite = InventoryIcons.ByCode("vang", _icons[HudIcon.Gold]);
+            coin.preserveAspect = true;
+            var crystal = wallet.Find("Gem").GetComponent<Image>();
+            crystal.sprite = InventoryIcons.ByCode("tinh_thach", _icons[HudIcon.Gem]);
+            crystal.preserveAspect = true;
             At(wallet.Find("Coin"),10,-4,32,32);
             At(wallet.Find("Gem"),226,-5,30,30);
             At(wallet.Find("Gold"),48,0,175,40);
@@ -357,7 +361,8 @@ namespace MaPhap.UI
                 At(slot,4,-4,56,56);
                 HudFrames.Paint(slot.GetComponent<Image>(),_frames.Well);
                 var image=slot.Find("Symbol").GetComponent<Image>();
-                image.sprite=_icons[HudIcon.Coat+i];
+                image.sprite = i == 5 ? InventoryIcons.ByCode("cai_trang_thuong", _icons[HudIcon.Mask])
+                    : _icons[HudIcon.Coat+i];
                 image.preserveAspect=true;
                 image.rectTransform.offsetMin=Vector2.one*6;
                 image.rectTransform.offsetMax=Vector2.one*-6;

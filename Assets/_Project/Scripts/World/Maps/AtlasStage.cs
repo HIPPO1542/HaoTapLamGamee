@@ -23,7 +23,7 @@ namespace MaPhap.World
         private OriginJourney _journey;
         private Rigidbody2D _body;
 
-        internal static bool Install(MapInfo map,int i)
+        internal static bool Install(MapInfo map,int i,bool trial = false)
         {
             var prefab=Resources.Load<GameObject>("Atlas/"+i);
             if (!prefab) throw new System.InvalidOperationException(WorldAtlas.Name(i));
@@ -41,7 +41,7 @@ namespace MaPhap.World
             foreach(var gate in terrain.GetComponentsInChildren<MapExit>(true))
             {
                 string condition=WorldAtlas.Requirement(i,WorldAtlas.Number(gate.TargetScene));
-                if (!Preview && condition!=null) gate.Redirect(gate.DisplayName+"\n"+condition,"","");
+                if (!trial && !Preview && condition!=null && (i,WorldAtlas.Number(gate.TargetScene)) is not ((11,13) or (17,18))) gate.Redirect(gate.DisplayName+"\n"+condition,"","");
             }
             stage.gameObject.SetActive(true);
             map.ExtendRight(WorldAtlas.Right(i));

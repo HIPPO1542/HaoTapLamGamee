@@ -29,14 +29,31 @@ namespace MaPhap.Stats
 
         // Chỉ số thực = gốc + cộng thêm. Dùng trong chiến đấu và hiển thị.
         private int _gearHp, _gearKi, _gearAttack, _gearArmor, _gearCrit;
-        public long MaxHp => Math.Max(1, StatBonus.ApplyPercent(BaseHp + _gearHp, Bonus.HpPercent));
-        public long MaxKi => StatBonus.ApplyPercent(BaseKi + _gearKi, Bonus.KiPercent);
-        public long CongLuc => StatBonus.ApplyPercent(BaseCongLuc + _gearAttack, Bonus.CongLucPercent);
-        public long Giap => StatBonus.ApplyPercent(BaseGiap + _gearArmor, Bonus.GiapPercent);
+        private long _petHp,_petKi,_petAttack,_petArmor,_petCrit;
+        public long UnfusedHp => IsDead ? -1 : Math.Max(1,(long)((decimal)Hp*(MaxHp-_petHp)/MaxHp));
+        public long UnfusedKi => MaxKi==0 ? 0 : (long)((decimal)Ki*(MaxKi-_petKi)/MaxKi);
+        public void SetCompanion(long hp=0,long ki=0,long attack=0,long armor=0,long crit=0)
+        {
+            long oldHp=MaxHp,oldKi=MaxKi;
+            _petHp=hp;
+            _petKi=ki;
+            _petAttack=attack;
+            _petArmor=armor;
+            _petCrit=crit;
+            if(!IsDead) Hp=Math.Max(1,(long)((decimal)Hp*MaxHp/oldHp));
+            Ki=oldKi==0?0:(long)((decimal)Ki*MaxKi/oldKi);
+            HpChanged?.Invoke(Hp,MaxHp);
+            KiChanged?.Invoke(Ki,MaxKi);
+        }
+
+        public long MaxHp => _petHp + Math.Max(1, StatBonus.ApplyPercent(BaseHp + _gearHp, Bonus.HpPercent));
+        public long MaxKi => _petKi + StatBonus.ApplyPercent(BaseKi + _gearKi, Bonus.KiPercent);
+        public long CongLuc => _petAttack + StatBonus.ApplyPercent(BaseCongLuc + _gearAttack, Bonus.CongLucPercent);
+        public long Giap => _petArmor + StatBonus.ApplyPercent(BaseGiap + _gearArmor, Bonus.GiapPercent);
         /// <summary>Chí Mạng làm tròn xuống, để hiển thị. Tính đòn dùng <see cref="CritChance"/>.</summary>
         public long ChiMang => (long)Math.Floor(CritChance);
         /// <summary>% chí mạng thực, có phần lẻ.</summary>
-        public double CritChance => Math.Max(0, BaseChiMang + (double)Bonus.ChiMangFlat + _gearCrit);
+        public double CritChance => Math.Max(0, _petCrit + BaseChiMang + (double)Bonus.ChiMangFlat + _gearCrit);
 
         public void SetGear(int armor, int hp, int attack, int ki, int crit)
         {

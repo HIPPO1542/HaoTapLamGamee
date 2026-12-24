@@ -12,7 +12,8 @@ namespace MaPhap.Core
 
         public static string Resume(OriginProfile profile)
         {
-            string map = Server.World.MapAccess.Resume(profile.Map, profile.CanEnterClusterTwo);
+            string map = Server.World.MapAccess.Resume(profile.Map, profile.CanEnterClusterTwo,profile.Pass.Through);
+            if (HiddenMaps.Denial(map, profile.Tl, profile:profile) != null) map = "Map_Lang";
             if (map != "Map_Lang" || profile.Step != Lesson.Complete) profile.AtStation = false;
             if (map == "Map_Nha" || profile.Step != Lesson.Complete || (uint)profile.LastVillage > 5)
                 profile.LastVillage = 0;
@@ -20,7 +21,7 @@ namespace MaPhap.Core
         }
 
         public static string Id(OriginProfile profile, string map) =>
-            World.MapCatalog.Id(map, profile.Element, profile.Local, profile.AtStation);
+            World.MapCatalog.Id(map, profile.IsTrial ? profile.Local : profile.Element, profile.Local, profile.AtStation);
 
         // Khóa rương trước khi tách tuyến không có tên hệ. Gán một lần cho quê nhân vật.
         public static string RestoreChest(ElementType home, string key) =>

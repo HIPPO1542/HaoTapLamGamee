@@ -31,12 +31,14 @@ namespace MaPhap.Skills
             int tier = Tier(level);
             if (tier == 0) return;
             var frames = Placeholder.SkillRankArt.Frames(slot, tier);
-            float size = slot switch { 1 => .93f, 3 => .95f, 4 => 1.16f, 5 => 1.08f, 6 => 1.18f, 7 => 1.15f, 8 => 1.04f, _ => 1f };
-            float duration = slot switch { 1 => .15f, 3 => .19f, 8 => .52f, 5 => .42f, _ => .32f };
+            float size = slot switch { 1 => .54f, 3 => .95f, 4 => 1.16f, 5 => 1.08f, 6 => 1.18f, 7 => 1.15f, 8 => 1.04f, _ => 1f };
+            float duration = slot switch { 1 => .085f, 3 => .19f, 8 => .52f, 5 => .42f, _ => .32f };
             var mark = FrameFx.Burst("Skill_Rank", frames, null, Color.white, at,
                 size * (light ? .82f : 1f), 22, frames.Length/duration);
             var image = mark.GetComponent<SpriteRenderer>();
-            image.color = RankColor(tint, light);
+            var color = RankColor(tint, light);
+            if (slot == 1) color.a *= .6f;
+            image.color = color;
             if (axis.sqrMagnitude > .001f)
                 mark.transform.rotation = Quaternion.Euler(0, 0, Mathf.Atan2(axis.y, axis.x)*Mathf.Rad2Deg);
         }
@@ -54,7 +56,7 @@ namespace MaPhap.Skills
             Vector2 at, float scale, int order, int level, float seconds=0.16f)
         {
             var burst = FrameFx.Burst(name, frames, fallback, color, at, scale * Compact(level), order,
-                frames is { Length: > 0 } ? frames.Length / (name == "Strike_Energy" ? 0.13f : seconds) : 32f);
+                frames is { Length: > 0 } ? frames.Length / seconds : 32f);
             if (burst) Tone(burst.GetComponent<SpriteRenderer>());
             return burst;
         }

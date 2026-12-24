@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace MaPhap.Enemies
 {
-    public enum EnemyRank { Thuong, TinhAnh, Boss }
+    public enum EnemyRank { Thuong, TinhAnh, Boss, ThuLinh }
 
     /// <summary>Số liệu một loại quái. HP, Công Lực, Vàng, hồi sinh theo bảng quái trong tài liệu thế giới (15/12).</summary>
     [CreateAssetMenu(menuName = "MaPhap/Enemy Definition", fileName = "Enemy")]
@@ -70,6 +70,27 @@ namespace MaPhap.Enemies
         public Sprite[] HurtFrames => _hurtFrames;
         public Sprite[] DieFrames => _dieFrames;
         public EnemyRank Rank => _rank;
+
+        // Chỉ gọi trên bản sao cho địa điểm hiện tại, không đổi asset dùng chung.
+        internal void ConfigureHunt(World.HiddenMaps.Form form)
+        {
+            _rank = form.young ? EnemyRank.Thuong : EnemyRank.Boss;
+            if(form.young || form.contract>0) _giap=form.armor;
+            if(form.young) _goldMin=_goldMax=0;
+            _displayName = form.name;
+            _hpMin = _hpMax = form.hp;
+            _congLucMin = _congLucMax = form.attack;
+            _superChance = 0;
+        }
+
+        internal void ConfigureHidden(bool leader, float delay, float aggro, string leaderName)
+        {
+            _rank = leader ? EnemyRank.ThuLinh : EnemyRank.TinhAnh;
+            if (leader && !string.IsNullOrEmpty(leaderName)) _displayName = leaderName;
+            _respawnDelay = delay;
+            _aggroRange = aggro;
+            _superChance = 0f;
+        }
         public float BodyScale => _bodyScale;
         public float AggroRange => _aggroRange;
         public long HpMin => _hpMin;

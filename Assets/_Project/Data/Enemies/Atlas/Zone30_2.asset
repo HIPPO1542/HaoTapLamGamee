@@ -34,7 +34,7 @@ MonoBehaviour:
   _dieFrames:
   - {fileID: 21300020, guid: f5af08c87cb15a89bf853c17a2cd29b5, type: 3}
   - {fileID: 21300018, guid: f5af08c87cb15a89bf853c17a2cd29b5, type: 3}
-  _rank: 2
+  _rank: 3
   _bodyScale: 0.373883914
   _aggroRange: 7.8125
   _hpMin: 18000
@@ -50,7 +50,7 @@ MonoBehaviour:
   _attackHeight: 2.4
   _attackInterval: 2
   _windup: 0.6
-  _respawnDelay: 1800
+  _respawnDelay: 300
   _superChance: 0
   _superHpMultiplier: 5
   _goldChance: 0

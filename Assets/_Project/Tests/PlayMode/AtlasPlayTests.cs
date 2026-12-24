@@ -16,6 +16,13 @@ namespace MaPhap.Tests
 {
     public class AtlasPlayTests
     {
+#if UNITY_EDITOR
+        [SetUp]
+        public void SetHuntClock() => MaPhap.World.BossHunt.TestTime = 86400L + 6 * 3600;
+
+        [TearDown]
+        public void ClearHuntClock() => MaPhap.World.BossHunt.TestTime = null;
+#endif
         [UnityTest]
         public IEnumerator VisitEveryZone()
         {
@@ -23,7 +30,7 @@ namespace MaPhap.Tests
             yield return null;
             var screen=Object.FindAnyObjectByType<OriginScreen>();
             screen.StartSession(new OriginProfile { Name="Atlas",Element=ElementType.Kim,Step=Lesson.Complete,
-                Mq06TurnedIn=true,Map=MapCatalog.Town },false);
+                Mq06TurnedIn=true,Tl=15_000_000,Map=MapCatalog.Town },false);
             float end=Time.realtimeSinceStartup+18;
             while(screen && Time.realtimeSinceStartup<end) yield return null;
             yield return null;
@@ -50,6 +57,12 @@ namespace MaPhap.Tests
                     Assert.AreEqual(1,Object.FindObjectsByType<AtlasStage>().Length);
                     Assert.AreEqual(1,Object.FindObjectsByType<PlayerMotor2D>().Length);
                     Assert.LessOrEqual(map.transform.Find("Không khí").childCount,48);
+                    if (n==12)
+                    {
+                        var enemies = Object.FindObjectsByType<EnemyController>();
+                        Assert.IsTrue(enemies.All(e => e.Definition.Rank is EnemyRank.ThuLinh or EnemyRank.TinhAnh));
+                        Assert.AreEqual(1,enemies.Count(e=>e.Definition.Rank==EnemyRank.ThuLinh));
+                    }
                     if (n==8) Assert.IsTrue(Object.FindObjectsByType<EnemyController>().Any(e=>e.IsFlying));
                     if (n==16)
                     {

@@ -9,6 +9,8 @@ namespace MaPhap.Combat
         private float _end;
         private bool _chilled;
         public bool Active { get; private set; }
+        public int Used => _used;
+        public void Restore(int used) { Reset(); _used=Math.Clamp(used,0,2); }
         public float Remaining(float now) => Math.Max(0f, _end - now);
 
         public void Reset()

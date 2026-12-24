@@ -27,6 +27,8 @@ namespace MaPhap.Combat
 
         private Coroutine _flash;
 
+        internal Enemies.EnemyController GrowingBeast { get; set; }
+        internal Enemies.EnemyController HiddenEnemy { get; set; }
         public CharacterStats Stats => _stats.Stats;
         public SpriteRenderer Visual => _flashRenderer;
         public bool Friendly { get => _friendly; set => _friendly = value; }
@@ -95,6 +97,7 @@ namespace MaPhap.Combat
         /// <param name="counterPercent">% khắc hệ, nhân sau khi trừ Giáp.</param>
         public void DrainHealth(long amount, CharacterStats attacker)
         {
+            if (GrowingBeast || HiddenEnemy && HiddenEnemy.Protected(Find(attacker))) return;
             long before = Stats.Hp;
             Stats.PayHp(amount);
             long lost = before - Stats.Hp;
@@ -103,6 +106,13 @@ namespace MaPhap.Combat
 
         public long ReceiveHit(long rawDamage, bool critical, int giapIgnorePercent = 0, CharacterStats attacker = null, int counterPercent = 0, int piercePercent = 0, float shieldPower = 1f)
         {
+            if (GrowingBeast && !GrowingBeast.CanHitYoung) return 0;
+            if (HiddenEnemy && HiddenEnemy.Protected(Find(attacker))) return 0;
+            if (TryGetComponent<World.ContractPet>(out var pet) && pet.enabled && Friendly) rawDamage=pet.Incoming(rawDamage);
+            var source=attacker!=null?Find(attacker):null;
+            World.ContractPet helper=null;
+            if (source && source.Friendly && source.TryGetComponent(out helper) && helper.enabled)
+                rawDamage=helper.Outgoing(this,rawDamage,critical);
             float factor = Skills.DomainField.DamageFactor(attacker);
             if (factor < 1f) rawDamage = (long)Math.Round(rawDamage * (double)factor);
             var status = GetComponent<StatusEffects>();
@@ -123,7 +133,11 @@ namespace MaPhap.Combat
             var buffs = GetComponent<CombatBuffs>();
             if (buffs != null) buffs.OnHit(absorbed, dealt, attacker);
             if (dealt <= 0) return 0;
-            if (_givesTinh && attacker != null) attacker.GainTinh(dealt);
+            if (_givesTinh && attacker != null)
+            {
+                attacker.GainTinh(dealt);
+                if(helper && helper.enabled) helper.Gain(dealt,Stats.IsDead);
+            }
             if (attacker != null) HitBy?.Invoke(attacker, dealt);
             if (_flashRenderer != null && isActiveAndEnabled)
             {

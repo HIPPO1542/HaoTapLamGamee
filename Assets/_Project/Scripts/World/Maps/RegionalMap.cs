@@ -25,12 +25,12 @@ namespace MaPhap.World
         public static bool Install(MapInfo map, OriginProfile profile, string scene)
         {
             int zone = WorldAtlas.Number(scene);
-            if (zone!=0) return AtlasStage.Install(map,zone);
+            if (zone!=0) return AtlasStage.Install(map,zone,profile.IsTrial);
             // Cần dời cổng trước khi MapTravel đọc ArrivePosition.
             if (scene == "Map_Lang" && !profile.AtStation)
                 VillageStage.MoveGate(map.transform);
             if (scene != "Map_Nha" && !OriginRoute.IsField(scene)) return false;
-            var region = scene == "Map_Nha" ? profile.Element : profile.Local;
+            var region = scene == "Map_Nha" && !profile.IsTrial ? profile.Element : profile.Local;
             var prefab = Resources.Load<GameObject>(Path(region,scene));
             if (prefab == null) throw new System.InvalidOperationException($"Chưa dựng {region}/{scene}");
             foreach (var item in map.gameObject.scene.GetRootGameObjects())

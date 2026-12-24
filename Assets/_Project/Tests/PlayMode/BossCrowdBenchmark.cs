@@ -107,7 +107,7 @@ namespace MaPhap.Tests
             Random.InitState(241);
             yield return SceneManager.LoadSceneAsync("Map_HangSoi");
             yield return null;
-            var boss = Object.FindObjectsByType<EnemyController>().Single(e => e.Definition.Rank == EnemyRank.Boss);
+            var boss = Object.FindObjectsByType<EnemyController>().Single(e => e.Definition.Rank == EnemyRank.ThuLinh);
             foreach (var gate in Object.FindObjectsByType<World.MapExit>()) gate.enabled = false;
             boss.SetWalkRange(boss.Home.x - 2, boss.Home.x + 2);
             boss.Stats.SetGear(0, 100000000, 0, 0, 0);

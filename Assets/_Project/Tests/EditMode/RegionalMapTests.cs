@@ -52,7 +52,7 @@ namespace MaPhap.Tests
                 Assert.IsEmpty(level.GetComponentsInChildren<TreasureChest>(true),path);
                 Assert.AreEqual(count,enemies.Length,path);
                 Assert.AreEqual(map=="Map_HangSoi" || map=="Map_TanTich" ? 1 : 0,
-                    enemies.Count(e=>e.Definition.Rank==EnemyRank.Boss),path);
+                    enemies.Count(e=>e.Definition.Rank==EnemyRank.ThuLinh),path);
                 Assert.AreEqual(map=="Map_HangSoi" ? 4 : 0,
                     enemies.Count(e=>e.Definition.Rank==EnemyRank.TinhAnh),path);
                 CheckPatrols(path,enemies,level.GetComponentsInChildren<MapExit>());

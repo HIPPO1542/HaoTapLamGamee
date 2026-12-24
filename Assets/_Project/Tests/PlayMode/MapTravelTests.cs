@@ -16,6 +16,13 @@ namespace MaPhap.Tests
     /// <summary>Đi qua lại giữa 7 map Cụm 1: tới mép là sang map, mang theo chỉ số, không bị bật ngược lại.</summary>
     public class MapTravelTests
     {
+#if UNITY_EDITOR
+        [SetUp]
+        public void SetHuntClock() => MaPhap.World.BossHunt.TestTime = 86400L + 6 * 3600;
+
+        [TearDown]
+        public void ClearHuntClock() => MaPhap.World.BossHunt.TestTime = null;
+#endif
         private static readonly string[] Maps = { "Map_Nha", "Map_Lang", "Map_CanhDong", "Map_BiaRung", "Map_DuongMon", "Map_HangSoi", "Map_TanTich" };
 
         private SkillTestRig _rig;
@@ -40,6 +47,7 @@ namespace MaPhap.Tests
 
         private IEnumerator Travel(string map, string exit)
         {
+            if (map == "Map_TanTich") _rig.Me.GainTinh(1_000_000);
             Assert.IsTrue(MapTravel.Go(_rig.Motor, map, exit));
             yield return Arrive(map);
         }
@@ -223,13 +231,13 @@ namespace MaPhap.Tests
         }
 
         [UnityTest]
-        public IEnumerator Boss_AttacksOnSight_AndStaysDeadAfterComingBack()
+        public IEnumerator Leader_AttacksOnSight_AndStaysDeadAfterComingBack()
         {
             yield return Travel("Map_HangSoi", "Exit_KheNut");
-            EnemyController King() => Object.FindObjectsByType<EnemyController>().Single(e => e.Definition.Rank == EnemyRank.Boss);
+            EnemyController King() => Object.FindObjectsByType<EnemyController>().Single(e => e.Definition.Rank == EnemyRank.ThuLinh);
             EnemyController boss = King();
             Assert.AreEqual(18000, boss.Stats.MaxHp);
-            Assert.IsTrue(boss.GetComponent<StatusEffects>().IsBoss);
+            Assert.IsFalse(boss.GetComponent<StatusEffects>().IsBoss);
             Assert.AreEqual(EnemyState.Patrol, boss.State);
             yield return _rig.StandAt(boss.transform.position.x + 5f, 0.75f);
             yield return null;
@@ -244,7 +252,7 @@ namespace MaPhap.Tests
             yield return Travel("Map_HangSoi", "Exit_BiaRung");
             yield return new WaitForSeconds(0.3f);
             boss = King();
-            Assert.AreEqual(EnemyState.Dead, boss.State, "30 phút mới hồi sinh");
+            Assert.AreEqual(EnemyState.Dead, boss.State, "Thủ lĩnh chưa hết giờ hồi");
             Assert.IsFalse(boss.GetComponent<Damageable>().Visual.enabled);
         }
 

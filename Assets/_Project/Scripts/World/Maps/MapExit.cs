@@ -86,7 +86,11 @@ namespace MaPhap.World
             bool inside = Inside(to);
             if (!inside) _armed = true; // vừa đến bằng lối này thì phải bước ra rồi quay lại mới đi tiếp
             if (_kind == MapExitKind.Door ? near && pressed && _player.IsGrounded : inside && _armed)
-                MapTravel.Go(_player, _targetScene, _targetExit);
+            {
+                bool moved = MapTravel.Go(_player, _targetScene, _targetExit);
+                // Cửa tự động chỉ báo khóa một lần cho mỗi lần bước vào.
+                if (!moved && !_player.IsDashing && (HiddenMaps.Find(_targetScene) != null || WorldAtlas.Number(_targetScene) is 13 or 18)) _armed = false;
+            }
         }
 
         private bool Inside(Vector2 to)
@@ -116,7 +120,8 @@ namespace MaPhap.World
             Vector2 to = player.transform.position - transform.position;
             if (_kind == MapExitKind.Door ? to.sqrMagnitude > _showRange * _showRange : !Inside(to))
                 return false;
-            if (!string.IsNullOrEmpty(_targetScene)) MapTravel.Go(player, _targetScene, _targetExit);
+            if (!string.IsNullOrEmpty(_targetScene) && !MapTravel.Go(player, _targetScene, _targetExit)
+                && !player.IsDashing && (HiddenMaps.Find(_targetScene) != null || WorldAtlas.Number(_targetScene) is 13 or 18)) _armed = false;
             return true;
         }
 

@@ -117,7 +117,7 @@ namespace MaPhap.UI
             _action = _interact.GetComponentInChildren<Text>();
             var eat = Action(_canvas, "Eat", "", 0, 0, 166, 38, Mint, _journey.Eat);
             HudLayout.ButtonFace(eat.transform,_hud.Frames.Paper);
-            Box(eat.transform,"Fruit",-60,0,29,29,Color.white,_hud.Icons[HudIcon.Fruit]);
+            Box(eat.transform,"Fruit",-60,0,29,29,Color.white,InventoryIcons.Bag(OriginBag.Fruit, _hud.Icons)).preserveAspect = true;
             _eat = (RectTransform)eat.transform;
             _eat.anchorMin = _eat.anchorMax = _eat.pivot = Vector2.up;
             _fruit = eat.GetComponentInChildren<Text>();
@@ -170,7 +170,7 @@ namespace MaPhap.UI
             Box(panel.transform,"Cub",-268,0,78,72,Color.white,boss.Sprite).preserveAspect = true;
             Box(panel.transform,"Pipe",-238,-24,54,25,Color.white,art.BrokenPipe()).preserveAspect = true;
             Label(panel.transform,boss.DisplayName + " • " + _journey.Lore.Name,40,27,508,29,18,Amber,TextAnchor.MiddleLeft);
-            Label(panel.transform,"Một con non kéo mẩu ống đồng tới chân bạn. Trên cổ con đầu đàn còn mắc thẻ của đoàn khảo sát Thác Bạc.",
+            Label(panel.transform,"Con non đẩy mẩu ống đồng nát tới chân bạn. Trên cổ con đầu đàn mắc thẻ đồng dính máu của đoàn Thác Bạc.",
                 40,-14,508,54,17,Paper,TextAnchor.MiddleLeft);
             _clueUntil = Time.unscaledTime + 6;
         }

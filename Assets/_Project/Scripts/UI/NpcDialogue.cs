@@ -221,40 +221,42 @@ namespace MaPhap.UI
 
         private (string role,string line,string choice) Conversation(string who)
         {
+            if (who=="Dã Lang") return ("Thợ luyện thú","Đưa Linh Thú cùng hạ 50 quái, sau đó thử Nhập Thể. Ta cũng đúc trang bị từ Linh Cốt.","Luyện thú");
+            if (who=="Trình Khải") return ("Kỹ sư trưởng","Hàn Mặc đã vào Động Sau Thác. Khi đủ 200 triệu TL, hãy nhận lệnh để qua cửa động.","Bí mật sau màn thác");
             bool home=OriginBag.Served(P);
             if (_j.Station)
             {
                 if (who=="Vân Chi")
-                    return ("Trạm trưởng","Ta giữ sổ các chuyến thuyền nối năm làng. Con muốn xem tuyến nào?",_j.SideTurnIn(who)?"Trả nhiệm vụ":"Xem các tuyến");
-                return ("Hoa tiêu","Thuyền đã sẵn sàng. Con định ghé làng nào?","Chọn điểm đến");
+                    return ("Trạm trưởng","Ta giữ sổ huyết ấn nối năm làng. Suốt trăm năm nay chưa từng có chuyến nào bình yên...",_j.SideTurnIn(who)?"Trả nhiệm vụ":"Xem các tuyến");
+                return ("Hoa tiêu","Thuyền mây đã neo bến. Ngoài kết giới sương đen đang dày lên — con muốn ghé làng nào?","Chọn điểm đến");
             }
             if (who==Lore.Smith || who==Lore.Shop)
             {
                 bool smith=who==Lore.Smith;
                 string role=smith?"Thợ rèn":"Chủ tiệm";
-                if (!home) return (role,"Ta chỉ buôn bán với người trong làng. Con về "+VillageLore.For(P.Element).Name+" mua nhé.","");
+                if (!home) return (role,(smith?"Ta chỉ rèn giữ mạng":"Ta chỉ bán giữ mạng")+" cho người cùng huyết mạch. Con về "+VillageLore.For(P.Element).Name+" mà mua.","");
                 if (smith && P.Step==Lesson.Complete && P.Quests.Stage==Chapter.Forge)
-                    return (role,"Đưa phiếu đây, ta sẽ chỉ con cách rèn găng hoặc giày lên +1.","Rèn và mua bán");
-                return (role,smith?"Ta có bộ "+OriginBag.Set(P.Element)+" cho người trong làng. Con muốn xem thử chứ?"
-                    :"Con cần thuốc hay vật liệu? Ta cũng thu mua những món con không dùng nữa.","Mua bán");
+                    return (role,"Trong kẽ nanh dính mạt đồng gỉ... Đưa phiếu đây, tay không lên Đường Mòn là tự nộp xác.","Rèn và mua bán");
+                return (role,smith?"Ta giữ bộ "+OriginBag.Set(P.Element)+" rèn bằng thép sạch cho người quê. Con muốn xem chứ?"
+                    :"Ngoài kia ma khí ăn mòn cả da thịt. Con cần thuốc giữ mạng hay muốn bán bớt đồ?","Mua bán");
             }
             if (who==Lore.Courier)
                 return _j.SideTurnIn(who)
-                    ? ("Coi bến","Đoàn xe đã qua dốc an toàn rồi. Cảm ơn con đã giữ đường cho họ!","Trả nhiệm vụ")
-                    : ("Coi bến","Thuyền mây đi từ đây đến Trạm Vân Môn. Ở trạm, con có thể chọn chuyến đến làng khác.","Xem chuyến");
+                    ? ("Coi bến","Đoàn xe thoát chết qua dốc rồi. Mấy chốt gác vẫn còn vết cào máu... cảm ơn con đã giữ đường.","Trả nhiệm vụ")
+                    : ("Coi bến","Thuyền mây đi từ đây tới Trạm Vân Môn. Qua bến lạ rồi thì tự lo giữ lấy mạng.","Xem chuyến");
             if (who==Lore.Elder)
-                return ("Trưởng làng",P.Step<=Lesson.Mentor ? Lore.Story : "Chào con. Nếu cần người chỉ dẫn, hãy gặp "+Lore.Mentor+".",P.Step==Lesson.Elder?"Nhận nhiệm vụ":"");
-            if (!home) return ("Đạo sư","Con hãy về gặp "+VillageLore.For(P.Element).Mentor+" để tiếp tục tu luyện.","");
+                return ("Trưởng làng",P.Step<=Lesson.Mentor ? Lore.Story : "Hồi chuông thứ sáu đã phá tan bình yên giả tạo rồi. Lên gặp "+Lore.Mentor+" trước khi đêm xuống.",P.Step==Lesson.Elder?"Nhận nhiệm vụ":"");
+            if (!home) return ("Đạo sư","Ở đây ta không dạy nổi kẻ khác mạch. Con về gặp "+VillageLore.For(P.Element).Mentor+" đi.","");
             return P.Step switch
             {
                 Lesson.Mentor => ("Đạo sư",Lore.Training,"Bắt đầu luyện tập"),
                 Lesson.Practice => ("Đạo sư",Lore.Training,"Hồi KI"),
-                Lesson.Graduate => ("Đạo sư","Làm tốt lắm! Đã đến lúc học chiêu thứ hai.","Học chiêu 2"),
-                Lesson.Report or Lesson.Return => ("Đạo sư","Con đã hoàn thành thử thách. Đây là phần thưởng của con.","Trả nhiệm vụ"),
+                Lesson.Graduate => ("Đạo sư","Khá lắm! Đừng chỉ dựa vào nắm đấm nữa — nhận lấy chiêu thứ hai mà giữ mạng.","Học chiêu 2"),
+                Lesson.Report or Lesson.Return => ("Đạo sư","Con vẫn còn sống quay về... Tốt. Đây là phần thưởng cho kẻ không gục ngã.","Trả nhiệm vụ"),
                 Lesson.Complete when _j.SideTurnIn(who) || P.Quests.Ready(P.Inventory,_j.Data)
-                    => ("Đạo sư","Ta đang đợi tin của con. Hãy kể ta nghe chuyện vừa xảy ra.","Trả nhiệm vụ"),
+                    => ("Đạo sư","Con đã thấy thứ ẩn sau màn sương chưa? Kể hết cho ta nghe mọi chuyện vừa xảy ra.","Trả nhiệm vụ"),
                 Lesson.Complete when P.Quests.Stage==Chapter.Den && !P.Quests.Accepted && _j.Stats.TinhLuc>=_j.Data.DenThreshold
-                    => ("Đạo sư","Đã đến lúc vào hang tìm con đầu đàn. Con sẵn sàng chưa?","Nhận MQ-06"),
+                    => ("Đạo sư","Mạch đen đã dẫn thẳng vào hang thú vương. Bước vào đó là sinh tử tự chịu — con dám nhận không?","Nhận MQ-06"),
                 _ => ("Đạo sư",_j.Objective,"")
             };
         }
@@ -262,6 +264,12 @@ namespace MaPhap.UI
         private void Choose()
         {
             if (!Open || !_j.Available || _j.ActionText()!=_action) { Close(); return; }
+            if (_action is "Dã Lang" or "Trình Khải")
+            {
+                Close();
+                _j.GetComponent<CompanionPanel>().Open(3);
+                return;
+            }
             _primary.gameObject.SetActive(false);
             _j.Interact();
             if (_hud.Counter.Open) Close();

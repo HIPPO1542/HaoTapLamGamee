@@ -15,6 +15,7 @@ namespace MaPhap.Combat
         public int Milestone { get; private set; }
         public CharacterStats LastHit { get; private set; }
         public event System.Action<CharacterStats, int> Earned;
+        public void ResumeMilestone(int completed) => Milestone = System.Math.Clamp(completed,0,10);
 
         public void AddBossHit(CharacterStats who, long amount, long hp, long maxHp)
         {
@@ -33,9 +34,10 @@ namespace MaPhap.Combat
             }
         }
 
-        public void Add(CharacterStats who, long amount)
+        public void Add(CharacterStats who, long amount, bool lethal = false)
         {
             if (who == null || amount <= 0) return;
+            if (lethal) LastHit = who;
             long total = Of(who) + amount;
             _damage[who] = total;
             if (Top == null || total > Of(Top)) Top = who;

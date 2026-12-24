@@ -30,16 +30,47 @@ namespace MaPhap.World
         private Rigidbody2D _body;
         private string _exit;
         private string _destination;
+#if UNITY_EDITOR
+        private int? _trialVillage;
+        private bool _trialStation;
+
+        internal static bool TrialJump(PlayerMotor2D player, string scene, int village, bool station)
+        {
+            if (!player.TryGetComponent<OriginJourney>(out var journey) || !journey.Profile.IsTrial ||
+                !Go(player, scene)) return false;
+            // Làng hiện tại vẫn đọc Profile trong lúc màn hình chuyển cảnh.
+            _running._trialVillage = village;
+            _running._trialStation = station;
+            return true;
+        }
+#endif
         private Image _curtain;
 
         /// <summary>Đi tới <paramref name="exit"/> của <paramref name="scene"/>. Không ghi lối thì đến điểm xuất phát của map.</summary>
-        public static bool Go(PlayerMotor2D player, string scene, string exit = null, bool evenIfDead = false)
+        public static bool Go(PlayerMotor2D player, string scene, string exit = null, bool evenIfDead = false, int zone = 0)
         {
             if (Busy || player == null || !Application.CanStreamedLevelBeLoaded(OriginRoute.Template(scene))) return false;
             var journey = player.GetComponent<OriginJourney>();
-            if (!Server.World.MapAccess.CanTravel(scene, journey != null ? journey.Here : null,
+            if (zone < 0 || zone > HiddenMaps.Zones || zone != 0 && (!journey || scene != journey.Here)) return false;
+            string denial = HiddenMaps.Denial(scene, player.GetComponent<CharacterStatsComponent>().Stats.TinhLuc,profile:journey ? journey.Profile : null);
+            if (denial != null)
+            {
+                Combat.CombatText.Show(player.transform.position + Vector3.up, denial, Combat.CombatText.Notice);
+                return false;
+            }
+            int target=WorldAtlas.Number(scene);
+            bool trial = journey && journey.Profile.IsTrial;
+            if (trial && (player.IsDashing || !evenIfDead && journey.Stats.IsDead)) return false;
+            if(!trial && journey && !AtlasStage.Preview && zone==0 && (journey.Here, target) is ("Map_W11",13) or ("Map_W17",18) &&
+                (target>journey.Profile.Pass.Through || target==18 && journey.Stats.TinhLuc<1000000000))
+            {
+                Combat.CombatText.Show(player.transform.position+Vector3.up,target==13?"Trả MQ-12 tại Thác Bạc":"Hạ Thủ Vệ và đạt 1 tỷ TL",Combat.CombatText.Notice);
+                return false;
+            }
+            if (!trial && !Server.World.MapAccess.CanTravel(scene, journey != null ? journey.Here : null,
                 journey != null && journey.Profile.CanEnterClusterTwo, player.IsDashing,
-                !evenIfDead && player.GetComponent<CharacterStatsComponent>().Stats.IsDead, evenIfDead, AtlasStage.Preview)) return false;
+                !evenIfDead && player.GetComponent<CharacterStatsComponent>().Stats.IsDead, evenIfDead, AtlasStage.Preview, journey ? journey.Profile.Pass.Through : 12, zone != 0)) return false;
+            if (zone != 0) journey.Profile.Zone = zone;
             var go = new GameObject("MapTravel");
             DontDestroyOnLoad(go);
             _running = go.AddComponent<MapTravel>();
@@ -100,7 +131,16 @@ namespace MaPhap.World
 
             var map = FindAnyObjectByType<MapInfo>();
             if (_player.TryGetComponent<OriginJourney>(out var journey))
+            {
+#if UNITY_EDITOR
+                if (_trialVillage.HasValue && journey.Profile.IsTrial)
+                {
+                    journey.Profile.LastVillage = _trialVillage.Value;
+                    journey.Profile.AtStation = _trialStation;
+                }
+#endif
                 RegionalMap.Install(map, journey.Profile, _destination);
+            }
             MapExit exit = null;
             foreach (MapExit e in FindObjectsByType<MapExit>())
                 if (e.name == _exit) exit = e;

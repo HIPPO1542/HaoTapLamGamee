@@ -1,0 +1,6288 @@
+{
+  "items": [
+    {
+      "id": 10000,
+      "code": "kim_ao_cap1",
+      "name": "Áo Vân Đồng",
+      "slot": "body",
+      "element": "kim",
+      "rarity": "common",
+      "iconPath": "assets/icons/equip/kim_ao_cap1.png",
+      "partId": -1,
+      "stats": {
+        "armor": 5,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "description": "Áo hệ Kim cấp 1.",
+      "tier": 1,
+      "requiredTL": 0,
+      "statsPlus5": {
+        "armor": 7,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "buyGold": 2000,
+      "sellGold": 400,
+      "buyTinhThach": null,
+      "equipSlot": "ao",
+      "biasPercent": -6,
+      "standardStats": {
+        "armor": 5,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "standardStatsPlus5": {
+        "armor": 7,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "bindOnEquip": false
+    },
+    {
+      "id": 10001,
+      "code": "kim_ao_cap2",
+      "name": "Áo Vân Đồng Cấp 2",
+      "slot": "body",
+      "element": "kim",
+      "rarity": "common",
+      "iconPath": "assets/icons/equip/kim_ao_cap2.png",
+      "partId": -1,
+      "stats": {
+        "armor": 24,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "description": "Áo hệ Kim cấp 2.",
+      "tier": 2,
+      "requiredTL": 15000000,
+      "statsPlus5": {
+        "armor": 34,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "buyGold": 30000,
+      "sellGold": 6000,
+      "buyTinhThach": null,
+      "equipSlot": "ao",
+      "biasPercent": -6,
+      "standardStats": {
+        "armor": 25,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "standardStatsPlus5": {
+        "armor": 35,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "bindOnEquip": false
+    },
+    {
+      "id": 10002,
+      "code": "kim_ao_cap3",
+      "name": "Áo Vân Đồng Cấp 3",
+      "slot": "body",
+      "element": "kim",
+      "rarity": "rare",
+      "iconPath": "assets/icons/equip/kim_ao_cap3.png",
+      "partId": -1,
+      "stats": {
+        "armor": 113,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "description": "Áo hệ Kim cấp 3.",
+      "tier": 3,
+      "requiredTL": 200000000,
+      "statsPlus5": {
+        "armor": 159,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "buyGold": 300000,
+      "sellGold": 60000,
+      "buyTinhThach": null,
+      "equipSlot": "ao",
+      "biasPercent": -6,
+      "standardStats": {
+        "armor": 120,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "standardStatsPlus5": {
+        "armor": 168,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "bindOnEquip": false
+    },
+    {
+      "id": 10003,
+      "code": "kim_ao_cap4",
+      "name": "Áo Vân Đồng Cấp 4",
+      "slot": "body",
+      "element": "kim",
+      "rarity": "epic",
+      "iconPath": "assets/icons/equip/kim_ao_cap4.png",
+      "partId": -1,
+      "stats": {
+        "armor": 423,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "description": "Áo hệ Kim cấp 4.",
+      "tier": 4,
+      "requiredTL": 1000000000,
+      "statsPlus5": {
+        "armor": 593,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "buyGold": 3000000,
+      "sellGold": 600000,
+      "buyTinhThach": null,
+      "equipSlot": "ao",
+      "biasPercent": -6,
+      "standardStats": {
+        "armor": 450,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "standardStatsPlus5": {
+        "armor": 630,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "bindOnEquip": true
+    },
+    {
+      "id": 10004,
+      "code": "kim_ao_cap5",
+      "name": "Áo Vân Đồng Cấp 5",
+      "slot": "body",
+      "element": "kim",
+      "rarity": "legendary",
+      "iconPath": "assets/icons/equip/kim_ao_cap5.png",
+      "partId": -1,
+      "stats": {
+        "armor": 1128,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "description": "Áo hệ Kim cấp 5.",
+      "tier": 5,
+      "requiredTL": 10000000000,
+      "statsPlus5": {
+        "armor": 1580,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "buyGold": 25000000,
+      "sellGold": 5000000,
+      "buyTinhThach": null,
+      "equipSlot": "ao",
+      "biasPercent": -6,
+      "standardStats": {
+        "armor": 1200,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "standardStatsPlus5": {
+        "armor": 1680,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "bindOnEquip": true
+    },
+    {
+      "id": 10005,
+      "code": "kim_quan_cap1",
+      "name": "Quần Vân Đồng",
+      "slot": "leg",
+      "element": "kim",
+      "rarity": "common",
+      "iconPath": "assets/icons/equip/kim_quan_cap1.png",
+      "partId": -1,
+      "stats": {
+        "armor": 0,
+        "hp": 300,
+        "attack": 0,
+        "ki": 0
+      },
+      "description": "Quần hệ Kim cấp 1.",
+      "tier": 1,
+      "requiredTL": 0,
+      "statsPlus5": {
+        "armor": 0,
+        "hp": 420,
+        "attack": 0,
+        "ki": 0
+      },
+      "buyGold": 2000,
+      "sellGold": 400,
+      "buyTinhThach": null,
+      "equipSlot": "quan",
+      "biasPercent": 0,
+      "standardStats": {
+        "armor": 0,
+        "hp": 300,
+        "attack": 0,
+        "ki": 0
+      },
+      "standardStatsPlus5": {
+        "armor": 0,
+        "hp": 420,
+        "attack": 0,
+        "ki": 0
+      },
+      "bindOnEquip": false,
+      "regen": {
+        "resource": "hp",
+        "listed": 30,
+        "per10s": 15,
+        "listedPlus5": 42,
+        "per10sPlus5": 21.0
+      }
+    },
+    {
+      "id": 10006,
+      "code": "kim_quan_cap2",
+      "name": "Quần Vân Đồng Cấp 2",
+      "slot": "leg",
+      "element": "kim",
+      "rarity": "common",
+      "iconPath": "assets/icons/equip/kim_quan_cap2.png",
+      "partId": -1,
+      "stats": {
+        "armor": 0,
+        "hp": 8000,
+        "attack": 0,
+        "ki": 0
+      },
+      "description": "Quần hệ Kim cấp 2.",
+      "tier": 2,
+      "requiredTL": 15000000,
+      "statsPlus5": {
+        "armor": 0,
+        "hp": 11200,
+        "attack": 0,
+        "ki": 0
+      },
+      "buyGold": 30000,
+      "sellGold": 6000,
+      "buyTinhThach": null,
+      "equipSlot": "quan",
+      "biasPercent": 0,
+      "standardStats": {
+        "armor": 0,
+        "hp": 8000,
+        "attack": 0,
+        "ki": 0
+      },
+      "standardStatsPlus5": {
+        "armor": 0,
+        "hp": 11200,
+        "attack": 0,
+        "ki": 0
+      },
+      "bindOnEquip": false,
+      "regen": {
+        "resource": "hp",
+        "listed": 800,
+        "per10s": 400,
+        "listedPlus5": 1120,
+        "per10sPlus5": 560.0
+      }
+    },
+    {
+      "id": 10007,
+      "code": "kim_quan_cap3",
+      "name": "Quần Vân Đồng Cấp 3",
+      "slot": "leg",
+      "element": "kim",
+      "rarity": "rare",
+      "iconPath": "assets/icons/equip/kim_quan_cap3.png",
+      "partId": -1,
+      "stats": {
+        "armor": 0,
+        "hp": 32000,
+        "attack": 0,
+        "ki": 0
+      },
+      "description": "Quần hệ Kim cấp 3.",
+      "tier": 3,
+      "requiredTL": 200000000,
+      "statsPlus5": {
+        "armor": 0,
+        "hp": 44800,
+        "attack": 0,
+        "ki": 0
+      },
+      "buyGold": 300000,
+      "sellGold": 60000,
+      "buyTinhThach": null,
+      "equipSlot": "quan",
+      "biasPercent": 0,
+      "standardStats": {
+        "armor": 0,
+        "hp": 32000,
+        "attack": 0,
+        "ki": 0
+      },
+      "standardStatsPlus5": {
+        "armor": 0,
+        "hp": 44800,
+        "attack": 0,
+        "ki": 0
+      },
+      "bindOnEquip": false,
+      "regen": {
+        "resource": "hp",
+        "listed": 3200,
+        "per10s": 1600,
+        "listedPlus5": 4480,
+        "per10sPlus5": 2240.0
+      }
+    },
+    {
+      "id": 10008,
+      "code": "kim_quan_cap4",
+      "name": "Quần Vân Đồng Cấp 4",
+      "slot": "leg",
+      "element": "kim",
+      "rarity": "epic",
+      "iconPath": "assets/icons/equip/kim_quan_cap4.png",
+      "partId": -1,
+      "stats": {
+        "armor": 0,
+        "hp": 115000,
+        "attack": 0,
+        "ki": 0
+      },
+      "description": "Quần hệ Kim cấp 4.",
+      "tier": 4,
+      "requiredTL": 1000000000,
+      "statsPlus5": {
+        "armor": 0,
+        "hp": 161000,
+        "attack": 0,
+        "ki": 0
+      },
+      "buyGold": 3000000,
+      "sellGold": 600000,
+      "buyTinhThach": null,
+      "equipSlot": "quan",
+      "biasPercent": 0,
+      "standardStats": {
+        "armor": 0,
+        "hp": 115000,
+        "attack": 0,
+        "ki": 0
+      },
+      "standardStatsPlus5": {
+        "armor": 0,
+        "hp": 161000,
+        "attack": 0,
+        "ki": 0
+      },
+      "bindOnEquip": true,
+      "regen": {
+        "resource": "hp",
+        "listed": 11500,
+        "per10s": 5750,
+        "listedPlus5": 16100,
+        "per10sPlus5": 8050.0
+      }
+    },
+    {
+      "id": 10009,
+      "code": "kim_quan_cap5",
+      "name": "Quần Vân Đồng Cấp 5",
+      "slot": "leg",
+      "element": "kim",
+      "rarity": "legendary",
+      "iconPath": "assets/icons/equip/kim_quan_cap5.png",
+      "partId": -1,
+      "stats": {
+        "armor": 0,
+        "hp": 300000,
+        "attack": 0,
+        "ki": 0
+      },
+      "description": "Quần hệ Kim cấp 5.",
+      "tier": 5,
+      "requiredTL": 10000000000,
+      "statsPlus5": {
+        "armor": 0,
+        "hp": 420000,
+        "attack": 0,
+        "ki": 0
+      },
+      "buyGold": 25000000,
+      "sellGold": 5000000,
+      "buyTinhThach": null,
+      "equipSlot": "quan",
+      "biasPercent": 0,
+      "standardStats": {
+        "armor": 0,
+        "hp": 300000,
+        "attack": 0,
+        "ki": 0
+      },
+      "standardStatsPlus5": {
+        "armor": 0,
+        "hp": 420000,
+        "attack": 0,
+        "ki": 0
+      },
+      "bindOnEquip": true,
+      "regen": {
+        "resource": "hp",
+        "listed": 30000,
+        "per10s": 15000,
+        "listedPlus5": 42000,
+        "per10sPlus5": 21000.0
+      }
+    },
+    {
+      "id": 10010,
+      "code": "kim_gang_cap1",
+      "name": "Găng Vân Đồng",
+      "slot": "weapon",
+      "element": "kim",
+      "rarity": "common",
+      "iconPath": "assets/icons/equip/kim_gang_cap1.png",
+      "partId": -1,
+      "stats": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 16,
+        "ki": 0
+      },
+      "description": "Găng hệ Kim cấp 1.",
+      "tier": 1,
+      "requiredTL": 0,
+      "statsPlus5": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 23,
+        "ki": 0
+      },
+      "buyGold": 3000,
+      "sellGold": 600,
+      "buyTinhThach": null,
+      "equipSlot": "gang",
+      "biasPercent": 6,
+      "standardStats": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 15,
+        "ki": 0
+      },
+      "standardStatsPlus5": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 21,
+        "ki": 0
+      },
+      "bindOnEquip": false
+    },
+    {
+      "id": 10011,
+      "code": "kim_gang_cap2",
+      "name": "Găng Vân Đồng Cấp 2",
+      "slot": "weapon",
+      "element": "kim",
+      "rarity": "common",
+      "iconPath": "assets/icons/equip/kim_gang_cap2.png",
+      "partId": -1,
+      "stats": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 371,
+        "ki": 0
+      },
+      "description": "Găng hệ Kim cấp 2.",
+      "tier": 2,
+      "requiredTL": 15000000,
+      "statsPlus5": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 520,
+        "ki": 0
+      },
+      "buyGold": 45000,
+      "sellGold": 9000,
+      "buyTinhThach": null,
+      "equipSlot": "gang",
+      "biasPercent": 6,
+      "standardStats": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 350,
+        "ki": 0
+      },
+      "standardStatsPlus5": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 490,
+        "ki": 0
+      },
+      "bindOnEquip": false
+    },
+    {
+      "id": 10012,
+      "code": "kim_gang_cap3",
+      "name": "Găng Vân Đồng Cấp 3",
+      "slot": "weapon",
+      "element": "kim",
+      "rarity": "rare",
+      "iconPath": "assets/icons/equip/kim_gang_cap3.png",
+      "partId": -1,
+      "stats": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 1378,
+        "ki": 0
+      },
+      "description": "Găng hệ Kim cấp 3.",
+      "tier": 3,
+      "requiredTL": 200000000,
+      "statsPlus5": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 1930,
+        "ki": 0
+      },
+      "buyGold": 450000,
+      "sellGold": 90000,
+      "buyTinhThach": null,
+      "equipSlot": "gang",
+      "biasPercent": 6,
+      "standardStats": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 1300,
+        "ki": 0
+      },
+      "standardStatsPlus5": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 1820,
+        "ki": 0
+      },
+      "bindOnEquip": false
+    },
+    {
+      "id": 10013,
+      "code": "kim_gang_cap4",
+      "name": "Găng Vân Đồng Cấp 4",
+      "slot": "weapon",
+      "element": "kim",
+      "rarity": "epic",
+      "iconPath": "assets/icons/equip/kim_gang_cap4.png",
+      "partId": -1,
+      "stats": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 5300,
+        "ki": 0
+      },
+      "description": "Găng hệ Kim cấp 4.",
+      "tier": 4,
+      "requiredTL": 1000000000,
+      "statsPlus5": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 7420,
+        "ki": 0
+      },
+      "buyGold": 4500000,
+      "sellGold": 900000,
+      "buyTinhThach": null,
+      "equipSlot": "gang",
+      "biasPercent": 6,
+      "standardStats": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 5000,
+        "ki": 0
+      },
+      "standardStatsPlus5": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 7000,
+        "ki": 0
+      },
+      "bindOnEquip": true
+    },
+    {
+      "id": 10014,
+      "code": "kim_gang_cap5",
+      "name": "Găng Vân Đồng Cấp 5",
+      "slot": "weapon",
+      "element": "kim",
+      "rarity": "legendary",
+      "iconPath": "assets/icons/equip/kim_gang_cap5.png",
+      "partId": -1,
+      "stats": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 14840,
+        "ki": 0
+      },
+      "description": "Găng hệ Kim cấp 5.",
+      "tier": 5,
+      "requiredTL": 10000000000,
+      "statsPlus5": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 20776,
+        "ki": 0
+      },
+      "buyGold": 40000000,
+      "sellGold": 8000000,
+      "buyTinhThach": null,
+      "equipSlot": "gang",
+      "biasPercent": 6,
+      "standardStats": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 14000,
+        "ki": 0
+      },
+      "standardStatsPlus5": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 19600,
+        "ki": 0
+      },
+      "bindOnEquip": true
+    },
+    {
+      "id": 10015,
+      "code": "kim_giay_cap1",
+      "name": "Giày Vân Đồng",
+      "slot": "leg",
+      "element": "kim",
+      "rarity": "common",
+      "iconPath": "assets/icons/equip/kim_giay_cap1.png",
+      "partId": -1,
+      "stats": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 250
+      },
+      "description": "Giày hệ Kim cấp 1.",
+      "tier": 1,
+      "requiredTL": 0,
+      "statsPlus5": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 350
+      },
+      "buyGold": 2000,
+      "sellGold": 400,
+      "buyTinhThach": null,
+      "equipSlot": "giay",
+      "biasPercent": 0,
+      "standardStats": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 250
+      },
+      "standardStatsPlus5": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 350
+      },
+      "bindOnEquip": false,
+      "regen": {
+        "resource": "ki",
+        "listed": 30,
+        "per10s": 15,
+        "listedPlus5": 42,
+        "per10sPlus5": 21.0
+      }
+    },
+    {
+      "id": 10016,
+      "code": "kim_giay_cap2",
+      "name": "Giày Vân Đồng Cấp 2",
+      "slot": "leg",
+      "element": "kim",
+      "rarity": "common",
+      "iconPath": "assets/icons/equip/kim_giay_cap2.png",
+      "partId": -1,
+      "stats": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 8000
+      },
+      "description": "Giày hệ Kim cấp 2.",
+      "tier": 2,
+      "requiredTL": 15000000,
+      "statsPlus5": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 11200
+      },
+      "buyGold": 30000,
+      "sellGold": 6000,
+      "buyTinhThach": null,
+      "equipSlot": "giay",
+      "biasPercent": 0,
+      "standardStats": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 8000
+      },
+      "standardStatsPlus5": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 11200
+      },
+      "bindOnEquip": false,
+      "regen": {
+        "resource": "ki",
+        "listed": 800,
+        "per10s": 400,
+        "listedPlus5": 1120,
+        "per10sPlus5": 560.0
+      }
+    },
+    {
+      "id": 10017,
+      "code": "kim_giay_cap3",
+      "name": "Giày Vân Đồng Cấp 3",
+      "slot": "leg",
+      "element": "kim",
+      "rarity": "rare",
+      "iconPath": "assets/icons/equip/kim_giay_cap3.png",
+      "partId": -1,
+      "stats": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 32000
+      },
+      "description": "Giày hệ Kim cấp 3.",
+      "tier": 3,
+      "requiredTL": 200000000,
+      "statsPlus5": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 44800
+      },
+      "buyGold": 300000,
+      "sellGold": 60000,
+      "buyTinhThach": null,
+      "equipSlot": "giay",
+      "biasPercent": 0,
+      "standardStats": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 32000
+      },
+      "standardStatsPlus5": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 44800
+      },
+      "bindOnEquip": false,
+      "regen": {
+        "resource": "ki",
+        "listed": 3200,
+        "per10s": 1600,
+        "listedPlus5": 4480,
+        "per10sPlus5": 2240.0
+      }
+    },
+    {
+      "id": 10018,
+      "code": "kim_giay_cap4",
+      "name": "Giày Vân Đồng Cấp 4",
+      "slot": "leg",
+      "element": "kim",
+      "rarity": "epic",
+      "iconPath": "assets/icons/equip/kim_giay_cap4.png",
+      "partId": -1,
+      "stats": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 115000
+      },
+      "description": "Giày hệ Kim cấp 4.",
+      "tier": 4,
+      "requiredTL": 1000000000,
+      "statsPlus5": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 161000
+      },
+      "buyGold": 3000000,
+      "sellGold": 600000,
+      "buyTinhThach": null,
+      "equipSlot": "giay",
+      "biasPercent": 0,
+      "standardStats": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 115000
+      },
+      "standardStatsPlus5": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 161000
+      },
+      "bindOnEquip": true,
+      "regen": {
+        "resource": "ki",
+        "listed": 11500,
+        "per10s": 5750,
+        "listedPlus5": 16100,
+        "per10sPlus5": 8050.0
+      }
+    },
+    {
+      "id": 10019,
+      "code": "kim_giay_cap5",
+      "name": "Giày Vân Đồng Cấp 5",
+      "slot": "leg",
+      "element": "kim",
+      "rarity": "legendary",
+      "iconPath": "assets/icons/equip/kim_giay_cap5.png",
+      "partId": -1,
+      "stats": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 300000
+      },
+      "description": "Giày hệ Kim cấp 5.",
+      "tier": 5,
+      "requiredTL": 10000000000,
+      "statsPlus5": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 420000
+      },
+      "buyGold": 25000000,
+      "sellGold": 5000000,
+      "buyTinhThach": null,
+      "equipSlot": "giay",
+      "biasPercent": 0,
+      "standardStats": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 300000
+      },
+      "standardStatsPlus5": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 420000
+      },
+      "bindOnEquip": true,
+      "regen": {
+        "resource": "ki",
+        "listed": 30000,
+        "per10s": 15000,
+        "listedPlus5": 42000,
+        "per10sPlus5": 21000.0
+      }
+    },
+    {
+      "id": 10020,
+      "code": "moc_ao_cap1",
+      "name": "Áo Diệp Bì",
+      "slot": "body",
+      "element": "moc",
+      "rarity": "common",
+      "iconPath": "assets/icons/equip/moc_ao_cap1.png",
+      "partId": -1,
+      "stats": {
+        "armor": 5,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "description": "Áo hệ Mộc cấp 1.",
+      "tier": 1,
+      "requiredTL": 0,
+      "statsPlus5": {
+        "armor": 7,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "buyGold": 2000,
+      "sellGold": 400,
+      "buyTinhThach": null,
+      "equipSlot": "ao",
+      "biasPercent": 0,
+      "standardStats": {
+        "armor": 5,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "standardStatsPlus5": {
+        "armor": 7,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "bindOnEquip": false
+    },
+    {
+      "id": 10021,
+      "code": "moc_ao_cap2",
+      "name": "Áo Diệp Bì Cấp 2",
+      "slot": "body",
+      "element": "moc",
+      "rarity": "common",
+      "iconPath": "assets/icons/equip/moc_ao_cap2.png",
+      "partId": -1,
+      "stats": {
+        "armor": 25,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "description": "Áo hệ Mộc cấp 2.",
+      "tier": 2,
+      "requiredTL": 15000000,
+      "statsPlus5": {
+        "armor": 35,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "buyGold": 30000,
+      "sellGold": 6000,
+      "buyTinhThach": null,
+      "equipSlot": "ao",
+      "biasPercent": 0,
+      "standardStats": {
+        "armor": 25,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "standardStatsPlus5": {
+        "armor": 35,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "bindOnEquip": false
+    },
+    {
+      "id": 10022,
+      "code": "moc_ao_cap3",
+      "name": "Áo Diệp Bì Cấp 3",
+      "slot": "body",
+      "element": "moc",
+      "rarity": "rare",
+      "iconPath": "assets/icons/equip/moc_ao_cap3.png",
+      "partId": -1,
+      "stats": {
+        "armor": 120,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "description": "Áo hệ Mộc cấp 3.",
+      "tier": 3,
+      "requiredTL": 200000000,
+      "statsPlus5": {
+        "armor": 168,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "buyGold": 300000,
+      "sellGold": 60000,
+      "buyTinhThach": null,
+      "equipSlot": "ao",
+      "biasPercent": 0,
+      "standardStats": {
+        "armor": 120,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "standardStatsPlus5": {
+        "armor": 168,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "bindOnEquip": false
+    },
+    {
+      "id": 10023,
+      "code": "moc_ao_cap4",
+      "name": "Áo Diệp Bì Cấp 4",
+      "slot": "body",
+      "element": "moc",
+      "rarity": "epic",
+      "iconPath": "assets/icons/equip/moc_ao_cap4.png",
+      "partId": -1,
+      "stats": {
+        "armor": 450,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "description": "Áo hệ Mộc cấp 4.",
+      "tier": 4,
+      "requiredTL": 1000000000,
+      "statsPlus5": {
+        "armor": 630,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "buyGold": 3000000,
+      "sellGold": 600000,
+      "buyTinhThach": null,
+      "equipSlot": "ao",
+      "biasPercent": 0,
+      "standardStats": {
+        "armor": 450,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "standardStatsPlus5": {
+        "armor": 630,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "bindOnEquip": true
+    },
+    {
+      "id": 10024,
+      "code": "moc_ao_cap5",
+      "name": "Áo Diệp Bì Cấp 5",
+      "slot": "body",
+      "element": "moc",
+      "rarity": "legendary",
+      "iconPath": "assets/icons/equip/moc_ao_cap5.png",
+      "partId": -1,
+      "stats": {
+        "armor": 1200,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "description": "Áo hệ Mộc cấp 5.",
+      "tier": 5,
+      "requiredTL": 10000000000,
+      "statsPlus5": {
+        "armor": 1680,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "buyGold": 25000000,
+      "sellGold": 5000000,
+      "buyTinhThach": null,
+      "equipSlot": "ao",
+      "biasPercent": 0,
+      "standardStats": {
+        "armor": 1200,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "standardStatsPlus5": {
+        "armor": 1680,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "bindOnEquip": true
+    },
+    {
+      "id": 10025,
+      "code": "moc_quan_cap1",
+      "name": "Quần Diệp Bì",
+      "slot": "leg",
+      "element": "moc",
+      "rarity": "common",
+      "iconPath": "assets/icons/equip/moc_quan_cap1.png",
+      "partId": -1,
+      "stats": {
+        "armor": 0,
+        "hp": 318,
+        "attack": 0,
+        "ki": 0
+      },
+      "description": "Quần hệ Mộc cấp 1.",
+      "tier": 1,
+      "requiredTL": 0,
+      "statsPlus5": {
+        "armor": 0,
+        "hp": 446,
+        "attack": 0,
+        "ki": 0
+      },
+      "buyGold": 2000,
+      "sellGold": 400,
+      "buyTinhThach": null,
+      "equipSlot": "quan",
+      "biasPercent": 6,
+      "standardStats": {
+        "armor": 0,
+        "hp": 300,
+        "attack": 0,
+        "ki": 0
+      },
+      "standardStatsPlus5": {
+        "armor": 0,
+        "hp": 420,
+        "attack": 0,
+        "ki": 0
+      },
+      "bindOnEquip": false,
+      "regen": {
+        "resource": "hp",
+        "listed": 32,
+        "per10s": 16,
+        "listedPlus5": 45,
+        "per10sPlus5": 22.5
+      }
+    },
+    {
+      "id": 10026,
+      "code": "moc_quan_cap2",
+      "name": "Quần Diệp Bì Cấp 2",
+      "slot": "leg",
+      "element": "moc",
+      "rarity": "common",
+      "iconPath": "assets/icons/equip/moc_quan_cap2.png",
+      "partId": -1,
+      "stats": {
+        "armor": 0,
+        "hp": 8480,
+        "attack": 0,
+        "ki": 0
+      },
+      "description": "Quần hệ Mộc cấp 2.",
+      "tier": 2,
+      "requiredTL": 15000000,
+      "statsPlus5": {
+        "armor": 0,
+        "hp": 11872,
+        "attack": 0,
+        "ki": 0
+      },
+      "buyGold": 30000,
+      "sellGold": 6000,
+      "buyTinhThach": null,
+      "equipSlot": "quan",
+      "biasPercent": 6,
+      "standardStats": {
+        "armor": 0,
+        "hp": 8000,
+        "attack": 0,
+        "ki": 0
+      },
+      "standardStatsPlus5": {
+        "armor": 0,
+        "hp": 11200,
+        "attack": 0,
+        "ki": 0
+      },
+      "bindOnEquip": false,
+      "regen": {
+        "resource": "hp",
+        "listed": 848,
+        "per10s": 424,
+        "listedPlus5": 1188,
+        "per10sPlus5": 594.0
+      }
+    },
+    {
+      "id": 10027,
+      "code": "moc_quan_cap3",
+      "name": "Quần Diệp Bì Cấp 3",
+      "slot": "leg",
+      "element": "moc",
+      "rarity": "rare",
+      "iconPath": "assets/icons/equip/moc_quan_cap3.png",
+      "partId": -1,
+      "stats": {
+        "armor": 0,
+        "hp": 33920,
+        "attack": 0,
+        "ki": 0
+      },
+      "description": "Quần hệ Mộc cấp 3.",
+      "tier": 3,
+      "requiredTL": 200000000,
+      "statsPlus5": {
+        "armor": 0,
+        "hp": 47488,
+        "attack": 0,
+        "ki": 0
+      },
+      "buyGold": 300000,
+      "sellGold": 60000,
+      "buyTinhThach": null,
+      "equipSlot": "quan",
+      "biasPercent": 6,
+      "standardStats": {
+        "armor": 0,
+        "hp": 32000,
+        "attack": 0,
+        "ki": 0
+      },
+      "standardStatsPlus5": {
+        "armor": 0,
+        "hp": 44800,
+        "attack": 0,
+        "ki": 0
+      },
+      "bindOnEquip": false,
+      "regen": {
+        "resource": "hp",
+        "listed": 3392,
+        "per10s": 1696,
+        "listedPlus5": 4749,
+        "per10sPlus5": 2374.5
+      }
+    },
+    {
+      "id": 10028,
+      "code": "moc_quan_cap4",
+      "name": "Quần Diệp Bì Cấp 4",
+      "slot": "leg",
+      "element": "moc",
+      "rarity": "epic",
+      "iconPath": "assets/icons/equip/moc_quan_cap4.png",
+      "partId": -1,
+      "stats": {
+        "armor": 0,
+        "hp": 121900,
+        "attack": 0,
+        "ki": 0
+      },
+      "description": "Quần hệ Mộc cấp 4.",
+      "tier": 4,
+      "requiredTL": 1000000000,
+      "statsPlus5": {
+        "armor": 0,
+        "hp": 170660,
+        "attack": 0,
+        "ki": 0
+      },
+      "buyGold": 3000000,
+      "sellGold": 600000,
+      "buyTinhThach": null,
+      "equipSlot": "quan",
+      "biasPercent": 6,
+      "standardStats": {
+        "armor": 0,
+        "hp": 115000,
+        "attack": 0,
+        "ki": 0
+      },
+      "standardStatsPlus5": {
+        "armor": 0,
+        "hp": 161000,
+        "attack": 0,
+        "ki": 0
+      },
+      "bindOnEquip": true,
+      "regen": {
+        "resource": "hp",
+        "listed": 12190,
+        "per10s": 6095,
+        "listedPlus5": 17066,
+        "per10sPlus5": 8533.0
+      }
+    },
+    {
+      "id": 10029,
+      "code": "moc_quan_cap5",
+      "name": "Quần Diệp Bì Cấp 5",
+      "slot": "leg",
+      "element": "moc",
+      "rarity": "legendary",
+      "iconPath": "assets/icons/equip/moc_quan_cap5.png",
+      "partId": -1,
+      "stats": {
+        "armor": 0,
+        "hp": 318000,
+        "attack": 0,
+        "ki": 0
+      },
+      "description": "Quần hệ Mộc cấp 5.",
+      "tier": 5,
+      "requiredTL": 10000000000,
+      "statsPlus5": {
+        "armor": 0,
+        "hp": 445200,
+        "attack": 0,
+        "ki": 0
+      },
+      "buyGold": 25000000,
+      "sellGold": 5000000,
+      "buyTinhThach": null,
+      "equipSlot": "quan",
+      "biasPercent": 6,
+      "standardStats": {
+        "armor": 0,
+        "hp": 300000,
+        "attack": 0,
+        "ki": 0
+      },
+      "standardStatsPlus5": {
+        "armor": 0,
+        "hp": 420000,
+        "attack": 0,
+        "ki": 0
+      },
+      "bindOnEquip": true,
+      "regen": {
+        "resource": "hp",
+        "listed": 31800,
+        "per10s": 15900,
+        "listedPlus5": 44520,
+        "per10sPlus5": 22260.0
+      }
+    },
+    {
+      "id": 10030,
+      "code": "moc_gang_cap1",
+      "name": "Găng Diệp Bì",
+      "slot": "weapon",
+      "element": "moc",
+      "rarity": "common",
+      "iconPath": "assets/icons/equip/moc_gang_cap1.png",
+      "partId": -1,
+      "stats": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 14,
+        "ki": 0
+      },
+      "description": "Găng hệ Mộc cấp 1.",
+      "tier": 1,
+      "requiredTL": 0,
+      "statsPlus5": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 20,
+        "ki": 0
+      },
+      "buyGold": 3000,
+      "sellGold": 600,
+      "buyTinhThach": null,
+      "equipSlot": "gang",
+      "biasPercent": -6,
+      "standardStats": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 15,
+        "ki": 0
+      },
+      "standardStatsPlus5": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 21,
+        "ki": 0
+      },
+      "bindOnEquip": false
+    },
+    {
+      "id": 10031,
+      "code": "moc_gang_cap2",
+      "name": "Găng Diệp Bì Cấp 2",
+      "slot": "weapon",
+      "element": "moc",
+      "rarity": "common",
+      "iconPath": "assets/icons/equip/moc_gang_cap2.png",
+      "partId": -1,
+      "stats": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 329,
+        "ki": 0
+      },
+      "description": "Găng hệ Mộc cấp 2.",
+      "tier": 2,
+      "requiredTL": 15000000,
+      "statsPlus5": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 461,
+        "ki": 0
+      },
+      "buyGold": 45000,
+      "sellGold": 9000,
+      "buyTinhThach": null,
+      "equipSlot": "gang",
+      "biasPercent": -6,
+      "standardStats": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 350,
+        "ki": 0
+      },
+      "standardStatsPlus5": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 490,
+        "ki": 0
+      },
+      "bindOnEquip": false
+    },
+    {
+      "id": 10032,
+      "code": "moc_gang_cap3",
+      "name": "Găng Diệp Bì Cấp 3",
+      "slot": "weapon",
+      "element": "moc",
+      "rarity": "rare",
+      "iconPath": "assets/icons/equip/moc_gang_cap3.png",
+      "partId": -1,
+      "stats": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 1222,
+        "ki": 0
+      },
+      "description": "Găng hệ Mộc cấp 3.",
+      "tier": 3,
+      "requiredTL": 200000000,
+      "statsPlus5": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 1711,
+        "ki": 0
+      },
+      "buyGold": 450000,
+      "sellGold": 90000,
+      "buyTinhThach": null,
+      "equipSlot": "gang",
+      "biasPercent": -6,
+      "standardStats": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 1300,
+        "ki": 0
+      },
+      "standardStatsPlus5": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 1820,
+        "ki": 0
+      },
+      "bindOnEquip": false
+    },
+    {
+      "id": 10033,
+      "code": "moc_gang_cap4",
+      "name": "Găng Diệp Bì Cấp 4",
+      "slot": "weapon",
+      "element": "moc",
+      "rarity": "epic",
+      "iconPath": "assets/icons/equip/moc_gang_cap4.png",
+      "partId": -1,
+      "stats": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 4700,
+        "ki": 0
+      },
+      "description": "Găng hệ Mộc cấp 4.",
+      "tier": 4,
+      "requiredTL": 1000000000,
+      "statsPlus5": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 6580,
+        "ki": 0
+      },
+      "buyGold": 4500000,
+      "sellGold": 900000,
+      "buyTinhThach": null,
+      "equipSlot": "gang",
+      "biasPercent": -6,
+      "standardStats": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 5000,
+        "ki": 0
+      },
+      "standardStatsPlus5": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 7000,
+        "ki": 0
+      },
+      "bindOnEquip": true
+    },
+    {
+      "id": 10034,
+      "code": "moc_gang_cap5",
+      "name": "Găng Diệp Bì Cấp 5",
+      "slot": "weapon",
+      "element": "moc",
+      "rarity": "legendary",
+      "iconPath": "assets/icons/equip/moc_gang_cap5.png",
+      "partId": -1,
+      "stats": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 13160,
+        "ki": 0
+      },
+      "description": "Găng hệ Mộc cấp 5.",
+      "tier": 5,
+      "requiredTL": 10000000000,
+      "statsPlus5": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 18424,
+        "ki": 0
+      },
+      "buyGold": 40000000,
+      "sellGold": 8000000,
+      "buyTinhThach": null,
+      "equipSlot": "gang",
+      "biasPercent": -6,
+      "standardStats": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 14000,
+        "ki": 0
+      },
+      "standardStatsPlus5": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 19600,
+        "ki": 0
+      },
+      "bindOnEquip": true
+    },
+    {
+      "id": 10035,
+      "code": "moc_giay_cap1",
+      "name": "Giày Diệp Bì",
+      "slot": "leg",
+      "element": "moc",
+      "rarity": "common",
+      "iconPath": "assets/icons/equip/moc_giay_cap1.png",
+      "partId": -1,
+      "stats": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 250
+      },
+      "description": "Giày hệ Mộc cấp 1.",
+      "tier": 1,
+      "requiredTL": 0,
+      "statsPlus5": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 350
+      },
+      "buyGold": 2000,
+      "sellGold": 400,
+      "buyTinhThach": null,
+      "equipSlot": "giay",
+      "biasPercent": 0,
+      "standardStats": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 250
+      },
+      "standardStatsPlus5": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 350
+      },
+      "bindOnEquip": false,
+      "regen": {
+        "resource": "ki",
+        "listed": 30,
+        "per10s": 15,
+        "listedPlus5": 42,
+        "per10sPlus5": 21.0
+      }
+    },
+    {
+      "id": 10036,
+      "code": "moc_giay_cap2",
+      "name": "Giày Diệp Bì Cấp 2",
+      "slot": "leg",
+      "element": "moc",
+      "rarity": "common",
+      "iconPath": "assets/icons/equip/moc_giay_cap2.png",
+      "partId": -1,
+      "stats": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 8000
+      },
+      "description": "Giày hệ Mộc cấp 2.",
+      "tier": 2,
+      "requiredTL": 15000000,
+      "statsPlus5": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 11200
+      },
+      "buyGold": 30000,
+      "sellGold": 6000,
+      "buyTinhThach": null,
+      "equipSlot": "giay",
+      "biasPercent": 0,
+      "standardStats": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 8000
+      },
+      "standardStatsPlus5": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 11200
+      },
+      "bindOnEquip": false,
+      "regen": {
+        "resource": "ki",
+        "listed": 800,
+        "per10s": 400,
+        "listedPlus5": 1120,
+        "per10sPlus5": 560.0
+      }
+    },
+    {
+      "id": 10037,
+      "code": "moc_giay_cap3",
+      "name": "Giày Diệp Bì Cấp 3",
+      "slot": "leg",
+      "element": "moc",
+      "rarity": "rare",
+      "iconPath": "assets/icons/equip/moc_giay_cap3.png",
+      "partId": -1,
+      "stats": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 32000
+      },
+      "description": "Giày hệ Mộc cấp 3.",
+      "tier": 3,
+      "requiredTL": 200000000,
+      "statsPlus5": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 44800
+      },
+      "buyGold": 300000,
+      "sellGold": 60000,
+      "buyTinhThach": null,
+      "equipSlot": "giay",
+      "biasPercent": 0,
+      "standardStats": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 32000
+      },
+      "standardStatsPlus5": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 44800
+      },
+      "bindOnEquip": false,
+      "regen": {
+        "resource": "ki",
+        "listed": 3200,
+        "per10s": 1600,
+        "listedPlus5": 4480,
+        "per10sPlus5": 2240.0
+      }
+    },
+    {
+      "id": 10038,
+      "code": "moc_giay_cap4",
+      "name": "Giày Diệp Bì Cấp 4",
+      "slot": "leg",
+      "element": "moc",
+      "rarity": "epic",
+      "iconPath": "assets/icons/equip/moc_giay_cap4.png",
+      "partId": -1,
+      "stats": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 115000
+      },
+      "description": "Giày hệ Mộc cấp 4.",
+      "tier": 4,
+      "requiredTL": 1000000000,
+      "statsPlus5": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 161000
+      },
+      "buyGold": 3000000,
+      "sellGold": 600000,
+      "buyTinhThach": null,
+      "equipSlot": "giay",
+      "biasPercent": 0,
+      "standardStats": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 115000
+      },
+      "standardStatsPlus5": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 161000
+      },
+      "bindOnEquip": true,
+      "regen": {
+        "resource": "ki",
+        "listed": 11500,
+        "per10s": 5750,
+        "listedPlus5": 16100,
+        "per10sPlus5": 8050.0
+      }
+    },
+    {
+      "id": 10039,
+      "code": "moc_giay_cap5",
+      "name": "Giày Diệp Bì Cấp 5",
+      "slot": "leg",
+      "element": "moc",
+      "rarity": "legendary",
+      "iconPath": "assets/icons/equip/moc_giay_cap5.png",
+      "partId": -1,
+      "stats": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 300000
+      },
+      "description": "Giày hệ Mộc cấp 5.",
+      "tier": 5,
+      "requiredTL": 10000000000,
+      "statsPlus5": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 420000
+      },
+      "buyGold": 25000000,
+      "sellGold": 5000000,
+      "buyTinhThach": null,
+      "equipSlot": "giay",
+      "biasPercent": 0,
+      "standardStats": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 300000
+      },
+      "standardStatsPlus5": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 420000
+      },
+      "bindOnEquip": true,
+      "regen": {
+        "resource": "ki",
+        "listed": 30000,
+        "per10s": 15000,
+        "listedPlus5": 42000,
+        "per10sPlus5": 21000.0
+      }
+    },
+    {
+      "id": 10040,
+      "code": "thuy_ao_cap1",
+      "name": "Áo Triều Lam",
+      "slot": "body",
+      "element": "thuy",
+      "rarity": "common",
+      "iconPath": "assets/icons/equip/thuy_ao_cap1.png",
+      "partId": -1,
+      "stats": {
+        "armor": 5,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "description": "Áo hệ Thủy cấp 1.",
+      "tier": 1,
+      "requiredTL": 0,
+      "statsPlus5": {
+        "armor": 7,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "buyGold": 2000,
+      "sellGold": 400,
+      "buyTinhThach": null,
+      "equipSlot": "ao",
+      "biasPercent": -6,
+      "standardStats": {
+        "armor": 5,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "standardStatsPlus5": {
+        "armor": 7,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "bindOnEquip": false
+    },
+    {
+      "id": 10041,
+      "code": "thuy_ao_cap2",
+      "name": "Áo Triều Lam Cấp 2",
+      "slot": "body",
+      "element": "thuy",
+      "rarity": "common",
+      "iconPath": "assets/icons/equip/thuy_ao_cap2.png",
+      "partId": -1,
+      "stats": {
+        "armor": 24,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "description": "Áo hệ Thủy cấp 2.",
+      "tier": 2,
+      "requiredTL": 15000000,
+      "statsPlus5": {
+        "armor": 34,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "buyGold": 30000,
+      "sellGold": 6000,
+      "buyTinhThach": null,
+      "equipSlot": "ao",
+      "biasPercent": -6,
+      "standardStats": {
+        "armor": 25,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "standardStatsPlus5": {
+        "armor": 35,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "bindOnEquip": false
+    },
+    {
+      "id": 10042,
+      "code": "thuy_ao_cap3",
+      "name": "Áo Triều Lam Cấp 3",
+      "slot": "body",
+      "element": "thuy",
+      "rarity": "rare",
+      "iconPath": "assets/icons/equip/thuy_ao_cap3.png",
+      "partId": -1,
+      "stats": {
+        "armor": 113,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "description": "Áo hệ Thủy cấp 3.",
+      "tier": 3,
+      "requiredTL": 200000000,
+      "statsPlus5": {
+        "armor": 159,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "buyGold": 300000,
+      "sellGold": 60000,
+      "buyTinhThach": null,
+      "equipSlot": "ao",
+      "biasPercent": -6,
+      "standardStats": {
+        "armor": 120,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "standardStatsPlus5": {
+        "armor": 168,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "bindOnEquip": false
+    },
+    {
+      "id": 10043,
+      "code": "thuy_ao_cap4",
+      "name": "Áo Triều Lam Cấp 4",
+      "slot": "body",
+      "element": "thuy",
+      "rarity": "epic",
+      "iconPath": "assets/icons/equip/thuy_ao_cap4.png",
+      "partId": -1,
+      "stats": {
+        "armor": 423,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "description": "Áo hệ Thủy cấp 4.",
+      "tier": 4,
+      "requiredTL": 1000000000,
+      "statsPlus5": {
+        "armor": 593,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "buyGold": 3000000,
+      "sellGold": 600000,
+      "buyTinhThach": null,
+      "equipSlot": "ao",
+      "biasPercent": -6,
+      "standardStats": {
+        "armor": 450,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "standardStatsPlus5": {
+        "armor": 630,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "bindOnEquip": true
+    },
+    {
+      "id": 10044,
+      "code": "thuy_ao_cap5",
+      "name": "Áo Triều Lam Cấp 5",
+      "slot": "body",
+      "element": "thuy",
+      "rarity": "legendary",
+      "iconPath": "assets/icons/equip/thuy_ao_cap5.png",
+      "partId": -1,
+      "stats": {
+        "armor": 1128,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "description": "Áo hệ Thủy cấp 5.",
+      "tier": 5,
+      "requiredTL": 10000000000,
+      "statsPlus5": {
+        "armor": 1580,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "buyGold": 25000000,
+      "sellGold": 5000000,
+      "buyTinhThach": null,
+      "equipSlot": "ao",
+      "biasPercent": -6,
+      "standardStats": {
+        "armor": 1200,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "standardStatsPlus5": {
+        "armor": 1680,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "bindOnEquip": true
+    },
+    {
+      "id": 10045,
+      "code": "thuy_quan_cap1",
+      "name": "Quần Triều Lam",
+      "slot": "leg",
+      "element": "thuy",
+      "rarity": "common",
+      "iconPath": "assets/icons/equip/thuy_quan_cap1.png",
+      "partId": -1,
+      "stats": {
+        "armor": 0,
+        "hp": 300,
+        "attack": 0,
+        "ki": 0
+      },
+      "description": "Quần hệ Thủy cấp 1.",
+      "tier": 1,
+      "requiredTL": 0,
+      "statsPlus5": {
+        "armor": 0,
+        "hp": 420,
+        "attack": 0,
+        "ki": 0
+      },
+      "buyGold": 2000,
+      "sellGold": 400,
+      "buyTinhThach": null,
+      "equipSlot": "quan",
+      "biasPercent": 0,
+      "standardStats": {
+        "armor": 0,
+        "hp": 300,
+        "attack": 0,
+        "ki": 0
+      },
+      "standardStatsPlus5": {
+        "armor": 0,
+        "hp": 420,
+        "attack": 0,
+        "ki": 0
+      },
+      "bindOnEquip": false,
+      "regen": {
+        "resource": "hp",
+        "listed": 30,
+        "per10s": 15,
+        "listedPlus5": 42,
+        "per10sPlus5": 21.0
+      }
+    },
+    {
+      "id": 10046,
+      "code": "thuy_quan_cap2",
+      "name": "Quần Triều Lam Cấp 2",
+      "slot": "leg",
+      "element": "thuy",
+      "rarity": "common",
+      "iconPath": "assets/icons/equip/thuy_quan_cap2.png",
+      "partId": -1,
+      "stats": {
+        "armor": 0,
+        "hp": 8000,
+        "attack": 0,
+        "ki": 0
+      },
+      "description": "Quần hệ Thủy cấp 2.",
+      "tier": 2,
+      "requiredTL": 15000000,
+      "statsPlus5": {
+        "armor": 0,
+        "hp": 11200,
+        "attack": 0,
+        "ki": 0
+      },
+      "buyGold": 30000,
+      "sellGold": 6000,
+      "buyTinhThach": null,
+      "equipSlot": "quan",
+      "biasPercent": 0,
+      "standardStats": {
+        "armor": 0,
+        "hp": 8000,
+        "attack": 0,
+        "ki": 0
+      },
+      "standardStatsPlus5": {
+        "armor": 0,
+        "hp": 11200,
+        "attack": 0,
+        "ki": 0
+      },
+      "bindOnEquip": false,
+      "regen": {
+        "resource": "hp",
+        "listed": 800,
+        "per10s": 400,
+        "listedPlus5": 1120,
+        "per10sPlus5": 560.0
+      }
+    },
+    {
+      "id": 10047,
+      "code": "thuy_quan_cap3",
+      "name": "Quần Triều Lam Cấp 3",
+      "slot": "leg",
+      "element": "thuy",
+      "rarity": "rare",
+      "iconPath": "assets/icons/equip/thuy_quan_cap3.png",
+      "partId": -1,
+      "stats": {
+        "armor": 0,
+        "hp": 32000,
+        "attack": 0,
+        "ki": 0
+      },
+      "description": "Quần hệ Thủy cấp 3.",
+      "tier": 3,
+      "requiredTL": 200000000,
+      "statsPlus5": {
+        "armor": 0,
+        "hp": 44800,
+        "attack": 0,
+        "ki": 0
+      },
+      "buyGold": 300000,
+      "sellGold": 60000,
+      "buyTinhThach": null,
+      "equipSlot": "quan",
+      "biasPercent": 0,
+      "standardStats": {
+        "armor": 0,
+        "hp": 32000,
+        "attack": 0,
+        "ki": 0
+      },
+      "standardStatsPlus5": {
+        "armor": 0,
+        "hp": 44800,
+        "attack": 0,
+        "ki": 0
+      },
+      "bindOnEquip": false,
+      "regen": {
+        "resource": "hp",
+        "listed": 3200,
+        "per10s": 1600,
+        "listedPlus5": 4480,
+        "per10sPlus5": 2240.0
+      }
+    },
+    {
+      "id": 10048,
+      "code": "thuy_quan_cap4",
+      "name": "Quần Triều Lam Cấp 4",
+      "slot": "leg",
+      "element": "thuy",
+      "rarity": "epic",
+      "iconPath": "assets/icons/equip/thuy_quan_cap4.png",
+      "partId": -1,
+      "stats": {
+        "armor": 0,
+        "hp": 115000,
+        "attack": 0,
+        "ki": 0
+      },
+      "description": "Quần hệ Thủy cấp 4.",
+      "tier": 4,
+      "requiredTL": 1000000000,
+      "statsPlus5": {
+        "armor": 0,
+        "hp": 161000,
+        "attack": 0,
+        "ki": 0
+      },
+      "buyGold": 3000000,
+      "sellGold": 600000,
+      "buyTinhThach": null,
+      "equipSlot": "quan",
+      "biasPercent": 0,
+      "standardStats": {
+        "armor": 0,
+        "hp": 115000,
+        "attack": 0,
+        "ki": 0
+      },
+      "standardStatsPlus5": {
+        "armor": 0,
+        "hp": 161000,
+        "attack": 0,
+        "ki": 0
+      },
+      "bindOnEquip": true,
+      "regen": {
+        "resource": "hp",
+        "listed": 11500,
+        "per10s": 5750,
+        "listedPlus5": 16100,
+        "per10sPlus5": 8050.0
+      }
+    },
+    {
+      "id": 10049,
+      "code": "thuy_quan_cap5",
+      "name": "Quần Triều Lam Cấp 5",
+      "slot": "leg",
+      "element": "thuy",
+      "rarity": "legendary",
+      "iconPath": "assets/icons/equip/thuy_quan_cap5.png",
+      "partId": -1,
+      "stats": {
+        "armor": 0,
+        "hp": 300000,
+        "attack": 0,
+        "ki": 0
+      },
+      "description": "Quần hệ Thủy cấp 5.",
+      "tier": 5,
+      "requiredTL": 10000000000,
+      "statsPlus5": {
+        "armor": 0,
+        "hp": 420000,
+        "attack": 0,
+        "ki": 0
+      },
+      "buyGold": 25000000,
+      "sellGold": 5000000,
+      "buyTinhThach": null,
+      "equipSlot": "quan",
+      "biasPercent": 0,
+      "standardStats": {
+        "armor": 0,
+        "hp": 300000,
+        "attack": 0,
+        "ki": 0
+      },
+      "standardStatsPlus5": {
+        "armor": 0,
+        "hp": 420000,
+        "attack": 0,
+        "ki": 0
+      },
+      "bindOnEquip": true,
+      "regen": {
+        "resource": "hp",
+        "listed": 30000,
+        "per10s": 15000,
+        "listedPlus5": 42000,
+        "per10sPlus5": 21000.0
+      }
+    },
+    {
+      "id": 10050,
+      "code": "thuy_gang_cap1",
+      "name": "Găng Triều Lam",
+      "slot": "weapon",
+      "element": "thuy",
+      "rarity": "common",
+      "iconPath": "assets/icons/equip/thuy_gang_cap1.png",
+      "partId": -1,
+      "stats": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 15,
+        "ki": 0
+      },
+      "description": "Găng hệ Thủy cấp 1.",
+      "tier": 1,
+      "requiredTL": 0,
+      "statsPlus5": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 21,
+        "ki": 0
+      },
+      "buyGold": 3000,
+      "sellGold": 600,
+      "buyTinhThach": null,
+      "equipSlot": "gang",
+      "biasPercent": 0,
+      "standardStats": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 15,
+        "ki": 0
+      },
+      "standardStatsPlus5": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 21,
+        "ki": 0
+      },
+      "bindOnEquip": false
+    },
+    {
+      "id": 10051,
+      "code": "thuy_gang_cap2",
+      "name": "Găng Triều Lam Cấp 2",
+      "slot": "weapon",
+      "element": "thuy",
+      "rarity": "common",
+      "iconPath": "assets/icons/equip/thuy_gang_cap2.png",
+      "partId": -1,
+      "stats": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 350,
+        "ki": 0
+      },
+      "description": "Găng hệ Thủy cấp 2.",
+      "tier": 2,
+      "requiredTL": 15000000,
+      "statsPlus5": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 490,
+        "ki": 0
+      },
+      "buyGold": 45000,
+      "sellGold": 9000,
+      "buyTinhThach": null,
+      "equipSlot": "gang",
+      "biasPercent": 0,
+      "standardStats": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 350,
+        "ki": 0
+      },
+      "standardStatsPlus5": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 490,
+        "ki": 0
+      },
+      "bindOnEquip": false
+    },
+    {
+      "id": 10052,
+      "code": "thuy_gang_cap3",
+      "name": "Găng Triều Lam Cấp 3",
+      "slot": "weapon",
+      "element": "thuy",
+      "rarity": "rare",
+      "iconPath": "assets/icons/equip/thuy_gang_cap3.png",
+      "partId": -1,
+      "stats": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 1300,
+        "ki": 0
+      },
+      "description": "Găng hệ Thủy cấp 3.",
+      "tier": 3,
+      "requiredTL": 200000000,
+      "statsPlus5": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 1820,
+        "ki": 0
+      },
+      "buyGold": 450000,
+      "sellGold": 90000,
+      "buyTinhThach": null,
+      "equipSlot": "gang",
+      "biasPercent": 0,
+      "standardStats": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 1300,
+        "ki": 0
+      },
+      "standardStatsPlus5": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 1820,
+        "ki": 0
+      },
+      "bindOnEquip": false
+    },
+    {
+      "id": 10053,
+      "code": "thuy_gang_cap4",
+      "name": "Găng Triều Lam Cấp 4",
+      "slot": "weapon",
+      "element": "thuy",
+      "rarity": "epic",
+      "iconPath": "assets/icons/equip/thuy_gang_cap4.png",
+      "partId": -1,
+      "stats": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 5000,
+        "ki": 0
+      },
+      "description": "Găng hệ Thủy cấp 4.",
+      "tier": 4,
+      "requiredTL": 1000000000,
+      "statsPlus5": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 7000,
+        "ki": 0
+      },
+      "buyGold": 4500000,
+      "sellGold": 900000,
+      "buyTinhThach": null,
+      "equipSlot": "gang",
+      "biasPercent": 0,
+      "standardStats": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 5000,
+        "ki": 0
+      },
+      "standardStatsPlus5": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 7000,
+        "ki": 0
+      },
+      "bindOnEquip": true
+    },
+    {
+      "id": 10054,
+      "code": "thuy_gang_cap5",
+      "name": "Găng Triều Lam Cấp 5",
+      "slot": "weapon",
+      "element": "thuy",
+      "rarity": "legendary",
+      "iconPath": "assets/icons/equip/thuy_gang_cap5.png",
+      "partId": -1,
+      "stats": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 14000,
+        "ki": 0
+      },
+      "description": "Găng hệ Thủy cấp 5.",
+      "tier": 5,
+      "requiredTL": 10000000000,
+      "statsPlus5": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 19600,
+        "ki": 0
+      },
+      "buyGold": 40000000,
+      "sellGold": 8000000,
+      "buyTinhThach": null,
+      "equipSlot": "gang",
+      "biasPercent": 0,
+      "standardStats": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 14000,
+        "ki": 0
+      },
+      "standardStatsPlus5": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 19600,
+        "ki": 0
+      },
+      "bindOnEquip": true
+    },
+    {
+      "id": 10055,
+      "code": "thuy_giay_cap1",
+      "name": "Giày Triều Lam",
+      "slot": "leg",
+      "element": "thuy",
+      "rarity": "common",
+      "iconPath": "assets/icons/equip/thuy_giay_cap1.png",
+      "partId": -1,
+      "stats": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 265
+      },
+      "description": "Giày hệ Thủy cấp 1.",
+      "tier": 1,
+      "requiredTL": 0,
+      "statsPlus5": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 371
+      },
+      "buyGold": 2000,
+      "sellGold": 400,
+      "buyTinhThach": null,
+      "equipSlot": "giay",
+      "biasPercent": 6,
+      "standardStats": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 250
+      },
+      "standardStatsPlus5": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 350
+      },
+      "bindOnEquip": false,
+      "regen": {
+        "resource": "ki",
+        "listed": 32,
+        "per10s": 16,
+        "listedPlus5": 45,
+        "per10sPlus5": 22.5
+      }
+    },
+    {
+      "id": 10056,
+      "code": "thuy_giay_cap2",
+      "name": "Giày Triều Lam Cấp 2",
+      "slot": "leg",
+      "element": "thuy",
+      "rarity": "common",
+      "iconPath": "assets/icons/equip/thuy_giay_cap2.png",
+      "partId": -1,
+      "stats": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 8480
+      },
+      "description": "Giày hệ Thủy cấp 2.",
+      "tier": 2,
+      "requiredTL": 15000000,
+      "statsPlus5": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 11872
+      },
+      "buyGold": 30000,
+      "sellGold": 6000,
+      "buyTinhThach": null,
+      "equipSlot": "giay",
+      "biasPercent": 6,
+      "standardStats": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 8000
+      },
+      "standardStatsPlus5": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 11200
+      },
+      "bindOnEquip": false,
+      "regen": {
+        "resource": "ki",
+        "listed": 848,
+        "per10s": 424,
+        "listedPlus5": 1188,
+        "per10sPlus5": 594.0
+      }
+    },
+    {
+      "id": 10057,
+      "code": "thuy_giay_cap3",
+      "name": "Giày Triều Lam Cấp 3",
+      "slot": "leg",
+      "element": "thuy",
+      "rarity": "rare",
+      "iconPath": "assets/icons/equip/thuy_giay_cap3.png",
+      "partId": -1,
+      "stats": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 33920
+      },
+      "description": "Giày hệ Thủy cấp 3.",
+      "tier": 3,
+      "requiredTL": 200000000,
+      "statsPlus5": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 47488
+      },
+      "buyGold": 300000,
+      "sellGold": 60000,
+      "buyTinhThach": null,
+      "equipSlot": "giay",
+      "biasPercent": 6,
+      "standardStats": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 32000
+      },
+      "standardStatsPlus5": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 44800
+      },
+      "bindOnEquip": false,
+      "regen": {
+        "resource": "ki",
+        "listed": 3392,
+        "per10s": 1696,
+        "listedPlus5": 4749,
+        "per10sPlus5": 2374.5
+      }
+    },
+    {
+      "id": 10058,
+      "code": "thuy_giay_cap4",
+      "name": "Giày Triều Lam Cấp 4",
+      "slot": "leg",
+      "element": "thuy",
+      "rarity": "epic",
+      "iconPath": "assets/icons/equip/thuy_giay_cap4.png",
+      "partId": -1,
+      "stats": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 121900
+      },
+      "description": "Giày hệ Thủy cấp 4.",
+      "tier": 4,
+      "requiredTL": 1000000000,
+      "statsPlus5": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 170660
+      },
+      "buyGold": 3000000,
+      "sellGold": 600000,
+      "buyTinhThach": null,
+      "equipSlot": "giay",
+      "biasPercent": 6,
+      "standardStats": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 115000
+      },
+      "standardStatsPlus5": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 161000
+      },
+      "bindOnEquip": true,
+      "regen": {
+        "resource": "ki",
+        "listed": 12190,
+        "per10s": 6095,
+        "listedPlus5": 17066,
+        "per10sPlus5": 8533.0
+      }
+    },
+    {
+      "id": 10059,
+      "code": "thuy_giay_cap5",
+      "name": "Giày Triều Lam Cấp 5",
+      "slot": "leg",
+      "element": "thuy",
+      "rarity": "legendary",
+      "iconPath": "assets/icons/equip/thuy_giay_cap5.png",
+      "partId": -1,
+      "stats": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 318000
+      },
+      "description": "Giày hệ Thủy cấp 5.",
+      "tier": 5,
+      "requiredTL": 10000000000,
+      "statsPlus5": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 445200
+      },
+      "buyGold": 25000000,
+      "sellGold": 5000000,
+      "buyTinhThach": null,
+      "equipSlot": "giay",
+      "biasPercent": 6,
+      "standardStats": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 300000
+      },
+      "standardStatsPlus5": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 420000
+      },
+      "bindOnEquip": true,
+      "regen": {
+        "resource": "ki",
+        "listed": 31800,
+        "per10s": 15900,
+        "listedPlus5": 44520,
+        "per10sPlus5": 22260.0
+      }
+    },
+    {
+      "id": 10060,
+      "code": "hoa_ao_cap1",
+      "name": "Áo Hồng Nham",
+      "slot": "body",
+      "element": "hoa",
+      "rarity": "common",
+      "iconPath": "assets/icons/equip/hoa_ao_cap1.png",
+      "partId": -1,
+      "stats": {
+        "armor": 5,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "description": "Áo hệ Hỏa cấp 1.",
+      "tier": 1,
+      "requiredTL": 0,
+      "statsPlus5": {
+        "armor": 7,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "buyGold": 2000,
+      "sellGold": 400,
+      "buyTinhThach": null,
+      "equipSlot": "ao",
+      "biasPercent": 0,
+      "standardStats": {
+        "armor": 5,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "standardStatsPlus5": {
+        "armor": 7,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "bindOnEquip": false
+    },
+    {
+      "id": 10061,
+      "code": "hoa_ao_cap2",
+      "name": "Áo Hồng Nham Cấp 2",
+      "slot": "body",
+      "element": "hoa",
+      "rarity": "common",
+      "iconPath": "assets/icons/equip/hoa_ao_cap2.png",
+      "partId": -1,
+      "stats": {
+        "armor": 25,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "description": "Áo hệ Hỏa cấp 2.",
+      "tier": 2,
+      "requiredTL": 15000000,
+      "statsPlus5": {
+        "armor": 35,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "buyGold": 30000,
+      "sellGold": 6000,
+      "buyTinhThach": null,
+      "equipSlot": "ao",
+      "biasPercent": 0,
+      "standardStats": {
+        "armor": 25,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "standardStatsPlus5": {
+        "armor": 35,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "bindOnEquip": false
+    },
+    {
+      "id": 10062,
+      "code": "hoa_ao_cap3",
+      "name": "Áo Hồng Nham Cấp 3",
+      "slot": "body",
+      "element": "hoa",
+      "rarity": "rare",
+      "iconPath": "assets/icons/equip/hoa_ao_cap3.png",
+      "partId": -1,
+      "stats": {
+        "armor": 120,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "description": "Áo hệ Hỏa cấp 3.",
+      "tier": 3,
+      "requiredTL": 200000000,
+      "statsPlus5": {
+        "armor": 168,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "buyGold": 300000,
+      "sellGold": 60000,
+      "buyTinhThach": null,
+      "equipSlot": "ao",
+      "biasPercent": 0,
+      "standardStats": {
+        "armor": 120,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "standardStatsPlus5": {
+        "armor": 168,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "bindOnEquip": false
+    },
+    {
+      "id": 10063,
+      "code": "hoa_ao_cap4",
+      "name": "Áo Hồng Nham Cấp 4",
+      "slot": "body",
+      "element": "hoa",
+      "rarity": "epic",
+      "iconPath": "assets/icons/equip/hoa_ao_cap4.png",
+      "partId": -1,
+      "stats": {
+        "armor": 450,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "description": "Áo hệ Hỏa cấp 4.",
+      "tier": 4,
+      "requiredTL": 1000000000,
+      "statsPlus5": {
+        "armor": 630,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "buyGold": 3000000,
+      "sellGold": 600000,
+      "buyTinhThach": null,
+      "equipSlot": "ao",
+      "biasPercent": 0,
+      "standardStats": {
+        "armor": 450,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "standardStatsPlus5": {
+        "armor": 630,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "bindOnEquip": true
+    },
+    {
+      "id": 10064,
+      "code": "hoa_ao_cap5",
+      "name": "Áo Hồng Nham Cấp 5",
+      "slot": "body",
+      "element": "hoa",
+      "rarity": "legendary",
+      "iconPath": "assets/icons/equip/hoa_ao_cap5.png",
+      "partId": -1,
+      "stats": {
+        "armor": 1200,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "description": "Áo hệ Hỏa cấp 5.",
+      "tier": 5,
+      "requiredTL": 10000000000,
+      "statsPlus5": {
+        "armor": 1680,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "buyGold": 25000000,
+      "sellGold": 5000000,
+      "buyTinhThach": null,
+      "equipSlot": "ao",
+      "biasPercent": 0,
+      "standardStats": {
+        "armor": 1200,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "standardStatsPlus5": {
+        "armor": 1680,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "bindOnEquip": true
+    },
+    {
+      "id": 10065,
+      "code": "hoa_quan_cap1",
+      "name": "Quần Hồng Nham",
+      "slot": "leg",
+      "element": "hoa",
+      "rarity": "common",
+      "iconPath": "assets/icons/equip/hoa_quan_cap1.png",
+      "partId": -1,
+      "stats": {
+        "armor": 0,
+        "hp": 282,
+        "attack": 0,
+        "ki": 0
+      },
+      "description": "Quần hệ Hỏa cấp 1.",
+      "tier": 1,
+      "requiredTL": 0,
+      "statsPlus5": {
+        "armor": 0,
+        "hp": 395,
+        "attack": 0,
+        "ki": 0
+      },
+      "buyGold": 2000,
+      "sellGold": 400,
+      "buyTinhThach": null,
+      "equipSlot": "quan",
+      "biasPercent": -6,
+      "standardStats": {
+        "armor": 0,
+        "hp": 300,
+        "attack": 0,
+        "ki": 0
+      },
+      "standardStatsPlus5": {
+        "armor": 0,
+        "hp": 420,
+        "attack": 0,
+        "ki": 0
+      },
+      "bindOnEquip": false,
+      "regen": {
+        "resource": "hp",
+        "listed": 28,
+        "per10s": 14,
+        "listedPlus5": 40,
+        "per10sPlus5": 20.0
+      }
+    },
+    {
+      "id": 10066,
+      "code": "hoa_quan_cap2",
+      "name": "Quần Hồng Nham Cấp 2",
+      "slot": "leg",
+      "element": "hoa",
+      "rarity": "common",
+      "iconPath": "assets/icons/equip/hoa_quan_cap2.png",
+      "partId": -1,
+      "stats": {
+        "armor": 0,
+        "hp": 7520,
+        "attack": 0,
+        "ki": 0
+      },
+      "description": "Quần hệ Hỏa cấp 2.",
+      "tier": 2,
+      "requiredTL": 15000000,
+      "statsPlus5": {
+        "armor": 0,
+        "hp": 10528,
+        "attack": 0,
+        "ki": 0
+      },
+      "buyGold": 30000,
+      "sellGold": 6000,
+      "buyTinhThach": null,
+      "equipSlot": "quan",
+      "biasPercent": -6,
+      "standardStats": {
+        "armor": 0,
+        "hp": 8000,
+        "attack": 0,
+        "ki": 0
+      },
+      "standardStatsPlus5": {
+        "armor": 0,
+        "hp": 11200,
+        "attack": 0,
+        "ki": 0
+      },
+      "bindOnEquip": false,
+      "regen": {
+        "resource": "hp",
+        "listed": 752,
+        "per10s": 376,
+        "listedPlus5": 1053,
+        "per10sPlus5": 526.5
+      }
+    },
+    {
+      "id": 10067,
+      "code": "hoa_quan_cap3",
+      "name": "Quần Hồng Nham Cấp 3",
+      "slot": "leg",
+      "element": "hoa",
+      "rarity": "rare",
+      "iconPath": "assets/icons/equip/hoa_quan_cap3.png",
+      "partId": -1,
+      "stats": {
+        "armor": 0,
+        "hp": 30080,
+        "attack": 0,
+        "ki": 0
+      },
+      "description": "Quần hệ Hỏa cấp 3.",
+      "tier": 3,
+      "requiredTL": 200000000,
+      "statsPlus5": {
+        "armor": 0,
+        "hp": 42112,
+        "attack": 0,
+        "ki": 0
+      },
+      "buyGold": 300000,
+      "sellGold": 60000,
+      "buyTinhThach": null,
+      "equipSlot": "quan",
+      "biasPercent": -6,
+      "standardStats": {
+        "armor": 0,
+        "hp": 32000,
+        "attack": 0,
+        "ki": 0
+      },
+      "standardStatsPlus5": {
+        "armor": 0,
+        "hp": 44800,
+        "attack": 0,
+        "ki": 0
+      },
+      "bindOnEquip": false,
+      "regen": {
+        "resource": "hp",
+        "listed": 3008,
+        "per10s": 1504,
+        "listedPlus5": 4212,
+        "per10sPlus5": 2106.0
+      }
+    },
+    {
+      "id": 10068,
+      "code": "hoa_quan_cap4",
+      "name": "Quần Hồng Nham Cấp 4",
+      "slot": "leg",
+      "element": "hoa",
+      "rarity": "epic",
+      "iconPath": "assets/icons/equip/hoa_quan_cap4.png",
+      "partId": -1,
+      "stats": {
+        "armor": 0,
+        "hp": 108100,
+        "attack": 0,
+        "ki": 0
+      },
+      "description": "Quần hệ Hỏa cấp 4.",
+      "tier": 4,
+      "requiredTL": 1000000000,
+      "statsPlus5": {
+        "armor": 0,
+        "hp": 151340,
+        "attack": 0,
+        "ki": 0
+      },
+      "buyGold": 3000000,
+      "sellGold": 600000,
+      "buyTinhThach": null,
+      "equipSlot": "quan",
+      "biasPercent": -6,
+      "standardStats": {
+        "armor": 0,
+        "hp": 115000,
+        "attack": 0,
+        "ki": 0
+      },
+      "standardStatsPlus5": {
+        "armor": 0,
+        "hp": 161000,
+        "attack": 0,
+        "ki": 0
+      },
+      "bindOnEquip": true,
+      "regen": {
+        "resource": "hp",
+        "listed": 10810,
+        "per10s": 5405,
+        "listedPlus5": 15134,
+        "per10sPlus5": 7567.0
+      }
+    },
+    {
+      "id": 10069,
+      "code": "hoa_quan_cap5",
+      "name": "Quần Hồng Nham Cấp 5",
+      "slot": "leg",
+      "element": "hoa",
+      "rarity": "legendary",
+      "iconPath": "assets/icons/equip/hoa_quan_cap5.png",
+      "partId": -1,
+      "stats": {
+        "armor": 0,
+        "hp": 282000,
+        "attack": 0,
+        "ki": 0
+      },
+      "description": "Quần hệ Hỏa cấp 5.",
+      "tier": 5,
+      "requiredTL": 10000000000,
+      "statsPlus5": {
+        "armor": 0,
+        "hp": 394800,
+        "attack": 0,
+        "ki": 0
+      },
+      "buyGold": 25000000,
+      "sellGold": 5000000,
+      "buyTinhThach": null,
+      "equipSlot": "quan",
+      "biasPercent": -6,
+      "standardStats": {
+        "armor": 0,
+        "hp": 300000,
+        "attack": 0,
+        "ki": 0
+      },
+      "standardStatsPlus5": {
+        "armor": 0,
+        "hp": 420000,
+        "attack": 0,
+        "ki": 0
+      },
+      "bindOnEquip": true,
+      "regen": {
+        "resource": "hp",
+        "listed": 28200,
+        "per10s": 14100,
+        "listedPlus5": 39480,
+        "per10sPlus5": 19740.0
+      }
+    },
+    {
+      "id": 10070,
+      "code": "hoa_gang_cap1",
+      "name": "Găng Hồng Nham",
+      "slot": "weapon",
+      "element": "hoa",
+      "rarity": "common",
+      "iconPath": "assets/icons/equip/hoa_gang_cap1.png",
+      "partId": -1,
+      "stats": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 16,
+        "ki": 0
+      },
+      "description": "Găng hệ Hỏa cấp 1.",
+      "tier": 1,
+      "requiredTL": 0,
+      "statsPlus5": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 23,
+        "ki": 0
+      },
+      "buyGold": 3000,
+      "sellGold": 600,
+      "buyTinhThach": null,
+      "equipSlot": "gang",
+      "biasPercent": 6,
+      "standardStats": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 15,
+        "ki": 0
+      },
+      "standardStatsPlus5": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 21,
+        "ki": 0
+      },
+      "bindOnEquip": false
+    },
+    {
+      "id": 10071,
+      "code": "hoa_gang_cap2",
+      "name": "Găng Hồng Nham Cấp 2",
+      "slot": "weapon",
+      "element": "hoa",
+      "rarity": "common",
+      "iconPath": "assets/icons/equip/hoa_gang_cap2.png",
+      "partId": -1,
+      "stats": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 371,
+        "ki": 0
+      },
+      "description": "Găng hệ Hỏa cấp 2.",
+      "tier": 2,
+      "requiredTL": 15000000,
+      "statsPlus5": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 520,
+        "ki": 0
+      },
+      "buyGold": 45000,
+      "sellGold": 9000,
+      "buyTinhThach": null,
+      "equipSlot": "gang",
+      "biasPercent": 6,
+      "standardStats": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 350,
+        "ki": 0
+      },
+      "standardStatsPlus5": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 490,
+        "ki": 0
+      },
+      "bindOnEquip": false
+    },
+    {
+      "id": 10072,
+      "code": "hoa_gang_cap3",
+      "name": "Găng Hồng Nham Cấp 3",
+      "slot": "weapon",
+      "element": "hoa",
+      "rarity": "rare",
+      "iconPath": "assets/icons/equip/hoa_gang_cap3.png",
+      "partId": -1,
+      "stats": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 1378,
+        "ki": 0
+      },
+      "description": "Găng hệ Hỏa cấp 3.",
+      "tier": 3,
+      "requiredTL": 200000000,
+      "statsPlus5": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 1930,
+        "ki": 0
+      },
+      "buyGold": 450000,
+      "sellGold": 90000,
+      "buyTinhThach": null,
+      "equipSlot": "gang",
+      "biasPercent": 6,
+      "standardStats": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 1300,
+        "ki": 0
+      },
+      "standardStatsPlus5": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 1820,
+        "ki": 0
+      },
+      "bindOnEquip": false
+    },
+    {
+      "id": 10073,
+      "code": "hoa_gang_cap4",
+      "name": "Găng Hồng Nham Cấp 4",
+      "slot": "weapon",
+      "element": "hoa",
+      "rarity": "epic",
+      "iconPath": "assets/icons/equip/hoa_gang_cap4.png",
+      "partId": -1,
+      "stats": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 5300,
+        "ki": 0
+      },
+      "description": "Găng hệ Hỏa cấp 4.",
+      "tier": 4,
+      "requiredTL": 1000000000,
+      "statsPlus5": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 7420,
+        "ki": 0
+      },
+      "buyGold": 4500000,
+      "sellGold": 900000,
+      "buyTinhThach": null,
+      "equipSlot": "gang",
+      "biasPercent": 6,
+      "standardStats": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 5000,
+        "ki": 0
+      },
+      "standardStatsPlus5": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 7000,
+        "ki": 0
+      },
+      "bindOnEquip": true
+    },
+    {
+      "id": 10074,
+      "code": "hoa_gang_cap5",
+      "name": "Găng Hồng Nham Cấp 5",
+      "slot": "weapon",
+      "element": "hoa",
+      "rarity": "legendary",
+      "iconPath": "assets/icons/equip/hoa_gang_cap5.png",
+      "partId": -1,
+      "stats": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 14840,
+        "ki": 0
+      },
+      "description": "Găng hệ Hỏa cấp 5.",
+      "tier": 5,
+      "requiredTL": 10000000000,
+      "statsPlus5": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 20776,
+        "ki": 0
+      },
+      "buyGold": 40000000,
+      "sellGold": 8000000,
+      "buyTinhThach": null,
+      "equipSlot": "gang",
+      "biasPercent": 6,
+      "standardStats": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 14000,
+        "ki": 0
+      },
+      "standardStatsPlus5": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 19600,
+        "ki": 0
+      },
+      "bindOnEquip": true
+    },
+    {
+      "id": 10075,
+      "code": "hoa_giay_cap1",
+      "name": "Giày Hồng Nham",
+      "slot": "leg",
+      "element": "hoa",
+      "rarity": "common",
+      "iconPath": "assets/icons/equip/hoa_giay_cap1.png",
+      "partId": -1,
+      "stats": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 250
+      },
+      "description": "Giày hệ Hỏa cấp 1.",
+      "tier": 1,
+      "requiredTL": 0,
+      "statsPlus5": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 350
+      },
+      "buyGold": 2000,
+      "sellGold": 400,
+      "buyTinhThach": null,
+      "equipSlot": "giay",
+      "biasPercent": 0,
+      "standardStats": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 250
+      },
+      "standardStatsPlus5": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 350
+      },
+      "bindOnEquip": false,
+      "regen": {
+        "resource": "ki",
+        "listed": 30,
+        "per10s": 15,
+        "listedPlus5": 42,
+        "per10sPlus5": 21.0
+      }
+    },
+    {
+      "id": 10076,
+      "code": "hoa_giay_cap2",
+      "name": "Giày Hồng Nham Cấp 2",
+      "slot": "leg",
+      "element": "hoa",
+      "rarity": "common",
+      "iconPath": "assets/icons/equip/hoa_giay_cap2.png",
+      "partId": -1,
+      "stats": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 8000
+      },
+      "description": "Giày hệ Hỏa cấp 2.",
+      "tier": 2,
+      "requiredTL": 15000000,
+      "statsPlus5": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 11200
+      },
+      "buyGold": 30000,
+      "sellGold": 6000,
+      "buyTinhThach": null,
+      "equipSlot": "giay",
+      "biasPercent": 0,
+      "standardStats": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 8000
+      },
+      "standardStatsPlus5": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 11200
+      },
+      "bindOnEquip": false,
+      "regen": {
+        "resource": "ki",
+        "listed": 800,
+        "per10s": 400,
+        "listedPlus5": 1120,
+        "per10sPlus5": 560.0
+      }
+    },
+    {
+      "id": 10077,
+      "code": "hoa_giay_cap3",
+      "name": "Giày Hồng Nham Cấp 3",
+      "slot": "leg",
+      "element": "hoa",
+      "rarity": "rare",
+      "iconPath": "assets/icons/equip/hoa_giay_cap3.png",
+      "partId": -1,
+      "stats": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 32000
+      },
+      "description": "Giày hệ Hỏa cấp 3.",
+      "tier": 3,
+      "requiredTL": 200000000,
+      "statsPlus5": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 44800
+      },
+      "buyGold": 300000,
+      "sellGold": 60000,
+      "buyTinhThach": null,
+      "equipSlot": "giay",
+      "biasPercent": 0,
+      "standardStats": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 32000
+      },
+      "standardStatsPlus5": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 44800
+      },
+      "bindOnEquip": false,
+      "regen": {
+        "resource": "ki",
+        "listed": 3200,
+        "per10s": 1600,
+        "listedPlus5": 4480,
+        "per10sPlus5": 2240.0
+      }
+    },
+    {
+      "id": 10078,
+      "code": "hoa_giay_cap4",
+      "name": "Giày Hồng Nham Cấp 4",
+      "slot": "leg",
+      "element": "hoa",
+      "rarity": "epic",
+      "iconPath": "assets/icons/equip/hoa_giay_cap4.png",
+      "partId": -1,
+      "stats": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 115000
+      },
+      "description": "Giày hệ Hỏa cấp 4.",
+      "tier": 4,
+      "requiredTL": 1000000000,
+      "statsPlus5": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 161000
+      },
+      "buyGold": 3000000,
+      "sellGold": 600000,
+      "buyTinhThach": null,
+      "equipSlot": "giay",
+      "biasPercent": 0,
+      "standardStats": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 115000
+      },
+      "standardStatsPlus5": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 161000
+      },
+      "bindOnEquip": true,
+      "regen": {
+        "resource": "ki",
+        "listed": 11500,
+        "per10s": 5750,
+        "listedPlus5": 16100,
+        "per10sPlus5": 8050.0
+      }
+    },
+    {
+      "id": 10079,
+      "code": "hoa_giay_cap5",
+      "name": "Giày Hồng Nham Cấp 5",
+      "slot": "leg",
+      "element": "hoa",
+      "rarity": "legendary",
+      "iconPath": "assets/icons/equip/hoa_giay_cap5.png",
+      "partId": -1,
+      "stats": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 300000
+      },
+      "description": "Giày hệ Hỏa cấp 5.",
+      "tier": 5,
+      "requiredTL": 10000000000,
+      "statsPlus5": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 420000
+      },
+      "buyGold": 25000000,
+      "sellGold": 5000000,
+      "buyTinhThach": null,
+      "equipSlot": "giay",
+      "biasPercent": 0,
+      "standardStats": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 300000
+      },
+      "standardStatsPlus5": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 420000
+      },
+      "bindOnEquip": true,
+      "regen": {
+        "resource": "ki",
+        "listed": 30000,
+        "per10s": 15000,
+        "listedPlus5": 42000,
+        "per10sPlus5": 21000.0
+      }
+    },
+    {
+      "id": 10080,
+      "code": "tho_ao_cap1",
+      "name": "Áo Sơn Giáp",
+      "slot": "body",
+      "element": "tho",
+      "rarity": "common",
+      "iconPath": "assets/icons/equip/tho_ao_cap1.png",
+      "partId": -1,
+      "stats": {
+        "armor": 5,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "description": "Áo hệ Thổ cấp 1.",
+      "tier": 1,
+      "requiredTL": 0,
+      "statsPlus5": {
+        "armor": 7,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "buyGold": 2000,
+      "sellGold": 400,
+      "buyTinhThach": null,
+      "equipSlot": "ao",
+      "biasPercent": 6,
+      "standardStats": {
+        "armor": 5,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "standardStatsPlus5": {
+        "armor": 7,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "bindOnEquip": false
+    },
+    {
+      "id": 10081,
+      "code": "tho_ao_cap2",
+      "name": "Áo Sơn Giáp Cấp 2",
+      "slot": "body",
+      "element": "tho",
+      "rarity": "common",
+      "iconPath": "assets/icons/equip/tho_ao_cap2.png",
+      "partId": -1,
+      "stats": {
+        "armor": 27,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "description": "Áo hệ Thổ cấp 2.",
+      "tier": 2,
+      "requiredTL": 15000000,
+      "statsPlus5": {
+        "armor": 38,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "buyGold": 30000,
+      "sellGold": 6000,
+      "buyTinhThach": null,
+      "equipSlot": "ao",
+      "biasPercent": 6,
+      "standardStats": {
+        "armor": 25,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "standardStatsPlus5": {
+        "armor": 35,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "bindOnEquip": false
+    },
+    {
+      "id": 10082,
+      "code": "tho_ao_cap3",
+      "name": "Áo Sơn Giáp Cấp 3",
+      "slot": "body",
+      "element": "tho",
+      "rarity": "rare",
+      "iconPath": "assets/icons/equip/tho_ao_cap3.png",
+      "partId": -1,
+      "stats": {
+        "armor": 127,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "description": "Áo hệ Thổ cấp 3.",
+      "tier": 3,
+      "requiredTL": 200000000,
+      "statsPlus5": {
+        "armor": 178,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "buyGold": 300000,
+      "sellGold": 60000,
+      "buyTinhThach": null,
+      "equipSlot": "ao",
+      "biasPercent": 6,
+      "standardStats": {
+        "armor": 120,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "standardStatsPlus5": {
+        "armor": 168,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "bindOnEquip": false
+    },
+    {
+      "id": 10083,
+      "code": "tho_ao_cap4",
+      "name": "Áo Sơn Giáp Cấp 4",
+      "slot": "body",
+      "element": "tho",
+      "rarity": "epic",
+      "iconPath": "assets/icons/equip/tho_ao_cap4.png",
+      "partId": -1,
+      "stats": {
+        "armor": 477,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "description": "Áo hệ Thổ cấp 4.",
+      "tier": 4,
+      "requiredTL": 1000000000,
+      "statsPlus5": {
+        "armor": 668,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "buyGold": 3000000,
+      "sellGold": 600000,
+      "buyTinhThach": null,
+      "equipSlot": "ao",
+      "biasPercent": 6,
+      "standardStats": {
+        "armor": 450,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "standardStatsPlus5": {
+        "armor": 630,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "bindOnEquip": true
+    },
+    {
+      "id": 10084,
+      "code": "tho_ao_cap5",
+      "name": "Áo Sơn Giáp Cấp 5",
+      "slot": "body",
+      "element": "tho",
+      "rarity": "legendary",
+      "iconPath": "assets/icons/equip/tho_ao_cap5.png",
+      "partId": -1,
+      "stats": {
+        "armor": 1272,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "description": "Áo hệ Thổ cấp 5.",
+      "tier": 5,
+      "requiredTL": 10000000000,
+      "statsPlus5": {
+        "armor": 1781,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "buyGold": 25000000,
+      "sellGold": 5000000,
+      "buyTinhThach": null,
+      "equipSlot": "ao",
+      "biasPercent": 6,
+      "standardStats": {
+        "armor": 1200,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "standardStatsPlus5": {
+        "armor": 1680,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "bindOnEquip": true
+    },
+    {
+      "id": 10085,
+      "code": "tho_quan_cap1",
+      "name": "Quần Sơn Giáp",
+      "slot": "leg",
+      "element": "tho",
+      "rarity": "common",
+      "iconPath": "assets/icons/equip/tho_quan_cap1.png",
+      "partId": -1,
+      "stats": {
+        "armor": 0,
+        "hp": 300,
+        "attack": 0,
+        "ki": 0
+      },
+      "description": "Quần hệ Thổ cấp 1.",
+      "tier": 1,
+      "requiredTL": 0,
+      "statsPlus5": {
+        "armor": 0,
+        "hp": 420,
+        "attack": 0,
+        "ki": 0
+      },
+      "buyGold": 2000,
+      "sellGold": 400,
+      "buyTinhThach": null,
+      "equipSlot": "quan",
+      "biasPercent": 0,
+      "standardStats": {
+        "armor": 0,
+        "hp": 300,
+        "attack": 0,
+        "ki": 0
+      },
+      "standardStatsPlus5": {
+        "armor": 0,
+        "hp": 420,
+        "attack": 0,
+        "ki": 0
+      },
+      "bindOnEquip": false,
+      "regen": {
+        "resource": "hp",
+        "listed": 30,
+        "per10s": 15,
+        "listedPlus5": 42,
+        "per10sPlus5": 21.0
+      }
+    },
+    {
+      "id": 10086,
+      "code": "tho_quan_cap2",
+      "name": "Quần Sơn Giáp Cấp 2",
+      "slot": "leg",
+      "element": "tho",
+      "rarity": "common",
+      "iconPath": "assets/icons/equip/tho_quan_cap2.png",
+      "partId": -1,
+      "stats": {
+        "armor": 0,
+        "hp": 8000,
+        "attack": 0,
+        "ki": 0
+      },
+      "description": "Quần hệ Thổ cấp 2.",
+      "tier": 2,
+      "requiredTL": 15000000,
+      "statsPlus5": {
+        "armor": 0,
+        "hp": 11200,
+        "attack": 0,
+        "ki": 0
+      },
+      "buyGold": 30000,
+      "sellGold": 6000,
+      "buyTinhThach": null,
+      "equipSlot": "quan",
+      "biasPercent": 0,
+      "standardStats": {
+        "armor": 0,
+        "hp": 8000,
+        "attack": 0,
+        "ki": 0
+      },
+      "standardStatsPlus5": {
+        "armor": 0,
+        "hp": 11200,
+        "attack": 0,
+        "ki": 0
+      },
+      "bindOnEquip": false,
+      "regen": {
+        "resource": "hp",
+        "listed": 800,
+        "per10s": 400,
+        "listedPlus5": 1120,
+        "per10sPlus5": 560.0
+      }
+    },
+    {
+      "id": 10087,
+      "code": "tho_quan_cap3",
+      "name": "Quần Sơn Giáp Cấp 3",
+      "slot": "leg",
+      "element": "tho",
+      "rarity": "rare",
+      "iconPath": "assets/icons/equip/tho_quan_cap3.png",
+      "partId": -1,
+      "stats": {
+        "armor": 0,
+        "hp": 32000,
+        "attack": 0,
+        "ki": 0
+      },
+      "description": "Quần hệ Thổ cấp 3.",
+      "tier": 3,
+      "requiredTL": 200000000,
+      "statsPlus5": {
+        "armor": 0,
+        "hp": 44800,
+        "attack": 0,
+        "ki": 0
+      },
+      "buyGold": 300000,
+      "sellGold": 60000,
+      "buyTinhThach": null,
+      "equipSlot": "quan",
+      "biasPercent": 0,
+      "standardStats": {
+        "armor": 0,
+        "hp": 32000,
+        "attack": 0,
+        "ki": 0
+      },
+      "standardStatsPlus5": {
+        "armor": 0,
+        "hp": 44800,
+        "attack": 0,
+        "ki": 0
+      },
+      "bindOnEquip": false,
+      "regen": {
+        "resource": "hp",
+        "listed": 3200,
+        "per10s": 1600,
+        "listedPlus5": 4480,
+        "per10sPlus5": 2240.0
+      }
+    },
+    {
+      "id": 10088,
+      "code": "tho_quan_cap4",
+      "name": "Quần Sơn Giáp Cấp 4",
+      "slot": "leg",
+      "element": "tho",
+      "rarity": "epic",
+      "iconPath": "assets/icons/equip/tho_quan_cap4.png",
+      "partId": -1,
+      "stats": {
+        "armor": 0,
+        "hp": 115000,
+        "attack": 0,
+        "ki": 0
+      },
+      "description": "Quần hệ Thổ cấp 4.",
+      "tier": 4,
+      "requiredTL": 1000000000,
+      "statsPlus5": {
+        "armor": 0,
+        "hp": 161000,
+        "attack": 0,
+        "ki": 0
+      },
+      "buyGold": 3000000,
+      "sellGold": 600000,
+      "buyTinhThach": null,
+      "equipSlot": "quan",
+      "biasPercent": 0,
+      "standardStats": {
+        "armor": 0,
+        "hp": 115000,
+        "attack": 0,
+        "ki": 0
+      },
+      "standardStatsPlus5": {
+        "armor": 0,
+        "hp": 161000,
+        "attack": 0,
+        "ki": 0
+      },
+      "bindOnEquip": true,
+      "regen": {
+        "resource": "hp",
+        "listed": 11500,
+        "per10s": 5750,
+        "listedPlus5": 16100,
+        "per10sPlus5": 8050.0
+      }
+    },
+    {
+      "id": 10089,
+      "code": "tho_quan_cap5",
+      "name": "Quần Sơn Giáp Cấp 5",
+      "slot": "leg",
+      "element": "tho",
+      "rarity": "legendary",
+      "iconPath": "assets/icons/equip/tho_quan_cap5.png",
+      "partId": -1,
+      "stats": {
+        "armor": 0,
+        "hp": 300000,
+        "attack": 0,
+        "ki": 0
+      },
+      "description": "Quần hệ Thổ cấp 5.",
+      "tier": 5,
+      "requiredTL": 10000000000,
+      "statsPlus5": {
+        "armor": 0,
+        "hp": 420000,
+        "attack": 0,
+        "ki": 0
+      },
+      "buyGold": 25000000,
+      "sellGold": 5000000,
+      "buyTinhThach": null,
+      "equipSlot": "quan",
+      "biasPercent": 0,
+      "standardStats": {
+        "armor": 0,
+        "hp": 300000,
+        "attack": 0,
+        "ki": 0
+      },
+      "standardStatsPlus5": {
+        "armor": 0,
+        "hp": 420000,
+        "attack": 0,
+        "ki": 0
+      },
+      "bindOnEquip": true,
+      "regen": {
+        "resource": "hp",
+        "listed": 30000,
+        "per10s": 15000,
+        "listedPlus5": 42000,
+        "per10sPlus5": 21000.0
+      }
+    },
+    {
+      "id": 10090,
+      "code": "tho_gang_cap1",
+      "name": "Găng Sơn Giáp",
+      "slot": "weapon",
+      "element": "tho",
+      "rarity": "common",
+      "iconPath": "assets/icons/equip/tho_gang_cap1.png",
+      "partId": -1,
+      "stats": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 15,
+        "ki": 0
+      },
+      "description": "Găng hệ Thổ cấp 1.",
+      "tier": 1,
+      "requiredTL": 0,
+      "statsPlus5": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 21,
+        "ki": 0
+      },
+      "buyGold": 3000,
+      "sellGold": 600,
+      "buyTinhThach": null,
+      "equipSlot": "gang",
+      "biasPercent": 0,
+      "standardStats": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 15,
+        "ki": 0
+      },
+      "standardStatsPlus5": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 21,
+        "ki": 0
+      },
+      "bindOnEquip": false
+    },
+    {
+      "id": 10091,
+      "code": "tho_gang_cap2",
+      "name": "Găng Sơn Giáp Cấp 2",
+      "slot": "weapon",
+      "element": "tho",
+      "rarity": "common",
+      "iconPath": "assets/icons/equip/tho_gang_cap2.png",
+      "partId": -1,
+      "stats": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 350,
+        "ki": 0
+      },
+      "description": "Găng hệ Thổ cấp 2.",
+      "tier": 2,
+      "requiredTL": 15000000,
+      "statsPlus5": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 490,
+        "ki": 0
+      },
+      "buyGold": 45000,
+      "sellGold": 9000,
+      "buyTinhThach": null,
+      "equipSlot": "gang",
+      "biasPercent": 0,
+      "standardStats": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 350,
+        "ki": 0
+      },
+      "standardStatsPlus5": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 490,
+        "ki": 0
+      },
+      "bindOnEquip": false
+    },
+    {
+      "id": 10092,
+      "code": "tho_gang_cap3",
+      "name": "Găng Sơn Giáp Cấp 3",
+      "slot": "weapon",
+      "element": "tho",
+      "rarity": "rare",
+      "iconPath": "assets/icons/equip/tho_gang_cap3.png",
+      "partId": -1,
+      "stats": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 1300,
+        "ki": 0
+      },
+      "description": "Găng hệ Thổ cấp 3.",
+      "tier": 3,
+      "requiredTL": 200000000,
+      "statsPlus5": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 1820,
+        "ki": 0
+      },
+      "buyGold": 450000,
+      "sellGold": 90000,
+      "buyTinhThach": null,
+      "equipSlot": "gang",
+      "biasPercent": 0,
+      "standardStats": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 1300,
+        "ki": 0
+      },
+      "standardStatsPlus5": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 1820,
+        "ki": 0
+      },
+      "bindOnEquip": false
+    },
+    {
+      "id": 10093,
+      "code": "tho_gang_cap4",
+      "name": "Găng Sơn Giáp Cấp 4",
+      "slot": "weapon",
+      "element": "tho",
+      "rarity": "epic",
+      "iconPath": "assets/icons/equip/tho_gang_cap4.png",
+      "partId": -1,
+      "stats": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 5000,
+        "ki": 0
+      },
+      "description": "Găng hệ Thổ cấp 4.",
+      "tier": 4,
+      "requiredTL": 1000000000,
+      "statsPlus5": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 7000,
+        "ki": 0
+      },
+      "buyGold": 4500000,
+      "sellGold": 900000,
+      "buyTinhThach": null,
+      "equipSlot": "gang",
+      "biasPercent": 0,
+      "standardStats": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 5000,
+        "ki": 0
+      },
+      "standardStatsPlus5": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 7000,
+        "ki": 0
+      },
+      "bindOnEquip": true
+    },
+    {
+      "id": 10094,
+      "code": "tho_gang_cap5",
+      "name": "Găng Sơn Giáp Cấp 5",
+      "slot": "weapon",
+      "element": "tho",
+      "rarity": "legendary",
+      "iconPath": "assets/icons/equip/tho_gang_cap5.png",
+      "partId": -1,
+      "stats": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 14000,
+        "ki": 0
+      },
+      "description": "Găng hệ Thổ cấp 5.",
+      "tier": 5,
+      "requiredTL": 10000000000,
+      "statsPlus5": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 19600,
+        "ki": 0
+      },
+      "buyGold": 40000000,
+      "sellGold": 8000000,
+      "buyTinhThach": null,
+      "equipSlot": "gang",
+      "biasPercent": 0,
+      "standardStats": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 14000,
+        "ki": 0
+      },
+      "standardStatsPlus5": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 19600,
+        "ki": 0
+      },
+      "bindOnEquip": true
+    },
+    {
+      "id": 10095,
+      "code": "tho_giay_cap1",
+      "name": "Giày Sơn Giáp",
+      "slot": "leg",
+      "element": "tho",
+      "rarity": "common",
+      "iconPath": "assets/icons/equip/tho_giay_cap1.png",
+      "partId": -1,
+      "stats": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 235
+      },
+      "description": "Giày hệ Thổ cấp 1.",
+      "tier": 1,
+      "requiredTL": 0,
+      "statsPlus5": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 329
+      },
+      "buyGold": 2000,
+      "sellGold": 400,
+      "buyTinhThach": null,
+      "equipSlot": "giay",
+      "biasPercent": -6,
+      "standardStats": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 250
+      },
+      "standardStatsPlus5": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 350
+      },
+      "bindOnEquip": false,
+      "regen": {
+        "resource": "ki",
+        "listed": 28,
+        "per10s": 14,
+        "listedPlus5": 40,
+        "per10sPlus5": 20.0
+      }
+    },
+    {
+      "id": 10096,
+      "code": "tho_giay_cap2",
+      "name": "Giày Sơn Giáp Cấp 2",
+      "slot": "leg",
+      "element": "tho",
+      "rarity": "common",
+      "iconPath": "assets/icons/equip/tho_giay_cap2.png",
+      "partId": -1,
+      "stats": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 7520
+      },
+      "description": "Giày hệ Thổ cấp 2.",
+      "tier": 2,
+      "requiredTL": 15000000,
+      "statsPlus5": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 10528
+      },
+      "buyGold": 30000,
+      "sellGold": 6000,
+      "buyTinhThach": null,
+      "equipSlot": "giay",
+      "biasPercent": -6,
+      "standardStats": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 8000
+      },
+      "standardStatsPlus5": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 11200
+      },
+      "bindOnEquip": false,
+      "regen": {
+        "resource": "ki",
+        "listed": 752,
+        "per10s": 376,
+        "listedPlus5": 1053,
+        "per10sPlus5": 526.5
+      }
+    },
+    {
+      "id": 10097,
+      "code": "tho_giay_cap3",
+      "name": "Giày Sơn Giáp Cấp 3",
+      "slot": "leg",
+      "element": "tho",
+      "rarity": "rare",
+      "iconPath": "assets/icons/equip/tho_giay_cap3.png",
+      "partId": -1,
+      "stats": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 30080
+      },
+      "description": "Giày hệ Thổ cấp 3.",
+      "tier": 3,
+      "requiredTL": 200000000,
+      "statsPlus5": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 42112
+      },
+      "buyGold": 300000,
+      "sellGold": 60000,
+      "buyTinhThach": null,
+      "equipSlot": "giay",
+      "biasPercent": -6,
+      "standardStats": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 32000
+      },
+      "standardStatsPlus5": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 44800
+      },
+      "bindOnEquip": false,
+      "regen": {
+        "resource": "ki",
+        "listed": 3008,
+        "per10s": 1504,
+        "listedPlus5": 4212,
+        "per10sPlus5": 2106.0
+      }
+    },
+    {
+      "id": 10098,
+      "code": "tho_giay_cap4",
+      "name": "Giày Sơn Giáp Cấp 4",
+      "slot": "leg",
+      "element": "tho",
+      "rarity": "epic",
+      "iconPath": "assets/icons/equip/tho_giay_cap4.png",
+      "partId": -1,
+      "stats": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 108100
+      },
+      "description": "Giày hệ Thổ cấp 4.",
+      "tier": 4,
+      "requiredTL": 1000000000,
+      "statsPlus5": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 151340
+      },
+      "buyGold": 3000000,
+      "sellGold": 600000,
+      "buyTinhThach": null,
+      "equipSlot": "giay",
+      "biasPercent": -6,
+      "standardStats": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 115000
+      },
+      "standardStatsPlus5": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 161000
+      },
+      "bindOnEquip": true,
+      "regen": {
+        "resource": "ki",
+        "listed": 10810,
+        "per10s": 5405,
+        "listedPlus5": 15134,
+        "per10sPlus5": 7567.0
+      }
+    },
+    {
+      "id": 10099,
+      "code": "tho_giay_cap5",
+      "name": "Giày Sơn Giáp Cấp 5",
+      "slot": "leg",
+      "element": "tho",
+      "rarity": "legendary",
+      "iconPath": "assets/icons/equip/tho_giay_cap5.png",
+      "partId": -1,
+      "stats": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 282000
+      },
+      "description": "Giày hệ Thổ cấp 5.",
+      "tier": 5,
+      "requiredTL": 10000000000,
+      "statsPlus5": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 394800
+      },
+      "buyGold": 25000000,
+      "sellGold": 5000000,
+      "buyTinhThach": null,
+      "equipSlot": "giay",
+      "biasPercent": -6,
+      "standardStats": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 300000
+      },
+      "standardStatsPlus5": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 420000
+      },
+      "bindOnEquip": true,
+      "regen": {
+        "resource": "ki",
+        "listed": 28200,
+        "per10s": 14100,
+        "listedPlus5": 39480,
+        "per10sPlus5": 19740.0
+      }
+    },
+    {
+      "id": 10100,
+      "code": "ngoc_tinh_cau_1",
+      "name": "Ngọc Tinh Cầu Cấp 1",
+      "slot": "orb",
+      "element": "",
+      "rarity": "common",
+      "iconPath": "assets/icons/orbs/ngoc_tinh_cau_1.png",
+      "partId": -1,
+      "stats": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "description": "Chí mạng +1%. Dùng chung cho năm hệ.",
+      "tier": 1,
+      "requiredTL": 0,
+      "statsPlus5": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "buyGold": 5000,
+      "sellGold": 1000,
+      "buyTinhThach": null,
+      "critPercent": 1,
+      "critPercentPlus5": 2,
+      "bindOnEquip": false,
+      "equipSlot": "orb"
+    },
+    {
+      "id": 10101,
+      "code": "ngoc_tinh_cau_2",
+      "name": "Ngọc Tinh Cầu Cấp 2",
+      "slot": "orb",
+      "element": "",
+      "rarity": "common",
+      "iconPath": "assets/icons/orbs/ngoc_tinh_cau_2.png",
+      "partId": -1,
+      "stats": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "description": "Chí mạng +2%. Dùng chung cho năm hệ.",
+      "tier": 2,
+      "requiredTL": 5000000,
+      "statsPlus5": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "buyGold": 25000,
+      "sellGold": 5000,
+      "buyTinhThach": null,
+      "critPercent": 2,
+      "critPercentPlus5": 3,
+      "bindOnEquip": false,
+      "equipSlot": "orb"
+    },
+    {
+      "id": 10102,
+      "code": "ngoc_tinh_cau_3",
+      "name": "Ngọc Tinh Cầu Cấp 3",
+      "slot": "orb",
+      "element": "",
+      "rarity": "common",
+      "iconPath": "assets/icons/orbs/ngoc_tinh_cau_3.png",
+      "partId": -1,
+      "stats": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "description": "Chí mạng +3%. Dùng chung cho năm hệ.",
+      "tier": 3,
+      "requiredTL": 15000000,
+      "statsPlus5": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "buyGold": 100000,
+      "sellGold": 20000,
+      "buyTinhThach": null,
+      "critPercent": 3,
+      "critPercentPlus5": 4,
+      "bindOnEquip": false,
+      "equipSlot": "orb"
+    },
+    {
+      "id": 10103,
+      "code": "ngoc_tinh_cau_4",
+      "name": "Ngọc Tinh Cầu Cấp 4",
+      "slot": "orb",
+      "element": "",
+      "rarity": "common",
+      "iconPath": "assets/icons/orbs/ngoc_tinh_cau_4.png",
+      "partId": -1,
+      "stats": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "description": "Chí mạng +4%. Dùng chung cho năm hệ.",
+      "tier": 4,
+      "requiredTL": 80000000,
+      "statsPlus5": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "buyGold": 400000,
+      "sellGold": 80000,
+      "buyTinhThach": null,
+      "critPercent": 4,
+      "critPercentPlus5": 5,
+      "bindOnEquip": false,
+      "equipSlot": "orb"
+    },
+    {
+      "id": 10104,
+      "code": "ngoc_tinh_cau_5",
+      "name": "Ngọc Tinh Cầu Cấp 5",
+      "slot": "orb",
+      "element": "",
+      "rarity": "rare",
+      "iconPath": "assets/icons/orbs/ngoc_tinh_cau_5.png",
+      "partId": -1,
+      "stats": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "description": "Chí mạng +5%. Dùng chung cho năm hệ.",
+      "tier": 5,
+      "requiredTL": 200000000,
+      "statsPlus5": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "buyGold": 1500000,
+      "sellGold": 300000,
+      "buyTinhThach": null,
+      "critPercent": 5,
+      "critPercentPlus5": 6,
+      "bindOnEquip": false,
+      "equipSlot": "orb"
+    },
+    {
+      "id": 10105,
+      "code": "ngoc_tinh_cau_6",
+      "name": "Ngọc Tinh Cầu Cấp 6",
+      "slot": "orb",
+      "element": "",
+      "rarity": "rare",
+      "iconPath": "assets/icons/orbs/ngoc_tinh_cau_6.png",
+      "partId": -1,
+      "stats": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "description": "Chí mạng +7%. Dùng chung cho năm hệ.",
+      "tier": 6,
+      "requiredTL": 1000000000,
+      "statsPlus5": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "buyGold": 5000000,
+      "sellGold": 1000000,
+      "buyTinhThach": null,
+      "critPercent": 7,
+      "critPercentPlus5": 8,
+      "bindOnEquip": true,
+      "equipSlot": "orb"
+    },
+    {
+      "id": 10106,
+      "code": "ngoc_tinh_cau_7",
+      "name": "Ngọc Tinh Cầu Cấp 7",
+      "slot": "orb",
+      "element": "",
+      "rarity": "epic",
+      "iconPath": "assets/icons/orbs/ngoc_tinh_cau_7.png",
+      "partId": -1,
+      "stats": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "description": "Chí mạng +9%. Dùng chung cho năm hệ.",
+      "tier": 7,
+      "requiredTL": 4000000000,
+      "statsPlus5": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "buyGold": 15000000,
+      "sellGold": 3000000,
+      "buyTinhThach": null,
+      "critPercent": 9,
+      "critPercentPlus5": 10,
+      "bindOnEquip": true,
+      "equipSlot": "orb"
+    },
+    {
+      "id": 10107,
+      "code": "ngoc_tinh_cau_8",
+      "name": "Ngọc Tinh Cầu Cấp 8",
+      "slot": "orb",
+      "element": "",
+      "rarity": "epic",
+      "iconPath": "assets/icons/orbs/ngoc_tinh_cau_8.png",
+      "partId": -1,
+      "stats": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "description": "Chí mạng +11%. Dùng chung cho năm hệ.",
+      "tier": 8,
+      "requiredTL": 10000000000,
+      "statsPlus5": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "buyGold": 40000000,
+      "sellGold": 8000000,
+      "buyTinhThach": null,
+      "critPercent": 11,
+      "critPercentPlus5": 12,
+      "bindOnEquip": true,
+      "equipSlot": "orb"
+    },
+    {
+      "id": 10108,
+      "code": "ngoc_tinh_cau_9",
+      "name": "Ngọc Tinh Cầu Cấp 9",
+      "slot": "orb",
+      "element": "",
+      "rarity": "legendary",
+      "iconPath": "assets/icons/orbs/ngoc_tinh_cau_9.png",
+      "partId": -1,
+      "stats": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "description": "Chí mạng +13%. Dùng chung cho năm hệ.",
+      "tier": 9,
+      "requiredTL": 25000000000,
+      "statsPlus5": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "buyGold": 100000000,
+      "sellGold": 20000000,
+      "buyTinhThach": null,
+      "critPercent": 13,
+      "critPercentPlus5": 14,
+      "bindOnEquip": true,
+      "equipSlot": "orb"
+    },
+    {
+      "id": 10109,
+      "code": "ngoc_tinh_cau_10",
+      "name": "Ngọc Tinh Cầu Cấp 10",
+      "slot": "orb",
+      "element": "",
+      "rarity": "legendary",
+      "iconPath": "assets/icons/orbs/ngoc_tinh_cau_10.png",
+      "partId": -1,
+      "stats": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "description": "Chí mạng +15%. Dùng chung cho năm hệ.",
+      "tier": 10,
+      "requiredTL": 50000000000,
+      "statsPlus5": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "buyGold": 250000000,
+      "sellGold": 50000000,
+      "buyTinhThach": null,
+      "critPercent": 15,
+      "critPercentPlus5": 16,
+      "bindOnEquip": true,
+      "equipSlot": "orb"
+    },
+    {
+      "id": 10110,
+      "code": "da_ho_the",
+      "name": "Đá Hộ Thể",
+      "slot": "enhancement",
+      "element": "",
+      "rarity": "common",
+      "iconPath": "assets/icons/stones/da_ho_the.png",
+      "partId": -1,
+      "stats": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "description": "Cường hóa Áo và Quần.",
+      "tier": null,
+      "requiredTL": null,
+      "statsPlus5": null,
+      "buyGold": 15000,
+      "sellGold": 3000,
+      "buyTinhThach": null,
+      "goldDailyLimit": null
+    },
+    {
+      "id": 10111,
+      "code": "da_chien_than",
+      "name": "Đá Chiến Thần",
+      "slot": "enhancement",
+      "element": "",
+      "rarity": "common",
+      "iconPath": "assets/icons/stones/da_chien_than.png",
+      "partId": -1,
+      "stats": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "description": "Cường hóa Găng và Giày.",
+      "tier": null,
+      "requiredTL": null,
+      "statsPlus5": null,
+      "buyGold": 15000,
+      "sellGold": 3000,
+      "buyTinhThach": null,
+      "goldDailyLimit": null
+    },
+    {
+      "id": 10112,
+      "code": "da_tinh_tu",
+      "name": "Đá Tinh Tú",
+      "slot": "enhancement",
+      "element": "",
+      "rarity": "common",
+      "iconPath": "assets/icons/stones/da_tinh_tu.png",
+      "partId": -1,
+      "stats": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "description": "Cường hóa Ngọc Tinh Cầu.",
+      "tier": null,
+      "requiredTL": null,
+      "statsPlus5": null,
+      "buyGold": 15000,
+      "sellGold": 3000,
+      "buyTinhThach": null,
+      "goldDailyLimit": null
+    },
+    {
+      "id": 10113,
+      "code": "da_bao_ve",
+      "name": "Đá Bảo Vệ",
+      "slot": "tool",
+      "element": "",
+      "rarity": "common",
+      "iconPath": "assets/icons/stones/da_bao_ve.png",
+      "partId": -1,
+      "stats": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "description": "Ngăn tụt cấp khi nâng lên +4 hoặc +5.",
+      "tier": null,
+      "requiredTL": null,
+      "statsPlus5": null,
+      "buyGold": 150000,
+      "sellGold": 30000,
+      "buyTinhThach": 2,
+      "goldDailyLimit": 5
+    },
+    {
+      "id": 10114,
+      "code": "bua_duc_lo",
+      "name": "Búa Đục Lỗ",
+      "slot": "tool",
+      "element": "",
+      "rarity": "common",
+      "iconPath": "assets/icons/stones/bua_duc_lo.png",
+      "partId": -1,
+      "stats": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "description": "Mở lần lượt lỗ khảm từ 1 đến 5.",
+      "tier": null,
+      "requiredTL": null,
+      "statsPlus5": null,
+      "buyGold": 300000,
+      "sellGold": 60000,
+      "buyTinhThach": 15,
+      "goldDailyLimit": 2
+    },
+    {
+      "id": 10115,
+      "code": "da_vang",
+      "name": "Đá Vàng",
+      "slot": "socket",
+      "element": "",
+      "rarity": "common",
+      "iconPath": "assets/icons/stones/da_vang.png",
+      "partId": -1,
+      "stats": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "description": "+3% Vàng",
+      "tier": null,
+      "requiredTL": null,
+      "statsPlus5": null,
+      "buyGold": null,
+      "sellGold": null,
+      "buyTinhThach": null,
+      "setName": "Tụ Tài",
+      "setCount": 25,
+      "setTotal": "+75% Vàng",
+      "setBonus": "Tăng tương đối 20% tỷ lệ rơi Đá Khảm và Đá Cường Hóa, 15% cho Đá Bảo Vệ và Búa Đục Lỗ."
+    },
+    {
+      "id": 10116,
+      "code": "da_tinh_nang",
+      "name": "Đá Tinh Năng",
+      "slot": "socket",
+      "element": "",
+      "rarity": "common",
+      "iconPath": "assets/icons/stones/da_tinh_nang.png",
+      "partId": -1,
+      "stats": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "description": "+3% TN",
+      "tier": null,
+      "requiredTL": null,
+      "statsPlus5": null,
+      "buyGold": null,
+      "sellGold": null,
+      "buyTinhThach": null,
+      "setName": "Ngưng Tụ Linh Khí",
+      "setCount": 25,
+      "setTotal": "+75% TN",
+      "setBonus": "+20% Tinh Lực từ sát thương thực lên quái."
+    },
+    {
+      "id": 10117,
+      "code": "da_hut_hp",
+      "name": "Đá Hút HP",
+      "slot": "socket",
+      "element": "",
+      "rarity": "common",
+      "iconPath": "assets/icons/stones/da_hut_hp.png",
+      "partId": -1,
+      "stats": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "description": "0,6% hút HP",
+      "tier": null,
+      "requiredTL": null,
+      "statsPlus5": null,
+      "buyGold": null,
+      "sellGold": null,
+      "buyTinhThach": null,
+      "setName": "Huyết Chiến",
+      "setCount": 25,
+      "setTotal": "15% hút HP",
+      "setBonus": "Khi HP dưới 30%, nâng tổng hút HP lên 25% trong 5 giây. Hồi 30 giây."
+    },
+    {
+      "id": 10118,
+      "code": "da_hut_ki",
+      "name": "Đá Hút KI",
+      "slot": "socket",
+      "element": "",
+      "rarity": "common",
+      "iconPath": "assets/icons/stones/da_hut_ki.png",
+      "partId": -1,
+      "stats": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "description": "0,6% hút KI",
+      "tier": null,
+      "requiredTL": null,
+      "statsPlus5": null,
+      "buyGold": null,
+      "sellGold": null,
+      "buyTinhThach": null,
+      "setName": "Linh Khí Tuần Hoàn",
+      "setCount": 25,
+      "setTotal": "15% hút KI",
+      "setBonus": "Đòn chí mạng hồi thêm 1% KI tối đa. Hồi 5 giây."
+    },
+    {
+      "id": 10119,
+      "code": "da_phan_don",
+      "name": "Đá Phản Đòn",
+      "slot": "socket",
+      "element": "",
+      "rarity": "common",
+      "iconPath": "assets/icons/stones/da_phan_don.png",
+      "partId": -1,
+      "stats": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "description": "0,6% phản sát thương",
+      "tier": null,
+      "requiredTL": null,
+      "statsPlus5": null,
+      "buyGold": null,
+      "sellGold": null,
+      "buyTinhThach": null,
+      "setName": "Kinh Cức",
+      "setCount": 25,
+      "setTotal": "15% phản sát thương",
+      "setBonus": "Thêm 5 điểm phần trăm phản sát thương, tổng tối đa 20%. Mọi boss miễn sát thương phản (0%)."
+    },
+    {
+      "id": 10120,
+      "code": "da_suc_danh",
+      "name": "Đá Sức Đánh",
+      "slot": "socket",
+      "element": "",
+      "rarity": "common",
+      "iconPath": "assets/icons/stones/da_suc_danh.png",
+      "partId": -1,
+      "stats": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "description": "+1,6% Công Lực",
+      "tier": null,
+      "requiredTL": null,
+      "statsPlus5": null,
+      "buyGold": null,
+      "sellGold": null,
+      "buyTinhThach": null,
+      "setName": "Phá Quân",
+      "setCount": 25,
+      "setTotal": "+40% Công Lực",
+      "setBonus": "Cộng 0,12 vào hệ số sát thương chí mạng."
+    },
+    {
+      "id": 10121,
+      "code": "da_sinh_luc",
+      "name": "Đá Sinh Lực",
+      "slot": "socket",
+      "element": "",
+      "rarity": "common",
+      "iconPath": "assets/icons/stones/da_sinh_luc.png",
+      "partId": -1,
+      "stats": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "description": "+2% HP tối đa",
+      "tier": null,
+      "requiredTL": null,
+      "statsPlus5": null,
+      "buyGold": null,
+      "sellGold": null,
+      "buyTinhThach": null,
+      "setName": "Bất Khuất",
+      "setCount": 25,
+      "setTotal": "+50% HP tối đa",
+      "setBonus": "Khi HP xuống dưới 25%, nhận khiên bằng 10% HP tối đa trong 5 giây. Hồi 45 giây."
+    },
+    {
+      "id": 10122,
+      "code": "da_noi_luc",
+      "name": "Đá Nội Lực",
+      "slot": "socket",
+      "element": "",
+      "rarity": "common",
+      "iconPath": "assets/icons/stones/da_noi_luc.png",
+      "partId": -1,
+      "stats": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "description": "+2% KI tối đa",
+      "tier": null,
+      "requiredTL": null,
+      "statsPlus5": null,
+      "buyGold": null,
+      "sellGold": null,
+      "buyTinhThach": null,
+      "setName": "Linh Khí Hộ Thể",
+      "setCount": 25,
+      "setTotal": "+50% KI tối đa",
+      "setBonus": "Khi HP xuống dưới 40%, chuyển 20% sát thương nhận sang KI trong 5 giây. Hồi 35 giây."
+    },
+    {
+      "id": 10123,
+      "code": "da_phong_thu",
+      "name": "Đá Phòng Thủ",
+      "slot": "socket",
+      "element": "",
+      "rarity": "common",
+      "iconPath": "assets/icons/stones/da_phong_thu.png",
+      "partId": -1,
+      "stats": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "description": "+1,6% Giáp",
+      "tier": null,
+      "requiredTL": null,
+      "statsPlus5": null,
+      "buyGold": null,
+      "sellGold": null,
+      "buyTinhThach": null,
+      "setName": "Thiết Bích",
+      "setCount": 25,
+      "setTotal": "+40% Giáp",
+      "setBonus": "Giảm 8% sát thương thường hoặc 12% sát thương chuẩn theo loại sát thương."
+    },
+    {
+      "id": 10124,
+      "code": "linh_dan_1",
+      "name": "Linh Đan Cấp 1",
+      "slot": "consumable",
+      "element": "",
+      "rarity": "common",
+      "iconPath": "assets/icons/consumables/linh_dan_1.png",
+      "partId": -1,
+      "stats": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "description": "+500 HP & +500 KI",
+      "tier": 1,
+      "requiredTL": null,
+      "statsPlus5": null,
+      "buyGold": null,
+      "sellGold": null,
+      "buyTinhThach": null,
+      "instantHp": 500,
+      "instantKi": 500,
+      "cooldownSeconds": 10,
+      "treeStage": "Tân thủ (0 TL)",
+      "harvestMinutes": 2,
+      "treeCapacity": 5,
+      "treeUpgradeGold": 0,
+      "instantUpgradeTinhThach": null
+    },
+    {
+      "id": 10125,
+      "code": "linh_dan_2",
+      "name": "Linh Đan Cấp 2",
+      "slot": "consumable",
+      "element": "",
+      "rarity": "common",
+      "iconPath": "assets/icons/consumables/linh_dan_2.png",
+      "partId": -1,
+      "stats": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "description": "+1.500 HP & +1.500 KI",
+      "tier": 2,
+      "requiredTL": null,
+      "statsPlus5": null,
+      "buyGold": null,
+      "sellGold": null,
+      "buyTinhThach": null,
+      "instantHp": 1500,
+      "instantKi": 1500,
+      "cooldownSeconds": 10,
+      "treeStage": "Tân thủ",
+      "harvestMinutes": 3,
+      "treeCapacity": 6,
+      "treeUpgradeGold": 5000,
+      "instantUpgradeTinhThach": 5
+    },
+    {
+      "id": 10126,
+      "code": "linh_dan_3",
+      "name": "Linh Đan Cấp 3",
+      "slot": "consumable",
+      "element": "",
+      "rarity": "common",
+      "iconPath": "assets/icons/consumables/linh_dan_3.png",
+      "partId": -1,
+      "stats": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "description": "+6.000 HP & +6.000 KI",
+      "tier": 3,
+      "requiredTL": null,
+      "statsPlus5": null,
+      "buyGold": null,
+      "sellGold": null,
+      "buyTinhThach": null,
+      "instantHp": 6000,
+      "instantKi": 6000,
+      "cooldownSeconds": 10,
+      "treeStage": "Khởi đầu (15 triệu TL)",
+      "harvestMinutes": 4,
+      "treeCapacity": 7,
+      "treeUpgradeGold": 25000,
+      "instantUpgradeTinhThach": 10
+    },
+    {
+      "id": 10127,
+      "code": "linh_dan_4",
+      "name": "Linh Đan Cấp 4",
+      "slot": "consumable",
+      "element": "",
+      "rarity": "common",
+      "iconPath": "assets/icons/consumables/linh_dan_4.png",
+      "partId": -1,
+      "stats": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "description": "+15.000 HP & +15.000 KI",
+      "tier": 4,
+      "requiredTL": null,
+      "statsPlus5": null,
+      "buyGold": null,
+      "sellGold": null,
+      "buyTinhThach": null,
+      "instantHp": 15000,
+      "instantKi": 15000,
+      "cooldownSeconds": 10,
+      "treeStage": "Khởi đầu",
+      "harvestMinutes": 5,
+      "treeCapacity": 8,
+      "treeUpgradeGold": 100000,
+      "instantUpgradeTinhThach": 15
+    },
+    {
+      "id": 10128,
+      "code": "linh_dan_5",
+      "name": "Linh Đan Cấp 5",
+      "slot": "consumable",
+      "element": "",
+      "rarity": "common",
+      "iconPath": "assets/icons/consumables/linh_dan_5.png",
+      "partId": -1,
+      "stats": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "description": "+35.000 HP & +35.000 KI",
+      "tier": 5,
+      "requiredTL": null,
+      "statsPlus5": null,
+      "buyGold": null,
+      "sellGold": null,
+      "buyTinhThach": null,
+      "instantHp": 35000,
+      "instantKi": 35000,
+      "cooldownSeconds": 10,
+      "treeStage": "Khởi đầu (200 triệu TL)",
+      "harvestMinutes": 6,
+      "treeCapacity": 10,
+      "treeUpgradeGold": 350000,
+      "instantUpgradeTinhThach": 25
+    },
+    {
+      "id": 10129,
+      "code": "linh_dan_6",
+      "name": "Linh Đan Cấp 6",
+      "slot": "consumable",
+      "element": "",
+      "rarity": "common",
+      "iconPath": "assets/icons/consumables/linh_dan_6.png",
+      "partId": -1,
+      "stats": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "description": "+75.000 HP & +75.000 KI",
+      "tier": 6,
+      "requiredTL": null,
+      "statsPlus5": null,
+      "buyGold": null,
+      "sellGold": null,
+      "buyTinhThach": null,
+      "instantHp": 75000,
+      "instantKi": 75000,
+      "cooldownSeconds": 10,
+      "treeStage": "Đột phá 1 (1 tỷ TL)",
+      "harvestMinutes": 8,
+      "treeCapacity": 12,
+      "treeUpgradeGold": 1200000,
+      "instantUpgradeTinhThach": 35
+    },
+    {
+      "id": 10130,
+      "code": "linh_dan_7",
+      "name": "Linh Đan Cấp 7",
+      "slot": "consumable",
+      "element": "",
+      "rarity": "common",
+      "iconPath": "assets/icons/consumables/linh_dan_7.png",
+      "partId": -1,
+      "stats": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "description": "+130.000 HP & +130.000 KI",
+      "tier": 7,
+      "requiredTL": null,
+      "statsPlus5": null,
+      "buyGold": null,
+      "sellGold": null,
+      "buyTinhThach": null,
+      "instantHp": 130000,
+      "instantKi": 130000,
+      "cooldownSeconds": 10,
+      "treeStage": "Đột phá 1",
+      "harvestMinutes": 10,
+      "treeCapacity": 14,
+      "treeUpgradeGold": 3500000,
+      "instantUpgradeTinhThach": 50
+    },
+    {
+      "id": 10131,
+      "code": "linh_dan_8",
+      "name": "Linh Đan Cấp 8",
+      "slot": "consumable",
+      "element": "",
+      "rarity": "common",
+      "iconPath": "assets/icons/consumables/linh_dan_8.png",
+      "partId": -1,
+      "stats": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "description": "+220.000 HP & +220.000 KI",
+      "tier": 8,
+      "requiredTL": null,
+      "statsPlus5": null,
+      "buyGold": null,
+      "sellGold": null,
+      "buyTinhThach": null,
+      "instantHp": 220000,
+      "instantKi": 220000,
+      "cooldownSeconds": 10,
+      "treeStage": "Đột phá 2 (10 tỷ TL)",
+      "harvestMinutes": 12,
+      "treeCapacity": 16,
+      "treeUpgradeGold": 10000000,
+      "instantUpgradeTinhThach": 65
+    },
+    {
+      "id": 10132,
+      "code": "linh_dan_9",
+      "name": "Linh Đan Cấp 9",
+      "slot": "consumable",
+      "element": "",
+      "rarity": "common",
+      "iconPath": "assets/icons/consumables/linh_dan_9.png",
+      "partId": -1,
+      "stats": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "description": "+350.000 HP & +350.000 KI",
+      "tier": 9,
+      "requiredTL": null,
+      "statsPlus5": null,
+      "buyGold": null,
+      "sellGold": null,
+      "buyTinhThach": null,
+      "instantHp": 350000,
+      "instantKi": 350000,
+      "cooldownSeconds": 10,
+      "treeStage": "Đột phá 2",
+      "harvestMinutes": 15,
+      "treeCapacity": 18,
+      "treeUpgradeGold": 25000000,
+      "instantUpgradeTinhThach": 80
+    },
+    {
+      "id": 10133,
+      "code": "linh_dan_10",
+      "name": "Linh Đan Cấp 10",
+      "slot": "consumable",
+      "element": "",
+      "rarity": "common",
+      "iconPath": "assets/icons/consumables/linh_dan_10.png",
+      "partId": -1,
+      "stats": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "description": "+500.000 HP & +500.000 KI",
+      "tier": 10,
+      "requiredTL": null,
+      "statsPlus5": null,
+      "buyGold": null,
+      "sellGold": null,
+      "buyTinhThach": null,
+      "instantHp": 500000,
+      "instantKi": 500000,
+      "cooldownSeconds": 10,
+      "treeStage": "Đột phá 2 tối thượng",
+      "harvestMinutes": 15,
+      "treeCapacity": 20,
+      "treeUpgradeGold": 60000000,
+      "instantUpgradeTinhThach": 100
+    },
+    {
+      "id": 10134,
+      "code": "duoc_thuy_1",
+      "name": "Dược Thủy Sơ Cấp",
+      "slot": "consumable",
+      "element": "",
+      "rarity": "common",
+      "iconPath": "assets/icons/consumables/duoc_thuy_1.png",
+      "partId": -1,
+      "stats": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "description": "+60 HP/s & +60 KI/s trong 10 giây.",
+      "tier": 1,
+      "requiredTL": null,
+      "statsPlus5": null,
+      "buyGold": 100,
+      "sellGold": 20,
+      "buyTinhThach": null,
+      "suggestedStage": "Tân thủ (0 – 15 triệu TL)",
+      "hpPerSecond": 60,
+      "kiPerSecond": 60,
+      "durationSeconds": 10,
+      "cooldownSeconds": 3,
+      "stacks": false
+    },
+    {
+      "id": 10135,
+      "code": "duoc_thuy_2",
+      "name": "Dược Thủy Trung Cấp",
+      "slot": "consumable",
+      "element": "",
+      "rarity": "common",
+      "iconPath": "assets/icons/consumables/duoc_thuy_2.png",
+      "partId": -1,
+      "stats": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "description": "+1.000 HP/s & +1.000 KI/s trong 10 giây.",
+      "tier": 2,
+      "requiredTL": null,
+      "statsPlus5": null,
+      "buyGold": 1000,
+      "sellGold": 200,
+      "buyTinhThach": null,
+      "suggestedStage": "Khởi đầu (15 – 200 triệu TL)",
+      "hpPerSecond": 1000,
+      "kiPerSecond": 1000,
+      "durationSeconds": 10,
+      "cooldownSeconds": 3,
+      "stacks": false
+    },
+    {
+      "id": 10136,
+      "code": "duoc_thuy_3",
+      "name": "Dược Thủy Thượng Cấp",
+      "slot": "consumable",
+      "element": "",
+      "rarity": "common",
+      "iconPath": "assets/icons/consumables/duoc_thuy_3.png",
+      "partId": -1,
+      "stats": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "description": "+4.500 HP/s & +4.500 KI/s trong 10 giây.",
+      "tier": 3,
+      "requiredTL": null,
+      "statsPlus5": null,
+      "buyGold": 5000,
+      "sellGold": 1000,
+      "buyTinhThach": null,
+      "suggestedStage": "Cận Đột phá 1 (200 triệu – 1 tỷ TL)",
+      "hpPerSecond": 4500,
+      "kiPerSecond": 4500,
+      "durationSeconds": 10,
+      "cooldownSeconds": 3,
+      "stacks": false
+    },
+    {
+      "id": 10137,
+      "code": "duoc_thuy_4",
+      "name": "Địa Thủy",
+      "slot": "consumable",
+      "element": "",
+      "rarity": "common",
+      "iconPath": "assets/icons/consumables/duoc_thuy_4.png",
+      "partId": -1,
+      "stats": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "description": "+15.000 HP/s & +15.000 KI/s trong 10 giây.",
+      "tier": 4,
+      "requiredTL": null,
+      "statsPlus5": null,
+      "buyGold": 25000,
+      "sellGold": 5000,
+      "buyTinhThach": null,
+      "suggestedStage": "Đột phá lần 1 (1 – 10 tỷ TL)",
+      "hpPerSecond": 15000,
+      "kiPerSecond": 15000,
+      "durationSeconds": 10,
+      "cooldownSeconds": 3,
+      "stacks": false
+    },
+    {
+      "id": 10138,
+      "code": "duoc_thuy_5",
+      "name": "Thiên Thủy",
+      "slot": "consumable",
+      "element": "",
+      "rarity": "common",
+      "iconPath": "assets/icons/consumables/duoc_thuy_5.png",
+      "partId": -1,
+      "stats": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "description": "+45.000 HP/s & +45.000 KI/s trong 10 giây.",
+      "tier": 5,
+      "requiredTL": null,
+      "statsPlus5": null,
+      "buyGold": 100000,
+      "sellGold": 20000,
+      "buyTinhThach": null,
+      "suggestedStage": "Đột phá lần 2 (Trên 10 tỷ TL)",
+      "hpPerSecond": 45000,
+      "kiPerSecond": 45000,
+      "durationSeconds": 10,
+      "cooldownSeconds": 3,
+      "stacks": false
+    },
+    {
+      "id": 10139,
+      "code": "vang",
+      "name": "Vàng",
+      "slot": "currency",
+      "element": "",
+      "rarity": "common",
+      "iconPath": "assets/icons/special/vang.png",
+      "partId": -1,
+      "stats": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "description": "Vàng",
+      "tier": null,
+      "requiredTL": null,
+      "statsPlus5": null,
+      "buyGold": null,
+      "sellGold": null,
+      "buyTinhThach": null
+    },
+    {
+      "id": 10140,
+      "code": "tinh_thach",
+      "name": "Tinh Thạch",
+      "slot": "currency",
+      "element": "",
+      "rarity": "common",
+      "iconPath": "assets/icons/special/tinh_thach.png",
+      "partId": -1,
+      "stats": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "description": "Tinh Thạch",
+      "tier": null,
+      "requiredTL": null,
+      "statsPlus5": null,
+      "buyGold": null,
+      "sellGold": null,
+      "buyTinhThach": null
+    },
+    {
+      "id": 10141,
+      "code": "tinh_thach_bang",
+      "name": "Tinh Thạch Bang",
+      "slot": "currency",
+      "element": "",
+      "rarity": "common",
+      "iconPath": "assets/icons/special/tinh_thach_bang.png",
+      "partId": -1,
+      "stats": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "description": "Tinh Thạch Bang",
+      "tier": null,
+      "requiredTL": null,
+      "statsPlus5": null,
+      "buyGold": null,
+      "sellGold": null,
+      "buyTinhThach": null
+    },
+    {
+      "id": 10142,
+      "code": "xu_chien_truong",
+      "name": "Xu Chiến Trường",
+      "slot": "currency",
+      "element": "",
+      "rarity": "common",
+      "iconPath": "assets/icons/special/xu_chien_truong.png",
+      "partId": -1,
+      "stats": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "description": "Xu Chiến Trường",
+      "tier": null,
+      "requiredTL": null,
+      "statsPlus5": null,
+      "buyGold": null,
+      "sellGold": null,
+      "buyTinhThach": null
+    },
+    {
+      "id": 10143,
+      "code": "bua_giai_khoa",
+      "name": "Bùa Giải Khóa",
+      "slot": "charm",
+      "element": "",
+      "rarity": "common",
+      "iconPath": "assets/icons/special/bua_giai_khoa.png",
+      "partId": -1,
+      "stats": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "description": "Bùa Giải Khóa",
+      "tier": null,
+      "requiredTL": null,
+      "statsPlus5": null,
+      "buyGold": null,
+      "sellGold": null,
+      "buyTinhThach": 10
+    },
+    {
+      "id": 10144,
+      "code": "bua_tu_nhat",
+      "name": "Bùa Tự Nhặt",
+      "slot": "charm",
+      "element": "",
+      "rarity": "common",
+      "iconPath": "assets/icons/special/bua_tu_nhat.png",
+      "partId": -1,
+      "stats": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "description": "Bùa Tự Nhặt",
+      "tier": null,
+      "requiredTL": null,
+      "statsPlus5": null,
+      "buyGold": null,
+      "sellGold": null,
+      "buyTinhThach": null,
+      "buyTinhThachRange": [
+        5,
+        50
+      ]
+    },
+    {
+      "id": 10145,
+      "code": "bua_x2_tn",
+      "name": "Bùa x2 TN 1h",
+      "slot": "charm",
+      "element": "",
+      "rarity": "common",
+      "iconPath": "assets/icons/special/bua_x2_tn.png",
+      "partId": -1,
+      "stats": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "description": "Bùa x2 TN 1h",
+      "tier": null,
+      "requiredTL": null,
+      "statsPlus5": null,
+      "buyGold": null,
+      "sellGold": null,
+      "buyTinhThach": null,
+      "buyTinhThachRange": [
+        5,
+        50
+      ]
+    },
+    {
+      "id": 10146,
+      "code": "bua_tay_diem",
+      "name": "Bùa Tẩy Điểm",
+      "slot": "charm",
+      "element": "",
+      "rarity": "common",
+      "iconPath": "assets/icons/special/bua_tay_diem.png",
+      "partId": -1,
+      "stats": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "description": "Bùa Tẩy Điểm",
+      "tier": null,
+      "requiredTL": null,
+      "statsPlus5": null,
+      "buyGold": null,
+      "sellGold": null,
+      "buyTinhThach": null,
+      "buyTinhThachRange": [
+        5,
+        50
+      ]
+    },
+    {
+      "id": 10147,
+      "code": "chia_khoa_ket_gioi",
+      "name": "Chìa Khóa Kết Giới",
+      "slot": "dungeon",
+      "element": "",
+      "rarity": "common",
+      "iconPath": "assets/icons/special/chia_khoa_ket_gioi.png",
+      "partId": -1,
+      "stats": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "description": "Chìa Khóa Kết Giới",
+      "tier": null,
+      "requiredTL": null,
+      "statsPlus5": null,
+      "buyGold": null,
+      "sellGold": null,
+      "buyTinhThach": null
+    },
+    {
+      "id": 10148,
+      "code": "khe_uoc_thu",
+      "name": "Khế Ước Thú",
+      "slot": "beast",
+      "element": "",
+      "rarity": "common",
+      "iconPath": "assets/icons/special/khe_uoc_thu.png",
+      "partId": -1,
+      "stats": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "description": "Khế Ước Thú",
+      "tier": null,
+      "requiredTL": null,
+      "statsPlus5": null,
+      "buyGold": null,
+      "sellGold": null,
+      "buyTinhThach": null
+    },
+    {
+      "id": 10149,
+      "code": "tinh_chat_di_bien",
+      "name": "Tinh Chất Dị Biến",
+      "slot": "progression",
+      "element": "",
+      "rarity": "common",
+      "iconPath": "assets/icons/special/tinh_chat_di_bien.png",
+      "partId": -1,
+      "stats": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "description": "Tinh Chất Dị Biến",
+      "tier": null,
+      "requiredTL": null,
+      "statsPlus5": null,
+      "buyGold": null,
+      "sellGold": null,
+      "buyTinhThach": null
+    },
+    {
+      "id": 10150,
+      "code": "da_quy_tac",
+      "name": "Đá Quy Tắc",
+      "slot": "progression",
+      "element": "",
+      "rarity": "common",
+      "iconPath": "assets/icons/special/da_quy_tac.png",
+      "partId": -1,
+      "stats": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "description": "Đá Quy Tắc",
+      "tier": null,
+      "requiredTL": null,
+      "statsPlus5": null,
+      "buyGold": null,
+      "sellGold": null,
+      "buyTinhThach": null
+    },
+    {
+      "id": 10151,
+      "code": "bi_kip_that_truyen",
+      "name": "Bí Kíp Thất Truyền",
+      "slot": "progression",
+      "element": "",
+      "rarity": "common",
+      "iconPath": "assets/icons/special/bi_kip_that_truyen.png",
+      "partId": -1,
+      "stats": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "description": "Bí Kíp Thất Truyền",
+      "tier": null,
+      "requiredTL": null,
+      "statsPlus5": null,
+      "buyGold": null,
+      "sellGold": null,
+      "buyTinhThach": null
+    },
+    {
+      "id": 10152,
+      "code": "ruong_chien_cong",
+      "name": "Rương Chiến Công",
+      "slot": "chest",
+      "element": "",
+      "rarity": "common",
+      "iconPath": "assets/icons/special/ruong_chien_cong.png",
+      "partId": -1,
+      "stats": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "description": "Rương Chiến Công",
+      "tier": null,
+      "requiredTL": null,
+      "statsPlus5": null,
+      "buyGold": null,
+      "sellGold": null,
+      "buyTinhThach": null
+    },
+    {
+      "id": 10153,
+      "code": "ruong_chien_loi_pham",
+      "name": "Rương Chiến Lợi Phẩm Bang",
+      "slot": "chest",
+      "element": "",
+      "rarity": "common",
+      "iconPath": "assets/icons/special/ruong_chien_loi_pham.png",
+      "partId": -1,
+      "stats": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "description": "Rương Chiến Lợi Phẩm Bang",
+      "tier": null,
+      "requiredTL": null,
+      "statsPlus5": null,
+      "buyGold": null,
+      "sellGold": null,
+      "buyTinhThach": null
+    },
+    {
+      "id": 10154,
+      "code": "ruong_ngoc_bang",
+      "name": "Rương Ngọc Tinh Cầu Bang",
+      "slot": "chest",
+      "element": "",
+      "rarity": "common",
+      "iconPath": "assets/icons/special/ruong_ngoc_bang.png",
+      "partId": -1,
+      "stats": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "description": "Rương Ngọc Tinh Cầu Bang",
+      "tier": null,
+      "requiredTL": null,
+      "statsPlus5": null,
+      "buyGold": null,
+      "sellGold": null,
+      "buyTinhThach": null,
+      "orbTierRange": [
+        3,
+        8
+      ]
+    },
+    {
+      "id": 10155,
+      "code": "cai_trang_thuong",
+      "name": "Cải Trang Thường",
+      "slot": "costume",
+      "element": "",
+      "rarity": "common",
+      "iconPath": "assets/icons/special/cai_trang_thuong.png",
+      "partId": -1,
+      "stats": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "description": "Cải Trang Thường",
+      "tier": 1,
+      "requiredTL": null,
+      "statsPlus5": null,
+      "buyGold": null,
+      "sellGold": null,
+      "buyTinhThach": null,
+      "buyGoldRange": [
+        500000,
+        2000000
+      ]
+    },
+    {
+      "id": 10156,
+      "code": "cai_trang_hiem",
+      "name": "Cải Trang Hiếm",
+      "slot": "costume",
+      "element": "",
+      "rarity": "rare",
+      "iconPath": "assets/icons/special/cai_trang_hiem.png",
+      "partId": -1,
+      "stats": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "description": "Cải Trang Hiếm",
+      "tier": 2,
+      "requiredTL": null,
+      "statsPlus5": null,
+      "buyGold": null,
+      "sellGold": null,
+      "buyTinhThach": 30
+    },
+    {
+      "id": 10157,
+      "code": "cai_trang_su_thi",
+      "name": "Cải Trang Sử Thi",
+      "slot": "costume",
+      "element": "",
+      "rarity": "epic",
+      "iconPath": "assets/icons/special/cai_trang_su_thi.png",
+      "partId": -1,
+      "stats": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "description": "Cải Trang Sử Thi",
+      "tier": 3,
+      "requiredTL": null,
+      "statsPlus5": null,
+      "buyGold": null,
+      "sellGold": null,
+      "buyTinhThach": 80
+    },
+    {
+      "id": 10158,
+      "code": "cai_trang_than_thoai",
+      "name": "Cải Trang Thần Thoại",
+      "slot": "costume",
+      "element": "",
+      "rarity": "legendary",
+      "iconPath": "assets/icons/special/cai_trang_than_thoai.png",
+      "partId": -1,
+      "stats": {
+        "armor": 0,
+        "hp": 0,
+        "attack": 0,
+        "ki": 0
+      },
+      "description": "Cải Trang Thần Thoại",
+      "tier": 4,
+      "requiredTL": null,
+      "statsPlus5": null,
+      "buyGold": null,
+      "sellGold": null,
+      "buyTinhThach": 200
+    }
+  ],
+  "notes": {
+    "stats": "stats = +0 theo hệ. statsPlus5 = làm tròn lên sau khi nhân 1,4 ở phẩm chất chuẩn. Không cộng thiên hướng lần hai.",
+    "orb": "Chí mạng tính theo điểm phần trăm trong critPercent và critPercentPlus5.",
+    "prices": "Giá bán chỉ áp dụng khi chưa khóa. Mua bằng Tinh Thạch sẽ khóa vật phẩm. null là không áp dụng hoặc chưa niêm yết.",
+    "tiers": "Cấp trang bị khác độ hiếm. Ngoài Cải Trang, rarity là nhãn hiển thị đề xuất.",
+    "slots": "slot theo lớp hiển thị. equipSlot theo ô chỉ số. Các vật phẩm dùng chung có element rỗng.",
+    "names": "Bốn ô theo tên bộ quê trong OriginBag.Set. Từ cấp 2 ghi thêm cấp để phân biệt.",
+    "sources": [
+      "nguon-claude/trang-bi.md",
+      "nguon-claude/kinh-te.md",
+      "BANG_SO_LIEU_MO_RONG.md",
+      "SU_KIEN_THUONG_NHAT.md",
+      "MODULAR_CHARACTER.md",
+      "CUM_1.md"
+    ]
+  }
+}

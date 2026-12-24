@@ -26,7 +26,7 @@ namespace MaPhap.Tests
         }
 
         [UnityTest]
-        public IEnumerator TrieuHoan_ChangesFormAndBitesAtMilestones([Values(3, 5, 7)] int level)
+        public IEnumerator TrieuHoan_ChangesFormAndBitesAtMilestones([Values(1, 3, 5, 7)] int level)
         {
             Use(VariantType.TrieuHoan);
             _rig.Me.SetCapTier(2);
