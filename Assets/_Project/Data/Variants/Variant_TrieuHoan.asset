@@ -16,29 +16,48 @@ MonoBehaviour:
   _displayName: "Tri\u1EC7u Ho\xE1n"
   _color: {r: 0.3529412, g: 0.78431374, b: 0.9098039, a: 1}
   _kiCostPercent: 100
+  _factors:
+  - 0.991
+  - 0.995
+  - 0.982
+  - 0.975
+  - 0.971
+  - 0.96
+  - 0.996
+  - 1
+  - 0.966
+  - 0.996
+  - 0.995
+  - 0.989
+  - 0.976
+  - 0.977
+  - 0.947
   _attack:
+    Cooldown: 12
     Name: "Tri\u1EC7u H\u1ED3i Linh Th\xFA"
     HitPercent: 0
-    TickPercent: 60
+    TickPercent: 65
     RangePixels: 0
-    Duration: 10
-    Interval: 1
+    Duration: 25
+    Interval: 0.8
     Bounces: 0
     BounceFalloffPercent: 0
     BouncePixels: 0
     PullPixels: 0
     HealReducePercent: 0
-    PetHpPercent: 30
-    PetSharePercent: 15
+    PetHpPercent: 35
+    PetSharePercent: 6
+    ControlledBonusPercent: 40
   _control:
-    Name: "L\u1ED3ng Giam H\u01B0 Kh\xF4ng"
-    HitPercent: 100
+    Cooldown: 20
+    Name: "Linh Thú Hộ Chủ"
+    HitPercent: 0
     RangePixels: 0
     RadiusPixels: 64
-    ControlDuration: 2
+    ControlDuration: 6
     PushPixels: 0
-    AfterPercent: 0
-    AfterDuration: 0
+    AfterPercent: 6
+    AfterDuration: 3
   _attackIcon: {fileID: 21300000, guid: 03841caeba861da46bd6af4fe611fa00, type: 3}
   _controlIcon: {fileID: 21300000, guid: f1a16839675e47d418891884bfd43335, type: 3}
   _attackFx: {fileID: 21300000, guid: c10473e41dd18d54d989d5c7e0bb3d20, type: 3}

@@ -27,7 +27,7 @@ namespace MaPhap.Editor
                 sources[i] = village.elder;
                 sources[i+5] = village.mentor;
             }
-            var scene = EditorSceneManager.OpenPreviewScene("Assets/_Project/Scenes/Map_Lang.unity");
+            var scene = EditorSceneManager.OpenPreviewScene(BiaRungSceneBuilder.Cum1SceneDir + "/Map_Lang.unity");
             try
             {
                 var map = scene.GetRootGameObjects().Select(root=>root.GetComponent<MapInfo>()).First(m=>m!=null);

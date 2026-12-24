@@ -8,6 +8,7 @@ using UnityEngine.UI;
 namespace MaPhap.UI
 {
     /// <summary>Khung thông tin quái đang được chọn (trên phải, dưới tên map): chân dung, tên, máu, chỉ số, trạng thái.</summary>
+    [DefaultExecutionOrder(120)]
     public class TargetFrameView : MonoBehaviour
     {
         [SerializeField] private PlayerFocus _focus;
@@ -19,6 +20,12 @@ namespace MaPhap.UI
         [SerializeField] private Text _hpText;
         [SerializeField] private Text _info;
         [SerializeField] private Text _status;
+
+        private FocusTarget _shown;
+        private StatusEffects _effects;
+        private long _hp, _maxHp, _attack, _armor;
+        private float _nextStatus;
+        private ElementType? _affinity;
 
         public bool Visible => _panel != null && _panel.activeSelf;
         public string NameText => _name.text;
@@ -41,19 +48,45 @@ namespace MaPhap.UI
         {
             bool visible = target != null;
             if (_panel.activeSelf != visible) _panel.SetActive(visible);
-            if (!visible) return;
+            if (!visible) { _shown = null; return; }
 
+            bool changed = target != _shown;
+            if (changed)
+            {
+                _shown = target;
+                _effects = target.GetComponent<StatusEffects>();
+            }
+            var portrait = target.Portrait;
+            if (changed || _portrait.sprite != portrait)
+            {
+                _portrait.sprite = portrait;
+                _portrait.enabled = portrait != null;
+            }
+            if (_name.text != target.DisplayName) _name.text = target.DisplayName;
+
+            // Không tạo lại chuỗi số và yêu cầu vẽ chữ khi quái chỉ di chuyển.
             CharacterStats s = target.Damageable.Stats;
-            _portrait.sprite = target.Portrait;
-            _portrait.enabled = target.Portrait != null;
-            _name.text = target.DisplayName;
-            _hpFill.fillAmount = s.MaxHp > 0 ? (float)s.Hp / s.MaxHp : 0f;
-            _hpText.text = $"{NumberFormat.Full(s.Hp)}/{NumberFormat.Full(s.MaxHp)}";
-            string info = $"Công Lực {NumberFormat.Full(s.CongLuc)}   Giáp {NumberFormat.Full(s.Giap)}";
-            if (ElementAffinity.TryGet(target, out ElementType type)) info += $"   Hệ {ElementName(type)}";
-            _info.text = info;
-            var status = target.GetComponent<StatusEffects>();
-            string effects = status != null ? status.State.Describe(Time.time) : "";
+            long hp = s.Hp, maxHp = s.MaxHp, attack = s.CongLuc, armor = s.Giap;
+            if (changed || hp != _hp || maxHp != _maxHp)
+            {
+                _hp = hp;
+                _maxHp = maxHp;
+                _hpFill.fillAmount = maxHp > 0 ? (float)hp / maxHp : 0f;
+                _hpText.text = $"{NumberFormat.Full(hp)}/{NumberFormat.Full(maxHp)}";
+            }
+            ElementType? affinity = ElementAffinity.TryGet(target, out var type) ? type : null;
+            if (changed || _attack != attack || _armor != armor || _affinity != affinity)
+            {
+                _attack = attack;
+                _armor = armor;
+                _affinity = affinity;
+                string info = $"Công Lực {NumberFormat.Full(attack)}   Giáp {NumberFormat.Full(armor)}";
+                _info.text = affinity.HasValue ? info + $"   Hệ {ElementName(type)}" : info;
+            }
+            // HP vẫn đổi ngay. Chuỗi trạng thái không cần dựng lại 100 lần/giây.
+            if (!changed && Player.PlayerMotor2D.Crowded && Time.time < _nextStatus) return;
+            _nextStatus = Time.time + 0.1f;
+            string effects = _effects ? _effects.State.Describe(Time.time) : "";
             _status.text = effects.Length > 0 ? effects : "Bình thường";
         }
 

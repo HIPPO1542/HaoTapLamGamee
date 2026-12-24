@@ -54,7 +54,9 @@ namespace MaPhap.Tests
             Assert.IsTrue(wake != null && wake.enabled && wake.color.a > 0);
             Assert.LessOrEqual(wake.bounds.size.x, 3.61f);
             yield return new WaitForSeconds(0.6f);
-            Assert.IsTrue(wake == null);
+            // Hiệu ứng đã hết phải tắt, kể cả khi được giữ lại để tái sử dụng.
+            Assert.IsTrue(wake == null || !wake.gameObject.activeSelf);
+            Assert.IsNull(GameObject.Find("Skill3_Wake"));
         }
 
         [UnityTest]
@@ -93,6 +95,22 @@ namespace MaPhap.Tests
             while (_rig.Motor.IsDashing) yield return new WaitForFixedUpdate();
             Assert.AreEqual(y0 + 6f, _rig.Body.position.y, 0.3f, "Kéo lên 192 px");
             Assert.AreEqual(x0, _rig.Body.position.x, 0.1f);
+        }
+
+        [UnityTest]
+        public IEnumerator Thuy_OnlyLocksPreviouslySlowedTarget([Values] bool slow)
+        {
+            _rig.Element.Set(ElementType.Thuy);
+            yield return _rig.StandAt(1f);
+            var status = SkillTestRig.Dummy.GetComponent<StatusEffects>();
+            if (slow) status.ApplySlow(35, 2f);
+            Assert.IsTrue(_skill.TryCast());
+            Assert.IsTrue(status.State.IsSlowed(Time.time));
+            Assert.AreEqual(slow, status.State.SkillsLocked(Time.time));
+            Assert.IsTrue(status.CanAct);
+            yield return new WaitForSeconds(0.8f);
+            Assert.IsFalse(status.State.SkillsLocked(Time.time));
+            if (slow) Assert.IsFalse(status.TryWaterLock());
         }
 
         [UnityTest]

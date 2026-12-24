@@ -1,3 +1,4 @@
+using MaPhap.Server.Commerce;
 using System;
 using MaPhap.Elements;
 using MaPhap.Player;
@@ -13,8 +14,99 @@ namespace MaPhap.Core
         public int[] Counts = new int[Fruit];
         public bool[] Worn = new bool[5];
         public const int BoundArmor = 30, BoundAttack = 31, BoundOrb = 32;
+        public const int AwakenedContract = 42;
+        [UnityEngine.SerializeField] private bool _hasContract;
+        [UnityEngine.SerializeField] private int _activeContract;
+        public int ActiveContract => OwnsPet(_activeContract) ? _activeContract : 0;
+        public bool OwnsPet(int id) => id == AwakenedContract && _hasContract;
+
+        public void UnlockPet(int id)
+        {
+            if (id == AwakenedContract) _hasContract = true;
+        }
+
+        public bool TogglePet(int id)
+        {
+            if (!OwnsPet(id)) return false;
+            _activeContract = ActiveContract == id ? 0 : id;
+            return true;
+        }
+
+        public const int FirstGem = 33, LastGem = 41;
+        private static readonly string[] GemNames =
+        {
+            "Đá Vàng", "Đá Tinh Năng", "Đá Hút HP", "Đá Hút KI", "Đá Phản Đòn",
+            "Đá Sức Đánh", "Đá Sinh Lực", "Đá Nội Lực", "Đá Phòng Thủ"
+        };
+        [UnityEngine.SerializeField] private int[] _gems;
+        private int[] Gems
+        {
+            get
+            {
+                if (_gems == null || _gems.Length != GemNames.Length)
+                    Array.Resize(ref _gems, GemNames.Length);
+                return _gems;
+            }
+        }
+
+        internal void UndoGem(int id) => Gems[id-FirstGem]--;
+
+        public bool GiveDrop(OriginProfile profile, int id)
+        {
+            if (!(id is >= 0 and <= Orb or >= 22 and <= Hammer or >= FirstGem and <= LastGem)
+                || !Fits(profile, id)) return false;
+            if (id >= FirstGem) Gems[id - FirstGem]++;
+            else Counts[id]++;
+            return true;
+        }
+
+#if UNITY_EDITOR
+        // Các ô mẫu chỉ tồn tại trong phiên Hào Test.
+        [NonSerialized] private CharacterItem[] _trialWorn;
+
+        internal bool ToggleSample(CharacterItem item)
+        {
+            if (item == null || item.GearSlot < 0 || Array.IndexOf(TrialSamples, item.id) < 0) return false;
+            _trialWorn ??= new CharacterItem[6];
+            int slot = item.GearSlot;
+            _trialWorn[slot] = _trialWorn[slot] == item ? null : item;
+            return true;
+        }
+
+        [NonSerialized] private int[] _trialSamples;
+        internal int[] TrialSamples
+        {
+            get => _trialSamples ?? Array.Empty<int>();
+            set
+            {
+                _trialSamples = value;
+                if (_trialWorn == null) return;
+                for (int i = 0; i < _trialWorn.Length; ++i)
+                    if (_trialWorn[i] != null && Array.IndexOf(value, _trialWorn[i].id) < 0)
+                        _trialWorn[i] = null;
+            }
+        }
+#endif
+        internal CharacterItem SampleAt(int slot)
+        {
+#if UNITY_EDITOR
+            if (slot >= 0 && slot < 6) return _trialWorn?[slot];
+#endif
+            return null;
+        }
+
         public int AdditionalSlots;
-        public int Size => Math.Min(Maximum, Capacity + AdditionalSlots);
+        public int Size
+        {
+            get
+            {
+                int slots = Capacity + AdditionalSlots;
+#if UNITY_EDITOR
+                slots += TrialSamples.Length;
+#endif
+                return Math.Min(Maximum, slots);
+            }
+        }
         [UnityEngine.SerializeField] private int[] _boundStones;
         public int[] BoundStones
         {
@@ -41,6 +133,8 @@ namespace MaPhap.Core
 
         public static string Name(int id)
         {
+            if (id == AwakenedContract) return "Khế Ước Huyền Thú Thức Tỉnh";
+            if (id >= FirstGem && id <= LastGem) return GemNames[id - FirstGem];
             if (id >= BoundArmor) return Name(id-8) + " (khóa)";
             if (id < Orb)
             {
@@ -57,6 +151,8 @@ namespace MaPhap.Core
 
         public static string Detail(int id, OriginSettings data, bool upgraded = false)
         {
+            if (id == AwakenedContract) return "Pet đồng hành • Vĩnh viễn";
+            if (id >= FirstGem && id <= LastGem) return "Đá khảm trang bị";
             if (id >= BoundArmor) return Detail(id-8, data);
             if (id < Orb)
             {
@@ -86,12 +182,21 @@ namespace MaPhap.Core
             return Name(id) + ((UpgradedMask & bit) != 0 ? " +1" : "") + ((BoundMask & bit) != 0 ? " (khóa)" : "");
         }
 
-        public int Count(OriginProfile p, int id) => id >= BoundArmor ? BoundStones[id-BoundArmor] : id == Fruit ? p.Fruits : id == Potion ? p.Potions : Counts[id];
+        public int Count(OriginProfile p, int id)
+        {
+#if UNITY_EDITOR
+            if (id > AwakenedContract && p.IsTrial) return Array.IndexOf(TrialSamples, id) >= 0 ? 1 : 0;
+#endif
+            return id >= AwakenedContract ? (OwnsPet(id) ? 1 : 0) : id >= FirstGem ? Gems[id - FirstGem] : id >= BoundArmor ? BoundStones[id-BoundArmor] : id == Fruit ? p.Fruits : id == Potion ? p.Potions : Counts[id];
+        }
 
         public int Used(OriginProfile p)
         {
             int used = 0;
-            for (int i=0; i<=BoundOrb; i++)
+#if UNITY_EDITOR
+            if (p.IsTrial) used += TrialSamples.Length;
+#endif
+            for (int i=0; i<=LastGem; i++)
             {
                 int n = Count(p,i);
                 used += i <= Orb ? n : (n+98)/99;
@@ -106,16 +211,15 @@ namespace MaPhap.Core
             return Used(p) + (count+amount+98)/99 - (count+98)/99 <= Size;
         }
 
-        public static bool Served(OriginProfile p) => !p.AtStation && p.Local == p.Element;
+        public static bool Served(OriginProfile p) => VillageShop.Serves(p.Element, p.Local, p.AtStation);
 
-        public int BoughtToday(int id, long now) => Day != (now+7*3600)/86400 ? 0 : id == Guard ? Guards : Hammers;
+        public int BoughtToday(int id, long now) => Day != VillageShop.TradingDay(now) ? 0 : id == Guard ? Guards : Hammers;
 
         public string Buy(OriginProfile p, OriginSettings data, PlayerWallet wallet, int id, bool smith, bool crystal, long now)
         {
             if (!Served(p)) return "Chỉ bán cho người trong làng.";
             if (now < p.CombatUntil) return "Đang giao chiến.";
-            if (id < 0 || id > Hammer || smith != (id < Orb) || smith && id/4 != (int)p.Local ||
-                crystal && id < Guard) return "Quầy này không bán món đó.";
+            if (!VillageShop.Offers(p.Local, id, smith, crystal, Orb, Guard, Hammer)) return "Quầy này không bán món đó.";
             int item = crystal ? id+2 : id;
             if (!Fits(p,item)) return "Túi đã đầy.";
             if (crystal)
@@ -129,7 +233,7 @@ namespace MaPhap.Core
                 if (id >= Guard && BoughtToday(id,now) >= data.Limit(id)) return "Hết lượt mua bằng Vàng hôm nay.";
                 int cost = data.Price(id);
                 if (!wallet.Spend(cost)) return $"Thiếu {cost-wallet.Gold:N0} Vàng để mua {Name(id)}.";
-                long today = (now+7*3600)/86400;
+                long today = VillageShop.TradingDay(now);
                 if (Day != today) { Day = today; Guards = Hammers = 0; }
                 if (id == Guard) Guards++;
                 if (id == Hammer) Hammers++;
@@ -200,7 +304,16 @@ namespace MaPhap.Core
 
         public void Apply(ElementType type, CharacterStats stats, OriginSettings data)
         {
-            int Value(int slot) => Worn[slot] ? Power(GearId(type,slot),data,Upgraded(slot)) : 0;
+            int Value(int slot)
+            {
+                var item = SampleAt(slot);
+                if (item == null) return Worn[slot] ? Power(GearId(type,slot),data,Upgraded(slot)) : 0;
+                return slot switch
+                {
+                    0 => item.stats.armor, 1 => item.stats.hp, 2 => item.stats.attack,
+                    3 => item.stats.ki, _ => item.critPercent
+                };
+            }
             stats.SetGear(Value(0),Value(1),Value(2),Value(3),Value(4));
         }
     }

@@ -44,7 +44,7 @@ Tổng thưởng trực tiếp trước MQ-06 khi làm đủ là 95.500 + 4.900.
 ## 3. Kỹ năng và chỉ số
 
 - [Phí KI](KI_CHIEU.md) quyết định số KI phải trả. [Buff ô 5](BUFF_O_5.md) quyết định hiệu ứng, thời gian và lượng hồi. [Kỹ năng](KY_NANG.md) quyết định chọn mục tiêu. Ô 3 đứng bắn, giữ hướng để lướt. Ô 4 chốt danh sách lúc tung, không đánh người đến muộn. Mục tiêu chết không chuyển phần sát thương còn lại sang quái mới. Khi khóa, ưu tiên mục tiêu khóa và các mục tiêu hợp lệ gần nó. Không đổi khóa vì sát thương phụ.
-- Cụm 1 nâng ô 1–5 tối đa cấp 4. Hỏa ô 5 cấp 4 hồi 2,25% KI tối đa, cấp 7 mới là 3%. Trả 10% HP hiện tại, giữ ít nhất 1 HP. Giá 800 KI ở cấp 4. Với 60.000 KI tối đa và đủ khoảng trống, hồi 1.350, ròng +550. Không nhân thêm hệ số cấp vào khiên/hồi của ô 5, không cộng thêm giây từ bảng đột biến cũ.
+- Cụm 1 nâng ô 1–5 tối đa cấp 4. Ô 5 của cả năm hệ tốn 5% KI tối đa. Với 60.000 KI tối đa, mỗi lần dùng trừ 3.000 KI. Riêng Hỏa trả thêm 2% HP hiện tại và không hồi KI khi kích hoạt. Không nhân thêm hệ số cấp vào khiên/hồi của ô 5, không cộng thêm giây từ bảng đột biến cũ.
 - **[ĐỀ XUẤT]** Đạo Sư quê dạy bằng TN, không phí Vàng hay sách bắt buộc ở Cụm 1. Mỗi ô đã mở học tuần tự, giá là chi phí từng lần. Cấp 1 miễn phí theo nhiệm vụ. Trước khi học, hiện KI mỗi lần dùng sau hệ số, cảnh báo khi vượt KI tối đa. Cho chọn dùng cấp thấp hơn đã học, áp đúng chỉ số và chi phí của cấp chọn, không đặt lại hồi chiêu.
 
 | Nâng một ô | TL tích lũy tối thiểu | TN tiêu hao | Tổng TN nếu nâng đủ 5 ô ở bước đó |
@@ -59,7 +59,7 @@ Tổng thưởng trực tiếp trước MQ-06 khi làm đủ là 95.500 + 4.900.
 
 ## 4. Boss, khu và chiến lợi phẩm
 
-Mỗi khu dã ngoại có quái độc lập. Mỗi khu Hang Sói có 1 Lang, mỗi khu Tàn Tích có 1 Gấu. Hồi tính từ lúc chết. Không sinh boss mới khi người chơi vào khu trống. Dùng [hai bảng thưởng](THUONG_BOSS_CUM_1.md), đã tính số lượng cuối. Gấu 8.000 HP, 90 Công, 5 phút. Lang 18.000 HP, 140 Công, 30 phút. Cả hai đều là boss cho DQ-05. [ĐỀ XUẤT] Báo tại khu khi boss xuất hiện, không lộ tên người chơi đang tranh boss. Không khắc hệ, không nhận sát thương phản kể cả từ đá lẻ và ô 5 Thổ. Giữ giới hạn hiệu lực Lĩnh Vực trên boss theo thiết kế kỹ năng khi người chơi giai đoạn sau quay lại.
+Hang Sói có Thủ Lĩnh của MQ-06. Tàn Tích có Tinh Anh và Thủ Lĩnh. Trùm thế giới chọn đúng một bãi chiến đấu công khai mỗi đợt 04h, 12h, 20h. Dùng [lịch săn và cửa TL](MAP_AN.md) cùng [thưởng trùm](THUONG_BOSS_CUM_1.md).
 
 **[ĐỀ XUẤT] Mẫu chiến đấu cho bản thử.** Thử thời gian hạ boss với 1, 5 và 10 người cùng mốc. Giữ HP cố định để kiểm tra tranh Last Hit, không tăng theo số người. Tỷ lệ sau tính trên Công boss, qua phòng thủ bình thường. Có báo đòn bằng hình trước khi gây sát thương, không rung màn hình.
 
@@ -70,17 +70,16 @@ Mỗi khu dã ngoại có quái độc lập. Mỗi khu Hang Sói có 1 Lang, m�
 
 **[ĐỀ XUẤT]** Không xen đòn thường khi báo và thực hiện chiêu. Bị khiêu khích đổi mục tiêu đòn thường, không đổi hướng chiêu đã báo. Boss không bị kéo. Khống chế cứng còn 25% thời lượng, miễn lặp 6 giây tính từ khi hết, không ngắt chiêu đặc trưng. Chậm giảm một nửa hiệu lực. Không nhân hai lần với quy tắc riêng Lĩnh Vực. Boss về điểm xuất hiện nếu ra ngoài sân hoặc hết mục tiêu sống trong sân 10 giây. Khi về đầy HP, xóa đóng góp, hiệu ứng và đòn chờ của trận cũ, không phát thưởng. Từng trận có mã riêng.
 
-**Quyền nhận.** Mỗi HP chỉ được ghi một lần theo người gây mất thực. Sát thương theo thời gian tính cho chủ hiệu ứng. Người xử lý đòn hợp lệ làm HP về 0 nhận Last Hit. Hòa tổng sát thương thì người chạm tổng đó trước thắng. Mỗi quyền chỉ trao một lần mỗi trận.
-
-| Điều kiện | Kết quả |
+**Quyền nhận.** Mỗi HP chỉ được ghi một lần theo người gây mất thực. Sát thương theo thời gian tính cho chủ hiệu ứng. Người xử lý đòn hợp lệ làm HP về 0 nhận Last Hit.
+| Điều kiện | Quyền lợi |
 |---|---|
-| Last Hit, kể cả dưới 5% | Độc quyền nhặt đồ đất 30 giây, sau đó công khai. |
-| Top 1 sát thương | Một Rương Chiến Công riêng. Có thể kiêm Last Hit. |
-| Đạt 5% HP gốc, còn tại đúng map và khu lúc boss chết | Gói tham gia và tiến độ DQ-05 nếu đang nhận. Ngưỡng Gấu 400, Lang 900. |
+| Boss mất mỗi 10% HP tối đa | Thưởng tăng dần theo [10 mốc](THUONG_BOSS_CUM_1.md), kể cả mốc 0 HP. |
+| Last Hit | Độc quyền nhặt đồ đất 30 giây, sau đó công khai. |
+| Đạt 5% HP gốc và còn tại đúng map và khu lúc boss chết | Chỉ tính tiến độ DQ-05 nếu đang nhận. Ngưỡng Gấu 400, Lang 900. |
 | Gây sát thương thực và còn tại trận | Tiến độ MQ-06 nếu đúng boss, kể cả dưới 5%. |
 | Rèn luyện khó | Hạ Lang bằng Last Hit hoặc đạt 5% tại trận. |
 
-**[ĐỀ XUẤT] Xử lý ngoại lệ.** Người chết còn nằm tại khu vẫn hiện diện. Rời khu hoặc mất kết nối trước khi boss chết không nhận gói tham gia và tiến độ tại trận. Duy trì tổng sát thương để không ghi trùng khi quay lại. Sát thương của hiệu ứng trùng tên thuộc người đặt hiệu ứng đang gây sát thương. Khi chỉ làm mới thời gian, giữ chủ cũ. Nếu thay bằng hiệu ứng mạnh hơn, đổi chủ từ nhịp tiếp theo. Quyền Top 1 vẫn theo người dẫn đầu kể cả đã rời, gửi thư nếu vắng. Đồ đất giữ quyền Last Hit theo đồng hồ gốc dù người đó chết. Hết hạn thì mọi người được nhặt phần còn lại. Mọi đồ đất biến mất ở giây 60 tính từ lúc rơi. Đồ thường và tinh anh dành riêng Top 1 trong 15 giây đầu. Nếu túi đầy, đồ đất vẫn nằm tại chỗ, quà tự cấp chuyển thư 7 ngày. Không được mở rương mất đồ nếu chưa đủ chỗ và không thể gửi thư. Xác nhận cùng mã phát thưởng không được nhận lại.
+**[ĐỀ XUẤT] Xử lý ngoại lệ.** Người chết còn nằm tại khu vẫn hiện diện. Rời khu hoặc mất kết nối trước khi boss chết không nhận tiến độ tại trận. Duy trì tổng sát thương để không ghi trùng khi quay lại. Sát thương của hiệu ứng trùng tên thuộc người đặt hiệu ứng đang gây sát thương. Khi chỉ làm mới thời gian, giữ chủ cũ. Nếu thay bằng hiệu ứng mạnh hơn, đổi chủ từ nhịp tiếp theo. Đồ đất giữ quyền Last Hit theo đồng hồ gốc dù người đó chết. Hết hạn thì mọi người được nhặt phần còn lại. Mọi đồ đất biến mất ở giây 60 tính từ lúc rơi. Đồ thường và tinh anh dành riêng Top 1 trong 15 giây đầu. Nếu túi đầy, đồ đất vẫn nằm tại chỗ, quà tự cấp chuyển thư 7 ngày. Không được mở rương mất đồ nếu chưa đủ chỗ và không thể gửi thư. Xác nhận cùng mã phát thưởng không được nhận lại.
 
 ## 5. Chợ, tiền và trang bị
 
@@ -108,6 +107,6 @@ Mỗi khu dã ngoại có quái độc lập. Mỗi khu Hang Sói có 1 Lang, m�
 - Lưu theo nhân vật các cờ mở, quê, vị trí, khu, TL/TN, chiêu, trang bị, vật phẩm khóa, ví, thư, cây, hiệu ứng còn hồi và sổ nhận thưởng. Mỗi giao dịch phải cùng thành công hoặc hoàn tác cả tài nguyên lẫn kết quả. Không phát hai lần khi ngắt kết nối lúc trả nhiệm vụ, rèn, mở rương hoặc nhặt đồ.
 - Thử 5 hệ từ tạo mới tới cổng, gồm 1 lượt không chợ và 1 lượt thất bại +1. Thử nhân vật đã đủ đồ, biết đường tắt, mất kết nối và quay lại. Không cho nhận phiếu, đá hoặc thưởng thêm lần thứ hai.
 - Kiểm tra 5 làng và 5 chuyến theo thứ tự bất kỳ, không làm chuyến nào vẫn qua cổng. Người chơi ở cùng bãi thấy nhau nhưng không buff nhầm, không nhận tiến độ từ xa. Kiểm tra bài hỗ trợ có NPC riêng.
-- Thử 399/400 HP Gấu và 899/900 HP Lang, Last Hit dưới 5%, hòa Top 1, độc kết liễu, túi đầy, chủ quyền tại 15/30/60 giây và 10 bộ phản. Thử boss bỏ đuổi, thoát và đổi khu khi sắp chết.
+- Thử 399/400 HP Gấu và 899/900 HP Lang, Last Hit dưới 5%, vượt nhiều mốc HP, độc kết liễu, túi đầy, chủ quyền tại 15/30/60 giây và 10 bộ phản. Thử boss bỏ đuổi, thoát và đổi khu khi sắp chết.
 - Đo thời gian mở ô 5, thời gian đến 15 triệu, thu chi Vàng sau bán đồ, mức hao KI và khả năng sống trước quái đầu Thác Bạc. Đo một khu và toàn máy chủ. Dùng dữ liệu chơi để quyết định chỉnh thông số thử.
 - Để sau Cụm 1 các luật chia đồ theo đội, hồi sinh trả Vàng tại chỗ, kỹ năng đột phá, phí Ngọc cấp 6–10 và cải trang boss.

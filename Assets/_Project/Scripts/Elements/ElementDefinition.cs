@@ -63,6 +63,10 @@ namespace MaPhap.Elements
         [SerializeField, HideInInspector] private int _dataVersion;
 
         public ElementType Type => _type;
+        [SerializeField, Range(0, 10)] private int _pkCounter = 2;
+        [SerializeField, Range(0, 10)] private int _bossCounter = 4;
+        [SerializeField, Range(0, 10)] private int _mobCounter = 1;
+        public int CounterStrength(bool boss, bool player) => boss ? _bossCounter : player ? _pkCounter : Mathf.Min(_mobCounter, Mathf.Max(0, _bossCounter - 1));
         public string DisplayName => _displayName;
         public Color EnergyColor => _energyColor;
         public Sprite StrikeSprite => _strikeSprite;

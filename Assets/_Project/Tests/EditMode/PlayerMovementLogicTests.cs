@@ -16,6 +16,42 @@ namespace MaPhap.Tests
         }
 
         [Test]
+        public void FallOnlyAcceleratesAfterApexAndRespectsSpeedLimit()
+        {
+            Assert.AreEqual(S.GravityScale, PlayerMovementLogic.GravityScale(2f, false, S, -10f, Dt));
+            Assert.AreEqual(S.GravityScale, PlayerMovementLogic.GravityScale(-2f, true, S, -10f, Dt));
+            Assert.AreEqual(S.GravityScale * S.FallGravityMultiplier,
+                PlayerMovementLogic.GravityScale(-2f, false, S, -10f, Dt));
+            float v = -S.MaxFallSpeed + .1f;
+            float scale = PlayerMovementLogic.GravityScale(v, false, S, -10f, Dt);
+            Assert.AreEqual(-S.MaxFallSpeed, v - 10f * scale * Dt, .0001f);
+        }
+
+        [Test]
+        public void GroundInputTakesOneTickAndKiCanBeFixed()
+        {
+            var v = Run(Vector2.zero, Vector2.right, true, false, 1);
+            Assert.AreEqual(S.WalkSpeed, v.x);
+            Assert.AreEqual(-S.WalkSpeed, Run(v, Vector2.left, true, false, 1).x);
+            Assert.AreEqual(0f, Run(v, Vector2.zero, true, false, 1).x);
+            var settings = S;
+            settings.KiDrainPerSecond = 7;
+            Assert.AreEqual(7, PlayerMovementLogic.FlyKiPerSecond(500000, settings));
+        }
+
+        [Test]
+        public void RunAndFlightRespondWithinShortInputBursts()
+        {
+            var walk=Run(Vector2.zero,Vector2.right,true,false,4);
+            Assert.AreEqual(S.WalkSpeed,walk.x,0.001f);
+            Assert.AreEqual(Vector2.zero,Run(walk,Vector2.zero,true,false,3));
+            var fly=Run(Vector2.zero,Vector2.right,false,true,7);
+            Assert.AreEqual(S.FlySpeed,fly.x,0.001f);
+            Assert.Less(Run(fly,Vector2.left,false,true,4).x,0);
+            Assert.AreEqual(Vector2.zero,Run(fly,Vector2.zero,false,true,7));
+        }
+
+        [Test]
         public void Walk_ReachesWalkSpeed_AndNotMore()
         {
             Vector2 v = Run(Vector2.zero, Vector2.right, true, false, 100);

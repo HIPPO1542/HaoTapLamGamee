@@ -29,6 +29,7 @@ namespace MaPhap.Player
         private readonly List<Damageable> _hitThisFrame = new List<Damageable>();
         private ActiveSkill[] _skills;
         private InputAction _next;
+        private PlayerMotor2D _motor;
 
         private enum Source { Nearest, Struck, Chosen } // Chosen: người chơi bấm, Tab hoặc nút "Đổi"
 
@@ -47,6 +48,7 @@ namespace MaPhap.Player
 
         private void Awake()
         {
+            _motor = GetComponent<PlayerMotor2D>();
             _skills = GetComponents<ActiveSkill>();
             _auto = GetComponent<PlayerAutoAttack>();
             _walk = new PlayerPointMove(GetComponent<PlayerMotor2D>(), _auto);
@@ -73,6 +75,7 @@ namespace MaPhap.Player
 
         private void Update()
         {
+            if (_motor && _motor.IsRemote) return;
             _walk.Tick();
             if (_next.WasPressedThisFrame()) FocusNext();
             Pointer pointer = Pointer.current;
@@ -104,7 +107,7 @@ namespace MaPhap.Player
         private void LateUpdate()
         {
             SwitchToStruckTarget();
-            if (Current != null && (!Current.Alive || DistanceTo(Current) > _loseRange)) Current = null;
+            if (Current != null && (Current.gameObject.scene != gameObject.scene || !Current.Alive || DistanceTo(Current) > _loseRange)) Current = null;
             if (Current == null)
             {
                 _source = Source.Nearest;
@@ -117,7 +120,7 @@ namespace MaPhap.Player
                 if (Current == null || (near != null && DistanceTo(near) < DistanceTo(Current) - SwitchMargin)) Current = near;
             }
 
-            if (_marker == null) return;
+            if (_marker == null || (_motor && _motor.IsRemote)) return;
             _marker.enabled = Current != null;
             bool auto = _auto != null && _auto.Active;
             _marker.color = auto ? new Color(1f, 0.4f, 0.35f) : Chosen != null ? new Color(0.38f, 1f, 1f) : Color.white; // đỏ = đang tự đánh
@@ -146,7 +149,7 @@ namespace MaPhap.Player
 
         public bool Focus(FocusTarget target)
         {
-            if (target == null || !target.Alive || DistanceTo(target) > _loseRange) return false;
+            if (target == null || target.gameObject.scene != gameObject.scene || !target.Alive || DistanceTo(target) > _loseRange) return false;
             Current = target;
             _source = Source.Chosen;
             return true;
@@ -161,7 +164,7 @@ namespace MaPhap.Player
             float bestDistance = float.MaxValue;
             foreach (FocusTarget t in FocusTarget.Active)
             {
-                if (!t.Alive || !t.Contains(point, _clickPadding)) continue;
+                if (t.gameObject.scene != gameObject.scene || !t.Alive || !t.Contains(point, _clickPadding)) continue;
                 float d = Vector2.Distance(point, t.transform.position);
                 if (d >= bestDistance) continue;
                 best = t;
@@ -175,7 +178,7 @@ namespace MaPhap.Player
         {
             _candidates.Clear();
             foreach (FocusTarget t in FocusTarget.Active)
-                if (t.Alive && DistanceTo(t) <= _acquireRange) _candidates.Add(t);
+                if (t.gameObject.scene == gameObject.scene && t.Alive && DistanceTo(t) <= _acquireRange) _candidates.Add(t);
             if (_candidates.Count == 0) return;
             _candidates.Sort((a, b) => a.transform.position.x.CompareTo(b.transform.position.x));
             Current = _candidates[(_candidates.IndexOf(Current) + 1) % _candidates.Count];
@@ -188,7 +191,7 @@ namespace MaPhap.Player
             float bestDistance = _acquireRange;
             foreach (FocusTarget t in FocusTarget.Active)
             {
-                if (!t.Alive) continue;
+                if (t.gameObject.scene != gameObject.scene || !t.Alive || t.Damageable.GrowingBeast) continue;
                 float d = DistanceTo(t);
                 if (d > bestDistance) continue;
                 best = t;

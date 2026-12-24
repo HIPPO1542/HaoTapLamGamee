@@ -49,7 +49,7 @@ namespace MaPhap.UI
         {
             var label = At(parent, "Label", x, y, w, h).gameObject.AddComponent<Text>();
             label.raycastTarget = false;
-            label.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            label.font = World.WorldLabel.Face;
             label.fontSize = size;
             label.fontStyle = FontStyle.Bold;
             label.color = color;

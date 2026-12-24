@@ -80,6 +80,24 @@ namespace MaPhap.Tests
             Assert.AreEqual(y0, _motor.transform.position.y, 0.1f);
         }
 
+        [UnityTest]
+        public IEnumerator JumpIntoHorizontalFlightKeepsAltitude()
+        {
+            _input.MoveValue=Vector2.right;
+            _input.Jump=true;
+            yield return new WaitForSeconds(0.2f);
+            Assert.IsFalse(_motor.IsGrounded);
+            _input.Jump=true;
+            yield return new WaitForSeconds(0.1f);
+            Assert.IsTrue(_motor.IsFlying);
+            Assert.AreEqual(0,_motor.Velocity.y,0.01f);
+            float height=_motor.transform.position.y;
+            _input.MoveValue=Vector2.left;
+            yield return new WaitForSeconds(0.25f);
+            Assert.Less(_motor.Velocity.x,0);
+            Assert.AreEqual(height,_motor.transform.position.y,0.05f);
+        }
+
         private IEnumerator DoubleJump()
         {
             _input.Jump = true;

@@ -2,6 +2,9 @@
     "name": "MaPhap.Runtime",
     "rootNamespace": "MaPhap",
     "references": [
+        "MaPhap.Client",
+        "MaPhap.Shared",
+        "MaPhap.Server",
         "Unity.InputSystem",
         "UnityEngine.UI"
     ],

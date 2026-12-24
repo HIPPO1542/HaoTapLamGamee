@@ -1,0 +1,1018 @@
+{
+  "poses": [
+    {
+      "state": "IDLE",
+      "fps": 10,
+      "frames": [
+        {
+          "offsetX": 0,
+          "offsetY": 0,
+          "headIdx": 0,
+          "legIdx": 0,
+          "bodyIdx": 0,
+          "hairIdx": 0,
+          "weaponIdx": 0
+        },
+        {
+          "offsetX": 0,
+          "offsetY": 0,
+          "headIdx": 0,
+          "legIdx": 0,
+          "bodyIdx": 1,
+          "hairIdx": 0,
+          "weaponIdx": 0
+        },
+        {
+          "offsetX": 0,
+          "offsetY": 1,
+          "headIdx": 1,
+          "legIdx": 1,
+          "bodyIdx": 2,
+          "hairIdx": 1,
+          "weaponIdx": 1
+        },
+        {
+          "offsetX": 0,
+          "offsetY": 1,
+          "headIdx": 1,
+          "legIdx": 1,
+          "bodyIdx": 3,
+          "hairIdx": 1,
+          "weaponIdx": 1
+        },
+        {
+          "offsetX": 0,
+          "offsetY": 1,
+          "headIdx": 1,
+          "legIdx": 1,
+          "bodyIdx": 4,
+          "hairIdx": 1,
+          "weaponIdx": 1
+        },
+        {
+          "offsetX": 0,
+          "offsetY": 1,
+          "headIdx": 1,
+          "legIdx": 1,
+          "bodyIdx": 5,
+          "hairIdx": 1,
+          "weaponIdx": 1
+        },
+        {
+          "offsetX": 0,
+          "offsetY": 0,
+          "headIdx": 0,
+          "legIdx": 0,
+          "bodyIdx": 6,
+          "hairIdx": 0,
+          "weaponIdx": 0
+        },
+        {
+          "offsetX": 0,
+          "offsetY": 0,
+          "headIdx": 2,
+          "legIdx": 2,
+          "bodyIdx": 7,
+          "hairIdx": 2,
+          "weaponIdx": 2
+        },
+        {
+          "offsetX": 0,
+          "offsetY": 0,
+          "headIdx": 2,
+          "legIdx": 2,
+          "bodyIdx": 8,
+          "hairIdx": 2,
+          "weaponIdx": 2
+        },
+        {
+          "offsetX": 0,
+          "offsetY": 0,
+          "headIdx": 3,
+          "legIdx": 2,
+          "bodyIdx": 9,
+          "hairIdx": 2,
+          "weaponIdx": 2
+        },
+        {
+          "offsetX": 0,
+          "offsetY": 0,
+          "headIdx": 2,
+          "legIdx": 2,
+          "bodyIdx": 10,
+          "hairIdx": 2,
+          "weaponIdx": 2
+        },
+        {
+          "offsetX": 0,
+          "offsetY": 0,
+          "headIdx": 0,
+          "legIdx": 0,
+          "bodyIdx": 11,
+          "hairIdx": 0,
+          "weaponIdx": 0
+        }
+      ]
+    },
+    {
+      "state": "WALK",
+      "fps": 24,
+      "frames": [
+        {
+          "offsetX": 0,
+          "offsetY": 0,
+          "headIdx": 4,
+          "legIdx": 3,
+          "bodyIdx": 12,
+          "hairIdx": 3,
+          "weaponIdx": 3
+        },
+        {
+          "offsetX": 0,
+          "offsetY": 0,
+          "headIdx": 5,
+          "legIdx": 4,
+          "bodyIdx": 13,
+          "hairIdx": 4,
+          "weaponIdx": 4
+        },
+        {
+          "offsetX": 0,
+          "offsetY": 1,
+          "headIdx": 6,
+          "legIdx": 5,
+          "bodyIdx": 14,
+          "hairIdx": 5,
+          "weaponIdx": 5
+        },
+        {
+          "offsetX": 0,
+          "offsetY": 1,
+          "headIdx": 6,
+          "legIdx": 6,
+          "bodyIdx": 15,
+          "hairIdx": 5,
+          "weaponIdx": 5
+        },
+        {
+          "offsetX": 0,
+          "offsetY": 0,
+          "headIdx": 5,
+          "legIdx": 7,
+          "bodyIdx": 16,
+          "hairIdx": 4,
+          "weaponIdx": 4
+        },
+        {
+          "offsetX": 0,
+          "offsetY": 0,
+          "headIdx": 4,
+          "legIdx": 8,
+          "bodyIdx": 17,
+          "hairIdx": 3,
+          "weaponIdx": 3
+        },
+        {
+          "offsetX": 0,
+          "offsetY": 0,
+          "headIdx": 7,
+          "legIdx": 9,
+          "bodyIdx": 18,
+          "hairIdx": 6,
+          "weaponIdx": 6
+        },
+        {
+          "offsetX": 0,
+          "offsetY": 0,
+          "headIdx": 7,
+          "legIdx": 10,
+          "bodyIdx": 19,
+          "hairIdx": 6,
+          "weaponIdx": 6
+        },
+        {
+          "offsetX": 0,
+          "offsetY": 0,
+          "headIdx": 4,
+          "legIdx": 11,
+          "bodyIdx": 20,
+          "hairIdx": 3,
+          "weaponIdx": 3
+        },
+        {
+          "offsetX": 0,
+          "offsetY": 0,
+          "headIdx": 5,
+          "legIdx": 12,
+          "bodyIdx": 21,
+          "hairIdx": 4,
+          "weaponIdx": 4
+        },
+        {
+          "offsetX": 0,
+          "offsetY": 1,
+          "headIdx": 6,
+          "legIdx": 13,
+          "bodyIdx": 22,
+          "hairIdx": 5,
+          "weaponIdx": 5
+        },
+        {
+          "offsetX": 0,
+          "offsetY": 1,
+          "headIdx": 6,
+          "legIdx": 14,
+          "bodyIdx": 23,
+          "hairIdx": 5,
+          "weaponIdx": 5
+        },
+        {
+          "offsetX": 0,
+          "offsetY": 0,
+          "headIdx": 5,
+          "legIdx": 15,
+          "bodyIdx": 24,
+          "hairIdx": 4,
+          "weaponIdx": 4
+        },
+        {
+          "offsetX": 0,
+          "offsetY": 0,
+          "headIdx": 4,
+          "legIdx": 16,
+          "bodyIdx": 25,
+          "hairIdx": 3,
+          "weaponIdx": 3
+        },
+        {
+          "offsetX": 0,
+          "offsetY": 0,
+          "headIdx": 7,
+          "legIdx": 17,
+          "bodyIdx": 26,
+          "hairIdx": 6,
+          "weaponIdx": 6
+        },
+        {
+          "offsetX": 0,
+          "offsetY": 0,
+          "headIdx": 7,
+          "legIdx": 18,
+          "bodyIdx": 27,
+          "hairIdx": 6,
+          "weaponIdx": 6
+        }
+      ]
+    },
+    {
+      "state": "JUMP",
+      "fps": 20,
+      "frames": [
+        {
+          "offsetX": 0,
+          "offsetY": 0,
+          "headIdx": 8,
+          "legIdx": 19,
+          "bodyIdx": 28,
+          "hairIdx": 7,
+          "weaponIdx": 7
+        },
+        {
+          "offsetX": 0,
+          "offsetY": 0,
+          "headIdx": 2,
+          "legIdx": 20,
+          "bodyIdx": 29,
+          "hairIdx": 2,
+          "weaponIdx": 2
+        },
+        {
+          "offsetX": 0,
+          "offsetY": 0,
+          "headIdx": 9,
+          "legIdx": 21,
+          "bodyIdx": 30,
+          "hairIdx": 8,
+          "weaponIdx": 8
+        },
+        {
+          "offsetX": 0,
+          "offsetY": 0,
+          "headIdx": 2,
+          "legIdx": 22,
+          "bodyIdx": 31,
+          "hairIdx": 2,
+          "weaponIdx": 2
+        }
+      ]
+    },
+    {
+      "state": "FALL",
+      "fps": 12,
+      "frames": [
+        {
+          "offsetX": 0,
+          "offsetY": 0,
+          "headIdx": 0,
+          "legIdx": 23,
+          "bodyIdx": 32,
+          "hairIdx": 0,
+          "weaponIdx": 0
+        },
+        {
+          "offsetX": 0,
+          "offsetY": 0,
+          "headIdx": 8,
+          "legIdx": 19,
+          "bodyIdx": 33,
+          "hairIdx": 7,
+          "weaponIdx": 7
+        }
+      ]
+    },
+    {
+      "state": "LAND",
+      "fps": 20,
+      "frames": [
+        {
+          "offsetX": 0,
+          "offsetY": 0,
+          "headIdx": 10,
+          "legIdx": 24,
+          "bodyIdx": 34,
+          "hairIdx": 9,
+          "weaponIdx": 9
+        },
+        {
+          "offsetX": 0,
+          "offsetY": 0,
+          "headIdx": 11,
+          "legIdx": 25,
+          "bodyIdx": 35,
+          "hairIdx": 10,
+          "weaponIdx": 1
+        }
+      ]
+    },
+    {
+      "state": "FLY",
+      "fps": 14,
+      "frames": [
+        {
+          "offsetX": 0,
+          "offsetY": 0,
+          "headIdx": 12,
+          "legIdx": 26,
+          "bodyIdx": 36,
+          "hairIdx": 11,
+          "weaponIdx": 10
+        },
+        {
+          "offsetX": 0,
+          "offsetY": 0,
+          "headIdx": 13,
+          "legIdx": 27,
+          "bodyIdx": 37,
+          "hairIdx": 12,
+          "weaponIdx": 11
+        },
+        {
+          "offsetX": 0,
+          "offsetY": 1,
+          "headIdx": 14,
+          "legIdx": 28,
+          "bodyIdx": 38,
+          "hairIdx": 13,
+          "weaponIdx": 12
+        },
+        {
+          "offsetX": 0,
+          "offsetY": 1,
+          "headIdx": 14,
+          "legIdx": 28,
+          "bodyIdx": 39,
+          "hairIdx": 13,
+          "weaponIdx": 12
+        },
+        {
+          "offsetX": 0,
+          "offsetY": 1,
+          "headIdx": 13,
+          "legIdx": 29,
+          "bodyIdx": 40,
+          "hairIdx": 12,
+          "weaponIdx": 11
+        },
+        {
+          "offsetX": 0,
+          "offsetY": 1,
+          "headIdx": 12,
+          "legIdx": 30,
+          "bodyIdx": 41,
+          "hairIdx": 11,
+          "weaponIdx": 10
+        },
+        {
+          "offsetX": 0,
+          "offsetY": 0,
+          "headIdx": 15,
+          "legIdx": 31,
+          "bodyIdx": 42,
+          "hairIdx": 14,
+          "weaponIdx": 13
+        },
+        {
+          "offsetX": 0,
+          "offsetY": 0,
+          "headIdx": 15,
+          "legIdx": 31,
+          "bodyIdx": 43,
+          "hairIdx": 14,
+          "weaponIdx": 13
+        }
+      ]
+    },
+    {
+      "state": "HOVER",
+      "fps": 12,
+      "frames": [
+        {
+          "offsetX": 0,
+          "offsetY": 0,
+          "headIdx": 16,
+          "legIdx": 32,
+          "bodyIdx": 44,
+          "hairIdx": 15,
+          "weaponIdx": 14
+        },
+        {
+          "offsetX": 0,
+          "offsetY": 0,
+          "headIdx": 17,
+          "legIdx": 33,
+          "bodyIdx": 45,
+          "hairIdx": 16,
+          "weaponIdx": 15
+        },
+        {
+          "offsetX": 0,
+          "offsetY": 1,
+          "headIdx": 9,
+          "legIdx": 34,
+          "bodyIdx": 46,
+          "hairIdx": 8,
+          "weaponIdx": 8
+        },
+        {
+          "offsetX": 0,
+          "offsetY": 1,
+          "headIdx": 9,
+          "legIdx": 34,
+          "bodyIdx": 47,
+          "hairIdx": 8,
+          "weaponIdx": 8
+        },
+        {
+          "offsetX": 0,
+          "offsetY": 1,
+          "headIdx": 17,
+          "legIdx": 35,
+          "bodyIdx": 48,
+          "hairIdx": 16,
+          "weaponIdx": 15
+        },
+        {
+          "offsetX": 0,
+          "offsetY": 1,
+          "headIdx": 16,
+          "legIdx": 36,
+          "bodyIdx": 49,
+          "hairIdx": 15,
+          "weaponIdx": 14
+        },
+        {
+          "offsetX": 0,
+          "offsetY": 0,
+          "headIdx": 18,
+          "legIdx": 37,
+          "bodyIdx": 50,
+          "hairIdx": 17,
+          "weaponIdx": 16
+        },
+        {
+          "offsetX": 0,
+          "offsetY": 0,
+          "headIdx": 18,
+          "legIdx": 37,
+          "bodyIdx": 51,
+          "hairIdx": 17,
+          "weaponIdx": 16
+        }
+      ]
+    },
+    {
+      "state": "RISE",
+      "fps": 14,
+      "frames": [
+        {
+          "offsetX": 0,
+          "offsetY": 0,
+          "headIdx": 16,
+          "legIdx": 38,
+          "bodyIdx": 52,
+          "hairIdx": 15,
+          "weaponIdx": 14
+        },
+        {
+          "offsetX": 0,
+          "offsetY": 0,
+          "headIdx": 17,
+          "legIdx": 39,
+          "bodyIdx": 53,
+          "hairIdx": 16,
+          "weaponIdx": 15
+        },
+        {
+          "offsetX": 0,
+          "offsetY": 0,
+          "headIdx": 17,
+          "legIdx": 39,
+          "bodyIdx": 54,
+          "hairIdx": 16,
+          "weaponIdx": 15
+        },
+        {
+          "offsetX": 0,
+          "offsetY": 0,
+          "headIdx": 16,
+          "legIdx": 38,
+          "bodyIdx": 55,
+          "hairIdx": 15,
+          "weaponIdx": 14
+        },
+        {
+          "offsetX": 0,
+          "offsetY": 0,
+          "headIdx": 18,
+          "legIdx": 40,
+          "bodyIdx": 56,
+          "hairIdx": 17,
+          "weaponIdx": 16
+        },
+        {
+          "offsetX": 0,
+          "offsetY": 0,
+          "headIdx": 18,
+          "legIdx": 40,
+          "bodyIdx": 57,
+          "hairIdx": 17,
+          "weaponIdx": 16
+        }
+      ]
+    },
+    {
+      "state": "ATTACK",
+      "fps": 24,
+      "frames": [
+        {
+          "offsetX": 0,
+          "offsetY": 0,
+          "headIdx": 0,
+          "legIdx": 0,
+          "bodyIdx": 58,
+          "hairIdx": 0,
+          "weaponIdx": 0
+        },
+        {
+          "offsetX": 0,
+          "offsetY": 0,
+          "headIdx": 4,
+          "legIdx": 0,
+          "bodyIdx": 59,
+          "hairIdx": 3,
+          "weaponIdx": 0
+        },
+        {
+          "offsetX": 1,
+          "offsetY": 0,
+          "headIdx": 19,
+          "legIdx": 41,
+          "bodyIdx": 60,
+          "hairIdx": 18,
+          "weaponIdx": 3
+        },
+        {
+          "offsetX": 1,
+          "offsetY": 0,
+          "headIdx": 13,
+          "legIdx": 41,
+          "bodyIdx": 61,
+          "hairIdx": 12,
+          "weaponIdx": 3
+        },
+        {
+          "offsetX": 1,
+          "offsetY": 0,
+          "headIdx": 13,
+          "legIdx": 41,
+          "bodyIdx": 62,
+          "hairIdx": 12,
+          "weaponIdx": 3
+        },
+        {
+          "offsetX": 1,
+          "offsetY": 0,
+          "headIdx": 13,
+          "legIdx": 41,
+          "bodyIdx": 63,
+          "hairIdx": 12,
+          "weaponIdx": 3
+        },
+        {
+          "offsetX": 0,
+          "offsetY": 0,
+          "headIdx": 13,
+          "legIdx": 0,
+          "bodyIdx": 64,
+          "hairIdx": 12,
+          "weaponIdx": 0
+        },
+        {
+          "offsetX": 0,
+          "offsetY": 0,
+          "headIdx": 19,
+          "legIdx": 0,
+          "bodyIdx": 65,
+          "hairIdx": 18,
+          "weaponIdx": 0
+        },
+        {
+          "offsetX": 0,
+          "offsetY": 0,
+          "headIdx": 4,
+          "legIdx": 0,
+          "bodyIdx": 66,
+          "hairIdx": 3,
+          "weaponIdx": 0
+        },
+        {
+          "offsetX": 0,
+          "offsetY": 0,
+          "headIdx": 0,
+          "legIdx": 0,
+          "bodyIdx": 67,
+          "hairIdx": 0,
+          "weaponIdx": 0
+        }
+      ]
+    },
+    {
+      "state": "KICK",
+      "fps": 24,
+      "frames": [
+        {
+          "offsetX": 0,
+          "offsetY": 0,
+          "headIdx": 0,
+          "legIdx": 0,
+          "bodyIdx": 58,
+          "hairIdx": 0,
+          "weaponIdx": 0
+        },
+        {
+          "offsetX": 0,
+          "offsetY": 0,
+          "headIdx": 20,
+          "legIdx": 42,
+          "bodyIdx": 68,
+          "hairIdx": 19,
+          "weaponIdx": 3
+        },
+        {
+          "offsetX": 1,
+          "offsetY": 0,
+          "headIdx": 21,
+          "legIdx": 43,
+          "bodyIdx": 69,
+          "hairIdx": 20,
+          "weaponIdx": 17
+        },
+        {
+          "offsetX": 1,
+          "offsetY": 0,
+          "headIdx": 22,
+          "legIdx": 44,
+          "bodyIdx": 70,
+          "hairIdx": 21,
+          "weaponIdx": 18
+        },
+        {
+          "offsetX": 1,
+          "offsetY": 0,
+          "headIdx": 22,
+          "legIdx": 44,
+          "bodyIdx": 71,
+          "hairIdx": 21,
+          "weaponIdx": 18
+        },
+        {
+          "offsetX": 1,
+          "offsetY": 0,
+          "headIdx": 22,
+          "legIdx": 44,
+          "bodyIdx": 72,
+          "hairIdx": 21,
+          "weaponIdx": 18
+        },
+        {
+          "offsetX": 0,
+          "offsetY": 0,
+          "headIdx": 21,
+          "legIdx": 45,
+          "bodyIdx": 73,
+          "hairIdx": 20,
+          "weaponIdx": 19
+        },
+        {
+          "offsetX": 0,
+          "offsetY": 0,
+          "headIdx": 23,
+          "legIdx": 46,
+          "bodyIdx": 74,
+          "hairIdx": 22,
+          "weaponIdx": 20
+        },
+        {
+          "offsetX": 0,
+          "offsetY": 0,
+          "headIdx": 24,
+          "legIdx": 47,
+          "bodyIdx": 75,
+          "hairIdx": 23,
+          "weaponIdx": 21
+        },
+        {
+          "offsetX": 0,
+          "offsetY": 0,
+          "headIdx": 0,
+          "legIdx": 0,
+          "bodyIdx": 67,
+          "hairIdx": 0,
+          "weaponIdx": 0
+        }
+      ]
+    },
+    {
+      "state": "FINISHER",
+      "fps": 24,
+      "frames": [
+        {
+          "offsetX": 0,
+          "offsetY": 0,
+          "headIdx": 0,
+          "legIdx": 0,
+          "bodyIdx": 58,
+          "hairIdx": 0,
+          "weaponIdx": 0
+        },
+        {
+          "offsetX": 0,
+          "offsetY": 0,
+          "headIdx": 17,
+          "legIdx": 48,
+          "bodyIdx": 76,
+          "hairIdx": 16,
+          "weaponIdx": 22
+        },
+        {
+          "offsetX": 1,
+          "offsetY": 0,
+          "headIdx": 25,
+          "legIdx": 49,
+          "bodyIdx": 77,
+          "hairIdx": 24,
+          "weaponIdx": 23
+        },
+        {
+          "offsetX": 1,
+          "offsetY": 0,
+          "headIdx": 26,
+          "legIdx": 50,
+          "bodyIdx": 78,
+          "hairIdx": 25,
+          "weaponIdx": 24
+        },
+        {
+          "offsetX": 1,
+          "offsetY": 0,
+          "headIdx": 26,
+          "legIdx": 50,
+          "bodyIdx": 79,
+          "hairIdx": 25,
+          "weaponIdx": 24
+        },
+        {
+          "offsetX": 1,
+          "offsetY": 0,
+          "headIdx": 26,
+          "legIdx": 50,
+          "bodyIdx": 80,
+          "hairIdx": 25,
+          "weaponIdx": 24
+        },
+        {
+          "offsetX": 0,
+          "offsetY": 0,
+          "headIdx": 27,
+          "legIdx": 51,
+          "bodyIdx": 81,
+          "hairIdx": 26,
+          "weaponIdx": 25
+        },
+        {
+          "offsetX": 0,
+          "offsetY": 0,
+          "headIdx": 28,
+          "legIdx": 52,
+          "bodyIdx": 82,
+          "hairIdx": 27,
+          "weaponIdx": 26
+        },
+        {
+          "offsetX": 0,
+          "offsetY": 0,
+          "headIdx": 9,
+          "legIdx": 53,
+          "bodyIdx": 83,
+          "hairIdx": 8,
+          "weaponIdx": 27
+        },
+        {
+          "offsetX": 0,
+          "offsetY": 0,
+          "headIdx": 0,
+          "legIdx": 0,
+          "bodyIdx": 67,
+          "hairIdx": 0,
+          "weaponIdx": 0
+        }
+      ]
+    },
+    {
+      "state": "CAST",
+      "fps": 18,
+      "frames": [
+        {
+          "offsetX": 0,
+          "offsetY": 0,
+          "headIdx": 0,
+          "legIdx": 0,
+          "bodyIdx": 58,
+          "hairIdx": 0,
+          "weaponIdx": 0
+        },
+        {
+          "offsetX": 0,
+          "offsetY": 0,
+          "headIdx": 0,
+          "legIdx": 0,
+          "bodyIdx": 84,
+          "hairIdx": 0,
+          "weaponIdx": 0
+        },
+        {
+          "offsetX": 1,
+          "offsetY": 0,
+          "headIdx": 24,
+          "legIdx": 41,
+          "bodyIdx": 85,
+          "hairIdx": 23,
+          "weaponIdx": 3
+        },
+        {
+          "offsetX": 1,
+          "offsetY": 0,
+          "headIdx": 24,
+          "legIdx": 41,
+          "bodyIdx": 86,
+          "hairIdx": 23,
+          "weaponIdx": 3
+        },
+        {
+          "offsetX": 1,
+          "offsetY": 0,
+          "headIdx": 24,
+          "legIdx": 41,
+          "bodyIdx": 87,
+          "hairIdx": 23,
+          "weaponIdx": 3
+        },
+        {
+          "offsetX": 1,
+          "offsetY": 0,
+          "headIdx": 24,
+          "legIdx": 41,
+          "bodyIdx": 88,
+          "hairIdx": 23,
+          "weaponIdx": 3
+        },
+        {
+          "offsetX": 0,
+          "offsetY": 0,
+          "headIdx": 0,
+          "legIdx": 0,
+          "bodyIdx": 89,
+          "hairIdx": 0,
+          "weaponIdx": 0
+        },
+        {
+          "offsetX": 0,
+          "offsetY": 0,
+          "headIdx": 0,
+          "legIdx": 0,
+          "bodyIdx": 90,
+          "hairIdx": 0,
+          "weaponIdx": 0
+        },
+        {
+          "offsetX": 0,
+          "offsetY": 0,
+          "headIdx": 0,
+          "legIdx": 0,
+          "bodyIdx": 91,
+          "hairIdx": 0,
+          "weaponIdx": 0
+        },
+        {
+          "offsetX": 0,
+          "offsetY": 0,
+          "headIdx": 0,
+          "legIdx": 0,
+          "bodyIdx": 67,
+          "hairIdx": 0,
+          "weaponIdx": 0
+        }
+      ]
+    },
+    {
+      "state": "HURT",
+      "fps": 20,
+      "frames": [
+        {
+          "offsetX": 0,
+          "offsetY": 0,
+          "headIdx": 29,
+          "legIdx": 0,
+          "bodyIdx": 92,
+          "hairIdx": 20,
+          "weaponIdx": 0
+        },
+        {
+          "offsetX": 0,
+          "offsetY": 0,
+          "headIdx": 30,
+          "legIdx": 54,
+          "bodyIdx": 93,
+          "hairIdx": 28,
+          "weaponIdx": 28
+        },
+        {
+          "offsetX": 0,
+          "offsetY": 0,
+          "headIdx": 31,
+          "legIdx": 55,
+          "bodyIdx": 94,
+          "hairIdx": 29,
+          "weaponIdx": 29
+        },
+        {
+          "offsetX": 0,
+          "offsetY": 0,
+          "headIdx": 32,
+          "legIdx": 56,
+          "bodyIdx": 95,
+          "hairIdx": 30,
+          "weaponIdx": 30
+        },
+        {
+          "offsetX": 0,
+          "offsetY": 0,
+          "headIdx": 24,
+          "legIdx": 57,
+          "bodyIdx": 96,
+          "hairIdx": 23,
+          "weaponIdx": 31
+        },
+        {
+          "offsetX": 0,
+          "offsetY": 0,
+          "headIdx": 0,
+          "legIdx": 0,
+          "bodyIdx": 97,
+          "hairIdx": 0,
+          "weaponIdx": 0
+        }
+      ]
+    }
+  ]
+}

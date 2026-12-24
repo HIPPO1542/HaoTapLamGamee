@@ -69,10 +69,28 @@ namespace MaPhap.Tests
             Assert.IsTrue(strike.TryStrike());
             var hit = GameObject.Find("Strike_Energy").GetComponent<SpriteRenderer>();
             Assert.AreEqual("MaPhap/SkillInk", hit.sharedMaterial.shader.name);
+            Assert.Less(hit.transform.localScale.x, .45f);
+#if UNITY_EDITOR
+            strike.PreviewNoCooldown = true;
+            int strikes = 0;
+            strike.Struck += _ => strikes++;
+            for (int i = 0; i < 8; i++) Assert.IsTrue(strike.TryStrike());
+            Assert.AreEqual(8, strikes);
+            int energy = 0, ranks = 0;
+            foreach (var effect in Object.FindObjectsByType<FrameFx>())
+            {
+                if (effect.name == "Strike_Energy") energy++;
+                if (effect.name == "Skill_Rank") ranks++;
+            }
+            Assert.AreEqual(1, energy);
+            Assert.AreEqual(1, ranks);
+#endif
             Assert.IsNull(GameObject.Find("Skill_Echo"));
             Assert.IsNull(GameObject.Find("Strike_Surge"));
             yield return new WaitForSeconds(0.28f);
-            Assert.IsTrue(hit == null);
+            // Hiệu ứng đã hết phải tắt, kể cả khi được giữ lại để tái sử dụng.
+            Assert.IsTrue(hit == null || !hit.gameObject.activeSelf);
+            Assert.IsNull(GameObject.Find("Strike_Energy"));
         }
     }
 }

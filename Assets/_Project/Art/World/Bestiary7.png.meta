@@ -1,0 +1,329 @@
+fileFormatVersion: 2
+guid: c21606a27eb955d8b7ab42b2c80e0946
+TextureImporter:
+  serializedVersion: 13
+  mipmaps:
+    enableMipMap: 0
+    sRGBTexture: 1
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    wrapU: 1
+    wrapV: 1
+  nPOTScale: 0
+  spriteMode: 2
+  spriteMeshType: 0
+  spritePixelsToUnits: 32
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  textureType: 8
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    textureFormat: -1
+    textureCompression: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Zone27_1_0
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 1138
+        width: 205
+        height: 212
+      alignment: 9
+      pivot: {x: 0.5, y: 0.50000000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: 02305410000000000800000000000000
+      internalID: 21300000
+    - serializedVersion: 2
+      name: Zone27_1_1
+      rect:
+        serializedVersion: 2
+        x: 327
+        y: 1161
+        width: 202
+        height: 199
+      alignment: 9
+      pivot: {x: 0.5, y: 0.50000000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: 22305410000000000800000000000000
+      internalID: 21300002
+    - serializedVersion: 2
+      name: Zone27_1_2
+      rect:
+        serializedVersion: 2
+        x: 584
+        y: 1138
+        width: 202
+        height: 200
+      alignment: 9
+      pivot: {x: 0.5, y: 0.50000000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: 42305410000000000800000000000000
+      internalID: 21300004
+    - serializedVersion: 2
+      name: Zone27_1_3
+      rect:
+        serializedVersion: 2
+        x: 867
+        y: 1180
+        width: 225
+        height: 163
+      alignment: 9
+      pivot: {x: 0.5, y: 0.50000000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: 62305410000000000800000000000000
+      internalID: 21300006
+    - serializedVersion: 2
+      name: Zone28_0_0
+      rect:
+        serializedVersion: 2
+        x: 43
+        y: 840
+        width: 208
+        height: 261
+      alignment: 9
+      pivot: {x: 0.5, y: 0.50000000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: 82305410000000000800000000000000
+      internalID: 21300008
+    - serializedVersion: 2
+      name: Zone28_0_1
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 858
+        width: 217
+        height: 250
+      alignment: 9
+      pivot: {x: 0.5, y: 0.52200000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: a2305410000000000800000000000000
+      internalID: 21300010
+    - serializedVersion: 2
+      name: Zone28_0_2
+      rect:
+        serializedVersion: 2
+        x: 570
+        y: 840
+        width: 218
+        height: 250
+      alignment: 9
+      pivot: {x: 0.5, y: 0.52200000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: c2305410000000000800000000000000
+      internalID: 21300012
+    - serializedVersion: 2
+      name: Zone28_0_3
+      rect:
+        serializedVersion: 2
+        x: 832
+        y: 856
+        width: 272
+        height: 246
+      alignment: 9
+      pivot: {x: 0.5, y: 0.53048780}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: e2305410000000000800000000000000
+      internalID: 21300014
+    - serializedVersion: 2
+      name: Zone29_0_0
+      rect:
+        serializedVersion: 2
+        x: 19
+        y: 615
+        width: 219
+        height: 176
+      alignment: 9
+      pivot: {x: 0.5, y: 0.50000000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: 03305410000000000800000000000000
+      internalID: 21300016
+    - serializedVersion: 2
+      name: Zone29_0_1
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 626
+        width: 219
+        height: 184
+      alignment: 9
+      pivot: {x: 0.5, y: 0.47826087}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: 23305410000000000800000000000000
+      internalID: 21300018
+    - serializedVersion: 2
+      name: Zone29_0_2
+      rect:
+        serializedVersion: 2
+        x: 562
+        y: 615
+        width: 226
+        height: 168
+      alignment: 9
+      pivot: {x: 0.5, y: 0.52380952}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: 43305410000000000800000000000000
+      internalID: 21300020
+    - serializedVersion: 2
+      name: Zone29_0_3
+      rect:
+        serializedVersion: 2
+        x: 834
+        y: 616
+        width: 270
+        height: 175
+      alignment: 9
+      pivot: {x: 0.5, y: 0.50285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: 63305410000000000800000000000000
+      internalID: 21300022
+    - serializedVersion: 2
+      name: Zone29_1_0
+      rect:
+        serializedVersion: 2
+        x: 43
+        y: 339
+        width: 184
+        height: 211
+      alignment: 9
+      pivot: {x: 0.5, y: 0.50000000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: 83305410000000000800000000000000
+      internalID: 21300024
+    - serializedVersion: 2
+      name: Zone29_1_1
+      rect:
+        serializedVersion: 2
+        x: 305
+        y: 344
+        width: 201
+        height: 227
+      alignment: 9
+      pivot: {x: 0.5, y: 0.50000000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: a3305410000000000800000000000000
+      internalID: 21300026
+    - serializedVersion: 2
+      name: Zone29_1_2
+      rect:
+        serializedVersion: 2
+        x: 578
+        y: 339
+        width: 208
+        height: 204
+      alignment: 9
+      pivot: {x: 0.5, y: 0.50000000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: c3305410000000000800000000000000
+      internalID: 21300028
+    - serializedVersion: 2
+      name: Zone29_1_3
+      rect:
+        serializedVersion: 2
+        x: 831
+        y: 357
+        width: 261
+        height: 200
+      alignment: 9
+      pivot: {x: 0.5, y: 0.50000000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: e3305410000000000800000000000000
+      internalID: 21300030
+    - serializedVersion: 2
+      name: Zone29_2_0
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 86
+        width: 238
+        height: 178
+      alignment: 9
+      pivot: {x: 0.5, y: 0.50000000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: 04305410000000000800000000000000
+      internalID: 21300032
+    - serializedVersion: 2
+      name: Zone29_2_1
+      rect:
+        serializedVersion: 2
+        x: 283
+        y: 102
+        width: 251
+        height: 171
+      alignment: 9
+      pivot: {x: 0.5, y: 0.52046784}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: 24305410000000000800000000000000
+      internalID: 21300034
+    - serializedVersion: 2
+      name: Zone29_2_2
+      rect:
+        serializedVersion: 2
+        x: 562
+        y: 88
+        width: 238
+        height: 162
+      alignment: 9
+      pivot: {x: 0.5, y: 0.54938272}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: 44305410000000000800000000000000
+      internalID: 21300036
+    - serializedVersion: 2
+      name: Zone29_2_3
+      rect:
+        serializedVersion: 2
+        x: 828
+        y: 95
+        width: 277
+        height: 178
+      alignment: 9
+      pivot: {x: 0.5, y: 0.50000000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: 64305410000000000800000000000000
+      internalID: 21300038
+    nameFileIdTable:
+      Zone27_1_0: 21300000
+      Zone27_1_1: 21300002
+      Zone27_1_2: 21300004
+      Zone27_1_3: 21300006
+      Zone28_0_0: 21300008
+      Zone28_0_1: 21300010
+      Zone28_0_2: 21300012
+      Zone28_0_3: 21300014
+      Zone29_0_0: 21300016
+      Zone29_0_1: 21300018
+      Zone29_0_2: 21300020
+      Zone29_0_3: 21300022
+      Zone29_1_0: 21300024
+      Zone29_1_1: 21300026
+      Zone29_1_2: 21300028
+      Zone29_1_3: 21300030
+      Zone29_2_0: 21300032
+      Zone29_2_1: 21300034
+      Zone29_2_2: 21300036
+      Zone29_2_3: 21300038

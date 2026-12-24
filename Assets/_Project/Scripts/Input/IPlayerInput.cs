@@ -10,6 +10,7 @@ namespace MaPhap.Input
 
         /// <summary>Trả true một lần cho mỗi lần bấm nhảy. Bấm khi đang trên không = bay.</summary>
         bool ConsumeJump();
+        bool HoldAltitude => false;
 
         /// <summary>Trả true một lần cho mỗi lần bấm Chiêu 1 (đấm/đá).</summary>
         bool ConsumeAttack();

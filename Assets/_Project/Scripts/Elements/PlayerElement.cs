@@ -47,13 +47,13 @@ namespace MaPhap.Elements
 
         private void Start() => ApplyBonus();
 
-        private void OnEnable() { if (_allowKeySwitch) _switchAction.Enable(); }
+        private void OnEnable() { if (Application.isEditor && _allowKeySwitch) _switchAction.Enable(); }
         private void OnDisable() => _switchAction.Disable();
         private void OnDestroy() => _switchAction.Dispose();
 
         private void Update()
         {
-            if (_allowKeySwitch && _switchAction.WasPressedThisFrame()) Next();
+            if (Application.isEditor && _allowKeySwitch && _switchAction.WasPressedThisFrame()) Next();
         }
 
         public void Next() => SetIndex(NextIndex(_index, _elements.Count));

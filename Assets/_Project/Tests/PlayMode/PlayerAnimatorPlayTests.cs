@@ -39,6 +39,76 @@ namespace MaPhap.Tests
         private string Frame => _rig.MyBody.Visual.sprite.name;
 
         [UnityTest]
+        public IEnumerator HurtReturnsToIdle()
+        {
+            yield return _rig.StandAt(0f);
+            _rig.MyBody.ReceiveHit(10, false);
+            Assert.AreEqual(PlayerState.Hurt, _rig.Motor.State);
+            Assert.AreEqual(PlayerAnim.Hurt, _anim.Current);
+            yield return new WaitForSeconds(.45f);
+            Assert.AreEqual(PlayerState.Idle, _rig.Motor.State);
+        }
+
+        [UnityTest]
+        public IEnumerator AttackStopsRunningUntilLastFrame()
+        {
+            yield return _rig.StandAt(0f);
+            _rig.Input.MoveValue = Vector2.right;
+            yield return new WaitForFixedUpdate();
+            Assert.IsTrue(_rig.Skill<MeleeStrikeSkill>().TryStrike());
+            Assert.AreEqual(PlayerState.Attack, _rig.Motor.State);
+            yield return new WaitForFixedUpdate();
+            Assert.AreEqual(0f, _rig.Motor.Velocity.x, .01f);
+            yield return new WaitForSeconds(.4f);
+            Assert.AreEqual(PlayerState.Run, _rig.Motor.State);
+        }
+
+        [UnityTest]
+        public IEnumerator JumpFallsFasterAndShadowFindsClosestPlatform()
+        {
+            yield return _rig.StandAt(0f);
+            var shadow = GameObject.Find("Bóng chân").GetComponent<SpriteRenderer>();
+            Assert.IsTrue(shadow.enabled);
+            float floor = shadow.transform.position.y;
+            _rig.Motor.QueueJump();
+            yield return new WaitForFixedUpdate();
+            Assert.AreEqual(PlayerState.Jump, _rig.Motor.State);
+            float gravity = _rig.Body.gravityScale;
+            yield return new WaitForSeconds(.48f);
+            Assert.AreEqual(PlayerState.Fall, _rig.Motor.State);
+            Assert.Greater(_rig.Body.gravityScale, gravity);
+            Assert.IsTrue(shadow.enabled);
+            Assert.AreEqual(floor, shadow.transform.position.y, .05f);
+            Assert.Less(shadow.transform.localScale.x, 1f);
+            var platform = new GameObject("Ledge").AddComponent<BoxCollider2D>();
+            platform.transform.position = Vector2.up * (floor + .5f);
+            yield return new WaitForFixedUpdate();
+            yield return null;
+            yield return null;
+            Assert.AreEqual(floor + 1f, shadow.transform.position.y, .05f);
+            UnityEngine.Object.Destroy(platform.gameObject);
+        }
+
+        [UnityTest]
+        public IEnumerator HoldingAltitudeConsumesKiAndDashTakesPriority()
+        {
+            yield return _rig.StandAt(0f, 5f);
+            _rig.Input.HoldAltitude = true;
+            long before = _rig.Me.Ki;
+            _rig.Motor.QueueJump();
+            yield return new WaitForSeconds(.25f);
+            float y = _rig.Body.position.y;
+            yield return new WaitForSeconds(1.2f);
+            Assert.AreEqual(PlayerState.Fly, _rig.Motor.State);
+            Assert.AreEqual(y, _rig.Body.position.y, .02f);
+            Assert.Less(_rig.Me.Ki, before);
+            _rig.Motor.StartDash(Vector2.right, .1f);
+            Assert.AreEqual(PlayerState.Dash, _rig.Motor.State);
+            yield return new WaitForSeconds(.2f);
+            Assert.AreEqual(PlayerState.Fly, _rig.Motor.State);
+        }
+
+        [UnityTest]
         public IEnumerator Locomotion_FollowsMovement()
         {
             yield return _rig.StandAt(0f);

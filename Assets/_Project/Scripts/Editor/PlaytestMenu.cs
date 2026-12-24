@@ -15,6 +15,57 @@ namespace MaPhap.Editor
         private const string GainPath = "MaPhap/Chơi thử/Thêm 10 triệu Tinh Lực + Tinh Năng";
         private const string RestorePath = "MaPhap/Chơi thử/Hồi đầy HP và KI (phím F8)";
 
+        private const string AllPath = "MaPhap/Chơi thử/Mở 8 ô và đổi hệ Q R T (F6)";
+        private const string AllKey = "MaPhap.Playtest.AllSkills";
+        private static SkillUnlocks _preview;
+        private static bool AllSkills => EditorPrefs.GetBool(AllKey, true);
+
+        [MenuItem(AllPath, priority = 2)]
+        private static void ToggleAll()
+        {
+            EditorPrefs.SetBool(AllKey, !AllSkills);
+            if (_preview != null) _preview.PreviewSkills(AllSkills, FullKi);
+        }
+
+        [MenuItem(AllPath, true)]
+        private static bool CheckAll()
+        {
+            Menu.SetChecked(AllPath, AllSkills);
+            return true;
+        }
+
+        private const string CooldownPath = "MaPhap/Chơi thử/Bỏ hồi chiêu cho nhân vật này (F9)";
+        private const string CooldownKey = "MaPhap.Playtest.CooldownProfile";
+        private static string _profileKey;
+
+        // Chỉ nhân vật đầu tiên trong phiên Editor được bật sẵn. Không ghi vào save.
+        private static bool SkipCooldown => SessionState.GetString(CooldownKey, "") == _profileKey;
+
+        private static void ApplyCooldownMode()
+        {
+            bool skip = SkipCooldown;
+            foreach (var skill in _preview.GetComponents<ActiveSkill>())
+                skill.PreviewNoCooldown = skip;
+        }
+
+        [MenuItem(CooldownPath, priority = 3)]
+        private static void ToggleCooldown()
+        {
+            if (!_active || !_preview) return;
+            SessionState.SetString(CooldownKey, SkipCooldown ? "" : _profileKey);
+            ApplyCooldownMode();
+            CombatText.Show(_preview.transform.position + Vector3.up,
+                SkipCooldown ? "Đã bỏ hồi chiêu" : "Hồi chiêu bình thường", CombatText.Notice);
+        }
+
+        [MenuItem(CooldownPath, true)]
+        private static bool CheckCooldown()
+        {
+            bool available = Application.isPlaying && _active && _preview != null;
+            Menu.SetChecked(CooldownPath, available && SkipCooldown);
+            return available;
+        }
+
         private const string FullKiPath = "MaPhap/Chơi thử/KI tối đa, luôn đầy";
         private const string FullKiKey = "MaPhap.Playtest.FullKi";
 
@@ -46,8 +97,24 @@ namespace MaPhap.Editor
 
         private static void CheckKey()
         {
-            if (!Application.isPlaying || Time.frameCount == _keyFrame) return;
+            if (!Application.isPlaying || MaPhap.World.MapMemory.TrialSession || Time.frameCount == _keyFrame ||
+                SessionState.GetBool("MaPhap.TestArena.Active", false)) return;
             _keyFrame = Time.frameCount;
+            if (_active && _preview == null && Time.frameCount % 15 == 0)
+            {
+                var journey = Object.FindAnyObjectByType<World.OriginJourney>();
+                if (journey != null && journey.Profile != null)
+                {
+                    _preview = journey.GetComponent<SkillUnlocks>();
+                    _profileKey = $"{(int)journey.Profile.Element}:{journey.Profile.Name}";
+                    if (SessionState.GetString(CooldownKey, "unset") == "unset")
+                        SessionState.SetString(CooldownKey, _profileKey);
+                    ApplyCooldownMode();
+                    _preview.PreviewSkills(AllSkills, FullKi);
+                }
+            }
+            if (_active && Keyboard.current != null && Keyboard.current.f6Key.wasPressedThisFrame) ToggleAll();
+            if (_active && Keyboard.current != null && Keyboard.current.f9Key.wasPressedThisFrame) ToggleCooldown();
             if (Keyboard.current != null && Keyboard.current.f8Key.wasPressedThisFrame) Restore();
             if (Keyboard.current != null && Keyboard.current.f7Key.wasPressedThisFrame) NextLevel();
             if (_trialLevel > 1 && _leveled == null && Time.frameCount % 15 == 0) ApplyLevel(false);
@@ -67,7 +134,8 @@ namespace MaPhap.Editor
             if (!ReferenceEquals(me, _boosted))
             {
                 _boosted = me;
-                RaiseKi(me);
+                // Never write the temporary 500k base into a saved campaign.
+                if (!_player.TryGetComponent<World.OriginJourney>(out _)) RaiseKi(me);
             }
             me.RestoreKi(me.MaxKi);
         }
@@ -86,7 +154,11 @@ namespace MaPhap.Editor
         });
 
         [MenuItem(FullKiPath, priority = 0)]
-        private static void ToggleFullKi() => FullKi = !FullKi;
+        private static void ToggleFullKi()
+        {
+            FullKi = !FullKi;
+            if (_preview != null) _preview.PreviewSkills(AllSkills, FullKi);
+        }
 
         [MenuItem(FullKiPath, true)]
         private static bool ShowFullKi()
@@ -119,14 +191,14 @@ namespace MaPhap.Editor
             scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
             scaler.referenceResolution = new Vector2(1280, 720);
             scaler.matchWidthOrHeight = 0.5f;
-            Image back = Box(_bar.transform, new Color(0.05f, 0.08f, 0.2f, 0.75f), 0f, 372f, 44f);
+            Image back = Box(_bar.transform, new Color32(18, 39, 52, 210), 0f, 360f, 40f);
             back.rectTransform.anchorMin = back.rectTransform.anchorMax = back.rectTransform.pivot = new Vector2(0.5f, 1f);
-            back.rectTransform.anchoredPosition = new Vector2(27f, -10f);
+            back.rectTransform.anchoredPosition = new Vector2(0f, -118f);
             Caption(Box(back.transform, Color.clear, -108f, 140f, 36f).transform, "Thử chiêu cấp");
             for (int i = 0; i < TrialLevels.Length; i++)
             {
                 int level = TrialLevels[i];
-                _levelButtons[i] = Box(back.transform, Color.white, 0f + i * 50f, 44f, 34f);
+                _levelButtons[i] = Box(back.transform, Color.white, i * 49f, 44f, 31f);
                 _levelButtons[i].gameObject.AddComponent<Button>().onClick.AddListener(() =>
                 {
                     _trialLevel = level;
@@ -154,7 +226,7 @@ namespace MaPhap.Editor
             label.rectTransform.anchorMin = Vector2.zero;
             label.rectTransform.anchorMax = Vector2.one;
             label.rectTransform.sizeDelta = Vector2.zero;
-            label.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            label.font = World.WorldLabel.Face;
             label.fontSize = 17;
             label.fontStyle = FontStyle.Bold;
             label.alignment = TextAnchor.MiddleCenter;

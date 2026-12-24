@@ -11,10 +11,22 @@ namespace MaPhap.Tests
         public static AsyncOperation Load()
         {
 #if UNITY_EDITOR
+            // Tách chỉ số thử tự động khỏi chế độ F6 và hồi KI của người chơi.
+            UnityEditor.SessionState.SetBool("MaPhap.TestArena.Active", true);
+            UnityEditor.EditorApplication.playModeStateChanged -= ResetPreview;
+            UnityEditor.EditorApplication.playModeStateChanged += ResetPreview;
             return UnityEditor.SceneManagement.EditorSceneManager.LoadSceneAsyncInPlayMode(Path, new LoadSceneParameters(LoadSceneMode.Single));
 #else
             return SceneManager.LoadSceneAsync("Map_PhongThu", LoadSceneMode.Single);
 #endif
         }
+#if UNITY_EDITOR
+        private static void ResetPreview(UnityEditor.PlayModeStateChange state)
+        {
+            if (state != UnityEditor.PlayModeStateChange.ExitingPlayMode) return;
+            UnityEditor.SessionState.EraseBool("MaPhap.TestArena.Active");
+            UnityEditor.EditorApplication.playModeStateChanged -= ResetPreview;
+        }
+#endif
     }
 }

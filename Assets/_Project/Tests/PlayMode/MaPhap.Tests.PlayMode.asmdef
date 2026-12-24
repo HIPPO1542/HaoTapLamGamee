@@ -2,6 +2,9 @@
     "name": "MaPhap.Tests.PlayMode",
     "rootNamespace": "MaPhap.Tests",
     "references": [
+        "MaPhap.Client",
+        "MaPhap.Shared",
+        "MaPhap.Server",
         "MaPhap.Runtime",
         "UnityEngine.UI",
         "Unity.InputSystem",

@@ -9,6 +9,7 @@ using static MaPhap.UI.OriginUi;
 
 namespace MaPhap.UI
 {
+    [DefaultExecutionOrder(120)]
     public sealed class OriginTracker : MonoBehaviour
     {
         private OriginJourney _journey;
@@ -29,6 +30,9 @@ namespace MaPhap.UI
         private GameObject _chest;
         private float _nextRefresh;
         private bool _ready;
+        private Rect _safeArea;
+        private Vector2 _layoutSize;
+        private bool _hasBuff;
         private GameObject _clue;
         private float _clueUntil;
 
@@ -36,6 +40,7 @@ namespace MaPhap.UI
         {
             _journey = journey;
             _hud = hud;
+            _hud.QuestOpened += ShowJournal;
             // Cùng chế độ 1280 × 720 Expand với canvas Hành trình, kể cả khi đổi Free Aspect.
             hud.GetComponent<CanvasScaler>().screenMatchMode = CanvasScaler.ScreenMatchMode.Expand;
             _frame = (RectTransform)hud.transform.Find("PlayerFrame");
@@ -80,6 +85,16 @@ namespace MaPhap.UI
                 if (text.name == "Crystals") _crystals = text;
         }
 
+        private void OnDestroy()
+        {
+            if (_hud) _hud.QuestOpened -= ShowJournal;
+        }
+
+        private void ShowJournal()
+        {
+            if (_ready) RefreshJournal(Direction() + _journey.Objective);
+        }
+
         private void Redeem(int id)
         {
             bool used = _journey.UseCapsule(id);
@@ -90,6 +105,7 @@ namespace MaPhap.UI
         public void Rebuild()
         {
             _canvas = CanvasRoot("Hành trình", 15);
+            _layoutSize = Vector2.zero;
             _hud.Dialogue=new NpcDialogue(_journey,_hud,_canvas);
             _quest = Box(_canvas,"Quest",0,0,_frame.rect.width,86,Color.clear).rectTransform;
             _quest.anchorMin = _quest.anchorMax = _quest.pivot = Vector2.up;
@@ -101,7 +117,7 @@ namespace MaPhap.UI
             _action = _interact.GetComponentInChildren<Text>();
             var eat = Action(_canvas, "Eat", "", 0, 0, 166, 38, Mint, _journey.Eat);
             HudLayout.ButtonFace(eat.transform,_hud.Frames.Paper);
-            Box(eat.transform,"Fruit",-60,0,29,29,Color.white,_hud.Icons[HudIcon.Fruit]);
+            Box(eat.transform,"Fruit",-60,0,29,29,Color.white,InventoryIcons.Bag(OriginBag.Fruit, _hud.Icons)).preserveAspect = true;
             _eat = (RectTransform)eat.transform;
             _eat.anchorMin = _eat.anchorMax = _eat.pivot = Vector2.up;
             _fruit = eat.GetComponentInChildren<Text>();
@@ -154,7 +170,7 @@ namespace MaPhap.UI
             Box(panel.transform,"Cub",-268,0,78,72,Color.white,boss.Sprite).preserveAspect = true;
             Box(panel.transform,"Pipe",-238,-24,54,25,Color.white,art.BrokenPipe()).preserveAspect = true;
             Label(panel.transform,boss.DisplayName + " • " + _journey.Lore.Name,40,27,508,29,18,Amber,TextAnchor.MiddleLeft);
-            Label(panel.transform,"Một con non kéo mẩu ống đồng tới chân bạn. Trên cổ con đầu đàn còn mắc thẻ của đoàn khảo sát Thác Bạc.",
+            Label(panel.transform,"Con non đẩy mẩu ống đồng nát tới chân bạn. Trên cổ con đầu đàn mắc thẻ đồng dính máu của đoàn Thác Bạc.",
                 40,-14,508,54,17,Paper,TextAnchor.MiddleLeft);
             _clueUntil = Time.unscaledTime + 6;
         }
@@ -181,12 +197,18 @@ namespace MaPhap.UI
             if (!_ready || !_canvas || !_canvas.gameObject.activeInHierarchy) return;
             Dialogue.Position();
             Rect safe = Screen.safeArea;
-            float scale = Mathf.Max(0.01f, Screen.height / _canvas.rect.height);
+            var size = _canvas.rect.size;
+            bool buff = !string.IsNullOrEmpty(_hud.BuffText);
+            if (size.y <= 0 || (size == _layoutSize && safe == _safeArea && buff == _hasBuff)) return;
+            _safeArea = safe;
+            _layoutSize = size;
+            _hasBuff = buff;
+            float scale = Mathf.Max(0.01f, Screen.height / size.y);
             var corner = new Vector2(12 + safe.xMin / scale, -12 - (Screen.height - safe.yMax) / scale);
             _frame.anchoredPosition = corner;
             corner.y -= _frame.rect.height + 4;
             _buffs.anchoredPosition = corner + Vector2.right * 4;
-            if (!string.IsNullOrEmpty(_hud.BuffText)) corner.y -= _buffs.rect.height + 4;
+            if (buff) corner.y -= _buffs.rect.height + 4;
             _quest.anchoredPosition = corner;
             _eat.anchoredPosition = new Vector2(corner.x,-_canvas.rect.height+62+safe.yMin/scale);
         }
@@ -206,15 +228,22 @@ namespace MaPhap.UI
                 _action.text += $"   {p.Ripe}/{_journey.Data.Capacity}";
             }
             if (_clue && Time.unscaledTime >= _clueUntil) Destroy(_clue);
-            _spirit.Tick(objective,Direction(),!Visible || _clue || _chest.activeSelf);
+            string direction = Direction();
+            _spirit.Tick(objective,direction,!Visible || _clue || _chest.activeSelf);
             long cooldown = Math.Max(0, p.CanEatAt - OriginJourney.Now);
             _fruit.text = cooldown > 0 ? $"Linh Đan   {cooldown}s" : $"H   Linh Đan ×{p.Fruits}";
             if (prompt != "Rương cá nhân") _chest.SetActive(false);
             _chestCount.text = $"Linh Đan     Túi  {p.Fruits}     •     Rương  {p.StoredFruit}";
             if (_crystals != null) _crystals.text = "Tinh Thạch: " + p.Crystals;
+            if (_hud.QuestPage.gameObject.activeInHierarchy) RefreshJournal(direction + objective);
+        }
+
+        private void RefreshJournal(string objective)
+        {
+            var p = _journey.Profile;
             _chapter.text=_journey.Title;
             _place.text="Đang ở "+_hud.MapName;
-            _log.text=Direction()+objective;
+            _log.text=objective;
             bool reward = p.Quests.Capsule;
             bool full = p.Inventory.Size >= OriginBag.Maximum;
             _tips.text=_journey.QuestDetails;

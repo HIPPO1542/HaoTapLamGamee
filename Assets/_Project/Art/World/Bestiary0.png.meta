@@ -1,0 +1,329 @@
+fileFormatVersion: 2
+guid: 1226af810b405440accd9ea6862055bf
+TextureImporter:
+  serializedVersion: 13
+  mipmaps:
+    enableMipMap: 0
+    sRGBTexture: 1
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    wrapU: 1
+    wrapV: 1
+  nPOTScale: 0
+  spriteMode: 2
+  spriteMeshType: 0
+  spritePixelsToUnits: 32
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  textureType: 8
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    textureFormat: -1
+    textureCompression: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Zone8_0_0
+      rect:
+        serializedVersion: 2
+        x: 22
+        y: 1164
+        width: 236
+        height: 169
+      alignment: 9
+      pivot: {x: 0.5, y: 0.50000000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: 02305410000000000800000000000000
+      internalID: 21300000
+    - serializedVersion: 2
+      name: Zone8_0_1
+      rect:
+        serializedVersion: 2
+        x: 307
+        y: 1163
+        width: 228
+        height: 181
+      alignment: 9
+      pivot: {x: 0.5, y: 0.46685083}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: 22305410000000000800000000000000
+      internalID: 21300002
+    - serializedVersion: 2
+      name: Zone8_0_2
+      rect:
+        serializedVersion: 2
+        x: 577
+        y: 1168
+        width: 242
+        height: 155
+      alignment: 9
+      pivot: {x: 0.5, y: 0.54516129}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: 42305410000000000800000000000000
+      internalID: 21300004
+    - serializedVersion: 2
+      name: Zone8_0_3
+      rect:
+        serializedVersion: 2
+        x: 859
+        y: 1163
+        width: 247
+        height: 165
+      alignment: 9
+      pivot: {x: 0.5, y: 0.51212121}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: 62305410000000000800000000000000
+      internalID: 21300006
+    - serializedVersion: 2
+      name: Zone8_1_0
+      rect:
+        serializedVersion: 2
+        x: 29
+        y: 894
+        width: 219
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.50000000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: 82305410000000000800000000000000
+      internalID: 21300008
+    - serializedVersion: 2
+      name: Zone8_1_1
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 892
+        width: 220
+        height: 213
+      alignment: 9
+      pivot: {x: 0.5, y: 0.50000000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: a2305410000000000800000000000000
+      internalID: 21300010
+    - serializedVersion: 2
+      name: Zone8_1_2
+      rect:
+        serializedVersion: 2
+        x: 587
+        y: 876
+        width: 220
+        height: 141
+      alignment: 9
+      pivot: {x: 0.5, y: 0.50000000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: c2305410000000000800000000000000
+      internalID: 21300012
+    - serializedVersion: 2
+      name: Zone8_1_3
+      rect:
+        serializedVersion: 2
+        x: 863
+        y: 899
+        width: 228
+        height: 155
+      alignment: 9
+      pivot: {x: 0.5, y: 0.50000000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: e2305410000000000800000000000000
+      internalID: 21300014
+    - serializedVersion: 2
+      name: Zone9_0_0
+      rect:
+        serializedVersion: 2
+        x: 35
+        y: 601
+        width: 191
+        height: 199
+      alignment: 9
+      pivot: {x: 0.5, y: 0.50000000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: 03305410000000000800000000000000
+      internalID: 21300016
+    - serializedVersion: 2
+      name: Zone9_0_1
+      rect:
+        serializedVersion: 2
+        x: 305
+        y: 606
+        width: 223
+        height: 191
+      alignment: 9
+      pivot: {x: 0.5, y: 0.52094241}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: 23305410000000000800000000000000
+      internalID: 21300018
+    - serializedVersion: 2
+      name: Zone9_0_2
+      rect:
+        serializedVersion: 2
+        x: 584
+        y: 601
+        width: 223
+        height: 173
+      alignment: 9
+      pivot: {x: 0.5, y: 0.57514451}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: 43305410000000000800000000000000
+      internalID: 21300020
+    - serializedVersion: 2
+      name: Zone9_0_3
+      rect:
+        serializedVersion: 2
+        x: 856
+        y: 601
+        width: 247
+        height: 192
+      alignment: 9
+      pivot: {x: 0.5, y: 0.51822917}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: 63305410000000000800000000000000
+      internalID: 21300022
+    - serializedVersion: 2
+      name: Zone9_1_0
+      rect:
+        serializedVersion: 2
+        x: 26
+        y: 340
+        width: 231
+        height: 164
+      alignment: 9
+      pivot: {x: 0.5, y: 0.50000000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: 83305410000000000800000000000000
+      internalID: 21300024
+    - serializedVersion: 2
+      name: Zone9_1_1
+      rect:
+        serializedVersion: 2
+        x: 321
+        y: 349
+        width: 212
+        height: 197
+      alignment: 9
+      pivot: {x: 0.5, y: 0.50000000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: a3305410000000000800000000000000
+      internalID: 21300026
+    - serializedVersion: 2
+      name: Zone9_1_2
+      rect:
+        serializedVersion: 2
+        x: 584
+        y: 347
+        width: 230
+        height: 141
+      alignment: 9
+      pivot: {x: 0.5, y: 0.50000000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: c3305410000000000800000000000000
+      internalID: 21300028
+    - serializedVersion: 2
+      name: Zone9_1_3
+      rect:
+        serializedVersion: 2
+        x: 853
+        y: 347
+        width: 254
+        height: 171
+      alignment: 9
+      pivot: {x: 0.5, y: 0.50000000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: e3305410000000000800000000000000
+      internalID: 21300030
+    - serializedVersion: 2
+      name: Zone10_0_0
+      rect:
+        serializedVersion: 2
+        x: 15
+        y: 58
+        width: 253
+        height: 165
+      alignment: 9
+      pivot: {x: 0.5, y: 0.50000000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: 04305410000000000800000000000000
+      internalID: 21300032
+    - serializedVersion: 2
+      name: Zone10_0_1
+      rect:
+        serializedVersion: 2
+        x: 299
+        y: 52
+        width: 235
+        height: 228
+      alignment: 9
+      pivot: {x: 0.5, y: 0.50000000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: 24305410000000000800000000000000
+      internalID: 21300034
+    - serializedVersion: 2
+      name: Zone10_0_2
+      rect:
+        serializedVersion: 2
+        x: 575
+        y: 41
+        width: 244
+        height: 165
+      alignment: 9
+      pivot: {x: 0.5, y: 0.50000000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: 44305410000000000800000000000000
+      internalID: 21300036
+    - serializedVersion: 2
+      name: Zone10_0_3
+      rect:
+        serializedVersion: 2
+        x: 849
+        y: 54
+        width: 253
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.50000000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      tessellationDetail: -1
+      spriteID: 64305410000000000800000000000000
+      internalID: 21300038
+    nameFileIdTable:
+      Zone8_0_0: 21300000
+      Zone8_0_1: 21300002
+      Zone8_0_2: 21300004
+      Zone8_0_3: 21300006
+      Zone8_1_0: 21300008
+      Zone8_1_1: 21300010
+      Zone8_1_2: 21300012
+      Zone8_1_3: 21300014
+      Zone9_0_0: 21300016
+      Zone9_0_1: 21300018
+      Zone9_0_2: 21300020
+      Zone9_0_3: 21300022
+      Zone9_1_0: 21300024
+      Zone9_1_1: 21300026
+      Zone9_1_2: 21300028
+      Zone9_1_3: 21300030
+      Zone10_0_0: 21300032
+      Zone10_0_1: 21300034
+      Zone10_0_2: 21300036
+      Zone10_0_3: 21300038

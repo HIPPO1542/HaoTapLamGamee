@@ -4,6 +4,33 @@ Mở [Map_KhoiDau](../Assets/_Project/Scenes/Map_KhoiDau.unity) trong Unity và 
 
 Trong tab **Game**, kéo thanh **Scale** về mức nhỏ nhất để thấy toàn bộ khung hình. Khi phóng to, Unity cắt cả cảnh lẫn giao diện ở mép. Ở Free Aspect, thử thay đổi chiều rộng cửa sổ. Chân dung, thanh HP/KI và lời nhắc của tinh linh phải nằm gọn ở góc trái, không chồng lên dòng buff hoặc nút Linh Đan.
 
+## Thử bốn pet trên Hào Test
+
+Trong Unity Editor, mở **Map_KhoiDau**, bấm **Play** và chọn **Hào Test • Không lưu**. Thanh Long ra trận đầu tiên. Nhấn **F7** hoặc bấm **TEST F7** rồi chọn Thanh Long, Bạch Hổ, Huyền Quy hoặc Phượng Hoàng ở hàng **Pet cấp 7**.
+
+Mỗi con có 10 tỷ TL và bốn chiêu cấp 7, gồm đòn cơ bản, chủ động, bị động và tuyệt kỹ. Một lần chỉ gọi một con. Đổi sang con khác rồi chọn lại để thử bộ chiêu cũ trong cùng phiên. Thoát phiên sẽ đặt lại đội pet thử. Hồ sơ nhân vật chính được giữ riêng.
+
+## Thử đủ kỹ năng trên nhân vật đã lưu
+
+Trong Unity Editor, bấm Play ở Map_KhoiDau và chọn nhân vật. Chế độ mở 8 ô mặc định bật cho các nhân vật chơi thử trong Editor. Phím **F6** hoặc menu **MaPhap > Chơi thử > Mở 8 ô và đổi hệ Q R T** bật/tắt chế độ này. Editor nhớ lựa chọn cho phiên sau.
+
+- **Q** đổi Ngũ Hành, **R** đổi Dị Biến, **T** đổi Lĩnh Vực. Dùng **1–8** để thử chiêu. Phím **F7** đổi cấp thử 1, 3, 5, 7. Phím **F8** hồi đầy HP và KI.
+- Khi bật cả mở 8 ô và **KI tối đa, luôn đầy**, chiêu không trừ KI trên nhân vật đi nhiệm vụ. Tắt tùy chọn KI để thử đúng chi phí. Hồi chiêu và điều kiện chọn đích vẫn giữ nguyên.
+- Chuyển map rồi tắt F6 để kiểm tra hệ gốc và các ô thực sự đã học. Chế độ này không thay quê, không cấp đột phá và không ghi các ô mở thử vào hồ sơ. Tiến độ nhiệm vụ và phần thưởng vẫn được lưu như bình thường. Khi thử tiến trình chuẩn, hãy tắt cả hai tùy chọn và vào lại nhân vật để bỏ cấp chiêu thử.
+
+## Chuyển động và chiều rộng bản đồ
+
+Đổi hệ bằng Q vẫn giữ nguyên tuyến. Ở tuyến Mộc, đi từ gốc cổ thụ qua suối tới cửa hang rồi lên đồi tới Đường Mòn. Mỗi tuyến có cùng bộ chiều rộng, tính bằng unit.
+
+- Chạy qua lại, nhả phím rồi quay đầu. Nhìn bàn chân trụ, cổ tay và đai lưng. Thử bật nhảy, đổi hướng bay, đáp xuống và đánh đủ chuỗi đấm, đá, đòn kết.
+- Qua cầu ở Thanh Diệp và Bích Hải. Đứng yên quan sát sóng và vệt sáng ngay dưới ván. Kiểm tra chân vẫn đặt trên mặt cầu. Trong hang, kiểm tra nước, đuốc và giọt rơi. Làng Hỏa có dòng dung nham dưới cầu.
+- Bật tám ô rồi xem thanh chiêu và trang kỹ năng. Đổi Q, R và T. Hình ô 1–5, 6–7 và 8 phải đổi theo đúng nhóm. Thử cả lúc hồi chiêu.
+- So sánh chiều rộng từ biên trái tới biên phải theo bảng. Kiểm tra lúc đi và quay lại qua cổng. Kích thước áp dụng khi vào theo tuyến nhân vật. Trạm trung chuyển và các scene thử riêng giữ bố cục cũ.
+
+| Nhà | Làng | Cánh Đồng | Bìa Rừng | Đường Mòn | Hang | Tàn Tích |
+| --- | --- | --- | --- | --- | --- | --- |
+| 24 | 70 | 110 | 90 | 75 | 45 | 60 |
+
 ## HUD và menu nhân vật
 
 **Thử chạy bằng chuột hoặc chạm màn hình**
@@ -58,6 +85,9 @@ Mỗi tuyến có Nhà, Làng, Cánh Đồng, Bìa Rừng, Đường Mòn, hang 
 - Chạy `SkillTerrainTests` trong PlayMode để kiểm tra phần bù sát mặt dốc và chớp đòn cấp 7. Phần bù chỉ áp dụng khi người sử dụng ở sát đất và không nối qua vực đứt đoạn.
 
 ## Chuyển động trong cảnh
+
+- Ở làng Mộc, chạy từ lò rèn qua trưởng làng và cầu. Thử đi chậm, dừng, quay đầu và bay. Theo dõi viền mái nhà, đám lá, chân dốc và biển tên NPC. Kiểm tra khi cửa sổ Game ở 960 × 540 và 1280 × 720, ưu tiên Scale 1× nếu đủ chỗ để tránh Unity thu nhỏ ảnh lần nữa.
+- Trong lúc chạy, khung HP/KI và các nút phải đứng yên. Bấm NPC khi camera còn cuộn để kiểm tra vùng bấm. Bấm Đốm Ngọc để kiểm tra nhật ký có nội dung ngay khi mở. Đi qua cổng và đổi kích thước cửa sổ để kiểm tra camera không trượt từ vị trí cũ.
 
 - Đứng cạnh Thợ Rèn, chủ tiệm, người coi bến, Trưởng làng hoặc Đạo Sư khoảng 10 giây. Quan sát nhịp hạ vai, gật đầu và cử động tay. Búa xoay nhẹ theo bàn tay thợ rèn. Kiểm tra chân, bảng tên và vị trí bấm **F** vẫn cố định. Thử lại ở Vân Chi và Lâm Phong tại trạm.
 - Mở Inspector của NPC khi chơi. Trường Sprite phải đổi theo từng tư thế, còn Local Scale và Local Position giữ nguyên. Bộ hình tạm có 14 mẫu, mỗi mẫu 10 khung. Khi đổi hình nguồn, kiểm tra lại khớp trong [NpcPoseBaker](../Assets/_Project/Scripts/Editor/NpcPoseBaker.cs) rồi chọn **MaPhap > Dựng khung đứng NPC** để tạo lại bộ hình.

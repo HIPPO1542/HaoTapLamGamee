@@ -1,0 +1,6 @@
+{
+    "name": "MaPhap.Client",
+    "rootNamespace": "MaPhap",
+    "references": [],
+    "autoReferenced": false
+}

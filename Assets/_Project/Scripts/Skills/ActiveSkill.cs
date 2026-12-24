@@ -1,3 +1,4 @@
+using MaPhap.Server.Skills;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -17,6 +18,7 @@ namespace MaPhap.Skills
     [NoAutoStaticsCleanup]
     public abstract class ActiveSkill : MonoBehaviour
     {
+        private static readonly Unity.Profiling.ProfilerMarker MeasureHit = new Unity.Profiling.ProfilerMarker("MaPhap.Hit");
         [SerializeField] protected SkillDefinition _skill;
         [Tooltip("Cấp kỹ năng 1–7 (trần theo đột phá)")]
         [SerializeField, Range(1, 7)] protected int _level = 1;
@@ -74,8 +76,14 @@ namespace MaPhap.Skills
         public ElementDefinition CurrentElement => _element != null ? _element.Current : null;
         public bool Unlocked => _unlocks == null || _skill == null || _unlocks.IsUnlocked(_skill.Slot);
         /// <summary>Hồi chiêu ở cấp hiện tại (chưa tính bị làm chậm).</summary>
-        public float CurrentCooldown => _skill != null ? _skill.GetCooldown(_level) : 0f;
-        public float CooldownRemaining => _cooldown.Remaining(Time.time);
+        public float CurrentCooldown => PreviewNoCooldown ? 0f : BaseCooldown;
+#if UNITY_EDITOR
+        public bool PreviewNoCooldown { get; set; }
+#else
+        private const bool PreviewNoCooldown = false;
+#endif
+        protected virtual float BaseCooldown => _skill != null ? _skill.GetCooldown(_level) : 0f;
+        public float CooldownRemaining => PreviewNoCooldown ? 0f : _cooldown.Remaining(Time.time);
 
         /// <summary>% KI so với bảng chung theo hệ (Kim 85 ở ô 1–2).</summary>
         protected virtual int KiCostPercent => 100;
@@ -87,9 +95,7 @@ namespace MaPhap.Skills
             {
                 if (_skill == null || _stats == null) return 0;
                 long cost = _skill.GetKiCost(_level, _stats.Stats.MaxKi);
-                int pct = KiCostPercent;
-                if (pct <= 0 || pct == 100 || cost <= 0) return cost;
-                return Math.Max(1, (long)Math.Round(cost * pct / 100.0));
+                return SkillCost.Adjust(cost, KiCostPercent);
             }
         }
 
@@ -105,9 +111,56 @@ namespace MaPhap.Skills
             return _level;
         }
 
+        private PlayerVariant _build;
+
+        protected SkillHitResult ResolveHit(CharacterStats me, ElementDefinition element, Damageable target, SkillHitSpec spec, float bonusPercent = 0f)
+        {
+            int slot = _skill.Slot;
+            float factor = _build ? _build.Factor() : 1f;
+            // Dị biến không gieo hiệu ứng ngũ hành nhưng vẫn nhận hệ số vai trò của chủ.
+            var origin = element ? element : CurrentElement;
+            if (origin)
+            {
+                var rules = CombatTuning.Current;
+                factor *= rules.Damage(origin.Type, CombatTuning.Stage(_unlocks));
+                if (slot == 4 && origin.Type == ElementType.Hoa &&
+                    ((target.TryGetComponent(out Enemies.EnemyController enemy) && (enemy.Healing || enemy.WindingUp)) ||
+                     (target.TryGetComponent(out DomainSkill domain) && domain.Casting)))
+                    factor *= rules.FireMultiplier;
+            }
+            spec.Percent *= factor;
+            spec.Flat = (long)Math.Round(spec.Flat * (double)factor);
+            if (_build)
+            {
+                if ((slot == 6 || slot == 7) && _build.Current && _build.Current.Type == VariantType.Loi)
+                {
+                    var c = _build.Current.Control;
+                    spec.PiercePercent = c.PiercePercent;
+                    spec.ShieldPower = c.ShieldPower;
+                    spec.NonCritical = ElementOnHit.PercentOf(me.CongLuc, bonusPercent * factor * SkillLevelRules.DamageMultiplier(_level) * (100 + me.Bonus.DamagePercent) / 100f);
+                }
+            }
+            StatusEffects waterTarget = null;
+            if (slot == 3 && element && element.Type == ElementType.Thuy)
+                target.TryGetComponent(out waterTarget);
+            bool slowed = waterTarget && waterTarget.State.IsSlowed(Time.time);
+            var result = SkillHit.Deal(me, element, target, spec, _rng);
+            if (waterTarget && result.Dealt > 0)
+            {
+                if (waterTarget.IsBoss)
+                {
+                    if (target.TryGetComponent(out Enemies.EnemyController boss)) boss.ChillChannel();
+                }
+                else if (slowed) waterTarget.TryWaterLock();
+            }
+            if (_build && slot <= 2 && result.Dealt > 0) _build.GainMarks(true);
+            return result;
+        }
+
         protected virtual void Awake()
         {
             if (_body != null) _idleSprite = _body.sprite;
+            _build = GetComponent<PlayerVariant>();
             _myStatus = GetComponent<StatusEffects>();
             _animator = GetComponent<PlayerAnimator>();
             _focus = GetComponent<PlayerFocus>();
@@ -132,8 +185,9 @@ namespace MaPhap.Skills
         /// <summary>Gây <paramref name="percent"/>% Công Lực (số cấp 1) lên một mục tiêu, đã nhân cấp và buff sát thương.</summary>
         /// <param name="canProc">Cho gieo hiệu ứng hệ. Chiêu nhiều nhịp chỉ gieo một lần cho mỗi mục tiêu.</param>
         /// <param name="direct">Đòn trúng trực tiếp thì chuyển mục tiêu đang chọn sang con này.</param>
-        protected SkillHitResult HitTarget(ElementDefinition element, int level, Damageable target, float percent, bool canProc, bool direct, int giapIgnorePercent = 0)
+        protected SkillHitResult HitTarget(ElementDefinition element, int level, Damageable target, float percent, bool canProc, bool direct, int giapIgnorePercent = 0, float bonusPercent = 0f)
         {
+            using var measurement = MeasureHit.Auto();
             CharacterStats me = _stats.Stats;
             var spec = new SkillHitSpec
             {
@@ -142,7 +196,7 @@ namespace MaPhap.Skills
                 CanProc = canProc,
                 GiapIgnorePercent = giapIgnorePercent,
             };
-            SkillHitResult result = SkillHit.Deal(me, element, target, spec, _rng);
+            SkillHitResult result = ResolveHit(me, element, target, spec, bonusPercent);
             if (direct) RaiseDirectHit(target);
             RaiseHit(target, result);
             return result;
@@ -171,7 +225,7 @@ namespace MaPhap.Skills
             Damageable focused = _focus != null && _focus.Current != null ? _focus.Current.Damageable : null;
             Damageable best = null;
             float bestDistance = float.MaxValue;
-            SkillTargets.InCircle(from, range, false, AimBuffer);
+            SkillTargets.InCircle(from, range, false, AimBuffer, source: this);
             foreach (Damageable d in AimBuffer)
             {
                 Vector2 to = (Vector2)d.transform.position - from;
@@ -185,15 +239,19 @@ namespace MaPhap.Skills
         }
 
         /// <summary>Hình chớp tại chỗ trúng, dùng hình đòn đánh của hệ (hình tạm).</summary>
-        protected static void SpawnImpact(ElementDefinition element, Vector2 at, float scale, int level)
+        protected void SpawnImpact(ElementDefinition element, Vector2 at, float scale, int level)
         {
-            if (element != null) SkillLook.Impact("Skill_Impact", element.HitFrames, element.StrikeSprite, Color.white, at, scale * 0.75f, 21, level, element.Skill2Sprite);
+            if (element == null) return;
+            if (_motor && _motor.LightFx) FrameFx.Burst("Skill_Impact", element.HitFrames, element.StrikeSprite, Color.white, at, scale * 0.75f, 21);
+            else SkillLook.Impact("Skill_Impact", element.HitFrames, element.StrikeSprite, Color.white, at, scale * 0.75f, 21, level, element.Skill2Sprite, _motor && _motor.ReduceParticles);
         }
 
         /// <summary>Chớp nổ của hệ Dị Biến (chỉ khi đã có dải khung hình).</summary>
-        protected static void SpawnImpact(VariantDefinition variant, Vector2 at, float scale, int level)
+        protected void SpawnImpact(VariantDefinition variant, Vector2 at, float scale, int level)
         {
-            if (variant != null) SkillLook.Impact("Variant_Impact", variant.HitFrames, null, Color.white, at, scale, 21, level);
+            if (variant == null) return;
+            if (_motor && _motor.LightFx) FrameFx.Burst("Variant_Impact", variant.HitFrames, null, Color.white, at, scale, 21);
+            else SkillLook.Impact("Variant_Impact", variant.HitFrames, null, Color.white, at, scale, 21, level, reduced: _motor && _motor.ReduceParticles);
         }
 
         // Hai nhịp ngắn: tia hội tụ cho đòn đánh, hai vệt dựng đứng cho khống chế.
@@ -209,9 +267,12 @@ namespace MaPhap.Skills
                 float size = SkillLook.Size(_level);
                 ray.transform.localScale = new Vector3(1.12f * size / sprite.bounds.size.x, 0.19f * size / sprite.bounds.size.y, 1);
                 ray.transform.rotation = Quaternion.Euler(0, 0, control ? 90 : 30 * side);
-                if (control) ray.gameObject.AddComponent<Drift>().Velocity = Vector2.up * 4f;
+                if (control) Drift.Set(ray, Vector2.up * 4f);
             }
         }
+
+        protected int DetailTier(int level) =>
+            _motor && _motor.ReduceParticles ? 0 : Mathf.Min(2, SkillLook.Tier(level));
 
         protected static void ShowPulse(ElementDefinition element, Vector2 from, Vector2 to, int level, bool compact = false)
         {
@@ -245,27 +306,27 @@ namespace MaPhap.Skills
         }
 
         /// <summary>Ô đã mở, hết hồi chiêu và không bị khống chế (chưa kiểm KI).</summary>
-        protected bool IsReady => Unlocked && CanAct && _cooldown.IsReady(Time.time);
+        protected bool IsReady => Unlocked && CanAct && CooldownRemaining <= 0f;
 
         /// <summary>Không bị choáng, đóng băng hay tê liệt.</summary>
-        protected bool CanAct => _myStatus == null || _myStatus.CanAct;
+        protected bool CanAct => _myStatus == null || (_myStatus.CanAct && (_skill.Slot == 1 || !_myStatus.State.SkillsLocked(Time.time)));
 
         /// <summary>Kiểm mọi điều kiện, trừ KI và bắt đầu hồi chiêu. <paramref name="cooldown"/> = hồi chiêu thực tế.</summary>
         protected bool TryBegin(out float cooldown)
         {
             cooldown = 0f;
-            if (_skill == null || _stats == null || !Unlocked || !CanAct) return false;
-            if (!_cooldown.IsReady(Time.time)) return false;
-            if (!_stats.Stats.TrySpendKi(CurrentKiCost))
-            {
-                if (!_stats.Stats.IsDead) Notice("Không đủ KI");
-                return false;
-            }
-            // Bị chậm tốc đánh thì hồi chiêu lâu hơn.
-            float attackSpeed = _myStatus != null ? Mathf.Max(0.1f, _myStatus.AttackSpeedMultiplier) : 1f;
-            if (_buffs != null && _skill.Slot <= 2) attackSpeed *= _buffs.AttackSpeedMultiplier; // buff tốc đánh chỉ cho đòn đánh thường và ô 2
-            cooldown = _skill.GetCooldown(_level) / attackSpeed;
-            _cooldown.Trigger(Time.time, cooldown);
+            if (_skill == null || _stats == null) return false;
+            long cost = CurrentKiCost;
+#if UNITY_EDITOR
+            if (PreviewNoCooldown) _cooldown.Trigger(Time.time, 0f);
+            if (_unlocks != null && _unlocks.FreePreviewKi) cost = 0;
+#endif
+            var result = SkillActivation.TryBegin(_stats.Stats, _cooldown, Time.time,
+                Unlocked && CanAct, cost, CurrentCooldown, _skill.Slot,
+                _myStatus != null ? _myStatus.AttackSpeedMultiplier : 1f,
+                _buffs != null ? _buffs.AttackSpeedMultiplier : 1f, out cooldown);
+            if (result == CastResult.NotEnoughKi) Notice("Không đủ KI");
+            if (result != CastResult.Started) return false;
             if (_motor != null) _motor.KeepHovering();
             CastTarget = Chosen;
             if (CastTarget != null && _motor != null && _skill.Slot != 5 && _skill.Slot != 3 && _skill.Slot != 8)
@@ -293,30 +354,37 @@ namespace MaPhap.Skills
 
         // Danh sách thuộc riêng lần ra chiêu. Không dò lại vị trí hoặc lấy thêm người giữa các nhịp.
         protected IEnumerator RepeatOn(List<Damageable> targets, bool allies, float duration, float interval,
-            Action<Damageable, int> apply)
+            Action<Damageable, int> apply, bool pooled = false)
         {
-            if (interval <= 0f) yield break;
-            float start = Time.time;
-            int count = Mathf.RoundToInt(duration / interval);
-            for (int tick = 1; tick <= count; tick++)
+            try
             {
-                while (Time.time - start < tick * interval - 0.001f)
+                if (interval <= 0f) yield break;
+                float start = Time.time;
+                int count = Mathf.RoundToInt(duration / interval);
+                for (int tick = 1; tick <= count; tick++)
                 {
-                    if (targets.Count == 0) yield break;
-                    yield return null;
-                    targets.RemoveAll(allies ? LostAlly : LostFoe);
+                    while (Time.time - start < tick * interval - 0.001f)
+                    {
+                        if (targets.Count == 0) yield break;
+                        yield return null;
+                        targets.RemoveAll(allies ? LostAlly : LostFoe);
+                    }
+                    foreach (Damageable target in targets)
+                        if ((allies ? !LostAlly(target) : !LostFoe(target)) && target.gameObject.scene == gameObject.scene) apply(target, tick);
                 }
-                foreach (Damageable target in targets)
-                    if (allies ? !LostAlly(target) : !LostFoe(target)) apply(target, tick);
+            }
+            finally
+            {
+                if (pooled) UnityEngine.Pool.ListPool<Damageable>.Release(targets);
             }
         }
 
         private static bool LostAlly(Damageable target) => !SkillTargets.IsAlly(target) || !target.isActiveAndEnabled;
         private static bool LostFoe(Damageable target) => !SkillTargets.IsFoe(target) || !target.isActiveAndEnabled;
 
-        protected void HealOverTime(List<Damageable> allies, ElementDefinition element, float duration, float interval, float percent)
+        protected void HealOverTime(List<Damageable> allies, ElementDefinition element, float duration, float interval, float percent, bool pooled = false)
         {
-            StartCoroutine(RepeatOn(allies, true, duration, interval, (ally, tick) => HealTick(ally, element, percent, tick)));
+            StartCoroutine(RepeatOn(allies, true, duration, interval, (ally, tick) => HealTick(ally, element, percent, tick), pooled));
         }
 
         /// <summary>Một nhịp hồi máu, kèm chiếc lá bay lên.</summary>
@@ -328,7 +396,7 @@ namespace MaPhap.Skills
                 ally.transform.position + Vector3.right * (tick % 2 == 0 ? 0.36f : -0.36f), Color.white, 0.42f, 12);
             leaf.transform.localScale = Vector3.one * 0.58f;
             leaf.transform.rotation = Quaternion.Euler(0, 0, tick % 2 == 0 ? 54f : 126f);
-            leaf.gameObject.AddComponent<Drift>().Velocity = Vector2.up * 1.7f;
+            Drift.Set(leaf, Vector2.up * 1.7f);
         }
 
         private IEnumerator PoseRoutine(Sprite pose)

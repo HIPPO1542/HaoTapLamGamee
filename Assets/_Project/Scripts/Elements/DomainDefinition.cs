@@ -88,7 +88,7 @@ namespace MaPhap.Elements
                 DomainType.TamLinh => $"choáng {_trait.StunSeconds:0.#} giây khi vào lần đầu",
                 _ => $"mất {_trait.DrainCurrentPercent}% HP và KI hiện có khi vào lần đầu, còn ít nhất 1 HP",
             };
-            return head + effect + $". Boss chịu {_trait.BossEffectPercent}% hiệu lực.";
+            return head + effect + ". Boss miễn hiệu ứng lĩnh vực.";
         }
     }
 }

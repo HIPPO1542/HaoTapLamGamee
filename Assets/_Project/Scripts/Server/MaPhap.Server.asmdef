@@ -1,0 +1,9 @@
+{
+    "name": "MaPhap.Server",
+    "rootNamespace": "MaPhap.Server",
+    "references": [
+        "MaPhap.Shared"
+    ],
+    "autoReferenced": false,
+    "noEngineReferences": true
+}

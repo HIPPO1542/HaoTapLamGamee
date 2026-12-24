@@ -8,6 +8,16 @@ namespace MaPhap.Tests
     public class StatusEffectTests
     {
         [Test]
+        public void Lock_StopsSkillsWithoutStoppingMovement()
+        {
+            var status = new StatusEffectState();
+            Assert.IsTrue(status.LockSkills(0.85f, 1));
+            Assert.IsTrue(status.CanMove(1.1f));
+            Assert.IsTrue(status.SkillsLocked(1.1f));
+            Assert.IsFalse(status.SkillsLocked(1.86f));
+        }
+
+        [Test]
         public void ChainedControl_LastsHalf()
         {
             var s = new StatusEffectState();
@@ -19,6 +29,19 @@ namespace MaPhap.Tests
             Assert.IsTrue(s.IsRooted(11.7f), "Đã qua 6 giây thì đủ thời gian");
             Assert.IsTrue(s.CanAct(11f));
             Assert.IsFalse(s.CanMove(11f));
+        }
+
+        [Test]
+        public void Lightning_WeakensDefenseAndRemovesExtraShield()
+        {
+            var stats = new CharacterStats(new StatSettings { BaseHp = 1000 });
+            var lightning = VariantPresets.Control(VariantType.Loi);
+            stats.DamageTakenPercent = -40;
+            stats.SetShield(170);
+            Assert.AreEqual(0, stats.TakeDamage(100, 100, 0, lightning.PiercePercent, lightning.ShieldPower));
+            Assert.AreEqual(51, stats.Shield);
+            Assert.AreEqual(40, stats.TakeDamage(100, 100, 0, lightning.PiercePercent, lightning.ShieldPower));
+            Assert.AreEqual(0, stats.Shield);
         }
 
         [Test]
@@ -43,7 +66,7 @@ namespace MaPhap.Tests
             s.ApplyBleed(4f, 25, 7, 0f);
             Assert.AreEqual(1.25f, s.CritTakenMultiplier(0.5f), 1e-5f);
             long total = 0;
-            for (float t = 0.1f; t < 6f; t += 0.1f) total += s.Tick(t, 1000, false).Physical;
+            for (float t = 0.1f; t < 6f; t += 0.1f) total += s.Tick(t).Physical;
             Assert.AreEqual(28, total, "4 lần × 7");
             Assert.AreEqual(1f, s.CritTakenMultiplier(4.1f));
         }
@@ -79,15 +102,26 @@ namespace MaPhap.Tests
         }
 
         [Test]
-        public void Burn_1_5PercentMaxHp_CappedOnBoss()
+        public void Burn_RefreshesWithoutStacking()
         {
-            Assert.AreEqual(1500, StatusEffectState.BurnTickDamage(100_000, 1.5f, false, 20));
-            Assert.AreEqual(20, StatusEffectState.BurnTickDamage(100_000, 1.5f, true, 20));
             var s = new StatusEffectState();
-            s.ApplyBurn(4f, 1.5f, 0, 0f);
-            long total = 0;
-            for (float t = 0.1f; t < 6f; t += 0.1f) total += s.Tick(t, 1000, false).True;
-            Assert.AreEqual(60, total, "4 lần × 15");
+            long tick = MaPhap.Skills.ElementOnHit.PercentOf(1000, ElementPresets.Combat(ElementType.Hoa).Value1);
+            s.ApplyBurn(4f, tick, 0f);
+            Assert.AreEqual(300, s.Tick(1f).True);
+            s.ApplyBurn(4f, tick, 1.5f);
+            Assert.AreEqual(1200, s.Tick(6f).True);
+        }
+
+        [Test]
+        public void MixedControl_ThirdIsQuarterThenImmune()
+        {
+            var s = new StatusEffectState();
+            s.ApplyRoot(1, 0);
+            s.ApplyFreeze(1, 0, 0, 1);
+            Assert.IsTrue(s.ApplyStun(1, 0, 2));
+            Assert.IsFalse(s.IsStunned(2.3f));
+            Assert.IsFalse(s.ApplyParalyze(1, 0, 0, 3));
+            Assert.IsTrue(s.ApplyParalyze(1, 0, 0, 6));
         }
 
         [Test]

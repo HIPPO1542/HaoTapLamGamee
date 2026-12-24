@@ -30,7 +30,8 @@ namespace MaPhap.Tests
                 .Select(g => AssetDatabase.LoadAssetAtPath<SkillDefinition>(AssetDatabase.GUIDToAssetPath(g))).ToArray();
             float PerSecond(SkillDefinition s) => s.GetKiCost(7, PlaytestMenu.TrialKi) / s.GetCooldown(7);
             Assert.Greater(PlaytestMenu.TrialKi / PerSecond(skills.First(s => s.Slot == 1)), 540f);
-            Assert.Greater(PlaytestMenu.TrialKi / skills.Where(s => s.Slot <= 5).Sum(PerSecond), 80f);
+            Assert.AreEqual(25000, skills.Single(s => s.Slot == 5).GetKiCost(7, PlaytestMenu.TrialKi));
+            Assert.That(PlaytestMenu.TrialKi / skills.Where(s => s.Slot <= 5).Sum(PerSecond), Is.InRange(63.9f, 64.1f));
         }
     }
 }

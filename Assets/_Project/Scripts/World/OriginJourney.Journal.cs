@@ -28,19 +28,19 @@ namespace MaPhap.World
 
         private string Clue => Profile.Element switch
         {
-            ElementType.Kim => "Chuông tự ngân dù búa còn buộc dây.",
-            ElementType.Moc => "Lá cạnh giếng đen từ cuống.",
-            ElementType.Thuy => "Phao trôi ngược về phía guồng.",
-            ElementType.Hoa => "Tro lò nguội bỗng cháy đỏ.",
-            _ => "Trụ cầu nứt từ bên trong."
+            ElementType.Kim => "Dây chuông tự rung giữa đêm như gọi hồn người chết.",
+            ElementType.Moc => "Lá quanh giếng đen thối từ rễ vì thứ nước ngầm tanh.",
+            ElementType.Thuy => "Phao trôi ngược dòng kéo theo bùn đen từ lòng đất.",
+            ElementType.Hoa => "Tro dưới đáy lò nguội bỗng đỏ rực như máu đông.",
+            _ => "Trụ đá nứt toác từ mặt trong như bị thứ gì gõ từ dưới."
         };
 
         private string Story(Chapter stage) => stage switch
         {
-            Chapter.Forest => "Chất độc bám ngoài nanh. Thứ chúng cắn đã đầu độc chúng!",
-            Chapter.Forge => $"{_homeLore.Smith} tìm thấy mạt đồng trên nanh. Hãy mở đường tiếp tế.",
-            Chapter.Road => "Vân Chi gửi bốn thư. Cả năm làng gặp nạn cùng lúc! Dưới hang có tiếng nước.",
-            _ => $"{_homeLore.Mentor} ghép ống lên bản đồ. “Nó đã cắn đứt đường dẫn. Vậy ai vừa nối nó lại?” Nước chảy ngược lên núi."
+            Chapter.Forest => "Nọc độc bám ngoài nanh! Chúng vừa cắn thứ gì đó rỉ máu đen dưới đất.",
+            Chapter.Forge => $"{_homeLore.Smith} gắp ra mạt đồng gỉ trong nanh thú. Mở gấp đường tiếp tế!",
+            Chapter.Road => "Bốn thư từ Vân Môn đều chỉ cùng một khắc! Dưới hang có tiếng nước chảy ngược.",
+            _ => $"{_homeLore.Mentor} nhìn mẩu ống: “Nó cắn đứt để bảo vệ đàn con... ai vừa nối lại?”"
         };
 
         private string ExtraReward(Chapter chapter) => chapter switch
@@ -102,21 +102,22 @@ namespace MaPhap.World
         {
             get
             {
+                if(Profile.Pass.Cave && !Profile.Pass.Reported || Profile.Pass.Training==3) return Objective;
                 if (Profile.Step==Lesson.Complete)
                 {
                     if (Q.Stage==Chapter.Den || Q.Stage==Chapter.Finished) return DenDetails;
                     if (Q.Stage==Chapter.Forest)
-                        return $"{Clue} Mỗi {Data.FangInterval} {_targets.forest.DisplayName} cho một Nanh Nhiễm Độc.";
+                        return $"{Clue} Mỗi {Data.FangInterval} {_targets.forest.DisplayName} rớt một Nanh Nhiễm Độc.";
                     if (Q.Stage==Chapter.Forge)
-                        return $"Bộ {OriginBag.Set(Profile.Element)} • {Q.Stones} Đá Chiến Thần khóa. Dùng phiếu tại lò {_homeLore.Smith}.";
-                    return $"{_homeLore.Smith} tìm thấy mạt đồng. Dẹp {_targets.road.DisplayName} trên Đường Mòn để thông tuyến tiếp tế.";
+                        return $"Bộ {OriginBag.Set(Profile.Element)} • {Q.Stones} Đá Chiến Thần khóa. Rèn tại lò {_homeLore.Smith} để giữ mạng.";
+                    return $"{_homeLore.Smith} thấy mạt đồng gỉ. Quét {_targets.road.DisplayName} trên Đường Mòn khai thông đường máu.";
                 }
                 return Profile.Step switch
                 {
                     Lesson.Elder => $"Đến gần {_homeLore.Elder} tại {_homeLore.Name}. Nhấn F hoặc bấm nút tương tác để nói chuyện.",
                     <= Lesson.Mentor => $"{_homeLore.Story}\n{_homeLore.ClueA}  •  {_homeLore.ClueB}\nMang vật chứng tới {_homeLore.Mentor}.",
                     <= Lesson.Graduate => $"{_homeLore.Training}\nHoàn tất bài tập rồi gặp {_homeLore.Mentor} để học chiêu 2.",
-                    <= Lesson.Report => $"Về Nhà hái Linh Thảo. Dùng H để hồi HP và KI. Gặp lại {_homeLore.Mentor} để nhận thưởng.",
+                    <= Lesson.Report => $"Về Nhà hái Linh Thảo để giữ sợi chỉ hồn. Dùng H hồi HP/KI, rồi báo lại {_homeLore.Mentor}.",
                     _ => $"Tuần tra tại {OriginRoute.Name(Profile.Element,"Map_CanhDong")}.\nĐã hạ {Profile.Scorpions}/{Data.ScorpionGoal} và {Profile.Wolves}/{Data.WolfGoal} quái. Về báo {_homeLore.Mentor} khi đủ cả hai nhóm."
                 };
             }
@@ -126,6 +127,8 @@ namespace MaPhap.World
         {
             get
             {
+                if (Profile.Pass.Cave && !Profile.Pass.Reported) return "Mở Cầu Đá • 12.000 vàng • 8 triệu TL/TN • 3 Tinh Thạch";
+                if (Profile.Pass.Training==3) return "Mở Nhập Thể";
                 if (Profile.Step<=Lesson.Report)
                     return $"MQ-01  •  {Full(Data.FirstGold)} Vàng, {Full(Data.FirstTinh)} TL/TN\n{Data.FirstFruit} Linh Đan và {Data.FirstCrystals} Tinh Thạch";
                 if (Profile.Step!=Lesson.Complete)
@@ -145,7 +148,7 @@ namespace MaPhap.World
                 {
                     string den = !Q.Accepted ? $"MQ-06 • {Full(Stats.TinhLuc)} / {Full(Data.DenThreshold)} TL • {_homeLore.Mentor}"
                         : $"{DenName} • {_targets.elite.DisplayName} {Q.Elites}/{Data.EliteGoal} • {_targets.boss.DisplayName} {(Q.Boss ? 1 : 0)}/1";
-                    if (Q.Boss && !Q.SideReady) return den + "\nThẻ đồng trên cổ con đầu đàn mang dấu đoàn khảo sát Thác Bạc. Hãy mang mẩu ống đồng về làng.";
+                    if (Q.Boss && !Q.SideReady) return den + "\nThẻ đồng dính máu mang dấu đoàn Thác Bạc mắc trên cổ thú vương. Mang mẩu ống đồng về làng.";
                     if (!Q.SideOpen) return den + "\n" + Story(Chapter.Road);
                     return $"{den}\n{SideTitle} • Cần {Full(Data.BridgeThreshold(Q.Side))} TL khi trả\n{SideGoal}";
                 }
