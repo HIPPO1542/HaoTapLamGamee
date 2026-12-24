@@ -2,7 +2,7 @@
 
 Ngày 17/12/2026 · Phạm vi từ tạo nhân vật đến cổng Thị Trấn Thác Bạc. Đây là tài liệu thiết kế. Trạng thái thực hiện theo [PLAN](../PLAN.md) và kiểm thử Unity.
 
-**Đã duyệt** gồm bản [Ngũ Thôn](NGU_THON_CUM_1.md), [hai boss](THUONG_BOSS_CUM_1.md), [buff ô 5](BUFF_O_5.md), [trang bị](nguon-claude/trang-bi.md) và các hướng xử lý đã trình trong rà soát. **[ĐỀ XUẤT]** đánh dấu thông số và luật mới được chọn làm mặc định cho bản thử lần này. Chúng cần đo trước khi khóa cân bằng. Nếu bảng tổng quát cũ khác bản này, ưu tiên quy định riêng Cụm 1. Không áp ngoại lệ Cụm 1 sang các cụm sau.
+**Đã duyệt** gồm bản [Ngũ Thôn](NGU_THON_CUM_1.md), [Thủ Lĩnh](MAP_AN.md), [thưởng trùm thế giới](THUONG_BOSS_CUM_1.md), [buff ô 5](BUFF_O_5.md), [trang bị](nguon-claude/trang-bi.md) và các hướng xử lý đã trình trong rà soát. **[ĐỀ XUẤT]** đánh dấu thông số và luật mới được chọn làm mặc định cho bản thử lần này. Chúng cần đo trước khi khóa cân bằng. Nếu bảng tổng quát cũ khác bản này, ưu tiên quy định riêng Cụm 1. Không áp ngoại lệ Cụm 1 sang các cụm sau.
 
 Tham khảo [hướng dẫn tân thủ chính thức của NRO](https://ngocrongonline.com/trang-chu) về học kỹ năng bằng điểm tích lũy, dùng vật phẩm hồi HP/KI và giới hạn hành động khi cạn KI. Các nhân vật, nhiệm vụ, bản đồ và con số dưới đây thuộc thiết kế Ma Pháp Huyễn Giới.
 
@@ -73,8 +73,8 @@ Hang Sói có Thủ Lĩnh của MQ-06. Tàn Tích có Tinh Anh và Thủ Lĩnh. 
 **Quyền nhận.** Mỗi HP chỉ được ghi một lần theo người gây mất thực. Sát thương theo thời gian tính cho chủ hiệu ứng. Người xử lý đòn hợp lệ làm HP về 0 nhận Last Hit.
 | Điều kiện | Quyền lợi |
 |---|---|
-| Boss mất mỗi 10% HP tối đa | Thưởng tăng dần theo [10 mốc](THUONG_BOSS_CUM_1.md), kể cả mốc 0 HP. |
-| Last Hit | Độc quyền nhặt đồ đất 30 giây, sau đó công khai. |
+| Trùm thế giới mất mỗi 10% HP tối đa | Thưởng tăng dần theo [10 mốc](THUONG_BOSS_CUM_1.md), kể cả mốc 0 HP. |
+| Last Hit trùm thế giới | Độc quyền nhặt đồ đất 30 giây, sau đó công khai. |
 | Đạt 5% HP gốc và còn tại đúng map và khu lúc boss chết | Chỉ tính tiến độ DQ-05 nếu đang nhận. Ngưỡng Gấu 400, Lang 900. |
 | Gây sát thương thực và còn tại trận | Tiến độ MQ-06 nếu đúng boss, kể cả dưới 5%. |
 | Rèn luyện khó | Hạ Lang bằng Last Hit hoặc đạt 5% tại trận. |

@@ -46,7 +46,7 @@
   * **60%** rơi ra đồ **0% – +3%** (Phổ thông).
   * **30%** rơi ra đồ **+4% – +7%** (Tốt).
   * **10%** rơi ra đồ **+8% – +10%** (Cực phẩm).
-* **Số sao đã chốt ngày 17/12/2026** — Xét từng món theo [bảng sao và cơ chế đục lỗ](trang-bi.md). Đồ NPC có 0 sao. Đồ quái, boss và Rương Chiến Công có 0–3 sao. Một sao là một lỗ đã mở. Búa Đục Lỗ mở lần lượt lỗ 1–5, riêng lỗ 4–5 bắt buộc dùng búa. Mỗi lần đục tốn 1 búa và phí Vàng theo [mục IV của thiết kế trang bị](trang-bi.md). Thất bại tụt 1 sao, tối thiểu 0, mất đá ở lỗ bị đóng nếu có. Giá mua búa và giới hạn mua giữ nguyên.
+* **Số sao đã chốt ngày 17/12/2026** — Xét từng món theo [bảng sao và cơ chế đục lỗ](trang-bi.md). Đồ NPC có 0 sao. Đồ quái và boss có 0–3 sao. Một sao là một lỗ đã mở. Búa Đục Lỗ mở lần lượt lỗ 1–5, riêng lỗ 4–5 bắt buộc dùng búa. Mỗi lần đục tốn 1 búa và phí Vàng theo [mục IV của thiết kế trang bị](trang-bi.md). Thất bại tụt 1 sao, tối thiểu 0, mất đá ở lỗ bị đóng nếu có. Giá mua búa và giới hạn mua giữ nguyên.
 
 ### 2. Bảng Tỷ Lệ Rơi Vật Phẩm (Drop Rate)
 
@@ -76,7 +76,7 @@
   3. **Cày Sự kiện & Boss Thế Giới:** Rơi rương sự kiện mở ra **2 – 5 Tinh Thạch**; thưởng đua Top sự kiện **50 – 300 Tinh Thạch**.
   4. **Quy đổi Nạp** cộng trực tiếp vào tài khoản.
   5. **Chính tuyến và rèn luyện** theo [bảng nhiệm vụ](nhiem-vu.md). MQ-01, 04, 06 nhận một lần. Rèn luyện tối đa 5 lượt có Tinh Thạch mỗi ngày.
-  6. **Boss khu vực Cụm 1** theo [bảng riêng](../THUONG_BOSS_CUM_1.md). Chỉ đồ đất và Rương Chiến Công có Tinh Thạch.
+  6. **Trùm thế giới** theo [bảng riêng](../THUONG_BOSS_CUM_1.md). Giá trị thưởng từng mốc chưa chốt.
 
 ### 2. Bảng Giá Mua Tại Shop NPC & Giá Bán Lại
 

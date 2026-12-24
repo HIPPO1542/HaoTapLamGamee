@@ -1,3 +1,5 @@
+> **Tư liệu lịch sử.** Tra [nguồn hiện hành theo chủ đề](../INDEX.md) trước khi dùng thông số hoặc quy tắc trong bản này.
+
 # CƠ CHẾ TƯƠNG KHẮC NGŨ HÀNH (BỘ 5 KỸ NĂNG ĐẦU)
 
 1. Vòng Tròn Tương Khắc & Mức Chênh Lệch Chuẩn

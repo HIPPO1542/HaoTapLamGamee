@@ -1,3 +1,5 @@
+> **Tư liệu lịch sử.** Tra [nguồn hiện hành theo chủ đề](../INDEX.md) trước khi dùng thông số hoặc quy tắc trong bản này.
+
 # TÀI LIỆU THIẾT KẾ THẾ GIỚI MỞ, BẢN ĐỒ (28 MAPS) & QUÁI VẬT (CHUẨN CODE)
 
 **Dự án:** Ma Pháp Huyễn Giới 2D
@@ -97,7 +99,7 @@
   * Boss Cụm 1 theo bảng riêng (Gấu cấp 1, Lang cấp 1–2) | Boss Cụm 2: **Cấp 2 – 3** | Boss Cụm 3: **Cấp 4 – 5** | Boss Cụm 4: **Cấp 6 – 7** | Boss Cụm 5: **Cấp 8 – 10**.
 * **Quyền nhặt đồ & Chống KS:**
   * *Quái thường / Tinh Anh:* Người gây nhiều sát thương nhất (Top 1 Damage) giữ quyền nhặt trong **15 giây**, sau đó công cộng trong **45 giây**.
-  * *Boss Khu Vực / Thế Giới:* Theo [quy định chốt ngày 17/12/2026](../NGU_THON_CUM_1.md), Last Hit độc quyền nhặt toàn bộ đồ boss rơi trong 30 giây, kể cả khi gây dưới 5% HP boss. Sau đó ai cũng nhặt được. Top 1 tổng sát thương nhận riêng Rương Chiến Công vào hành trang. Người gây ít nhất 5% HP gốc và còn ở map khi boss chết nhận thưởng tham gia. Các quyền lợi cộng dồn.
+Trùm thế giới áp dụng [mốc HP và quyền nhặt 30 giây của người kết liễu](../THUONG_BOSS_CUM_1.md). [Huyền Thú Thức Tỉnh](../BOSS_VA_HUYEN_THU.md) có bảng thưởng riêng.
 
 ### 3. Bảng Thông Số Quái Vật Tiêu Biểu Theo 5 Cụm Vùng
 

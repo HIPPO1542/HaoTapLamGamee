@@ -1,6 +1,6 @@
 # Chơi thử phần mở đầu Cụm 1
 
-Mở [Map_KhoiDau](../Assets/_Project/Scenes/Map_KhoiDau.unity) trong Unity và bấm Play. Mở thẳng Map_Lang vẫn vào bản thử map cũ. Các cảnh thử kỹ năng độc lập.
+Mở [Map_KhoiDau](../Assets/_Project/Scenes/Map_KhoiDau.unity) trong Unity và bấm Play. Trong Editor, bấm **Hào Test • Không lưu** để vào thử ngay. Dùng **Chọn Tài Khoản** để chọn hệ và ô lưu, hoặc **Vào Thế Giới** để tiếp tục nhân vật hiện có. Mở thẳng Map_Lang vẫn vào bản thử map cũ. Các cảnh thử kỹ năng độc lập.
 
 Trong tab **Game**, kéo thanh **Scale** về mức nhỏ nhất để thấy toàn bộ khung hình. Khi phóng to, Unity cắt cả cảnh lẫn giao diện ở mép. Ở Free Aspect, thử thay đổi chiều rộng cửa sổ. Chân dung, thanh HP/KI và lời nhắc của tinh linh phải nằm gọn ở góc trái, không chồng lên dòng buff hoặc nút Linh Đan.
 
@@ -71,7 +71,7 @@ Khi mở menu, HUD thu gọn để nhường chỗ cho bảng bên trái. Nhấn
 
 ## Năm tuyến Cụm 1
 
-Mỗi tuyến có Nhà, Làng, Cánh Đồng, Bìa Rừng, Đường Mòn, hang boss và Tàn Tích. [OriginRoute](../Assets/_Project/Scripts/Core/OriginRoute.cs) phân biệt 35 địa điểm bằng hệ của làng và tên map. [RegionalMap](../Assets/_Project/Scripts/World/RegionalMap.cs) nạp địa hình, cửa và quái theo vùng. [Xem các lối đi, hai mục tiêu đi săn và boss của từng làng](DIA_HINH_VA_QUAI_CUM_1.md).
+Mỗi tuyến có Nhà, Làng, Cánh Đồng, Bìa Rừng, Đường Mòn, hang boss và Tàn Tích. [OriginRoute](../Assets/_Project/Scripts/Core/OriginRoute.cs) phân biệt 35 địa điểm bằng hệ của làng và tên map. [RegionalMap](../Assets/_Project/Scripts/World/Maps/RegionalMap.cs) nạp địa hình, cửa và quái theo vùng. [Xem các lối đi, hai mục tiêu đi săn và boss của từng làng](DIA_HINH_VA_QUAI_CUM_1.md).
 
 1. Tạo nhân vật Hỏa, ra Cánh Đồng Xích Viêm. Sau MQ-02, đi qua Trạm Vân Môn đến Bích Hải. Cổng phải dẫn tới hai cầu gỗ ở Cánh Đồng Bích Hải, có Cua Càng Đỏ và Cá Thòi Lòi. Từ đồng, bay lên Đường Mòn rồi vào Động Giao Long qua khe nứt. Hoặc đi phải đến Bìa Rừng, tìm thùng gỗ ở bờ đông để vào Tàn Tích. Đổi nhân vật rồi vào lại để kiểm tra cả bản đồ và tuyến.
 2. Kiểm tra mái nhà trong làng và các bệ ngoài làng. Không còn rương vàng hay lời nhắc mở rương bằng phím E. Mỗi tuyến có 9 quái ở Cánh Đồng, 8 ở Bìa Rừng, 9 ở Đường Mòn, 7 trong hang và 9 ở Tàn Tích. Hạ boss trong hang, sang tuyến khác để kiểm tra boss bên đó vẫn còn. Quay lại tuyến cũ trong cùng phiên chơi, boss đã hạ vẫn chờ hồi.
@@ -94,7 +94,7 @@ Mỗi tuyến có Nhà, Làng, Cánh Đồng, Bìa Rừng, Đường Mòn, hang 
 - Đứng yên cạnh trúc ở làng Mộc, dừa ở làng Thủy và bụi cỏ ngoài Bìa Rừng. Gió làm ngọn và lá đung đưa lệch nhịp, gốc bám đất. Kiểm tra mái nhà trên cổ thụ và mặt đường đứng yên.
 - Quan sát khoảng trời trống trong 10 giây. Hai lớp mây mỏng trôi cùng chiều với tốc độ khác nhau. Núi, công trình và mây xa vẽ liền trong ảnh nền giữ nguyên. Trong hang không có mây hoặc gió.
 - Quan sát lá bay từ tán cây. Kim có lá thông vàng, Mộc có lá rộng và lá trúc, Thủy có lá dừa, Hỏa có lá đỏ, Thổ có lá thông xanh xám. Lò rèn có đốm lửa ở cửa lò và khói ở ống khói. Dưới cầu có vệt sáng trên nước. Trong hang có giọt nước và ánh tinh thể.
-- Đi qua lại giữa các map. Hiệu ứng cũ phải biến mất cùng cảnh, không che bảng tên hoặc chặn đòn đánh. [MapAmbience](../Assets/_Project/Scripts/World/MapAmbience.cs) dùng tối đa 48 hình tạm trên một texture cho mỗi map. Hình tạo một lần khi vào cảnh, chuyển động ngoài khung hình được lược bỏ. [NpcIdle](../Assets/_Project/Scripts/World/NpcIdle.cs) chỉ gắn vào hình NPC.
+- Đi qua lại giữa các map. Hiệu ứng cũ phải biến mất cùng cảnh, không che bảng tên hoặc chặn đòn đánh. [MapAmbience](../Assets/_Project/Scripts/Client/Scenery/MapAmbience.cs) dùng tối đa 48 hình tạm trên một texture cho mỗi map. Hình tạo một lần khi vào cảnh, chuyển động ngoài khung hình được lược bỏ. [NpcIdle](../Assets/_Project/Scripts/Client/Scenery/NpcIdle.cs) chỉ gắn vào hình NPC.
 - Trong PlayMode, chạy `StationAndVillageMotionKeepsFeetAndInteractionsFixed` và `RouteResumesAllMapsAndAlignsHud` để kiểm tra chuyển động, tương tác và các tuyến.
 
 ## Chơi từ MQ-03 đến MQ-06
@@ -152,11 +152,11 @@ Hồ sơ đã trả MQ-02 bắt đầu ngay ở MQ-03. Mở **K → Nhiệm vụ
 
 ## Phạm vi
 
-Mỗi làng có mặt cắt, đường đi, bến và nền riêng. Map_Lang là cảnh khung. [VillageLayout](../Assets/_Project/Scripts/World/VillageLayout.cs) đặt đường và vị trí tương tác. [VillageStage](../Assets/_Project/Scripts/World/VillageStage.cs) dựng cảnh từ bộ hình tạm [Ngũ Thôn](../Assets/_Project/Art/Placeholder/NguThon). Trạm dùng đoạn đất phẳng của cùng cảnh với sân ga, NPC và thuyền tạm riêng. Nhà có cờ quê và rương chỉ cất Linh Đan trong bản đầu. Lò có bài thực hành +1 của MQ-04. Chưa có giao dịch trực tuyến, cường hóa tự do, đục lỗ hoặc nhiệm vụ liên làng. Bài đầu dùng hai điểm tương tác đại diện cho manh mối. Cây có sẵn trái đầu tiên để có thể thu hoạch ngay.
+Mỗi làng có mặt cắt, đường đi, bến và nền riêng. Map_Lang là cảnh khung. [VillageLayout](../Assets/_Project/Scripts/World/Villages/VillageLayout.cs) đặt đường và vị trí tương tác. [VillageStage](../Assets/_Project/Scripts/World/Villages/VillageStage.cs) dựng cảnh từ bộ hình tạm [Ngũ Thôn](../Assets/_Project/Art/Placeholder/NguThon). Trạm dùng đoạn đất phẳng của cùng cảnh với sân ga, NPC và thuyền tạm riêng. Nhà có cờ quê và rương chỉ cất Linh Đan trong bản đầu. Lò có bài thực hành +1 của MQ-04. Chưa có giao dịch trực tuyến, cường hóa tự do, đục lỗ hoặc nhiệm vụ liên làng. Bài đầu dùng hai điểm tương tác đại diện cho manh mối. Cây có sẵn trái đầu tiên để có thể thu hoạch ngay.
 
 ## Tài nguyên và kiểm tra
 
 - [OriginSettings](../Assets/_Project/Data/OriginSettings.asset) chứa chỉ số, thưởng, ảnh và thông số khung hình. [OriginJourney](../Assets/_Project/Scripts/World/OriginJourney.cs) theo nhân vật qua các map. [VillageLore](../Assets/_Project/Scripts/Core/VillageLore.cs) chứa lời dẫn và mục tiêu từng quê.
 - Hai hiệu ứng đánh cọc và nhận vật phẩm dùng sheet tạm xuất từ [patch-gg/pixelfx](https://github.com/patch-gg/pixelfx/tree/5294518ce7c72e48b6100a744596e0acf57f2826) bằng `node tools/render.mjs <id> --sheet --fps <fps>`. Dùng 16 fps cho impacts/blunt-hit và pickups/collect-burst. Các sheet trang trí làng cũ đã ngừng dùng. [Giấy phép MIT](../Assets/_Project/Art/Placeholder/OriginFX/LICENSE.txt). Unity chạy trực tiếp từ sheet, không cần Node hay Claude.
-- [OriginBag](../Assets/_Project/Scripts/Core/OriginBag.cs) kiểm tra quyền mua, bán và sức chứa. [CounterPanels](../Assets/_Project/Scripts/UI/CounterPanels.cs) dựng quầy hai bên và bản xem thử giao dịch. [OriginCounter](../Assets/_Project/Scripts/UI/OriginCounter.cs) hiển thị bảng chuyến, hai quầy và hành trang. [OriginStation](../Assets/_Project/Scripts/World/OriginStation.cs) dựng sân ga.
+- [OriginBag](../Assets/_Project/Scripts/Core/OriginBag.cs) kiểm tra quyền mua, bán và sức chứa. [CounterPanels](../Assets/_Project/Scripts/UI/CounterPanels.cs) dựng quầy hai bên và bản xem thử giao dịch. [OriginCounter](../Assets/_Project/Scripts/UI/OriginCounter.cs) hiển thị bảng chuyến, hai quầy và hành trang. [OriginStation](../Assets/_Project/Scripts/World/Villages/OriginStation.cs) dựng sân ga.
 - Trong Test Runner, chạy EditMode RegionalMapTests, OriginTests, OriginBagTests và PlayMode OriginPlayTests, MapTravelTests. PlayMode dùng hồ sơ trong bộ nhớ để tránh ghi đè nhân vật thật. Bài kiểm tra săn quái mô phỏng đòn kết liễu qua Damageable.

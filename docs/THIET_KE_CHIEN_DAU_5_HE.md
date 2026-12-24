@@ -1,3 +1,5 @@
+> **Tư liệu lịch sử.** Tra [nguồn hiện hành theo chủ đề](INDEX.md) trước khi dùng thông số hoặc quy tắc trong bản này.
+
 # Chiến đấu 5 hệ · Nhìn rõ đòn, chọn đúng lúc
 
 **Ghi chú 23/12/2026.** Tài liệu hình ảnh này lưu cả ý tưởng cũ. [Quy tắc chiến đấu hiện hành](HE_CHIEN_DAU.md) tạm khóa Phong và miễn ba lĩnh vực cho boss.

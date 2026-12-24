@@ -1,3 +1,5 @@
+> **Tư liệu lịch sử.** Tra [nguồn hiện hành theo chủ đề](../INDEX.md) trước khi dùng thông số hoặc quy tắc trong bản này.
+
 # TÀI LIỆU THIẾT KẾ HỆ THỐNG KỸ NĂNG & NÂNG CẤP
 
 **Bản tham khảo.** [Cụm 1](../CUM_1.md) dùng [chiêu hiện hành](../KY_NANG.md), [phí KI](../KI_CHIEU.md) và [buff ô 5](../BUFF_O_5.md). Các mô tả vùng cũ, chi phí cũ và đột biến cũ không thay thế ba bảng này.

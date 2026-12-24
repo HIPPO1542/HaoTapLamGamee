@@ -1,3 +1,5 @@
+> **Tư liệu lịch sử.** Tra [nguồn hiện hành theo chủ đề](INDEX.md) trước khi dùng thông số hoặc quy tắc trong bản này.
+
 # Ngũ hành khi đi một mình, đánh boss và PK
 
 **Bản đánh giá ngày 16/12/2026** · Đọc theo mã tại `b323d1d`. Các thay đổi gameplay dưới đây là **[ĐỀ XUẤT]** để Hào duyệt. Bản hiệu ứng đi kèm giữ nguyên luật chiến đấu.
@@ -18,7 +20,7 @@ Nên giữ năm vai trò Hào chọn. Điểm thiếu lớn nhất là **cách m
 | **Kim** | Ô 2 đánh xa, tăng khả năng chí mạng. Ô 5 tăng nhịp ô 1–2 và chí mạng, đổi lại giảm Giáp. | Ô 4 gây 8 nhịp trong 2 giây. Quái bị gom và giữ đúng vị trí sẽ nhận đủ nhịp. | Dải chỉ rộng 64 × 48 px ở cấp 1. Đẩy boss ra ngoài hay buộc boss chạy liên tục đều làm giảm hiệu quả. |
 | **Hỏa** | Ô 1 lan, ô 2 sát thương cao, ô 5 đổi 10% HP hiện tại lấy KI và tăng sát thương. | Ô 4 nổ ngay 350% Công Lực rồi thêm 3 nhịp 30%. Phù hợp lúc boss sơ hở hoặc cần diệt quái phụ ngay. | Nếu đòn mở đầu đã quyết định trận PK, đối thủ không kịp phản ứng. Nếu boss luôn di chuyển, Hỏa dễ lấn vai Kim. |
 
-Đối chiếu [số liệu hệ](../Assets/_Project/Scripts/Elements/ElementPresets.cs), [vùng kỹ năng](../Assets/_Project/Scripts/Skills/AreaSkill.cs), [hỗ trợ](../Assets/_Project/Scripts/Skills/SupportSkill.cs), [AI quái](../Assets/_Project/Scripts/Enemies/EnemyController.cs) và [quy tắc đã chốt](KY_NANG.md).
+Đối chiếu [số liệu hệ](../Assets/_Project/Scripts/Elements/ElementPresets.cs), [vùng kỹ năng](../Assets/_Project/Scripts/Skills/Basic/AreaSkill.cs), [hỗ trợ](../Assets/_Project/Scripts/Skills/Basic/SupportSkill.cs), [AI quái](../Assets/_Project/Scripts/Enemies/EnemyController.cs) và [quy tắc đã chốt](KY_NANG.md).
 
 ### Vì sao chưa nên tăng sát thương cho Kim
 
@@ -53,7 +55,7 @@ Kim gây 8 × (636 − 50). Hỏa gây (3.640 − 50) + 3 × (312 − 50). Kim h
 
 ## PK theo ngũ hành
 
-Giữ chiều **Kim → Mộc → Thổ → Thủy → Hỏa → Kim**. [ElementCounter](../Assets/_Project/Scripts/Elements/ElementCounter.cs) đang cộng 12% sát thương và 5 điểm phần trăm cơ hội hiệu ứng cho chiều khắc, giảm 10% sát thương chiều ngược. Boss được loại khỏi hai điều chỉnh. Trên cùng sát thương sau Giáp, chênh lệch hai chiều đã là 1,12 / 0,90 ≈ 1,244 lần trước làm tròn. Chưa nên tăng tiếp.
+Giữ chiều **Kim → Mộc → Thổ → Thủy → Hỏa → Kim**. [ElementCounter](../Assets/_Project/Scripts/Shared/Elements/ElementCounter.cs) đang cộng 12% sát thương và 5 điểm phần trăm cơ hội hiệu ứng cho chiều khắc, giảm 10% sát thương chiều ngược. Boss được loại khỏi hai điều chỉnh. Trên cùng sát thương sau Giáp, chênh lệch hai chiều đã là 1,12 / 0,90 ≈ 1,244 lần trước làm tròn. Chưa nên tăng tiếp.
 
 | Cặp | Hiện có | [ĐỀ XUẤT] Cách phản công và giới hạn |
 |---|---|---|

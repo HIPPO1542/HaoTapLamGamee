@@ -54,7 +54,7 @@ Cần quy định rõ điểm dịch chuyển giữa các map để tránh kẹt
 - Sau 15 giây đồ thành công cộng, ai cũng nhặt được. Công cộng 45 giây, **biến mất ở giây 60 kể từ lúc rơi** nếu không ai nhặt.
 
 **Boss Khu Vực và Boss Thế Giới**
-Theo [quy định chốt ngày 17/12/2026](../NGU_THON_CUM_1.md), Last Hit độc quyền nhặt toàn bộ đồ boss rơi trong 30 giây, kể cả khi gây dưới 5% HP boss. Sau đó ai cũng nhặt được. Top 1 tổng sát thương nhận riêng Rương Chiến Công vào hành trang. Người gây ít nhất 5% HP gốc và còn ở map khi boss chết nhận thưởng tham gia. Các quyền lợi cộng dồn.
+Trùm thế giới áp dụng [mốc HP và quyền nhặt 30 giây của người kết liễu](../THUONG_BOSS_CUM_1.md). [Huyền Thú Thức Tỉnh](../BOSS_VA_HUYEN_THU.md) có bảng thưởng riêng.
 
 Xem [thưởng từng boss](../THUONG_BOSS_CUM_1.md) và [luật thử Cụm 1](../CUM_1.md). Đồ boss công khai ở giây 30 và biến mất ở giây 60. Túi đầy thì quà cấp trực tiếp gửi thư 7 ngày. Quyền trong tổ đội thuộc Cụm 2.
 

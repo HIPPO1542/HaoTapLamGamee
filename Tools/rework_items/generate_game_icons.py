@@ -964,12 +964,27 @@ def verify():
     assert {OUT/i["iconPath"] for i in items} == set((OUT/"assets/icons").rglob("*.png"))
     assert len({i["id"] for i in items}) == len({i["code"] for i in items}) == 159
     schema = (ROOT/"Assets/_Project/Scripts/Client/Characters/Modular/CharacterData.cs").read_text(encoding="utf-8")
-    for model, records in [("CharacterItem", items), ("ItemStats", [i["stats"] for i in items])]:
+    for model, records in [("CharacterItem", items), ("ItemStats", [i["stats"] for i in items]),
+                           ("Recovery", [i["regen"] for i in items if "regen" in i])]:
         block = re.search(rf"(?:class|struct) {model}\s*{{([^}}]*)}}", schema)[1]
-        for kind, fields in re.findall(r"public (\w+) ([^;]+);", block):
+        block = block.split("[Serializable]", 1)[0]  # Recovery is a nested model.
+        for kind, fields in re.findall(r"public (\w+) ([\w, ]+);", block):
             for key in fields.split(","):
-                assert all(type(row[key.strip()]) == {"int":int, "string":str, "ItemStats":dict}[kind]
-                           for row in records)
+                key = key.strip()
+                expected = {"int": int, "string": str, "ItemStats": dict, "Recovery": dict}[kind]
+                for row in records:
+                    # Unity defaults fields that do not apply to this item category.
+                    if model == "CharacterItem" and row.get(key) is None:
+                        group = row["iconPath"].split("/")[2]
+                        required = {
+                            "equipSlot": group in ("equip", "orbs"),
+                            "critPercent": group == "orbs",
+                            "tier": group in ("equip", "orbs", "consumables") or row["code"].startswith("cai_trang_"),
+                            "regen": row.get("equipSlot") in ("quan", "giay"),
+                        }
+                        if not required.get(key, True):
+                            continue
+                    assert type(row.get(key)) is expected, (model, key, row)
     pixels, signatures, colors = {}, set(), []
     for item in items:
         code = item["code"]
