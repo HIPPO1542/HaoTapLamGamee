@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using MaPhap.UI;
 using UnityEngine.UI;
 
 namespace MaPhap.Placeholder
@@ -39,39 +40,21 @@ namespace MaPhap.Placeholder
         public HudFrames()
         {
             DrawSkills();
-            Glass = Make("Khói",0x10192c,0xdcb36c,0x28455a,0x12233c,238);
-            Wood = Make("Lam ngọc",0x0e1828,0xbfa37b,0x293f4c,0x172638);
-            Amber = Make("Mật",0x492c25,0xffedaa,0xffda72,0xf59e42);
-            Jade = Make("Ngọc",0x123b46,0xc1ffea,0x82ecd0,0x42b9aa);
-            Paper = Make("Giấy",0x885933,0xfff6d4,0xfff1ce,0xecc891);
-            Well = Make("Lót",0xb78d60,0xffe9b1,0xead0a5,0xfff0ca);
-            Bar = Make("Rãnh",0x0d1626,0x496177,0x182239,0x152338,255,3);
-            SkillRim = Make("Đồng",0x160f1a,0xd29a57,0xffdd8b,0x77422e,255,7);
-            Socket = Make("Ô",0x0b1d30,0x9bada9,0x2d4759,0x162437);
-            Active = Make("Viền vàng",0x282032,0xffdb76,0x367e88,0x183356);
+            Glass = GameUiTheme.Frame;
+            Wood = GameUiTheme.Frame;
+            Amber = GameUiTheme.Active;
+            Jade = Make("Ngọc",GameUiTheme.Rim,GameUiTheme.Trim,0xbcd79a,0x82b780);
+            Paper = GameUiTheme.Parchment;
+            Well = GameUiTheme.Normal;
+            Bar = Make("Rãnh",GameUiTheme.Rim,GameUiTheme.Grain,0x1D273B,0x101521,255,3);
+            SkillRim = Make("Đồng",GameUiTheme.Rim,GameUiTheme.Trim,0xffdd8b,0x77422e,255,7);
+            Socket = Make("Ô",GameUiTheme.Rim,GameUiTheme.Grain,0x344865,0x161E2E);
+            Active = Make("Viền vàng",GameUiTheme.Rim,GameUiTheme.Trim,0x9E7840,0x1D273B);
         }
 
-        private Sprite Make(string name, int rim, int edge, int top, int bottom, byte alpha = 255, int radius=8)
+        private Sprite Make(string name,int rim,int edge,int top,int bottom,byte alpha=255,int radius=8)
         {
-            const int size = 24;
-            var texture = new Texture2D(size,size,TextureFormat.RGBA32,false)
-                { name=name, filterMode=FilterMode.Point, wrapMode=TextureWrapMode.Clamp };
-            Color32 Paint(int v) => new Color32((byte)(v>>16),(byte)(v>>8),(byte)v,alpha);
-            for (int y=0;y<size;y++)
-            for (int x=0;x<size;x++)
-            {
-                int dx=Mathf.Min(x,size-1-x), dy=Mathf.Min(y,size-1-y);
-                int d=Mathf.Min(Mathf.Min(dx,dy),dx+dy-radius+2);
-                Color c = Color.Lerp(Paint(bottom),Paint(top),Mathf.Clamp01((y-2f)/18f));
-                if (d<0) c=Color.clear;
-                else if (d<2) c=Paint(rim);
-                else if (d==2 || d==3 && y>=size-5) c=Paint(edge);
-                else if (y==3 || y==4) c=Color.Lerp(Paint(bottom),Paint(rim),0.32f);
-                texture.SetPixel(x,y,c);
-            }
-            texture.Apply(false,true);
-            var sprite = Sprite.Create(texture,new Rect(0,0,size,size),new Vector2(.5f,.5f),32,0,
-                SpriteMeshType.FullRect,new Vector4(10,10,10,10));
+            var sprite=GameUiTheme.Make(name,rim,edge,top,bottom,alpha,radius);
             _owned.Add(sprite);
             return sprite;
         }

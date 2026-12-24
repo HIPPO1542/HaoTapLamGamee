@@ -33,21 +33,22 @@ namespace MaPhap.UI
             if (EventSystem.current == null)
                 new GameObject("OriginInput", typeof(EventSystem), typeof(InputSystemUIInputModule));
             var canvas = CanvasRoot("Chọn nhân vật", 20);
-            var bg = Box(canvas, "Backdrop", 0, 0, 0, 0, new Color32(49, 77, 85, 255)).rectTransform;
-            bg.anchorMin = Vector2.zero;
-            bg.anchorMax = Vector2.one;
-            _panorama = Box(canvas, "Hills", 0, 0, 2736, 912, Color.white);
-            Box(canvas, "Shade", 0, -64, 2600, 1440, new Color(0.05f,0.1f,0.16f,0.49f));
-            Label(canvas, "M A   P H Á P    •    H U Y Ễ N   G I Ớ I", 0, 288, 860, 42, 21, Amber);
-            Label(canvas, "Chọn quê hương", 0, 234, 840, 72, 46, Paper);
-            Box(canvas, "Border", 0, -24, 970, 424, Amber);
-            var card = Box(canvas, "Panel", 0, -24, 964, 418, Night).transform;
-            var left = Box(card, "PortraitField", -304, 0, 340, 402, new Color32(48,62,71,255)).transform;
-            _stripe = Box(left, "Banner", 0, 44, 154, 314, Amber);
+            var art = Resources.Load<LacVietArt>("LacVietArt");
+            var scene = canvas.gameObject.AddComponent<LacVietTitle>();
+            var card = scene.Build(art, () =>
+            {
+                if (_profile != null && _submit.interactable) Enter();
+                else scene.Account();
+            });
+            var left = Box(card, "PortraitField", -304, 0, 312, 396, Color.white).transform;
+            left.gameObject.AddComponent<RectMask2D>();
+            _panorama = Box(left, "VillageView", 0, 30, 1014, 338, Color.white);
+            _stripe = Box(left, "Banner", 0, 44, 128, 298, Amber);
             _seal = Box(left, "Seal", 0, 124, 108, 108, Color.white);
             _seal.preserveAspect = true;
             Box(left, "Portrait", 0, -6, 206, 238, Color.white, _settings.Portrait).preserveAspect = true;
-            _title = Label(left, "", 0, -148, 325, 48, 27, Paper);
+            Box(left, "Village",0,-163,312,70,new Color32(42,24,18,255));
+            _title = Label(left, "", 0, -163, 305, 48, 27, Paper);
             Label(card, "HỆ KHỞI ĐẦU", 170, 165, 540, 30, 17, Amber, TextAnchor.MiddleLeft);
             for (int i = 0; i < 5; i++)
             {
@@ -62,20 +63,19 @@ namespace MaPhap.UI
             field.raycastTarget = true;
             _name = field.gameObject.AddComponent<InputField>();
             _name.textComponent = Label(field.transform, "", 0, 0, 512, 50, 22, Ink, TextAnchor.MiddleLeft);
-            _name.placeholder = Label(field.transform, "Nhập tên nhân vật", 0, 0, 512, 50, 20, Color.gray, TextAnchor.MiddleLeft);
+            _name.placeholder = Label(field.transform, "Nhập tên nhân vật", 0, 0, 512, 50, 20, GameUiTheme.MutedInk, TextAnchor.MiddleLeft);
             _name.characterLimit = 32;
             _name.lineType = InputField.LineType.SingleLine;
             _note = Label(card, "", 170, -74, 540, 44, 16, Paper, TextAnchor.MiddleLeft);
-            _submit = Action(card, "Begin", "", 170, -143, 540, 60, Amber, Enter);
+            _submit = art.Plaque(card, "Begin", "", 170, -143, 540, 60, Enter);
             _submitLabel = _submit.GetComponentInChildren<Text>();
-            _error = Label(canvas, "", 0, -268, 980, 44, 20, Amber);
+            _error = Label(card, "", 0, -209, 940, 36, 18, GameUiTheme.Warning);
 #if UNITY_EDITOR
-            Label(canvas, "Lưu trên máy này   •   Mỗi hệ có một nhân vật riêng", -185, -314, 540, 38, 16, Paper);
-            Action(canvas, "TrialAccount", "Hào Test  •  Không lưu", 290, -312, 310, 48, Mint,
-                () => StartSession(TrialPanel.CreateProfile(_chosen), false));
-#else
-            Label(canvas, "Lưu trên máy này   •   Mỗi hệ có một nhân vật riêng", 0, -314, 950, 38, 16, Paper);
+            void Trial() => StartSession(TrialPanel.CreateProfile(_chosen), false);
+            art.Plaque(canvas.Find("Title"), "TrialAccount", "Hào Test  •  Không lưu", -366, -298, 320, 48, Trial);
+            art.Plaque(card, "TrialSlot", "Hào Test  •  Không lưu", 306, -255, 316, 52, Trial);
 #endif
+            Label(card, "Mỗi hệ lưu riêng trên máy", -304, -255, 310, 44, 17, Paper);
             Select((ElementType)Mathf.Clamp(PlayerPrefs.GetInt("MaPhap.LastOrigin", 0), 0, 4));
         }
 

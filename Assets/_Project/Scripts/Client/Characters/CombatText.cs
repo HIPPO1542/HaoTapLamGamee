@@ -8,9 +8,9 @@ namespace MaPhap.Combat
     [NoAutoStaticsCleanup]
     public static class CombatText
     {
-        public static readonly Color Heal = new Color(0.45f, 1f, 0.45f);
-        public static readonly Color Ki = new Color(0.45f, 0.8f, 1f);
-        public static readonly Color Notice = new Color(1f, 0.9f, 0.6f);
+        public static readonly Color Heal = UI.GameUiTheme.Jade;
+        public static readonly Color Ki = UI.GameUiTheme.Ivory;
+        public static readonly Color Notice = UI.GameUiTheme.Gold;
 
         public static event Action<Vector3, string, Color> Shown;
 

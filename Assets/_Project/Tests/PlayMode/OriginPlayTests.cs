@@ -1085,7 +1085,8 @@ namespace MaPhap.Tests
             yield return Arrive();
             Assert.IsTrue(j.Town);
             Assert.AreEqual("C2/ThacBac",j.LocationId);
-            CheckAmbience(j.LocationId,0,"Leaf");
+            CheckAmbience(j.LocationId,1,"Leaf");
+            Assert.AreEqual("Trình Khải", Object.FindAnyObjectByType<NpcIdle>().name);
             Assert.AreEqual(0,Object.FindObjectsByType<TreasureChest>().Length);
             var back=Exit("Exit_Nha");
             Assert.IsTrue(MapTravel.Go(j.GetComponent<PlayerMotor2D>(),back.TargetScene,back.TargetExit));

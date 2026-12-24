@@ -11,8 +11,8 @@ namespace MaPhap.Enemies
         [SerializeField] private SpriteRenderer _fill;
         [SerializeField] private float _width = 1.2f;
 
-        private static readonly Color NormalColor = Color.white;
-        private static readonly Color SuperColor = new Color(1f, 0.8f, 0.25f);
+        private static readonly Color NormalColor = UI.GameUiTheme.Ivory;
+        private static readonly Color SuperColor = UI.GameUiTheme.Gold;
 
         public string NameText => _name != null ? _name.text : "";
         public float FillRatio { get; private set; } = 1f;
@@ -29,6 +29,7 @@ namespace MaPhap.Enemies
         public void SetName(string text, bool isSuper)
         {
             if (_name == null) return;
+            World.WorldLabel.Apply(_name,NormalColor);
             _name.text = isSuper ? "Siêu Quái " + text : text;
             _name.color = isSuper ? SuperColor : NormalColor;
         }

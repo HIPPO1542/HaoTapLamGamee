@@ -1,22 +1,32 @@
+using MaPhap.UI;
 using UnityEngine;
 
 namespace MaPhap.World
 {
-    /// <summary>Chữ nhỏ trong màn chơi.</summary>
-    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
     public static class WorldLabel
     {
-        private static Font _face;
-        public static Font Face
+        public static Font Face => GameUiTheme.Bold;
+
+        internal static void Apply(TextMesh mesh, Color color)
         {
-            get
+            if (!mesh || mesh.GetComponent<NameplateShadow>()) return;
+            mesh.font = Face;
+            mesh.fontStyle = FontStyle.Normal;
+            mesh.fontSize = GameUiTheme.WorldSize;
+            mesh.color = color;
+            mesh.GetComponent<MeshRenderer>().sharedMaterial = Face.material;
+            if (Application.isPlaying) mesh.gameObject.AddComponent<NameplateShadow>().Bind(mesh);
+        }
+
+        // Các nhãn lưu sẵn trong map cũ và prefab địa hình không đi qua Create.
+        internal static void ApplyMap(UnityEngine.SceneManagement.Scene scene)
+        {
+            foreach (var root in scene.GetRootGameObjects())
+            foreach (var mesh in root.GetComponentsInChildren<TextMesh>(true))
             {
-                if (_face) return _face;
-#if UNITY_STANDALONE_WIN || UNITY_EDITOR_WIN
-                _face = Font.CreateDynamicFontFromOSFont(new[] { "Tahoma", "Segoe UI Symbol", "Arial" }, 18);
-#endif
-                if (!_face) _face = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-                return _face;
+                if (mesh.name == "Bóng chữ" || mesh.GetComponentInParent<FloatingNumber>(true)) continue;
+                if (mesh.GetComponentInParent<Enemies.EnemyNameplate>(true)) continue;
+                Apply(mesh,GameUiTheme.Gold);
             }
         }
 
@@ -26,26 +36,21 @@ namespace MaPhap.World
             go.transform.SetParent(parent, false);
             go.transform.localPosition = localPosition;
             var mesh = go.AddComponent<TextMesh>();
-            Font font = Face;
-            mesh.font = font;
             mesh.text = text;
-            mesh.fontSize = 48;
-            mesh.characterSize = 0.06f;
-            mesh.fontStyle = FontStyle.Bold;
+            mesh.characterSize = .06f;
             mesh.anchor = TextAnchor.MiddleCenter;
             mesh.alignment = TextAlignment.Center;
-            mesh.color = color;
-            var mr = go.GetComponent<MeshRenderer>();
-            mr.sharedMaterial = font.material;
-            mr.sortingOrder = sortingOrder;
-            if (parent.TryGetComponent<Player.PlayerMotor2D>(out _))
+            var renderer = go.GetComponent<MeshRenderer>();
+            renderer.sortingOrder = sortingOrder;
+            if (parent.TryGetComponent<FloatingNumber>(out _))
             {
-                var shade = Object.Instantiate(mesh, mesh.transform, false);
-                shade.name = "Bóng chữ";
-                shade.transform.localPosition = new Vector3(0.025f,-0.035f,0);
-                shade.color = new Color32(19,26,35,230);
-                shade.GetComponent<MeshRenderer>().sortingOrder = sortingOrder-1;
+                // Số nổi đã có lớp bóng riêng được tái sử dụng theo pool.
+                mesh.font = Face;
+                renderer.sharedMaterial = Face.material;
+                mesh.fontSize = GameUiTheme.WorldSize;
+                mesh.color = color;
             }
+            else Apply(mesh, parent.TryGetComponent<Player.PlayerMotor2D>(out _) ? GameUiTheme.Ivory : GameUiTheme.Gold);
             return mesh;
         }
     }

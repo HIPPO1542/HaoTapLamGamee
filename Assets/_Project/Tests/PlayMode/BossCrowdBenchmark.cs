@@ -19,7 +19,6 @@ namespace MaPhap.Tests
     /// <summary>Chạy riêng trong PlayMode có GPU. Giới hạn CPU ở tiến trình thử bên ngoài nếu cần.</summary>
     public class BossCrowdBenchmark
     {
-        private const int Count = 10;
         private static readonly int[] Order = {5, 8, 4, 2, 7, 6, 3, 1, 2, 4, 1, 2, 1};
 
         private sealed class Actor
@@ -77,7 +76,12 @@ namespace MaPhap.Tests
         }
 
         [UnityTest, Explicit("Đo riêng trên máy thử có GPU, ghi CSV vào Logs"), Timeout(600000)]
-        public IEnumerator TenPlayers()
+        public IEnumerator TenPlayers() => Run(10);
+
+        [UnityTest, Explicit("Kiểm tra HUD với 12 người cùng đánh trùm"), Timeout(600000)]
+        public IEnumerator TwelvePlayers() => Run(12);
+
+        private static IEnumerator Run(int count)
         {
             int sync = QualitySettings.vSyncCount, limit = Application.targetFrameRate;
             var random = Random.state;
@@ -87,12 +91,12 @@ namespace MaPhap.Tests
                 Application.targetFrameRate = -1;
                 var folder = Path.Combine(Application.dataPath, "..", "Logs", "BossCrowd");
                 Directory.CreateDirectory(folder);
-                using var output = new StreamWriter(Path.Combine(folder, "frames.csv"));
+                using var output = new StreamWriter(Path.Combine(folder, count==10 ? "frames.csv" : "frames12.csv"));
                 output.WriteLine("mode,seconds,ms,bytes,casts,hits,visible,draws");
-                for (int run = 1; run <= 3; run++)
+                for (int run = 1; run <= (count==10 ? 3 : 1); run++)
                     foreach (int width in run == 2 ? new[]{1920,1280} : new[]{1280,1920})
                         foreach (bool burst in new[]{true,false})
-                            yield return Round(output, run, width, burst);
+                            yield return Round(output, run, width, burst, count);
             }
             finally
             {
@@ -102,7 +106,7 @@ namespace MaPhap.Tests
             }
         }
 
-        private static IEnumerator Round(StreamWriter output, int run, int width, bool burst)
+        private static IEnumerator Round(StreamWriter output, int run, int width, bool burst, int count)
         {
             Random.InitState(241);
             yield return SceneManager.LoadSceneAsync("Map_HangSoi");
@@ -114,7 +118,7 @@ namespace MaPhap.Tests
             boss.Stats.RestoreAll();
             var target = boss.GetComponent<FocusTarget>();
             var local = Object.FindAnyObjectByType<PlayerMotor2D>();
-            var actors = new Actor[Count];
+            var actors = new Actor[count];
             var cam = Camera.main;
             var rt = new RenderTexture(width, width * 9 / 16, 24);
             int renders = 0;
@@ -134,7 +138,7 @@ namespace MaPhap.Tests
                     canvas.worldCamera = cam;
                     canvas.planeDistance = 2;
                 }
-                for (int i = 0; i < Count; i++)
+                for (int i = 0; i < count; i++)
                 {
                     var actor = actors[i] = new Actor();
                     actor.Bind(i == 0 ? local : Object.Instantiate(local), boss.GetComponent<Damageable>());
@@ -142,7 +146,7 @@ namespace MaPhap.Tests
                         Physics2D.IgnoreCollision(actor.Body.GetComponent<Collider2D>(), actors[j].Body.GetComponent<Collider2D>());
                 }
                 yield return null;
-                for (int i = 0; i < Count; i++)
+                for (int i = 0; i < count; i++)
                 {
                     var actor = actors[i];
                     actor.Motor.GetComponent<PlayerElement>().Set((ElementType)(i % 5));
@@ -163,7 +167,7 @@ namespace MaPhap.Tests
                 while (previous - start < 12 && n < frames.Length)
                 {
                     int visible = 0, casts = 0;
-                    for (int i = 0; i < Count; i++)
+                    for (int i = 0; i < count; i++)
                     {
                         var point = cam.WorldToViewportPoint(actors[i].Body.transform.position);
                         if (point.x >= 0 && point.x <= 1 && point.y >= 0 && point.y <= 1) visible++;

@@ -11,7 +11,14 @@ namespace MaPhap.UI
     {
         private OriginJourney _j;
         private HudController _hud;
-        private RectTransform _root;
+        private RectTransform _root,_cache;
+        private PetElementVisuals _preview;
+        private readonly UiPass _body = new();
+        private readonly Image[] _tabs = new Image[6];
+        private Image _growth;
+        private Text _power;
+        private long _shownPower=-1;
+        private int _stage = -1;
         private Transform _page;
         private Text _status,_feedback;
         private Image _shortcut;
@@ -33,7 +40,7 @@ namespace MaPhap.UI
         private static readonly string[] Gear={"Nanh • Vuốt","Giáp lưng","Mào • Sừng","Linh hạch"};
         private static readonly string[] Food={"Linh Thảo","Linh Quả","Linh Đan","Linh Thực"};
         private static readonly string[] Element={"Kim","Mộc","Thủy","Hỏa","Thổ"};
-        internal static readonly string[] Stage={"Ấu Thú","Linh Thú","Huyền Thú","Thần Thú"};
+        internal static readonly string[] Stage={"Ấu Thú","Linh Thú","Huyền Thú","Thức Tỉnh"};
 
         public void Bind(OriginJourney journey,HudController hud)
         {
@@ -53,6 +60,7 @@ namespace MaPhap.UI
             }
             var menu=hud.transform.Find("MenuPanel/Win_ChucNang");
             var pet=Action(menu,"LinhThu","Linh Thú",106,-129,202,53,Amber,()=>Open(H.Offers.Count>0?4:0));
+            Box(pet.transform,"Orb",-75,0,27,27,Color.white,hud.Icons[HudIcon.Orb]);
             HudLayout.ButtonFace(pet.transform,hud.Frames.Paper);
             var gate=menu.Find("Entry_2");
             if(gate)
@@ -70,31 +78,32 @@ namespace MaPhap.UI
         {
             if(MapTravel.Busy || _j.Stats.IsDead) return;
             if(!_hud.MenuOpen) _hud.SetMenuOpen(true);
-            if(!_root)
+            if(!_cache)
             {
-                _root=CanvasRoot("LinhThu",180);
-                Box(_root,"Veil",0,0,5000,5000,new Color(0,0,0,.58f)).raycastTarget=true;
-                Box(_root,"Border",0,0,882,622,Amber);
-                Box(_root,"Paper",0,0,876,616,Night);
+                _cache=_root=CanvasRoot("LinhThu",180);
+                Box(_root,"Veil",0,0,5000,5000,GameUiTheme.Dim).raycastTarget=true;
+                Placeholder.HudFrames.Paint(Box(_root,"Paper",0,0,884,624,Night),GameUiTheme.Frame);
                 _status=Label(_root,"",0,251,715,80,22,Paper);
                 _feedback=Label(_root,"",0,-275,836,42,18,Amber);
                 Action(_root,"Close","Đóng",378,265,96,44,Amber,Close);
                 for(int i=0;i<Tabs.Length;i++)
                 {
                     int n=i;
-                    Action(_root,"Tab"+i,Tabs[i],(i-2.5f)*140,176,136,46,Paper,()=>Open(n));
+                    _tabs[i]=Action(_root,"Tab"+i,Tabs[i],(i-2.5f)*140,176,136,46,Paper,()=>Open(n)).image;
                 }
             }
+            if (!_root || !_root.gameObject.activeSelf) _root=_cache;
+            if (!_hud.OwnsModal(_root)) _hud.OwnModal(_root);
             _tab=tab;
             _confirm=0;
             _message="";
             Draw();
         }
 
-        private void OnDestroy() { if(_root) Destroy(_root.gameObject); }
+        private void OnDestroy() { if(_cache) Destroy(_cache.gameObject); }
         private void Close()
         {
-            if(_root) { _root.gameObject.SetActive(false); Destroy(_root.gameObject); _root=null; }
+            if(_root) _root=null;
             if(_hud) _hud.SetMenuOpen(false);
         }
         private void Update()
@@ -112,14 +121,23 @@ namespace MaPhap.UI
                 }
             }
             if(!_root) return;
+            if(!_hud.OwnsModal(_root)) { _root=null; return; }
             if(!_hud.MenuOpen || _j.Stats.IsDead || MapTravel.Busy) { Close(); return; }
             if(Time.unscaledTime<_next) return;
             _next=Time.unscaledTime+.3f;
+            if (_tab==0 && Pet.Owned && _stage!=Pet.Stage) { Draw(); return; }
+            if (_tab==0 && _growth && Pet.Owned) Growth();
             Header();
         }
 
         private void Header()
         {
+            if (_tab==5)
+            {
+                _status.text="ĐỔI KHU    •    "+_hud.MapName;
+                _feedback.text=string.IsNullOrEmpty(_message)?"Chọn một khu để di chuyển":_message;
+                return;
+            }
             _status.text=Pet.Owned?
                 $"{Pet.Name}  •  {(Actor && Actor.VisualStage != Pet.Stage ? "Dáng thử " + Stage[Actor.VisualStage] : Stage[Pet.Stage])} hệ {Element[(int)Pet.Element]}   /   {Tabs[_tab]}\nHP {Pet.Hp:N0}/{Pet.Total(0):N0}    KI {Pet.Ki:N0}/{Pet.Total(1):N0}    TL {Pet.TL:N0}    TN {Pet.TN:N0}":
                 "TỨ ĐẠI LINH THÚ    /    "+Tabs[_tab]+"\nSăn Huyền Thú Thức Tỉnh ở Cụm 2–4";
@@ -130,7 +148,7 @@ namespace MaPhap.UI
             Label(_page,text,x,y,w,48,20,Ink);
         private void Key(string title,float x,float y,float width,System.Action click,bool active=false)
         {
-            Action(_page,"Lệnh",title,x,y,width,44,active?Mint:Amber,()=>
+            Action(_page,"Lệnh",title,x,y,width,44,active?Amber:Paper,()=>
             {
                 if(!_root || MapTravel.Busy) return;
                 _message="";
@@ -141,8 +159,23 @@ namespace MaPhap.UI
 
         private void Draw()
         {
-            if(_page) { _page.gameObject.SetActive(false); Destroy(_page.gameObject); }
-            _page=Box(_root,"Body",0,-50,840,390,Paper).transform;
+            for(int i=0;i<_tabs.Length;i++) _tabs[i].sprite=_tab==i?GameUiTheme.Active:GameUiTheme.Normal;
+            if(!_preview)
+                _preview=Box(_root,"Live",0,-10,184,174,Color.clear).gameObject.AddComponent<PetElementVisuals>();
+            _preview.gameObject.SetActive(_tab==0 && Pet.Owned);
+            if(_preview.gameObject.activeSelf) _preview.Bind(Pet.Species,Actor ? Actor.VisualStage : Pet.Stage,(int)Pet.Element);
+            using var pass=_body.Begin();
+            bool zones=_tab==5;
+            var background=(RectTransform)_root.Find("Paper");
+            background.sizeDelta=new Vector2(884,zones?476:624);
+            _status.rectTransform.anchoredPosition=new Vector2(-30,zones?196:251);
+            _feedback.rectTransform.anchoredPosition=new Vector2(0,zones?-204:-275);
+            ((RectTransform)_root.Find("Close")).anchoredPosition=new Vector2(378,zones?196:265);
+            foreach (var tab in _tabs)
+                tab.rectTransform.anchoredPosition=new Vector2(tab.rectTransform.anchoredPosition.x,zones?132:176);
+            _page=Box(_root,"Body",0,zones?-37:-50,840,zones?264:390,Paper).transform;
+            Placeholder.HudFrames.Paint(_page.GetComponent<Image>(),GameUiTheme.Parchment);
+            _preview.transform.SetAsLastSibling();
             Header();
             if(_tab==5) Zones();
             else if(_tab==4) Offers();
@@ -158,49 +191,81 @@ namespace MaPhap.UI
             else if(_tab==1) Skills();
             else Equipment();
         }
+
+        private void Growth()
+        {
+            if (_shownPower==Pet.TL) return;
+            _shownPower=Pet.TL;
+            _power.text="TL   "+NumberFormat.Short(Pet.TL);
+            int stage=Pet.Stage;
+            long start=R.power[stage];
+            long end=R.power[Mathf.Min(3,stage+1)];
+            float f=end<=start?1:Mathf.Clamp01((float)(Pet.TL-start)/(end-start));
+            _growth.rectTransform.anchorMax=new Vector2(f,1);
+        }
         private void General()
         {
+            _stage=Pet.Stage;
+            var stage=Actor?Actor.VisualStage:Pet.Stage;
+            Placeholder.HudFrames.Paint(Box(_page,"Sanctum",0,54,336,250,Night),GameUiTheme.Frame);
+            Box(_page,"Element",-129,151,35,35,Color.white,_j.Data.Element(Pet.Element).Icon);
+            Label(_page,Stage[stage]+"  •  "+Element[(int)Pet.Element],9,151,216,38,21,Amber);
+            var meter=Box(_page,"Power",0,-48,300,26,Night);
+            _growth=Box(meter.transform,"Progress",0,0,0,0,GameUiTheme.Power);
+            _growth.rectTransform.anchorMin=Vector2.zero;
+            _power=Label(meter.transform,"",0,0,288,26,16,Paper);
+            _shownPower=-1;
+            Growth();
             for(int i=0;i<5;i++)
             {
                 int n=i;
-                float y=153-i*48;
-                Row($"{Stats[i]}   {Pet.Total(i):N0}",y,-300,195);
-                Key(_amount==int.MaxValue?"Tối đa":"+"+_amount,-144,y,100,()=>
+                float y=152-i*50;
+                Row($"{Stats[i]}  {NumberFormat.Short(Pet.Total(i))}",y,-338,146);
+                Key(_amount==int.MaxValue?"Max":"+"+_amount,-215,y,72,()=>
                 {
                     if(Pet.Buy(n,_amount)==0) _message="Thiếu TN hoặc đã đạt trần";
                     else Actor?.Refresh();
                 });
             }
-            Key("Số lần  "+(_amount==int.MaxValue?"Max":_amount),-295,-108,190,
+            Key("Số lần  "+(_amount==int.MaxValue?"Max":_amount),-294,-99,216,
                 ()=>_amount=_amount switch {1=>10,10=>100,100=>int.MaxValue,_=>1});
-            Key(Plan[Pet.Plan],-295,-160,190,()=>Pet.Plan=(Pet.Plan+1)%5);
+            Key(Plan[Pet.Plan],-294,-153,216,()=>Pet.Plan=(Pet.Plan+1)%5);
+            for(int i=0;i<4;i++)
+            {
+                int k=i;
+                float x=i%2==0?-131:131;
+                var gear=Action(_page,"Gear"+i,"",x,92-i/2*73,50,55,Paper,()=>{ _slot=k; Open(2); });
+                var symbol=Box(gear.transform,"GearIcon",0,5,32,32,Color.white,_hud.Icons[HudIcon.Coat+i]);
+                if(Pet.Gear[i]==0) symbol.color=GameUiTheme.MutedInk;
+                Label(gear.transform,Pet.Gear[i]>0?"+"+Pet.Plus[i]:"—",0,-18,47,18,15,Ink);
+                var skill=Action(_page,"Move"+i,"",(i-1.5f)*81,-111,74,64,Paper,()=>Open(1));
+                var icon=Box(skill.transform,"Glyph",0,8,38,38,Color.white,_hud.Frames.Skill((int)Pet.Element*5+i));
+                if(i>Pet.Stage) icon.color=GameUiTheme.MutedInk;
+                Label(skill.transform,i>Pet.Stage?"Khóa":"Cấp "+Pet.Level(i)+"/7",0,-20,68,22,15,Ink);
+                Key(Food[k]+" ×"+H.Food[k],237+k%2*112,-46-k/2*50,108,()=>
+                { if(!Actor || !Actor.Eat(k)) _message="Chưa thể dùng"; });
+            }
+            Row(Pet.ReviveAt>BossHunt.Now?$"Hồi sinh sau {Pet.ReviveAt-BossHunt.Now}s":
+                $"Chuyển {R.transfer[Pet.Link]}%   •   Hồi nhập {System.Math.Max(0,H.FusionNext-BossHunt.Now)}s",-167,0,340);
             for(int i=0;i<4;i++)
             {
                 int n=i;
-                Key(Mode[i],45+i%2*238,146-i/2*54,224,()=>
+                Key(i==0?"Đồng Hành":i==2?"Chiến Đấu":Mode[i],237+i%2*112,152-i/2*49,108,()=>
                 {
                     if(P.Inventory.ActiveContract==0) P.Inventory.TogglePet(OriginBag.AwakenedContract);
                     Pet.Mode=n;
                     _j.SyncPet();
                 },Pet.Mode==i && P.Inventory.ActiveContract!=0);
             }
-            Key(P.Inventory.ActiveContract==0?"Gọi Pet":"Về nhà",45,36,224,()=>
+            Key(P.Inventory.ActiveContract==0?"Gọi Pet":"Về nhà",237,54,108,()=>
             {
                 P.Inventory.TogglePet(OriginBag.AwakenedContract);
                 _j.SyncPet();
             });
-            Key(Actor && Actor.Fused?"Tách":"Nhập Thể • "+(Pet.Link+1),283,36,224,()=>
-                _message=Actor && Actor.enabled?Actor.ToggleFusion():"Cần gọi Pet trước");
-            Row(Pet.ReviveAt>BossHunt.Now?$"Hồi sinh sau {Pet.ReviveAt-BossHunt.Now}s":
-                $"Chuyển {R.transfer[Pet.Link]}%  •  Hồi nhập {System.Math.Max(0,H.FusionNext-BossHunt.Now)}s",-15,155,485);
-            for(int i=0;i<4;i++)
-            {
-                int k=i;
-                Key(Food[k]+" ×"+H.Food[k],45+k%2*238,-67-k/2*49,224,()=>
-                { if(!Actor || !Actor.Eat(k)) _message="Chưa thể dùng"; });
-            }
-            Key("Tự ăn  "+Pet.Diet+"%",55,-164,235,()=>Pet.Diet=(Pet.Diet+20)%100);
-            Key("Tuyệt kỹ",286,-164,210,()=>{ if(Actor) Actor.Order(); });
+            Key(Actor && Actor.Fused?"Tách":"Nhập Thể",349,54,108,()=>
+                _message=Actor && Actor.enabled?Actor.ToggleFusion():"Cần gọi Pet trước",Actor && Actor.Fused);
+            Key("Tự ăn  "+Pet.Diet+"%",293,4,220,()=>Pet.Diet=(Pet.Diet+20)%100);
+            Key("Tuyệt kỹ",293,-151,220,()=>{ if(Actor) Actor.Order(); });
         }
 
         private void Skills()
@@ -251,11 +316,11 @@ namespace MaPhap.UI
 
         private void Zones()
         {
-            Row("Khu "+P.Zone+"   •   Tối đa "+HiddenMaps.ZoneCapacity+" người mỗi khu",132);
+            Row("Khu "+P.Zone+"   •   Tối đa "+HiddenMaps.ZoneCapacity+" người mỗi khu",104);
             for(int i=0;i<HiddenMaps.Zones;i++)
             {
                 int z=i+1;
-                Key("Khu "+z,(i%5-2)*151,50-i/5*64,142,()=>
+                Key("Khu "+z,(i%5-2)*151,50-i/5*52,142,()=>
                 {
                     if(P.Zone==z) return;
                     if(MapTravel.Go(GetComponent<PlayerMotor2D>(),_j.Here,zone:z))
@@ -268,8 +333,8 @@ namespace MaPhap.UI
             }
             long window=BossHunt.Current;
             Row(window>0 && !BossHunt.Killed(window)?BossHunt.Pick(window).title+" • Khu "+BossHunt.Zone(window):
-                "Boss Trùm    04h   •   12h   •   20h",-108);
-            Row("Thức tỉnh tự nhiên    23h – 01h",-154);
+                "Boss Trùm    04h   •   12h   •   20h",-58);
+            Row("Thức tỉnh tự nhiên    23h – 01h",-99);
         }
 
         private void Missions()

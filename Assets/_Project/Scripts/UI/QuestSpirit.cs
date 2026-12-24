@@ -34,7 +34,7 @@ namespace MaPhap.UI
             Link(speech);
             var tail=Box(speech.transform,"Tail",-139,0,12,12,Paper).rectTransform;
             tail.localRotation=Quaternion.Euler(0,0,45);
-            _title=Label(speech.transform,"",0,26,252,24,16,new Color32(12,92,93,255),TextAnchor.MiddleLeft);
+            _title=Label(speech.transform,"",0,26,252,24,16,GameUiTheme.MutedInk,TextAnchor.MiddleLeft);
             _body=Label(speech.transform,"",0,-10,252,51,17,Ink,TextAnchor.MiddleLeft);
             _progress=journey.Objective;
             _chapter=journey.Title;

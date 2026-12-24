@@ -22,6 +22,16 @@ namespace MaPhap.UI
         [SerializeField] private Text _status;
 
         private FocusTarget _shown;
+        private BossBar _boss;
+        private TargetReticle _reticle;
+        private HudController _hud;
+        private void Start()
+        {
+            _hud=GetComponent<HudController>();
+            if (_hud) _reticle=new TargetReticle(_hud.GetComponent<Canvas>());
+        }
+        private CombatStrip _strip;
+        private int _mask;
         private StatusEffects _effects;
         private long _hp, _maxHp, _attack, _armor;
         private float _nextStatus;
@@ -47,6 +57,7 @@ namespace MaPhap.UI
         public void Show(FocusTarget target)
         {
             bool visible = target != null;
+            _reticle?.Tick(target,visible && !_hud.MenuOpen);
             if (_panel.activeSelf != visible) _panel.SetActive(visible);
             if (!visible) { _shown = null; return; }
 
@@ -55,6 +66,14 @@ namespace MaPhap.UI
             {
                 _shown = target;
                 _effects = target.GetComponent<StatusEffects>();
+                var boss = _effects && _effects.IsBoss ? target.GetComponent<Enemies.EnemyController>() : null;
+                if (boss && _boss==null) _boss=new BossBar(_panel.transform);
+                _boss?.Bind(boss);
+                if (_strip==null && TryGetComponent<HudController>(out var hud))
+                {
+                    var strip=OriginUi.Box(_panel.transform,"Effects",0,-70,336,35,Color.clear);
+                    _strip=new CombatStrip(strip.transform,hud.Frames);
+                }
             }
             var portrait = target.Portrait;
             if (changed || _portrait.sprite != portrait)
@@ -83,9 +102,15 @@ namespace MaPhap.UI
                 string info = $"Công Lực {NumberFormat.Full(attack)}   Giáp {NumberFormat.Full(armor)}";
                 _info.text = affinity.HasValue ? info + $"   Hệ {ElementName(type)}" : info;
             }
-            // HP vẫn đổi ngay. Chuỗi trạng thái không cần dựng lại 100 lần/giây.
-            if (!changed && Player.PlayerMotor2D.Crowded && Time.time < _nextStatus) return;
-            _nextStatus = Time.time + 0.1f;
+            _boss?.Tick(target.DisplayName,_status.text);
+            int mask=0;
+            if (_effects)
+                for(int i=0;i<14;i++) if (_effects.State.Remaining(i,Time.time)>0) mask|=1<<i;
+            if (!changed && mask==_mask && (mask==0 || Time.time < _nextStatus)) return;
+            _strip?.Refresh(null,_effects?_effects.State:null,Time.time);
+            _nextStatus=Time.time+.1f;
+            if (!changed && mask==_mask) return;
+            _mask=mask;
             string effects = _effects ? _effects.State.Describe(Time.time) : "";
             _status.text = effects.Length > 0 ? effects : "Bình thường";
         }

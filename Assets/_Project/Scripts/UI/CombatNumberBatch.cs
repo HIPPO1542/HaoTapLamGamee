@@ -8,7 +8,7 @@ namespace MaPhap.UI
     {
         private static readonly Unity.Profiling.ProfilerMarker MeasureNumbers = new Unity.Profiling.ProfilerMarker("MaPhap.Numbers");
         private const string Alphabet = "0123456789.+-!";
-        private const int FontSize = 48;
+        private const int FontSize = GameUiTheme.WorldSize;
         private struct Number
         {
             internal Vector3 At;
@@ -53,9 +53,9 @@ namespace MaPhap.UI
         private bool Prepare()
         {
             if (!_dirty) return true;
-            _font.RequestCharactersInTexture(Alphabet, FontSize, FontStyle.Bold);
+            _font.RequestCharactersInTexture(Alphabet, FontSize, FontStyle.Normal);
             foreach (char c in Alphabet)
-                if (!_font.GetCharacterInfo(c, out _glyphs[c], FontSize, FontStyle.Bold)) return false;
+                if (!_font.GetCharacterInfo(c, out _glyphs[c], FontSize, FontStyle.Normal)) return false;
             _dirty = false;
             return true;
         }
@@ -101,12 +101,12 @@ namespace MaPhap.UI
         private void Draw(in Number n, float age, bool shadow)
         {
             float t = age / 0.9f;
-            float scale = 1f + 0.7f * Mathf.Max(0f, 1f - age / 0.14f);
+            float scale = 1f + (n.Size > .01f ? .65f : .2f) * Mathf.Max(0f, 1f - age / 0.14f);
             float unit = n.Size * scale;
             float x = n.At.x - n.Width * unit * 0.5f;
             float y = n.At.y + 1.1f * t * (2f - t) - _glyphs['0'].maxY * unit * 0.5f;
             if (shadow) { x += 0.04f * scale; y -= 0.04f * scale; }
-            Color tint = shadow ? Color.black : n.Color;
+            Color tint = shadow ? GameUiTheme.Underlay : n.Color;
             tint.a *= Mathf.Min(1f, 2f * (1f - t));
             Color32 color = tint;
             foreach (char c in n.Text)

@@ -58,12 +58,16 @@ namespace MaPhap.Player
             _equipment.Preview(false, null, null);
         }
 
+        private GUIStyle _hint;
+
         private void OnGUI()
         {
             if (!_show) return;
-            GUI.Box(new Rect(10, 105, 430, 48),
+            _hint ??= new GUIStyle(GUI.skin.box) { font = UI.GameUiTheme.Regular, fontSize = UI.GameUiTheme.Tag,
+                normal = { textColor = UI.GameUiTheme.Ivory } };
+            GUI.Box(new Rect(10, 105, 470, 57),
                 $"F2 Đóng   F3 {(_index == 0 ? "Tự động" : _equipment.CurrentPose.ToString())}   F4 Đổi hướng\n" +
-                "Z Mặt   X Tóc   C Áo   V Quần   B Ngọc bội   F5 Trang phục");
+                "Z Mặt   X Tóc   C Áo   V Quần   B Ngọc bội   F5 Trang phục", _hint);
         }
     }
 }

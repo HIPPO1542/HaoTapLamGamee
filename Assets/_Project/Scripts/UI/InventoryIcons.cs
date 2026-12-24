@@ -21,6 +21,13 @@ namespace MaPhap.UI
             "da_suc_danh", "da_sinh_luc", "da_noi_luc", "da_phong_thu", "khe_uoc_thu"
         };
 
+        public static Color32 Border(int id)
+        {
+            var catalog=CharacterCatalog.Shared;
+            var item=(uint)id < Codes.Length ? catalog.Item(Codes[id]) : catalog.Item(id);
+            return GameUiTheme.Rarity(item?.rarity);
+        }
+
         public static Sprite Bag(int id, HudIcons fallback)
         {
             var catalog = CharacterCatalog.Shared;

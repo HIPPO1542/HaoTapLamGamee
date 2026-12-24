@@ -117,6 +117,7 @@ namespace MaPhap.World
             {
                 _visual=new GameObject("Pet_KheUoc").AddComponent<SpriteRenderer>();
                 _visual.transform.SetParent(transform,false);
+                _visual.gameObject.AddComponent<UnityEngine.Rendering.SortingGroup>().sortingOrder = 3;
                 _visual.sortingOrder=13;
                 _visual.transform.position=transform.position+Vector3.left;
             }

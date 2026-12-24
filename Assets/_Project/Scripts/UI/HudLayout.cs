@@ -14,9 +14,9 @@ namespace MaPhap.UI
         private readonly Image[] _tabs = new Image[5];
         private readonly Text[] _labels = new Text[5];
         private readonly CanvasGroup _target;
-        private static readonly Color Brown = new Color32(46,46,57,255);
-        private static readonly Color Cream = new Color32(255,241,206,255);
-        private static readonly Color Honey = new Color32(255,217,104,255);
+        private static readonly Color Brown = GameUiTheme.Ink;
+        private static readonly Color Cream = GameUiTheme.Paper;
+        private static readonly Color Honey = GameUiTheme.Gold;
 
         public HudLayout(Transform root, HudIcons icons, HudFrames frames)
         {
@@ -24,9 +24,16 @@ namespace MaPhap.UI
             _menu=root.Find("MenuPanel");
             _icons=icons;
             _frames=frames;
-            root.GetComponent<CanvasScaler>().screenMatchMode=CanvasScaler.ScreenMatchMode.Expand;
+            root.GetComponent<Canvas>().pixelPerfect = true;
+            GameUiTheme.Scale(root.GetComponent<CanvasScaler>());
+            var header = _menu.Find("Header");
+            var wallet = _menu.Find("Wallet");
             foreach (var label in root.GetComponentsInChildren<Text>(true))
-                label.font = World.WorldLabel.Face;
+            {
+                bool onPaper = label.transform.IsChildOf(_menu) &&
+                    !label.transform.IsChildOf(header) && !label.transform.IsChildOf(wallet);
+                GameUiTheme.Style(label,label.fontSize,onPaper ? GameUiTheme.Ink : GameUiTheme.Ivory);
+            }
             Player();
             Target();
             _target=root.Find("TargetFrame").gameObject.AddComponent<CanvasGroup>();
@@ -45,11 +52,8 @@ namespace MaPhap.UI
         private static Text Fit(Transform t, int size, Color color, TextAnchor alignment=TextAnchor.MiddleLeft)
         {
             Text text=t.GetComponent<Text>();
-            text.resizeTextForBestFit=true;
-            text.resizeTextMinSize=11;
-            text.resizeTextMaxSize=text.fontSize=size;
+            GameUiTheme.Style(text,size,color);
             text.alignment=alignment;
-            text.color=color;
             text.verticalOverflow=VerticalWrapMode.Truncate;
             return text;
         }
@@ -57,10 +61,9 @@ namespace MaPhap.UI
         public static void ButtonFace(Transform t, Sprite face)
         {
             HudFrames.Paint(t.GetComponent<Image>(),face);
+            GameUiTheme.Bevel(t.GetComponent<Button>(),face);
             var text=t.GetComponentInChildren<Text>(true);
-            text.color=Brown;
-            var outline=text.GetComponent<Outline>();
-            if (outline) outline.enabled=false;
+            GameUiTheme.Tint(text,Brown);
         }
 
         private Image Picture(Transform parent,HudIcon id,float x,float y,float size)
@@ -79,18 +82,14 @@ namespace MaPhap.UI
             var fill=bar.Find("Fill").GetComponent<Image>();
             fill.rectTransform.offsetMin=Vector2.one*3;
             fill.rectTransform.offsetMax=Vector2.one*-3;
-            fill.color=path=="HPBar" ? new Color32(208,54,65,255) : new Color32(25,122,210,255);
+            fill.color=path=="HPBar" ? GameUiTheme.Health : GameUiTheme.Energy;
             var shine=Box(fill.transform,"Light",0,0,0,2,new Color(1,1,1,.22f)).rectTransform;
             shine.anchorMin=Vector2.up;
             shine.anchorMax=Vector2.one;
             shine.anchoredPosition=new Vector2(0,-1.5f);
             var value=bar.Find("Value");
             At(value,23,0,w-28,22);
-            var label=Fit(value,15,Color.white,TextAnchor.MiddleCenter);
-            label.fontStyle=FontStyle.Bold;
-            var shade=label.GetComponent<Shadow>() ?? label.gameObject.AddComponent<Shadow>();
-            shade.effectColor=new Color(0.04f,0.08f,0.16f,0.8f);
-            shade.effectDistance=new Vector2(0,-1.3f);
+            Fit(value,15,GameUiTheme.Ivory,TextAnchor.MiddleCenter);
         }
 
         private void Player()
@@ -104,32 +103,33 @@ namespace MaPhap.UI
             At(portrait.Find("PortraitMask/Portrait"),0,6,91,136,.5f);
             At(frame.Find("Name"),98,-4,146,23);
             Fit(frame.Find("Name"),17,Honey);
-            At(frame.Find("ElementIcon"),249,-6,18,18);
+            At(frame.Find("ElementIcon"),64,-65,26,26);
+            frame.Find("ElementIcon").SetAsLastSibling();
             At(frame.Find("ElementName"),270,-5,64,21);
             Meter(frame,"HPBar",98,27,235);
             Meter(frame,"KIBar",98,50,235);
             At(frame.Find("TinhLuc"),100,-73,232,21);
-            Fit(frame.Find("TinhLuc"),14,Cream).fontStyle=FontStyle.Bold;
+            Fit(frame.Find("TinhLuc"),14,GameUiTheme.Power);
             var buffs=_root.Find("Buffs");
-            At(buffs,16,-115,340,48);
-            var outline=buffs.GetComponent<Outline>() ?? buffs.gameObject.AddComponent<Outline>();
-            outline.effectColor=new Color32(12,29,44,235);
-            outline.effectDistance=new Vector2(1,-1);
+            At(buffs,16,-115,340,59);
+            GameUiTheme.Style(buffs.GetComponent<Text>(),GameUiTheme.Tag,GameUiTheme.Sand);
 
             var map=_root.Find("MapName");
             At(map,-115,-12,255,46,1);
             HudFrames.Paint(map.GetComponent<Image>(),_frames.Glass);
             Picture(map,HudIcon.Map,8,6,34);
             At(map.Find("Text"),42,0,204,46);
-            Fit(map.Find("Text"),16,Cream,TextAnchor.MiddleCenter).horizontalOverflow=HorizontalWrapMode.Wrap;
+            var banner = Fit(map.Find("Text"),GameUiTheme.Heading,Honey,TextAnchor.MiddleCenter);
+            banner.font = GameUiTheme.Display;
+            banner.horizontalOverflow=HorizontalWrapMode.Wrap;
             var open=_root.Find("MenuButton");
             At(open,-12,-12,98,46,1);
             ButtonFace(open,_frames.Amber);
-            open.Find("Text").GetComponent<Text>().fontSize=17;
+            GameUiTheme.Style(open.Find("Text").GetComponent<Text>(),GameUiTheme.Body,Brown);
             var gold=_root.Find("Gold");
             At(gold,-22,-66,162,24,1);
             Fit(gold,16,Honey,TextAnchor.MiddleRight);
-            var wallet=Box(_root,"GoldBacking",0,0,0,0,new Color32(14,32,51,210),_frames.Glass);
+            var wallet=Box(_root,"GoldBacking",0,0,0,0,Color.white,_frames.Glass);
             HudFrames.Paint(wallet,_frames.Glass);
             wallet.raycastTarget=false;
             At(wallet.transform,-12,-62,182,32,1);
@@ -150,7 +150,7 @@ namespace MaPhap.UI
             At(target.Find("Info"),86,-51,192,20);
             At(target.Find("Status"),86,-72,192,20);
             Fit(target.Find("Info"),14,Cream);
-            Fit(target.Find("Status"),14,new Color32(170,243,205,255));
+            Fit(target.Find("Status"),14,GameUiTheme.Jade);
         }
 
         private void Toolbar()
@@ -176,7 +176,7 @@ namespace MaPhap.UI
                 At(badge.transform,-1,2,18,18);
                 key.SetAsLastSibling();
                 At(key,-1,2,18,18);
-                Fit(key,13,Cream,TextAnchor.MiddleCenter).fontStyle=FontStyle.Bold;
+                Fit(key,13,Cream,TextAnchor.MiddleCenter);
                 var count=Object.Instantiate(key,slot,false);
                 count.name="Seconds";
                 At(count,4,-18,54,26);
@@ -184,18 +184,24 @@ namespace MaPhap.UI
                 digits.text="";
                 digits.raycastTarget=false;
                 digits.enabled=false;
+                var sweep = slot.Find("Cooldown").GetComponent<Image>();
+                sweep.type = Image.Type.Filled;
+                sweep.fillMethod = Image.FillMethod.Radial360;
+                sweep.fillOrigin = (int)Image.Origin360.Top;
+                sweep.color = new Color32(9,14,26,185);
                 var overlay=slot.Find("Lock").GetComponent<Image>();
                 overlay.color=new Color32(21,20,32,235);
             }
             var swap=_root.Find("SwitchTargetButton");
             At(swap,277,19,82,60,.5f,0);
             ButtonFace(swap,_frames.Jade);
-            swap.Find("Text").GetComponent<Text>().fontSize=15;
+            GameUiTheme.Style(swap.Find("Text").GetComponent<Text>(),GameUiTheme.Tag,Brown);
         }
 
         private void Menu()
         {
-            _menu.GetComponent<Image>().color=new Color32(15,30,47,255);
+            ((RectTransform)_menu).anchoredPosition = Vector2.right*GameUiTheme.Inset;
+            HudFrames.Paint(_menu.GetComponent<Image>(),GameUiTheme.Frame);
             var header=_menu.Find("Header");
             HudFrames.Paint(header.GetComponent<Image>(),_frames.Wood);
             var portrait=header.Find("Avatar");
@@ -208,7 +214,7 @@ namespace MaPhap.UI
             mask.padding=new Vector4(5,5,5,5);
             At(header.Find("Summary"),119,-4,281,108);
             Fit(header.Find("Summary"),17,Cream);
-            At(header.Find("Close"),402,-6,40,40);
+            At(header.Find("Close"),396,-6,46,46);
             ButtonFace(header.Find("Close"),_frames.Amber);
             header.Find("Close/Text").GetComponent<Text>().text="×";
             var tabs=_menu.Find("Tabs");
@@ -246,37 +252,39 @@ namespace MaPhap.UI
             At(wallet.Find("Gold"),48,0,175,40);
             Fit(wallet.Find("Gold"),16,Honey);
             At(wallet.Find("Crystals"),262,0,180,40);
-            Fit(wallet.Find("Crystals"),16,new Color32(156,238,255,255));
+            Fit(wallet.Find("Crystals"),16,GameUiTheme.Sand);
             foreach(string id in new[]{"Win_HanhTrang","Win_KyNang"})
             {
                 var page=_menu.Find(id);
                 page.GetComponent<Image>().color=Cream;
                 page.Find("Viewport").GetComponent<Image>().color=new Color32(209,179,132,255);
-                page.Find("Track/Thumb").GetComponent<Image>().color=new Color32(46,118,121,255);
+                page.Find("Track/Thumb").GetComponent<Image>().color=GameUiTheme.MutedInk;
                 int index=0;
                 foreach(Transform line in page.Find("Viewport/Content"))
                 {
                     if (line.TryGetComponent<Image>(out var bg))
-                        bg.color=index++%2==0 ? Cream : new Color32(247,226,185,255);
+                        bg.color=index++%2==0 ? Cream : GameUiTheme.AlternatePaper;
                 }
             }
             Inventory(_menu.Find("Win_HanhTrang"));
             Training(_menu.Find("Win_KyNang"));
             Rows(_menu.Find("Win_NhiemVu"),"Nhiệm vụ",HudIcon.Quest,HudIcon.Fist,HudIcon.Book);
             Rows(_menu.Find("Win_BangHoi"),"Chưa tham gia bang hội",HudIcon.Lens,HudIcon.Members,HudIcon.Mail);
-            Rows(_menu.Find("Win_ChucNang"),"Chức năng",HudIcon.Flag,HudIcon.Rest,HudIcon.Gate,HudIcon.Options);
+            Rows(_menu.Find("Win_ChucNang"),"Hành trình   •   Tiện ích",HudIcon.Flag,HudIcon.Rest,HudIcon.Gate,HudIcon.Options);
             var option = _menu.Find("Win_ChucNang/Entry_3");
             var quality = Object.Instantiate(option, option.parent, false);
             quality.name = "CombatDetail";
             for (int i = 0; i < 5; i++)
             {
                 var row = i == 4 ? quality : option.parent.Find("Entry_" + i);
-                At(row,5,-56-i*57,438,55);
+                At(row,5,-42-i*55-(i>=3?26:0),438,53);
+                if(i==4) row.Find("Icon_Options").GetComponent<Image>().sprite=_icons[HudIcon.Fist];
                 At(row.Find("Label"),72,0,240,55);
                 At(row.Find("State"),315,0,106,55);
                 foreach (Transform child in row)
                     if (child.GetComponent<Image>()) At(child,14,-7,41,41);
             }
+            Label(option.parent,"HIỂN THỊ  •  CHIẾN ĐẤU",0,25,400,25,15,GameUiTheme.MutedInk);
             quality.Find("Label").GetComponent<Text>().text = "Hiệu ứng chiến đấu";
             var mode = quality.Find("State").GetComponent<Text>();
             mode.text = Core.CombatDetail.Label;
@@ -301,7 +309,7 @@ namespace MaPhap.UI
             void RefreshOption()
             {
                 state.text = DamageNumbers.ShowOthers ? "Bật" : "Tắt";
-                state.color = DamageNumbers.ShowOthers ? new Color32(10,101,81,255) : Brown;
+                state.color = DamageNumbers.ShowOthers ? GameUiTheme.GreenInk : Brown;
             }
             RefreshOption();
             var optionButton = option.gameObject.AddComponent<Button>();
@@ -318,6 +326,7 @@ namespace MaPhap.UI
             {
                 var panel=path=="UpgradePopup" ? _root.Find("UpgradePopup/Box") : _root.Find(path);
                 HudFrames.Paint(panel.GetComponent<Image>(),_frames.Wood);
+                GameUiTheme.Style(panel.Find("Title").GetComponent<Text>(), GameUiTheme.Heading, Honey);
                 foreach(var button in panel.GetComponentsInChildren<Button>(true))
                     ButtonFace(button.transform,_frames.Amber);
             }
@@ -330,17 +339,17 @@ namespace MaPhap.UI
             var bag=scroll.content;
             At(view,0,-44,440,446);
             At(page.Find("Track"),440,-44,8,446);
-            const float rowHeight=66, inventoryTop=6*rowHeight;
+            const float rowHeight=81, inventoryTop=2*rowHeight;
             // Nhảy tới phần cần xem, vẫn có thể kéo liền từ trang bị tới ô thứ 30.
             Image Jump(float x,string id,string label,float y)
             {
-                var b=Action(page,id,label,x,223,214,38,Cream,()=>
+                var b=Action(page,id,label,x,223,214,44,Cream,()=>
                 {
                     scroll.StopMovement();
                     bag.anchoredPosition=new Vector2(0,y);
                 });
                 ButtonFace(b.transform,_frames.Paper);
-                b.GetComponentInChildren<Text>().fontSize=16;
+                GameUiTheme.Style(b.GetComponentInChildren<Text>(),GameUiTheme.Body,Brown);
                 return b.image;
             }
             var worn=Jump(-112,"Gear","Đang mặc",0);
@@ -356,10 +365,11 @@ namespace MaPhap.UI
             for (int i=0;i<6;i++)
             {
                 var row=bag.Find("Equipment_"+i);
-                At(row,0,-rowHeight*i,440,rowHeight-2);
+                At(row,3+146*(i%3),-rowHeight*(i/3),142,rowHeight-3);
+                HudFrames.Paint(row.GetComponent<Image>(),_frames.Well);
                 var slot=row.Find("Slot");
-                At(slot,4,-4,56,56);
-                HudFrames.Paint(slot.GetComponent<Image>(),_frames.Well);
+                At(slot,4,-9,52,52);
+                HudFrames.Paint(slot.GetComponent<Image>(),GameUiTheme.RarityRim);
                 var image=slot.Find("Symbol").GetComponent<Image>();
                 image.sprite = i == 5 ? InventoryIcons.ByCode("cai_trang_thuong", _icons[HudIcon.Mask])
                     : _icons[HudIcon.Coat+i];
@@ -367,10 +377,10 @@ namespace MaPhap.UI
                 image.rectTransform.offsetMin=Vector2.one*6;
                 image.rectTransform.offsetMax=Vector2.one*-6;
                 var label=row.Find("Item");
-                Fit(label,18,new Color32(34,79,126,255));
-                At(label,68,-2,362,27);
-                At(row.Find("State"),68,-29,362,28);
-                Fit(row.Find("State"),15,new Color32(118,80,49,255));
+                Fit(label,18,GameUiTheme.Ink);
+                At(label,58,-4,80,33);
+                At(row.Find("State"),58,-37,80,37);
+                Fit(row.Find("State"),15,GameUiTheme.MutedInk);
             }
             At(bag.Find("Capacity"),12,-inventoryTop,240,50);
             At(bag.Find("Limit"),260,-inventoryTop,166,50);
@@ -378,30 +388,50 @@ namespace MaPhap.UI
             foreach(Transform row in bag)
             {
                 if (!row.name.StartsWith("BagSlot_")) continue;
-                At(row,0,-inventoryTop-50-count*62,440,60);
+                GridCell(row,count);
                 HudFrames.Paint(row.Find("Cell").GetComponent<Image>(),_frames.Well);
                 count++;
             }
-            bag.sizeDelta=new Vector2(440,inventoryTop+50+count*62);
+            bag.sizeDelta=GridSize(count);
+        }
+
+        internal static Vector2 GridSize(int count) => new(440,218+((count+5)/6)*72);
+        internal static void GridCell(Transform row,int i)
+        {
+            At(row,6+i%6*72,-212-i/6*72,68,68);
+            At(row.Find("Cell"),4,-4,60,60);
+            At(row.Find("Cell/Index"),0,0,60,60);
+            HudFrames.Paint(row.GetComponent<Image>(),GameUiTheme.RarityRim);
         }
 
         private void Training(Transform page)
         {
             var content=page.Find("Viewport/Content");
+            ((RectTransform)content).sizeDelta = new Vector2(440,734);
+            int skill=0;
+            At(content.Find("Heading"),12,-366,410,32);
             foreach(Transform row in content)
             {
                 if (row.name.StartsWith("Row_"))
                 {
                     ButtonFace(row.Find("Open"),_frames.Jade);
                     var info=row.Find("Info");
-                    Fit(info,15,new Color32(28,100,55,255));
-                    Fit(row.Find("Value"),17,new Color32(34,79,126,255));
+                    Fit(info,15,GameUiTheme.GreenInk);
+                    Fit(row.Find("Value"),17,GameUiTheme.Ink);
                 }
                 if (row.name.StartsWith("Skill_"))
                 {
-                    HudFrames.Paint(row.Find("Frame").GetComponent<Image>(),_frames.Well);
-                    Fit(row.Find("Name"),17,new Color32(34,79,126,255));
-                    Fit(row.Find("Cost"),15,new Color32(29,92,56,255));
+                    At(row,4+218*(skill%2),-400-82*(skill/2),214,78);
+                    skill++;
+                    GameUiTheme.Bevel(row.GetComponent<Button>(),_frames.Paper);
+                    At(row.Find("Frame"),5,-6,54,54);
+                    At(row.Find("Level"),6,-54,62,22);
+                    Fit(row.Find("Level"),15,GameUiTheme.MutedInk,TextAnchor.MiddleCenter);
+                    At(row.Find("Name"),64,-5,144,34);
+                    At(row.Find("Cost"),66,-39,142,34);
+                    HudFrames.Paint(row.Find("Frame").GetComponent<Image>(),_frames.Socket);
+                    Fit(row.Find("Name"),17,GameUiTheme.Ink);
+                    Fit(row.Find("Cost"),15,GameUiTheme.GreenInk);
                 }
             }
             ButtonFace(page.Find("Detail/Return"),_frames.Amber);
@@ -410,7 +440,7 @@ namespace MaPhap.UI
         private void Rows(Transform page,string title,params HudIcon[] icons)
         {
             page.GetComponent<Image>().color=Cream;
-            Fit(page.Find("Heading"),19,new Color32(19,82,91,255),TextAnchor.MiddleCenter);
+            Fit(page.Find("Heading"),19,GameUiTheme.Ink,TextAnchor.MiddleCenter);
             page.Find("Heading").GetComponent<Text>().text=title;
             for(int i=0;i<icons.Length;i++)
             {
@@ -428,14 +458,15 @@ namespace MaPhap.UI
         {
             for (int i=0;i<_tabs.Length;i++)
             {
-                HudFrames.Paint(_tabs[i],i==tab?_frames.Jade:_frames.Paper);
-                _labels[i].color=i==tab ? new Color32(9,51,57,255) : Brown;
+                HudFrames.Paint(_tabs[i],i==tab?GameUiTheme.Active:GameUiTheme.Normal);
+                _labels[i].color=i==tab ? GameUiTheme.Ink : Brown;
                 _tabs[i].transform.Find("Current").gameObject.SetActive(i==tab);
             }
         }
 
         public void ShowWorld(bool show)
         {
+            _root.Find("GoldBacking").gameObject.SetActive(show);
             _target.alpha=show?1:0;
             _root.Find("SkillBar").gameObject.SetActive(show);
             _root.Find("MenuButton/Text").GetComponent<Text>().text=show?"Menu":"Đóng";

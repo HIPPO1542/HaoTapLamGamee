@@ -20,6 +20,8 @@ namespace MaPhap.UI
         private readonly RectTransform[] _hits;
         private SpriteRenderer _actor;
         private GameObject _panel;
+        private readonly UiPass _speech = new();
+        private RectTransform _window;
         private Text _line;
         private Button _primary, _journal, _close;
         private string _action;
@@ -185,7 +187,10 @@ namespace MaPhap.UI
             _action=_j.ActionText();
             string who=actor.name;
             if (!Matches(who,_action)) return;
-            var frame=CanvasRoot("Đối thoại",28);
+            if (!_window) _window=CanvasRoot("Đối thoại",28);
+            var frame=_window;
+            UiTransition.Show(frame);
+            using var pass=_speech.Begin();
             _panel=frame.gameObject;
             var card=Box(frame,"Speech",0,12,936,179,Night);
             card.rectTransform.anchorMin=card.rectTransform.anchorMax=card.rectTransform.pivot=new Vector2(.5f,0);
@@ -198,7 +203,7 @@ namespace MaPhap.UI
             HudFrames.Paint(paper,_hud.Frames.Paper);
             var info=Conversation(who);
             Label(paper.transform,who+"   •   "+info.role,-6,30,686,29,20,
-                new Color32(12,87,87,255),TextAnchor.MiddleLeft);
+                GameUiTheme.MutedInk,TextAnchor.MiddleLeft);
             _line=Label(paper.transform,info.line,0,-13,698,62,19,Ink,TextAnchor.MiddleLeft);
             _primary=Choice("Choose",info.choice,-151,_hud.Frames.Jade,Choose);
             _journal=Choice("Journal","Xem nhật ký",126,_hud.Frames.Paper,()=>
@@ -289,8 +294,8 @@ namespace MaPhap.UI
         {
             StopWalking();
             if (!_panel) return;
-            _panel.SetActive(false);
-            Object.Destroy(_panel);
+            UiTransition.Show(_panel.transform,false);
+
             _panel=null;
         }
     }

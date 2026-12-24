@@ -19,7 +19,19 @@ namespace MaPhap.UI
         private OriginJourney _journey;
         private HudController _hud;
         private PlayerElement _element;
-        private RectTransform _root;
+        private RectTransform _root, _cache;
+        private readonly UiPass _views = new();
+        private int _tab;
+        private static readonly string[] Titles = {"Nhân vật & Hệ","Thần Thú","Dịch chuyển Map"};
+
+        private Transform Page(Transform parent, int tab, float shift)
+        {
+            var view = Box(parent,"Page"+tab,0,shift,940,438,Color.clear);
+            if (!view.TryGetComponent<CanvasGroup>(out var group)) group=view.gameObject.AddComponent<CanvasGroup>();
+            group.alpha = tab==_tab ? 1 : 0;
+            group.interactable = group.blocksRaycasts = tab==_tab;
+            return view.transform;
+        }
         private ElementType _region;
         private int _cluster = 1;
         private Companion[] _pets;
@@ -79,6 +91,7 @@ namespace MaPhap.UI
             journey.Stats.RestoreAll();
             PreparePets();
             var button = Action(hud.transform, "TrialOpen", "TEST   F7", 0, 0, 120, 38, Mint, Toggle);
+            HudLayout.ButtonFace(button.transform,hud.Frames.Amber);
             var rect = (RectTransform)button.transform;
             rect.anchorMin = rect.anchorMax = Vector2.one;
             rect.anchoredPosition = new Vector2(-74, -122);
@@ -86,6 +99,7 @@ namespace MaPhap.UI
 
         private void Update()
         {
+            if (_root && !_hud.OwnsModal(_root)) _root=null;
             if (_root && (!_hud.MenuOpen || _journey.Stats.IsDead || MapTravel.Busy)) Close();
             if (Keyboard.current?.f7Key.wasPressedThisFrame == true) Toggle();
         }
@@ -93,38 +107,50 @@ namespace MaPhap.UI
         private void Toggle()
         {
             if (_root) { Close(); return; }
-            if (_hud.MenuOpen || _journey.Stats.IsDead || MapTravel.Busy) return;
+            if (_journey.Stats.IsDead || MapTravel.Busy || _hud.Counter.Open) return;
             _hud.SetMenuOpen(true);
+            _tab=0;
             Draw();
         }
 
         private void Close()
         {
             if (!_root) return;
-            Destroy(_root.gameObject);
             _root = null;
             if (_hud) _hud.SetMenuOpen(false);
         }
 
         private void OnDestroy()
         {
-            if (_root) Destroy(_root.gameObject);
+            if (_cache) Destroy(_cache.gameObject);
         }
 
         private void Draw()
         {
-            if (_root)
+            if (!_cache) _cache=CanvasRoot("TrialMenu",205);
+            if (!_root) { _root=_cache; _hud.OwnModal(_root); }
+            using var pass=_views.Begin();
+            Box(_root,"Shade",0,0,5000,5000,GameUiTheme.Dim).raycastTarget=true;
+            var surface=Box(_root,"Panel",0,0,980,580,Night);
+            Placeholder.HudFrames.Paint(surface,GameUiTheme.Frame);
+            var panel=surface.transform;
+            for (int i=0;i<Titles.Length;i++)
             {
-                _root.gameObject.SetActive(false);
-                Destroy(_root.gameObject);
+                int tabIndex=i;
+                var b=Action(panel,"TrialTab"+i,Titles[i],(i-1)*306,180,296,52,
+                    _tab==i ? Amber : Paper,()=>{_tab=tabIndex; Draw();});
+                Box(b.transform,"Emblem",-118,0,32,32,Color.white,
+                    _hud.Icons[i==0 ? HudIcon.Fist : i==1 ? HudIcon.Orb : HudIcon.Map]);
             }
-            _root = CanvasRoot("TrialMenu", 205);
-            Box(_root, "Shade", 0, 0, 5000, 5000, new Color(0,0,0,.65f)).raycastTarget = true;
-            var panel = Box(_root, "Panel", 0, 0, 980, 680, Night).transform;
-            Label(panel, "HÀO TEST   •   Không lưu", -302, 297, 294, 46, 21, Paper, TextAnchor.MiddleLeft);
-            Action(panel, "TrialItems", "Nhận đồ mẫu", -23, 297, 224, 48, Amber, GiveSamples);
-            Action(panel, "Refill", "Hồi đầy HP và KI", 235, 297, 225, 48, Mint, () => { _journey.Stats.RestoreAll(); Close(); });
-            Action(panel, "TrialClose", "Đóng", 411, 297, 94, 48, Paper, Close);
+            Label(panel, "HÀO TEST   •   Không lưu", -302, 246, 294, 46, 21, Paper, TextAnchor.MiddleLeft);
+            Action(panel, "TrialItems", "Nhận đồ mẫu", -23, 246, 224, 48, Amber, GiveSamples);
+            Action(panel, "Refill", "Hồi đầy HP và KI", 235, 246, 225, 48, Mint, () => { _journey.Stats.RestoreAll(); Close(); });
+            Action(panel, "TrialClose", "Đóng", 411, 246, 94, 48, Paper, Close);
+            var shell=panel;
+            panel=Page(shell,0,-232);
+            Label(panel,"NGŨ HÀNH  •  Chọn hệ để thử bộ chiêu",0,316,800,48,21,Amber);
+            for(int k=0;k<8;k++)
+                Box(panel,"Skill"+k,(k-3.5f)*90,58,64,64,Color.white,_hud.Slots[k].DisplayIcon);
             Label(panel, "Hệ chiến đấu", -374, 232, 175, 42, 18, Amber);
             foreach (var item in _element.Elements)
             {
@@ -138,6 +164,7 @@ namespace MaPhap.UI
                 () => { Cycle(variant); Draw(); });
             Action(panel, "TrialDomain", "Lĩnh vực   •   " + domain.Current.DisplayName + "   ›", 230, 175, 445, 45, Paper,
                 () => { Cycle(domain); Draw(); });
+            panel=Page(shell,1,-305);
             var actor = GetComponent<ContractPet>();
             if (actor && _journey.Profile.Pass.Pet != null)
                 Action(panel, "TrialStage", CompanionPanel.Stage[actor.VisualStage] + "  ›", -374, 118, 175, 45,
@@ -149,6 +176,14 @@ namespace MaPhap.UI
                 Action(panel, "TrialPet" + pet.Species, pet.Name, -187 + pet.Species*183, 118, 173, 45,
                     selected ? Mint : Paper, () => { CallPet(pet); Draw(); });
             }
+            for (int i=0;i<4;i++)
+            {
+                var pet=_pets[i];
+                int stage=actor && pet==_journey.Profile.Pass.Pet ? actor.VisualStage : pet.Stage;
+                Box(panel,"Pet"+i,-187+i*183,286,154,154,Color.white,Placeholder.BeastArt.Frames(i,stage)[0]).preserveAspect=true;
+                Label(panel,CompanionPanel.Stage[stage],-187+i*183,166,176,32,17,Amber);
+            }
+            panel=Page(shell,2,50);
             for (int c = 1; c <= 5; c++)
             {
                 int index = c;

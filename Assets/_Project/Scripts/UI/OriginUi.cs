@@ -7,11 +7,11 @@ namespace MaPhap.UI
     // Tọa độ tương đối với tâm khung, trục y hướng lên.
     internal static class OriginUi
     {
-        public static Color Ink => new Color32(30, 29, 38, 255);
-        public static Color Night => new Color32(28, 39, 49, 250);
-        public static Color Paper => new Color32(255, 239, 195, 255);
-        public static Color Amber => new Color32(255, 198, 87, 255);
-        public static Color Mint => new Color32(127, 226, 190, 255);
+        public static Color Ink => GameUiTheme.Ink;
+        public static Color Night => GameUiTheme.Wood;
+        public static Color Paper => GameUiTheme.Paper;
+        public static Color Amber => GameUiTheme.Gold;
+        public static Color Mint => GameUiTheme.Jade;
 
         public static RectTransform CanvasRoot(string id, int order)
         {
@@ -19,17 +19,14 @@ namespace MaPhap.UI
             var canvas = root.GetComponent<Canvas>();
             canvas.renderMode = RenderMode.ScreenSpaceOverlay;
             canvas.sortingOrder = order;
-            var scale = root.GetComponent<CanvasScaler>();
-            scale.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
-            scale.referenceResolution = new Vector2(1280, 720);
-            scale.screenMatchMode = CanvasScaler.ScreenMatchMode.Expand;
+            canvas.pixelPerfect = true;
+            GameUiTheme.Scale(root.GetComponent<CanvasScaler>());
             return (RectTransform)root.transform;
         }
 
         private static RectTransform At(Transform parent, string id, float x, float y, float w, float h)
         {
-            var rect = new GameObject(id, typeof(RectTransform)).GetComponent<RectTransform>();
-            rect.SetParent(parent, false);
+            var rect = UiPass.View(parent,id);
             rect.sizeDelta = new Vector2(w, h);
             rect.anchoredPosition = new Vector2(x, y);
             return rect;
@@ -37,7 +34,10 @@ namespace MaPhap.UI
 
         public static Image Box(Transform parent, string id, float x, float y, float w, float h, Color color, Sprite sprite = null)
         {
-            var image = At(parent, id, x, y, w, h).gameObject.AddComponent<Image>();
+            var view = At(parent,id,x,y,w,h);
+            var image = view.GetComponent<Image>() ?? view.gameObject.AddComponent<Image>();
+            image.type = Image.Type.Simple;
+            image.overrideSprite = null;
             image.raycastTarget = false;
             image.color = color;
             image.sprite = sprite;
@@ -47,18 +47,13 @@ namespace MaPhap.UI
         public static Text Label(Transform parent, string value, float x, float y, float w, float h,
             int size, Color color, TextAnchor align = TextAnchor.MiddleCenter)
         {
-            var label = At(parent, "Label", x, y, w, h).gameObject.AddComponent<Text>();
+            var view = At(parent,"Label",x,y,w,h);
+            var label = view.GetComponent<Text>() ?? view.gameObject.AddComponent<Text>();
             label.raycastTarget = false;
-            label.font = World.WorldLabel.Face;
-            label.fontSize = size;
-            label.fontStyle = FontStyle.Bold;
-            label.color = color;
+            GameUiTheme.Style(label,size,color,size >= 26);
             label.alignment = align;
             label.text = value;
             label.supportRichText = false;
-            label.resizeTextForBestFit = true;
-            label.resizeTextMinSize = 12;
-            label.resizeTextMaxSize = size;
             return label;
         }
 
@@ -67,11 +62,13 @@ namespace MaPhap.UI
         {
             Image face = Box(parent, id, x, y, width, height, color);
             face.raycastTarget = true;
-            var button = face.gameObject.AddComponent<Button>();
+            var button = face.GetComponent<Button>() ?? face.gameObject.AddComponent<Button>();
+            button.onClick.RemoveAllListeners();
+            button.interactable = true;
             button.targetGraphic = face;
             button.navigation = new Navigation { mode = Navigation.Mode.None };
             button.onClick.AddListener(click);
-            Box(face.transform, "Edge", 0, -height / 2 + 2, width, 4, new Color(0,0,0,0.22f));
+            GameUiTheme.Bevel(button,color == Paper ? GameUiTheme.Normal : GameUiTheme.Active);
             Label(face.transform, caption, 0, 1, width - 12, height - 6, 19, Ink);
             return button;
         }

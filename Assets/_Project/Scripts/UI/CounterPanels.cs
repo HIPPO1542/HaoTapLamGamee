@@ -26,16 +26,18 @@ namespace MaPhap.UI
         private Text _feedback,_balance,_amount;
         private Image _firstTab,_secondTab;
         private RectTransform _list;
+        private readonly UiPass _rowsPass,_dialogPass;
         private readonly Text[] _limits=new Text[2];
         private OriginProfile P => _journey.Profile;
         private OriginBag Bag => P.Inventory;
         private OriginSettings Data => _journey.Data;
         private HudFrames Skin => _hud.Frames;
-        private static Color Green => new Color32(14,95,84,255);
-        private static Color Muted => new Color32(113,74,45,255);
+        private static Color Green => GameUiTheme.GreenInk;
+        private static Color Muted => GameUiTheme.MutedInk;
 
-        public CounterPanels(RectTransform root,OriginJourney journey,HudController hud,string npc,UnityAction close)
+        public CounterPanels(RectTransform root,OriginJourney journey,HudController hud,string npc,UnityAction close,UiPass rows,UiPass dialog)
         {
+            _rowsPass=rows; _dialogPass=dialog;
             _root=root;
             _journey=journey;
             _hud=hud;
@@ -57,6 +59,7 @@ namespace MaPhap.UI
         private Transform Panel(bool right)
         {
             var panel=Box(_root,right?"Right":"Left",0,0,428,720,Night).rectTransform;
+            HudFrames.Paint(panel.GetComponent<Image>(),Skin.Wood);
             panel.anchorMin=panel.anchorMax=panel.pivot=new Vector2(right?1:0,0.5f);
             Plate(panel,"Paper",0,-53,420,488,Skin.Paper);
             Plate(panel,"Foot",0,-328,424,60,Skin.Wood);
@@ -74,7 +77,7 @@ namespace MaPhap.UI
         {
             var button=OriginUi.Action(parent,id,text,x,y,w,h,Paper,click);
             HudLayout.ButtonFace(button.transform,frame);
-            button.GetComponentInChildren<Text>().resizeTextMaxSize=17;
+            button.GetComponentInChildren<Text>().resizeTextMaxSize=GameUiTheme.Body;
             return button;
         }
 
@@ -82,8 +85,8 @@ namespace MaPhap.UI
         {
             var view=Box(side,"List",0,-53,410,478,Color.clear);
             view.raycastTarget=true;
-            view.gameObject.AddComponent<RectMask2D>();
-            var area=view.gameObject.AddComponent<ScrollRect>();
+            if (!view.GetComponent<RectMask2D>()) view.gameObject.AddComponent<RectMask2D>();
+            if (!view.TryGetComponent<ScrollRect>(out var area)) area=view.gameObject.AddComponent<ScrollRect>();
             area.viewport=view.rectTransform;
             var list=Box(view.transform,"Content",0,0,410,478,Color.clear).rectTransform;
             list.pivot=list.anchorMin=list.anchorMax=new Vector2(.5f,1);
@@ -113,21 +116,21 @@ namespace MaPhap.UI
                 (_smith?"Thợ rèn":"Chủ tiệm")+"  •  "+_journey.Lore.Name,false);
             Header(_right,Data.Portrait,P.Name,
                 $"HP  {NumberFormat.Full(_journey.Stats.Hp)}     KI  {NumberFormat.Full(_journey.Stats.Ki)}\nSức đánh  {NumberFormat.Full(_journey.Stats.CongLuc)}     Giáp  {NumberFormat.Full(_journey.Stats.Giap)}",true);
-            Label(_left,_smith ? "Trang bị  •  "+OriginBag.Set(P.Element) : "Vật phẩm và nguyên liệu",0,218,400,46,19,Mint);
+            Label(_left,_smith ? "Trang bị  •  "+OriginBag.Set(P.Element) : "Vật phẩm và nguyên liệu",0,218,400,46,19,Amber);
             _feedback=Label(_left,"Chọn giá mua hoặc chọn món trong túi để bán.",0,-328,392,48,16,Paper);
             _balance=Label(_right,"",0,-328,394,48,16,Amber);
             int count=_smith?4:7;
             for (int i=0;i<count;i++)
             {
                 int id=_smith ? OriginBag.GearId(P.Element,i) : OriginBag.Orb+i;
-                var row=Row(_left,"Product"+id,i,151,id,OriginBag.Name(id),OriginBag.Detail(id,Data),202);
+                var row=Row(_left,"Product"+id,i,151,id,OriginBag.Name(id),OriginBag.Detail(id,Data),id>=OriginBag.Guard?157:202);
                 if (id>=OriginBag.Guard)
                 {
                     _limits[id-OriginBag.Guard]=row.Find("Detail").GetComponent<Text>();
-                    Key(row,"Crystal",Data.CrystalPrice(id)+" TT",131,-14,126,30,Skin.Jade,()=>Confirm(id,true,false,false));
+                    Key(row,"Crystal",Data.CrystalPrice(id)+" TT",159,0,77,46,Skin.Jade,()=>Confirm(id,true,false,false));
                 }
-                Key(row,"Gold",NumberFormat.Full(Data.Price(id))+" Vàng",131,id>=OriginBag.Guard?15:0,
-                    126,id>=OriginBag.Guard?30:44,Skin.Amber,()=>Confirm(id,false,false,false));
+                Key(row,"Gold",NumberFormat.Full(Data.Price(id))+" Vàng",id>=OriginBag.Guard?70:131,0,
+                    id>=OriginBag.Guard?96:126,46,Skin.Amber,()=>Confirm(id,false,false,false));
             }
             if (!_smith) return;
             if (P.Step==Lesson.Complete && P.Quests.Stage==Chapter.Forge)
@@ -146,16 +149,22 @@ namespace MaPhap.UI
 
         private Transform Row(Transform parent,string name,int i,float top,int itemId,string title,string detail,int width)
         {
-            var row=Box(parent,name,0,top-i*67,406,65,i%2==0?Paper:new Color32(244,220,178,255)).transform;
+            var row=Box(parent,name,0,top-i*67,406,65,i%2==0?Paper:GameUiTheme.AlternatePaper).transform;
             if (parent==_list)
             {
                 var rect=(RectTransform)row;
                 rect.anchorMin=rect.anchorMax=new Vector2(.5f,1);
             }
-            var cell=Plate(row,"Cell",-170,0,54,54,Skin.Well);
+            var cell=Plate(row,"Cell",-170,0,54,54,GameUiTheme.RarityRim);
+            cell.GetComponent<Image>().color=InventoryIcons.Border(itemId);
+            Plate(cell,"Mount",0,0,48,48,Skin.Well);
             Box(cell,"Icon",0,0,43,43,Color.white,InventoryIcons.Bag(itemId, _hud.Icons)).preserveAspect=true;
-            Label(row,title,width/2f-135,14,width,28,17,Green,TextAnchor.MiddleLeft);
-            Label(row,detail,width/2f-135,-14,width,33,15,Ink,TextAnchor.MiddleLeft).name="Detail";
+            bool hasLimit = parent == _left && itemId >= OriginBag.Guard;
+            Label(row,title,width/2f-135,hasLimit ? 20 : 14,width,26,17,Green,TextAnchor.MiddleLeft);
+            var info = Label(row,detail,width/2f-135,hasLimit ? -10 : -14,width,
+                hasLimit ? 43 : 33,GameUiTheme.Tag,Ink,TextAnchor.MiddleLeft);
+            info.name = "Detail";
+            if (hasLimit) info.lineSpacing = .92f;
             return row;
         }
 
@@ -180,15 +189,11 @@ namespace MaPhap.UI
         private void Select(bool second,bool preserve=false)
         {
             _second=second;
-            _firstTab.sprite=second?Skin.Paper:Skin.Jade;
-            _secondTab.sprite=second?Skin.Jade:Skin.Paper;
+            _firstTab.sprite=second?Skin.Paper:GameUiTheme.Active;
+            _secondTab.sprite=second?GameUiTheme.Active:Skin.Paper;
             _list.parent.GetComponent<ScrollRect>().StopMovement();
             if (!preserve) _list.anchoredPosition=Vector2.zero;
-            foreach(Transform old in _list)
-            {
-                old.gameObject.SetActive(false);
-                UnityEngine.Object.Destroy(old.gameObject);
-            }
+            using var pass = _rowsPass.Begin();
             int n=0;
             if (!second)
             {
@@ -274,7 +279,7 @@ namespace MaPhap.UI
         {
             if (!_dialog) return false;
             _dialog.SetActive(false);
-            UnityEngine.Object.Destroy(_dialog);
+
             _dialog=null;
             return true;
         }
@@ -282,6 +287,7 @@ namespace MaPhap.UI
         private void Confirm(int id,bool crystal,bool sell,bool special)
         {
             if (_dialog) return;
+            using var pass = _dialogPass.Begin();
             var shield=Box(_root,"Confirm",0,0,0,0,new Color(0.04f,0.08f,0.14f,0.44f));
             _dialog=shield.gameObject;
             shield.rectTransform.anchorMin=Vector2.zero;
@@ -305,6 +311,7 @@ namespace MaPhap.UI
                 if (_dialog!=shield.gameObject) return;
                 Dismiss();
                 string error=sell?_journey.Sell(id,special):_journey.Buy(id,crystal);
+                _feedback.color = error == null ? GameUiTheme.Jade : GameUiTheme.Warning;
                 _feedback.text=error ?? (sell?$"Đã bán {name}  •  +{money}":$"Đã mua {name}  •  −{money}");
                 if (error==null) Select(false,sell);
                 Balance();

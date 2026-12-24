@@ -124,7 +124,18 @@ namespace MaPhap.UI
             return _characterName != null && title.StartsWith("M1") ? _characterName + title.Substring(2) : title;
         }
 
-        public bool MenuOpen => _menuPanel != null && _menuPanel.activeSelf;
+        private bool _leftOpen;
+        private Transform _modal;
+        public bool MenuOpen => _leftOpen || (_modal && _modal.gameObject.activeSelf);
+        internal bool OwnsModal(Transform panel) => _modal==panel && panel.gameObject.activeSelf;
+        internal void OwnModal(Transform panel)
+        {
+            if (_modal && _modal != panel) _modal.gameObject.SetActive(false);
+            _leftOpen = false;
+            _menuPanel.SetActive(false);
+            _modal = panel;
+            UiTransition.Show(panel);
+        }
         public int CurrentTab => _currentTab;
         public string HpText => _hpText != null ? _hpText.text : "";
         public string KiText => _kiText != null ? _kiText.text : "";
@@ -232,6 +243,7 @@ namespace MaPhap.UI
 
         private void Start()
         {
+            World.WorldLabel.ApplyMap(gameObject.scene);
             if (_player != null)
             {
                 PlayerMotor2D.Local = _player;
@@ -290,7 +302,10 @@ namespace MaPhap.UI
         }
 
         private int _shownBuffCount, _shownMarks;
-        private float _nextBuffText;
+        private float _nextBuffText, _nextStrip;
+        private CombatStrip _strip;
+        private StatusEffects _conditions;
+        public bool HasConditions { get; private set; }
 
         private void Update()
         {
@@ -304,12 +319,23 @@ namespace MaPhap.UI
                 else ToggleMenu();
             }
 
+            if (_buffText && _player && Time.time>=_nextStrip)
+            {
+                if (_strip==null)
+                {
+                    _strip=new CombatStrip(_buffText.transform,Frames);
+                    _conditions=_player.GetComponent<StatusEffects>();
+                    _buffText.alignment=TextAnchor.LowerLeft;
+                }
+                _nextStrip=Time.time+.1f;
+                HasConditions=_strip.Refresh(_buffs,_conditions?_conditions.State:null,Time.time);
+            }
             int marks = _variant ? _variant.Marks : 0;
             if (_buffs && _buffText && (marks != _shownMarks || _shownBuffCount != _buffs.Active.Count ||
                 (_shownBuffCount > 0 && Time.time >= _nextBuffText)))
             {
                 _shownBuffCount = _buffs.Active.Count;
-                _nextBuffText = Time.time + 0.1f;
+                _nextBuffText = Time.time + 0.25f;
                 _shownMarks = marks;
                 string buffs = _buffs.Describe();
                 _buffText.text = marks > 0 ? $"Điện Ấn ×{marks}  {buffs}" : buffs;
@@ -336,7 +362,13 @@ namespace MaPhap.UI
         public void SetMenuOpen(bool open)
         {
             if (_menuPanel == null) return;
-            _menuPanel.SetActive(open);
+            if (_modal)
+            {
+                UiTransition.Show(_modal,false);
+                _modal = null;
+            }
+            _leftOpen = open;
+            if (open || _menuPanel.activeSelf) UiTransition.Show(_menuPanel.transform,open);
             _avatar.transform.parent.gameObject.SetActive(!open);
             _buffText.gameObject.SetActive(!open);
             _switchButton.gameObject.SetActive(!open);
@@ -359,7 +391,7 @@ namespace MaPhap.UI
             if (_menuPanel == null || !(transform is RectTransform canvas)) return;
             var panel = (RectTransform)_menuPanel.transform;
             if (canvas.rect.height > 0 && canvas.rect.width > 0)
-                panel.localScale = Vector3.one * Mathf.Min(canvas.rect.height/panel.rect.height,
+                panel.localScale = Vector3.one * Mathf.Min((canvas.rect.height-2*GameUiTheme.Inset)/panel.rect.height,
                     canvas.rect.width*0.72f/panel.rect.width);
         }
 
@@ -417,7 +449,7 @@ namespace MaPhap.UI
             if (_elementText != null)
             {
                 _elementText.text = el != null ? "Hệ " + el.DisplayName : "";
-                if (el != null) _elementText.color = el.EnergyColor;
+                if (el != null) _elementText.color = GameUiTheme.Sand;
             }
             RefreshSkills();
             RefreshMenu();
@@ -442,6 +474,7 @@ namespace MaPhap.UI
             {
                 _icons[i].sprite = _slots[i].DisplayIcon;
                 _icons[i].enabled = _icons[i].sprite != null;
+                _icons[i].color = _slots[i].Locked ? GameUiTheme.MutedInk : Color.white;
                 ActiveSkill skill = SkillAt(i);
                 _levels[i].text = skill == null || _slots[i].Locked ? "Khóa" : $"Cấp {skill.Level}/7";
                 _skillNames[i].text = SkillName(i, skill);
@@ -467,8 +500,8 @@ namespace MaPhap.UI
             scroll.StopMovement();
             _skillInfoText.rectTransform.anchoredPosition = Vector2.zero;
             string description = index == 0 ? SkillInfo(_skill1, _element) : skill.Describe();
-            _skillInfoText.text = $"<color=#284988>{SkillName(index, skill)}</color>     {_levels[index].text}\n" +
-                $"<color=#21663F>{_costs[index].text}</color>\n\n{description}";
+            _skillInfoText.text = $"{GameUiTheme.InkTag}{SkillName(index, skill)}</color>     {_levels[index].text}\n" +
+                $"{GameUiTheme.GreenTag}{_costs[index].text}</color>\n\n{description}";
         }
 
         private void RefreshGold(long gold)
@@ -477,20 +510,25 @@ namespace MaPhap.UI
             if (_goldText != null) _goldText.text = $"Vàng: {NumberFormat.Full(gold)}";
         }
 
-        private long _lastHp=-1, _lastMaxHp=-1, _lastKi=-1, _lastMaxKi=-1, _lastShield=-1, _lastTinh=-1;
+        private long _lastHp=-1, _lastMaxHp=-1, _lastKi=-1, _lastMaxKi=-1, _lastShield=-1, _lastTinh=-1, _lastPotential=-1;
 
         private void RefreshBars()
         {
             if (_stats == null) return;
             if (MenuOpen) _menuTinhText.text = CharacterHeader();
             if (_deathPanel && _deathPanel.activeSelf != _stats.IsDead) _deathPanel.SetActive(_stats.IsDead);
-            if (_hpFill != null) _hpFill.fillAmount = _stats.MaxHp > 0 ? (float)_stats.Hp / _stats.MaxHp : 0f;
-            if (_kiFill != null) _kiFill.fillAmount = _stats.MaxKi > 0 ? (float)_stats.Ki / _stats.MaxKi : 0f;
+            if (_hpFill && (_lastHp!=_stats.Hp || _lastMaxHp!=_stats.MaxHp)) _hpFill.fillAmount = _stats.MaxHp > 0 ? (float)_stats.Hp / _stats.MaxHp : 0f;
+            if (_kiFill && (_lastKi!=_stats.Ki || _lastMaxKi!=_stats.MaxKi)) _kiFill.fillAmount = _stats.MaxKi > 0 ? (float)_stats.Ki / _stats.MaxKi : 0f;
             if (_hpText && (_lastHp != _stats.Hp || _lastMaxHp != _stats.MaxHp || _lastShield != _stats.Shield))
                 _hpText.text = $"{NumberFormat.Full(_stats.Hp)}/{NumberFormat.Full(_stats.MaxHp)}" + (_stats.Shield > 0 ? $"  +{NumberFormat.Full(_stats.Shield)} khiên" : "");
             if (_kiText && (_lastKi != _stats.Ki || _lastMaxKi != _stats.MaxKi))
                 _kiText.text = $"{NumberFormat.Full(_stats.Ki)}/{NumberFormat.Full(_stats.MaxKi)}";
-            if (_tinhLucText && _lastTinh != _stats.TinhLuc) _tinhLucText.text = $"Tinh Lực: {NumberFormat.Short(_stats.TinhLuc)}"; // số đầy đủ ở menu K
+            if (_tinhLucText && (_lastTinh != _stats.TinhLuc || _lastPotential != _stats.TinhNang))
+            {
+                _lastPotential = _stats.TinhNang;
+                _tinhLucText.supportRichText = true;
+                _tinhLucText.text = HudPresenter.Progress(_stats.TinhLuc,_stats.TinhNang);
+            } // số đầy đủ ở menu K
             _lastHp = _stats.Hp; _lastMaxHp = _stats.MaxHp; _lastShield = _stats.Shield;
             _lastKi = _stats.Ki; _lastMaxKi = _stats.MaxKi; _lastTinh = _stats.TinhLuc;
         }
@@ -502,9 +540,9 @@ namespace MaPhap.UI
                 return $"HP  {NumberFormat.Full(s.Hp)} / {NumberFormat.Full(s.MaxHp)}\n" +
                     $"KI   {NumberFormat.Full(s.Ki)} / {NumberFormat.Full(s.MaxKi)}\n" +
                     $"Sức đánh  {NumberFormat.Full(s.CongLuc)}\nGiáp  {NumberFormat.Full(s.Giap)}    Chí mạng  {s.CritChance:0.#}%\n" +
-                    $"<color=#FFE985>TL {NumberFormat.Short(s.TinhLuc)}    TN {NumberFormat.Short(s.TinhNang)}</color>";
-            if (tab == SkillTab) return $"M1   •   Tiềm năng\n<color=#FFE985>Tinh Năng: {tn}</color>\nTinh Lực: {tl}";
-            return $"M1\n{s.StageName}\n<color=#FFE985>Tinh Lực: {tl}</color>";
+                    $"{GameUiTheme.GoldTag}TL {NumberFormat.Short(s.TinhLuc)}    TN {NumberFormat.Short(s.TinhNang)}</color>";
+            if (tab == SkillTab) return $"M1   •   Tiềm năng\n{GameUiTheme.GoldTag}Tinh Năng: {tn}</color>\nTinh Lực: {tl}";
+            return $"M1\n{s.StageName}\n{GameUiTheme.GoldTag}Tinh Lực: {tl}</color>";
         }
 
         private void RefreshMenu()
@@ -538,7 +576,7 @@ namespace MaPhap.UI
                 foreach (ElementDefinition e in element.Elements)
                 {
                     if (e == null) continue;
-                    string mark = e == cur ? "► " : "   ";
+                    string mark = e == cur ? "→ " : "   ";
                     sb.Append($"{mark}{e.DisplayName}: {e.Combat.ProcChance}% gây {e.Combat.DescribeEffect()}. Buff {e.Bonus.Describe()}. Chiêu 1: {e.Skill1.Describe()}\n");
                 }
             }
