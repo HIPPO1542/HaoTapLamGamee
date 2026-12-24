@@ -19,7 +19,9 @@ Bảng trên nhân vào sát thương kỹ năng trước Giáp. Theo cùng ba m
 - **Hỏa ô 5** giữ phí 2% HP hiện tại, chừa 1 HP và 5% KI tối đa. Khi buff 4 giây kết thúc, bản thân nhận thêm 3% sát thương trong 3 giây. Đồng đội không chịu bất lợi này.
 - **Lĩnh vực** vẫn đặt được, tốn KI và tính hồi chiêu bình thường. Boss miễn cả giảm sát thương, làm chậm, choáng và rút HP/KI. Các địch khác trong cùng vùng vẫn bị tác động.
 
-## Boss thường
+## Boss Trùm và Huyền Thú Thức Tỉnh
+
+[Thiết kế săn đã chốt](BOSS_VA_HUYEN_THU.md) giữ Thủ Lĩnh cố định cho nhiệm vụ. Thú non có thể chết, dùng hồi phục riêng dưới 20% HP, không dùng gồng boss. Thức tỉnh xong mới áp dụng gồng dưới đây. Chỉ trùm thế giới dùng thưởng mốc. Xem [quy tắc sát thương Pet và PK](LINH_THU.md).
 
 Áp dụng cho EnemyRank.Boss. Đòn đánh dùng 135% Công Lực thay cho 100%. Không đổi chỉ số quái thường, tinh anh hoặc Siêu Quái thông thường.
 

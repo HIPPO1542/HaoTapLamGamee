@@ -10,7 +10,9 @@ Các Scene này nằm ngoài danh sách build. Bắt đầu chơi từ **Map_Kho
 
 ## Vào game
 
-Từ Đường Mòn của một trong năm tuyến, trả MQ-06 cho Đạo Sư rồi qua cổng phải. Cổng trái Thác Bạc quay về đúng tuyến vừa đi. Tiến trình thật hiện dừng ở cổng yêu cầu MQ-12. Các điều kiện mới chưa được nối với nhiệm vụ và đột phá. Bản lưu được phép tiếp tục ở map 7–12 sau MQ-06.
+Từ Đường Mòn của một trong năm tuyến, trả MQ-06 cho Đạo Sư rồi qua cổng phải. Cổng trái Thác Bạc quay về đúng tuyến vừa đi. Trả MQ-12 để qua cổng 11 → 13. Cổng 17 → 18 yêu cầu hạ Thủ Vệ và đạt 1 tỷ TL. Các điều kiện sau đó chưa được nối đầy đủ. Sau MQ-06, bản lưu ở Map 12 còn phải qua kiểm tra cửa map ẩn.
+
+**MQ-12 trong bản chơi đơn.** Nhận ở Map 7 khi đủ 200 triệu TL và đã trả MQ-06 (tạm chờ chuỗi MQ-07–11). Cửa 11 → 12 và tải lưu tại Map 12 áp dụng [ngoại lệ trần TL](MAP_AN.md) trong khi còn mục tiêu trong động. Trả MQ-12 tại Map 7 rồi qua cổng 11 → 13.
 
 Để duyệt toàn bộ tuyến, Play tại Map_KhoiDau. Khi còn ở màn hình chọn nhân vật, dùng **MaPhap > Thử bản đồ từ Thác Bạc đến cuối game**. Nhân vật Khách dùng hồ sơ tạm, không ghi vào ô nhân vật. Dừng Play để thoát. Cổng mép bản đồ cho phép đi bộ hoặc bay qua. Đứng gần cửa trong map và nhấn S hoặc bấm cửa.
 

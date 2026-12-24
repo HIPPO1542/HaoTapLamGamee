@@ -68,6 +68,6 @@ Mỗi hàng là một thay đổi độc lập có kiểm thử. Các vai trò d
 ### Các điểm phải phân biệt trước khi triển khai
 
 - **Phe và đội.** Cụm 1 cá nhân chung map, ô 5 chỉ hưởng phần bản thân. Khi có đội chốt thành viên trong tầm lúc dùng, cơ bản Mộc 96 px, còn lại 192 px. Trong SupportSkill.Share đang chọn theo phe và khoảng cách. Kiểm tra thêm tư cách thành viên trước khi dùng cho nhiều người thật. Cùng phe chưa đủ để nhận buff. Tách trường hợp thử nghiệm mô phỏng đồng đội khỏi quyền thực tế.
-- **Boss thường Cụm 1.** Theo [thưởng boss](THUONG_BOSS_CUM_1.md), Last Hit không cần 5%, độc quyền đồ dưới đất 30 giây. Top 1 có rương riêng. Đóng góp ≥5% HP gốc và còn ở map nhận gói tham gia. Không tự cộng điểm xếp hạng từ hồi máu. Đo riêng nguy cơ Mộc và Thổ hụt thưởng để trình Hào nếu cần điều chỉnh.
-- **Cuồng Thú.** Pet thuộc người kết liễu hợp lệ đạt ≥1% HP pha 2. Nếu không đạt thì lùi về người đánh gần cuối đủ ngưỡng. Top 1 và gói ≥5% pha 2 xét riêng, không phát Pet cho cả đội. Cần chốt xử lý nếu không có ai hợp lệ trước khi mở sự kiện.
+- **Boss Trùm thế giới.** Áp dụng [thưởng mỗi mốc 10% HP và quyền kết liễu](THUONG_BOSS_CUM_1.md). Phân biệt Thủ Lĩnh cố định và trùm theo giờ.
+- **Huyền Thú.** Chỉ người kết liễu dạng thức tỉnh nhận Pet, không cần ngưỡng sát thương. Xét riêng thưởng phụ theo [thiết kế săn](BOSS_VA_HUYEN_THU.md). Đo lại với 12 người, [Pet chiến đấu](LINH_THU.md) và thú Triệu Hoán.
 - **Nội dung đang chỉnh.** Không ghi đè các bản sửa nhiệm vụ, thoại và tài liệu gốc đang có trong workspace. Các liên kết tài liệu mới dùng bản cục bộ của Hào. Khi chia sẻ nhánh cần đưa các tệp nguồn đã được chủ dự án duyệt đi kèm.

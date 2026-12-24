@@ -4,6 +4,12 @@ Mở [Map_KhoiDau](../Assets/_Project/Scenes/Map_KhoiDau.unity) trong Unity và 
 
 Trong tab **Game**, kéo thanh **Scale** về mức nhỏ nhất để thấy toàn bộ khung hình. Khi phóng to, Unity cắt cả cảnh lẫn giao diện ở mép. Ở Free Aspect, thử thay đổi chiều rộng cửa sổ. Chân dung, thanh HP/KI và lời nhắc của tinh linh phải nằm gọn ở góc trái, không chồng lên dòng buff hoặc nút Linh Đan.
 
+## Thử bốn pet trên Hào Test
+
+Trong Unity Editor, mở **Map_KhoiDau**, bấm **Play** và chọn **Hào Test • Không lưu**. Thanh Long ra trận đầu tiên. Nhấn **F7** hoặc bấm **TEST F7** rồi chọn Thanh Long, Bạch Hổ, Huyền Quy hoặc Phượng Hoàng ở hàng **Pet cấp 7**.
+
+Mỗi con có 10 tỷ TL và bốn chiêu cấp 7, gồm đòn cơ bản, chủ động, bị động và tuyệt kỹ. Một lần chỉ gọi một con. Đổi sang con khác rồi chọn lại để thử bộ chiêu cũ trong cùng phiên. Thoát phiên sẽ đặt lại đội pet thử. Hồ sơ nhân vật chính được giữ riêng.
+
 ## Thử đủ kỹ năng trên nhân vật đã lưu
 
 Trong Unity Editor, bấm Play ở Map_KhoiDau và chọn nhân vật. Chế độ mở 8 ô mặc định bật cho các nhân vật chơi thử trong Editor. Phím **F6** hoặc menu **MaPhap > Chơi thử > Mở 8 ô và đổi hệ Q R T** bật/tắt chế độ này. Editor nhớ lựa chọn cho phiên sau.
