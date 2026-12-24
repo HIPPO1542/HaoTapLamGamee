@@ -67,3 +67,19 @@ desktop.ini
 
 # Claude Code: cài đặt riêng máy
 .claude/settings.local.json
+
+# Dữ liệu tham khảo cá nhân và đầu ra công cụ ngoại tuyến
+/raw_items/
+/item_review/
+/.venv-items/
+/.playwright-mcp/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.swp
+*.swo
+*~
+*.sln.DotSettings.user
+*.csproj.user
+._*
+ehthumbs.db

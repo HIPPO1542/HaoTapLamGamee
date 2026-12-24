@@ -26,7 +26,7 @@ namespace MaPhap.Placeholder
         {
             if (_kind == kind && _stage == stage && _aura) return;
             if (!_aura) _aura = Layer(pet, "PetAura", 2);
-            if (!_legs && kind == 0) _legs = Layer(pet, "DragonLegs", 1);
+            if (!_legs && kind == 0) _legs = Layer(pet, "DragonLegs", -1);
             if (_legs) _legs.enabled = kind == 0;
             Clear();
             _kind = kind;
@@ -140,33 +140,22 @@ namespace MaPhap.Placeholder
 
             void Limb(int x, int y, bool front, bool far)
             {
-                int reach = 5 + stage / 2 - (far ? 3 : 0);
-                int bend = front ? 1 : -1;
-                V root = new(x, y + (far ? 1 : 3));
-                V elbow = root + new V(front ? -2 : 1, -4);
-                V wrist = new(x + bend * (far ? 2 : 5), y - reach + swing * bend);
-                V paw = wrist + new V(bend, -1);
-                var rim = Tone(0);
-                var dark = Tone(far ? 6 : 19);
-                var edge = Tone(far ? 28 : 63);
-                var claw = Tone(far ? 48 : 80);
-                Line(c, root, elbow, rim, far ? 1 : 2);
-                Line(c, elbow, wrist, rim, far ? 1 : 2);
-                Line(c, root, elbow, dark, 1);
-                Line(c, elbow, wrist, dark, far ? 0 : 1);
-                Line(c, root + V.right, elbow, edge);
-                Line(c, elbow, wrist + V.up, edge);
-                Line(c, wrist, paw, rim, 1);
-                Line(c, wrist + V.up, wrist + V.left, edge);
-                Dot(c,elbow.x,elbow.y, Tone(far ? 52 : 91));
-                for (int toe = -1; toe <= 1; toe++)
+                float bend = front ? 1 : -1;
+                Vector2 root = new(W/2+x,H/2+y+5);
+                Vector2 elbow = root + new Vector2(-bend*1.8f,-6);
+                Vector2 wrist = elbow + new Vector2(bend*(far ? 3 : 4.5f),-2-stage*.44f+swing*bend);
+                var shade = Color32.Lerp(Tone(14),Ink(0x125871),.55f);
+                var jade = Color32.Lerp(Tone(60),Ink(0x17bba2),far ? .26f : .65f);
+                var shine = Color32.Lerp(Tone(90),Ink(0x8af7de),.6f);
+                if (far) { shine = jade; jade = Color32.Lerp(shade,jade,.55f); }
+                float width = (far ? 1.55f : 2f)+.12f*stage;
+                PetLimb.Paint(c,root,elbow,width+.6f,width,shade,jade,shine);
+                PetLimb.Paint(c,elbow,wrist,width,width-.5f,shade,jade,shine);
+                for (int i=-1;i<=1;i++)
                 {
-                    int u = paw.x + toe * 2;
-                    int v = paw.y - (toe == 0 ? 1 : 0);
-                    Dot(c,u,v+1,rim);
-                    Dot(c,u,v,claw);
-                    Dot(c,u+1,v-1,Tone(far ? 65 : 97));
-                    Dot(c,u+1,v-2,rim);
+                    var tip = wrist+new Vector2(i*1.25f+bend,-1.6f-Mathf.Abs(i)*.35f);
+                    PetLimb.Paint(c,wrist,tip,1.15f,.72f,shade,jade,shine);
+                    c.Set(Mathf.RoundToInt(tip.x),Mathf.RoundToInt(tip.y),i==0 ? Ink(0xffdf82) : shine);
                 }
             }
         }
@@ -198,42 +187,22 @@ namespace MaPhap.Placeholder
 
         private static void Lightning(PixelCanvas c, int frame, int stage)
         {
-            int h = 12 + stage * 2;
-            int w = 17 + stage * 3;
-            int pulse = frame % 6;
-            int side = frame < 6 ? -1 : 1;
-            int k = pulse % 3 * 2;
-            if (pulse <= 2)
+            int pulse = frame%6;
+            int side = frame<6 ? -1 : 1;
+            int x = side*(13+stage*2+pulse/2);
+            int y = -9-stage*2+pulse/2;
+            Spark(x,y,side);
+            if (pulse<4) Spark(-15-stage*2+pulse,5+stage,-1);
+            void Spark(int u,int v,int direction)
             {
-                V a = new(side * (w - 14), h - 2);
-                V b = new(side * (w - 5), h + 7 - k);
-                V d = new(side * (w - 6), h + 1 - k);
-                V e = new(side * (w + 5), h + 4 - k);
-                V f = new(side * w, h - 6);
-                for (int r = 1; r >= 0; r--)
-                {
-                    var col = r > 0 ? Ink(0x7154ff, 205) : Ink(0xf1faff);
-                    Line(c,a,b,col,r);
-                    Line(c,b,d,col,r);
-                    Line(c,d,e,col,r);
-                    Line(c,e,f,col,r);
-                    Line(c,d,d + new V(-side * 4,-4),col,r);
-                }
+                V a=new(u,v), b=new(u+direction*3,v+4), c1=new(u+direction,v+3);
+                V tip=new(u+direction*(5-pulse%2),v+7);
+                Line(c,a,b,Ink(0x70ecff));
+                Line(c,b,c1,Ink(0xfaffff));
+                Line(c,c1,tip,Ink(0xbcaaff));
+                Dot(c,tip.x,tip.y,Ink(0xeaffff));
+                Dot(c,u-direction*2,v+2,Ink(0x84baff));
             }
-            int x = -side * (w - 3);
-            int y = -h + pulse;
-            V foot = new(x, y);
-            V elbow = new(x - side * 5, y + 6);
-            V fork = new(x - side, y + 5);
-            V tip = new(x - side * (8 - pulse % 3), y + 12);
-            for (int r = 1; r >= 0; r--)
-            {
-                var col = r > 0 ? Ink(0x4265ff, 190) : Ink(0xdfffff);
-                Line(c,foot,elbow,col,r);
-                Line(c,elbow,fork,col,r);
-                Line(c,fork,tip,col,r);
-            }
-            Dot(c, tip.x + 2, tip.y + 2, Ink(0xcabaff));
         }
 
         private static void Water(PixelCanvas c, int frame, int stage)

@@ -1,0 +1,12 @@
+fileFormatVersion: 2
+guid: ca96e224b93346509092e9925f0bb2d1
+TrueTypeFontImporter:
+  serializedVersion: 4
+  fontSize: 18
+  forceTextureCase: -2
+  characterSpacing: 0
+  characterPadding: 1
+  includeFontData: 1
+  fontRenderingMode: 1
+  useLegacyBoundsCalculation: 0
+  shouldRoundAdvanceValue: 1

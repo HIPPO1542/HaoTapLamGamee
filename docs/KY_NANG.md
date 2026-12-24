@@ -1,7 +1,7 @@
 # Hệ thống kỹ năng (bản làm việc trong repo)
 
 Nguồn: tài liệu "Thiết kế hệ thống kỹ năng" Hào tải lên ngày 2026-12-11 (thư viện project), cộng các quyết định Hào chốt cùng ngày.
-Bảng hiệu ứng 5 hệ: xem `CAN_BANG_HE.md`.
+Tra [hệ chiến đấu hiện hành](HE_CHIEN_DAU.md), [chi phí KI](KI_CHIEU.md) và [buff ô 5](BUFF_O_5.md) khi đối chiếu thông số trong bản làm việc này.
 
 ## Quyết định Hào chốt 2026-12-11
 1. Kỹ năng có **7 cấp** (thay cho 5 cấp trong bàn giao).
@@ -32,7 +32,7 @@ Dùng [phí KI của 8 ô](KI_CHIEU.md), [hiệu ứng ô 5](BUFF_O_5.md) và [m
 ## Cập nhật 15/12/2026
 Hào duyệt bảng số liệu kỹ năng (thư viện: de-xuat/De_Xuat_So_Lieu_Ky_Nang.md). Phần chi phí KI đã được thay ngày 17/12. Chiêu 1: chuỗi 3 đòn 100/100/150%, nối 1s; Kim đòn 3 +10% cơ hội hiệu ứng, KI ô 1 ×0,85; Mộc hút máu 3%; Thủy chậm 10% 1s; Hỏa lan 24px 50%; Thổ đòn 3 đẩy 16px (các hệ khác 8px).
 
-Ô 2 (đã làm, `Skill2Trait` trong asset Element_*): KI 5/50/440/2.300/6.100/10.000/28.000, hồi 3,5s → 2,8s. Kim 300% tầm 320px, +10% chí mạng, chí mạng ×2,5, KI ×0,85; Mộc 3 × 90% tầm 224px quạt 15°, +30% khi địch Trúng độc; Thủy 280% tầm 288px, +40% khi địch bị chậm/đóng băng; Hỏa 340% tầm 256px, nổ 32px, trúng 1 mục tiêu; Thổ 200% + 30 × Giáp, tầm 192px, ném vòng cung.
+Ô 2 (đã làm, `Skill2Trait` trong asset Element_*): hồi 3,5s → 2,8s. Kim 300% tầm 320px, +10% chí mạng, chí mạng ×2,5, KI ×0,85; Mộc 3 × 90% tầm 224px quạt 15°, +30% khi địch Trúng độc; Thủy 280% tầm 288px, +40% khi địch bị chậm/đóng băng; Hỏa 340% tầm 256px, nổ 32px, trúng 1 mục tiêu; Thổ 200% + 30 × Giáp, tầm 192px, ném vòng cung.
 Claude chọn, bảng chưa ghi: tốc độ đạn Mộc 700, Hỏa 600, Thổ 480 px/s; một lần bắn chỉ gieo hiệu ứng hệ một lần (kể cả 3 gai của Mộc); tầm cấp 6 = +15% (cộng dồn cấp 2 và 6).
 Ngắm ô 2 khi không khóa (sửa 15/12, trước đó đạn chỉ bay ngang nên đang bay là trượt qua đầu quái): bắn về phía con đang chọn, không có thì con gần nhất, chỉ khi nó ở phía trước và trong tầm; không có ai thì bắn thẳng. Gai thấp nhất của Mộc lướt sát đất. Mục tiêu tránh vẫn được.
 

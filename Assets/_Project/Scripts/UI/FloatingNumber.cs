@@ -26,14 +26,14 @@ namespace MaPhap.UI
             fx._fadeStep = 0;
             if (!fx._label)
             {
-                fx._shadow = World.WorldLabel.Create(fx.transform, text, new Vector3(0.04f, -0.04f), Color.black, 40);
+                fx._shadow = World.WorldLabel.Create(fx.transform, text, new Vector3(0.04f, -0.04f), GameUiTheme.Underlay, 40);
                 fx._label = World.WorldLabel.Create(fx.transform, text, Vector3.zero, color, 41);
             }
             else
             {
                 fx._label.text = fx._shadow.text = text;
                 fx._label.color = color;
-                fx._shadow.color = Color.black;
+                fx._shadow.color = GameUiTheme.Underlay;
             }
             fx._label.characterSize = fx._shadow.characterSize = size;
             return fx;
@@ -49,7 +49,7 @@ namespace MaPhap.UI
                 return;
             }
             // Bung to rồi co về cỡ thường cho có lực.
-            if (_time <= 0.14f + Time.deltaTime) transform.localScale = Vector3.one * (1f + 0.7f * Mathf.Clamp01(1f - _time / 0.14f));
+            if (_time <= 0.14f + Time.deltaTime) transform.localScale = Vector3.one * (1f + (_label.characterSize > .1f ? .65f : .2f) * Mathf.Clamp01(1f - _time / 0.14f));
             transform.position = _start + new Vector3(0f, Rise * t * (2f - t), 0f);
             if (t <= 0.5f) return;
             // Đổi màu TextMesh làm Unity dựng lại chữ. Giữ vị trí mượt theo từng frame.

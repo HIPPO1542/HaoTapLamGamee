@@ -2,44 +2,19 @@
 
 Dự án: **Ma Pháp Huyễn Giới 2D**, Unity 6 LTS, template Universal 2D, C#. Repo root = project Unity = `H:\Game`.
 
-Khi bắt đầu phiên, đọc [ngữ cảnh từ Claude](docs/NGU_CANH.md) và [kế hoạch](PLAN.md). Tra tài liệu nguồn theo công việc đang được giao.
+Khi bắt đầu phiên, đọc [mục lục tài liệu hiện hành](docs/INDEX.md) và [kế hoạch](PLAN.md). Tra tài liệu nguồn theo công việc đang được giao.
 
 ## 1. Quy tắc bắt buộc
-- Chỉ làm đúng đặc tả Claude giao. Không tự đổi lối chơi đã chốt (xem file bàn giao và `PLAN.md`). Ý tưởng thêm: ghi **[ĐỀ XUẤT]** trong báo cáo, không tự làm.
+- Chỉ làm đúng đặc tả Claude giao. Không tự đổi lối chơi đã chốt (xem nguồn trong `docs/INDEX.md` và `PLAN.md`). Ý tưởng thêm: ghi **[ĐỀ XUẤT]** trong báo cáo, không tự làm.
 - **Chiêu 1 luôn là đấm/đá bọc nguyên tố.** Không kiếm, đao, vũ khí, không vệt chém.
 - Không dùng nhân vật, tên, hình ảnh, âm thanh hay code của Ngọc Rồng Online / Dragon Ball.
 - Không xóa hoặc sửa file ngoài phạm vi việc được giao.
 - Không tự cài package Unity mới khi đặc tả không yêu cầu.
 
 ## 2. Cấu trúc thư mục
-Mọi thứ của game nằm trong `Assets/_Project/`:
+Xem [bố cục dự án](docs/INDEX.md). Game nằm trong `Assets/_Project/`. Mở `Scenes/Map_KhoiDau.unity` để chơi. Kiểm tra các nhánh `Scripts/Client`, `Shared`, `Server` và các thư mục theo tính năng trước khi thêm mã mới.
 
-```
-Assets/_Project/
-  Scenes/                 Scene game (Map_BiaRung.unity, ...)
-  Scripts/
-    Core/                 Khởi động, service, tiện ích chung
-    Input/                Đọc input (Input System)
-    Player/               Di chuyển, nhảy, bay của nhân vật
-    Combat/               Sát thương, hitbox, nhận đòn
-    Skills/               Kỹ năng 1–8, dữ liệu kỹ năng
-    Elements/             Nguyên tố Kim, Mộc, Thủy, Hỏa, Thổ và Dị Biến
-    Stats/                HP, KI, Công Lực, Giáp, Tinh Lực, Tinh Năng
-    Enemies/              Quái, AI
-    World/                Map, parallax, camera
-    UI/                   HUD, menu
-    Placeholder/          Code vẽ hình tạm
-    Editor/               Script chỉ chạy trong Editor
-  Data/                   ScriptableObject (kỹ năng, quái, nguyên tố, map)
-  Prefabs/
-  Art/
-    Placeholder/          Hình tạm (sinh bằng code hoặc vẽ nhanh)
-    Final/                Asset thật đã được Hào duyệt
-  Audio/
-  Tests/
-    EditMode/
-    PlayMode/
-```
+**Bỏ qua `raw_items/`** trong mọi lượt quét mã, tài liệu và ngữ cảnh AI thông thường. Đây là dữ liệu tham khảo cá nhân ngoại tuyến. Không đọc, di chuyển, xóa hoặc đưa vào Git. Giới hạn tìm kiếm vào thư mục liên quan, kể cả khi dùng tùy chọn bỏ qua gitignore.
 
 ## 3. Hình tạm và asset thật
 - Code **không** tham chiếu trực tiếp tới file hình. Hình được gắn qua ScriptableObject hoặc field `Sprite` trên prefab, để thay asset thật chỉ cần đổi sprite.

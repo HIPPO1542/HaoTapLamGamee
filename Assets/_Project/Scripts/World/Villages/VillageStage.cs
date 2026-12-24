@@ -214,9 +214,8 @@ namespace MaPhap.World
             float y=_map.Height(x)+lift;
             var text=WorldLabel.Create(transform,title,new Vector3(x,y),new Color32(255,242,193,255),25);
             text.characterSize=0.058f;
-            text.fontStyle=FontStyle.Normal;
             var back=Place("Biển tên",_plaque,x,0.48f,24);
-            back.color=_map.Type==ElementType.Moc ? new Color32(19,42,39,226) : new Color32(29,25,43,204);
+            back.color=UI.GameUiTheme.Wood;
             back.transform.position=new Vector3(x,y);
             back.transform.localScale=new Vector3(text.GetComponent<Renderer>().bounds.size.x+0.36f,0.49f,1);
         }

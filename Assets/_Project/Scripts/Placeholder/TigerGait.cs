@@ -35,14 +35,18 @@ namespace MaPhap.Placeholder
                 int bob = i == Rest ? 0 : i > Rest ? -2 : Mathf.RoundToInt(pulse * (run ? -2 : -1));
                 Leg(c, false, true, phase, bob, run, i);
                 Leg(c, true, true, phase, bob, run, i);
-                // Chỉ giữ phần thân phía trên bụng.
+                // Bo bụng theo hai gốc chân.
                 int offset = Width / 2 - Mathf.RoundToInt(body.pivot.x);
-                for (int y = _leg; y < h; y++)
+                for (int y = _leg-2; y < h; y++)
                 for (int x = 0; x < w; x++)
                 {
                     Color32 p = pixels[y*w + x];
                     if (p.a < 60 || (x + offset < Width/2 + _hip - 5 && y < _leg + 3)) continue;
-                    if (y == _leg) p = Color32.Lerp(p, Ink(0x17152d), .68f);
+                    int u = x+offset-Width/2;
+                    int gap = Mathf.Min(Mathf.Abs(u-_hip),Mathf.Abs(u-_chest));
+                    int bottom = _leg + Mathf.Clamp(gap/2-2,-2,1);
+                    if (y < bottom) continue;
+                    if (y == bottom) p = Color32.Lerp(p, Ink(0x454769), .4f);
                     c.Set(offset + x, y + bob, p);
                 }
                 Leg(c, false, false, phase, bob, run, i);
@@ -97,47 +101,25 @@ namespace MaPhap.Placeholder
             float offset = travel * Stride(run);
             if (index >= Rest)
             {
-                offset = (far ? -2 : 3) * (front ? 1 : -1);
+                offset = (far ? -3 : 2) * (front ? 1 : -1);
                 if (index > Rest && front) offset += 5;
                 lift = 0;
             }
             float start = Width / 2 + (front ? _chest : _hip);
-            V root = new(start, _leg + bob + 1);
+            V root = new(start, _leg + bob + 2);
             V paw = new(start + offset, 2 + lift * (run ? 6 : 4) * _size);
             V joint = V.Lerp(root, paw, .42f) + V.right * ((front ? -1 : 1) * (2 + lift) * _size);
             V ankle = V.Lerp(joint, paw, .58f) + V.left * (front ? .6f : 2.8f * _size);
-            var rim = Ink(0x211e37);
-            var shade = Ink(far ? 0x49446a : 0x8380a4);
-            var fur = Ink(far ? 0x8c88a9 : 0xdadcf6);
-            var light = Ink(far ? 0x9b99b4 : 0xfffbff);
-            float r = 1.55f + .65f * _size;
-            for (int pass = 0; pass < 2; pass++)
-            {
-                float border = 1 - pass;
-                Color32 color = pass == 0 ? rim : shade;
-                Stroke(c, root, joint, r + border + (front ? 0 : .8f), color);
-                Stroke(c, joint, ankle, r + border, color);
-                Stroke(c, ankle, paw, r + border - .35f, color);
-                Stroke(c, paw, paw + V.right * (2 + _size), 1.48f + border, color);
-            }
-            Stroke(c, root, joint + V.right, r - .4f, fur);
-            Stroke(c, joint + V.right, ankle + V.right, r - .9f, fur);
-            Stroke(c, ankle + V.right, paw, 1.05f, fur);
-            Stroke(c, paw, paw + V.right * 2.5f, 1.25f, light);
-            Stroke(c, ankle + V.up, paw, .8f, light);
-            Stroke(c, root + new V(-2,-1), root + new V(1,-2), .85f, rim);
-            Stroke(c, joint + V.left * 2, joint, .7f, rim);
-            c.Set(Mathf.RoundToInt(paw.x)+2,Mathf.RoundToInt(paw.y)-1,shade);
-        }
-
-        private static void Stroke(PixelCanvas c, V a, V b, float radius, Color32 ink)
-        {
-            int n = Mathf.Max(1,Mathf.CeilToInt(V.Distance(a,b)*1.5f));
-            for (int i=0; i<=n; i++)
-            {
-                V p = V.Lerp(a,b,(float)i/n);
-                c.FillEllipse(p.x+.5f,p.y+.5f,radius,radius,ink);
-            }
+            var navy = Ink(0x302f58);
+            var slate = Ink(far ? 0x505279 : 0x878db6);
+            var fur = Ink(far ? 0xacaed2 : 0xfffaff);
+            float radius = 1.8f+.55f*_size;
+            PetLimb.Paint(c, ankle, paw, radius-.35f, 1.7f, navy, slate, fur);
+            PetLimb.Paint(c, joint, ankle, radius, radius-.4f, navy, slate, fur);
+            PetLimb.Paint(c, root, joint, radius+(front ? .65f : 1.35f),radius,navy,slate,fur);
+            PetLimb.Paint(c, root+new V(-2,-2),root+new V(.4f,-3),1,.38f,navy,navy,slate);
+            PetLimb.Paint(c, paw, paw+new V(2.3f,.1f),1.9f,1.5f,navy,navy,slate);
+            PetLimb.Paint(c, paw+V.up,paw+new V(2,.9f),1.05f,.75f,slate,slate,fur);
         }
 
         private static Color32 Ink(int rgb) => new((byte)(rgb >> 16),(byte)(rgb >> 8),(byte)rgb,255);

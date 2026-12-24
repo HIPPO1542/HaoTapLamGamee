@@ -1,3 +1,5 @@
+> **Tư liệu lịch sử.** Tra [nguồn hiện hành theo chủ đề](INDEX.md) trước khi dùng thông số hoặc quy tắc trong bản này.
+
 # 5 hệ cho Chiêu 1 (bản Hào chốt 2026-12-11)
 
 Số liệu nằm trong `Assets/_Project/Data/Elements/Element_*.asset` (chỉnh trong Inspector). Bảng khởi tạo: `Scripts/Elements/ElementPresets.cs`.

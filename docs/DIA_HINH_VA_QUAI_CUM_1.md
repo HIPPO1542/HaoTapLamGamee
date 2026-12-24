@@ -50,7 +50,7 @@ Khi dựng lại tuyến, công cụ kiểm tra toàn bộ chiều ngang hình q
 
 ## Dựng và kiểm tra
 
-Mỗi làng dùng [VillageLayout](../Assets/_Project/Scripts/World/VillageLayout.cs). Sáu địa điểm còn lại mỗi tuyến có prefab riêng trong [TuyenCum1](../Assets/_Project/Prefabs/Resources/TuyenCum1). [RegionalMap](../Assets/_Project/Scripts/World/RegionalMap.cs) thay địa hình, quái và cửa của cảnh khung trước khi đặt nhân vật. Mở trực tiếp cảnh khung sẽ thấy bản thử cũ.
+Mỗi làng dùng [VillageLayout](../Assets/_Project/Scripts/World/Villages/VillageLayout.cs). Sáu địa điểm còn lại mỗi tuyến có prefab riêng trong [TuyenCum1](../Assets/_Project/Prefabs/Resources/TuyenCum1). [RegionalMap](../Assets/_Project/Scripts/World/Maps/RegionalMap.cs) thay địa hình, quái và cửa của cảnh khung trước khi đặt nhân vật. Mở trực tiếp cảnh khung sẽ thấy bản thử cũ.
 
 Sửa mặt cắt, vòm hầm, mặt nước, bệ, cửa và vị trí quái ở [RegionalMaps.cs](../Assets/_Project/Scripts/Editor/RegionalMaps.cs). Sau khi sửa, chọn **MaPhap → Dựng địa hình và quái năm tuyến Cụm 1**. Lệnh ghi lại prefab, hình địa hình và [45 dữ liệu quái](../Assets/_Project/Data/Enemies/NguThon). Hình quái là 5 bộ hình tạm `Fauna_*.png` trong [Art/Placeholder/Enemies](../Assets/_Project/Art/Placeholder/Enemies), mỗi bộ 7 loài × 4 tư thế. Mỗi tuyến có hai loài rừng dùng thêm bản chỉ số Đường Mòn.
 

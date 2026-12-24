@@ -32,15 +32,14 @@ namespace MaPhap.Editor
     [NoAutoStaticsCleanup]
     public static class HudBuilder
     {
-        private static Font _font;
-        private static readonly Color Gold = new Color32(0xFF, 0xE0, 0x6A, 0xFF);
-        private static readonly Color HpRed = new Color32(0xE8, 0x3A, 0x30, 0xFF);
-        private static readonly Color KiBlue = new Color32(0x3A, 0x8C, 0xF0, 0xFF);
-        private static readonly Color BarBack = new Color32(0x0A, 0x0E, 0x1C, 0xE6);
-        private static readonly Color Ink = new Color32(0x4A, 0x2A, 0x10, 0xFF);
-        private static readonly Color InkSoft = new Color32(0x86, 0x5E, 0x36, 0xFF);
-        private static readonly Color RowLight = new Color32(0xFF, 0xF6, 0xDC, 0xFF);
-        private static readonly Color RowDark = new Color32(0xEF, 0xDB, 0xAE, 0xFF);
+        private static readonly Color Gold = GameUiTheme.Gold;
+        private static readonly Color HpRed = GameUiTheme.Health;
+        private static readonly Color KiBlue = GameUiTheme.Energy;
+        private static readonly Color BarBack = GameUiTheme.Underlay;
+        private static readonly Color Ink = GameUiTheme.Ink;
+        private static readonly Color InkSoft = GameUiTheme.MutedInk;
+        private static readonly Color RowLight = GameUiTheme.Paper;
+        private static readonly Color RowDark = GameUiTheme.AlternatePaper;
 
         private static readonly (StatType type, string label)[] StatLabels =
         {
@@ -53,7 +52,6 @@ namespace MaPhap.Editor
 
         public static HudController Build(CharacterStatsComponent player, MeleeStrikeSkill skill1, PlayerElement element, string mapName, HudSprites sp)
         {
-            _font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
 
             var es = new GameObject("EventSystem");
             es.AddComponent<EventSystem>();
@@ -83,13 +81,13 @@ namespace MaPhap.Editor
             Image portrait = Img("Portrait", mask, sp.Portrait, Color.white, false);
             Place(portrait.rectTransform, new Vector2(0.5f, 1), new Vector2(0, 6), new Vector2(96, 144), new Vector2(0.5f, 1));
 
-            Text name = Txt("Name", frame, "M1", 18, Gold, TextAnchor.MiddleLeft, FontStyle.Bold);
+            Text name = Txt("Name", frame, "M1", 18, Gold, TextAnchor.MiddleLeft);
             Place(name.rectTransform, new Vector2(0, 1), new Vector2(108, -8), new Vector2(240, 22));
 
             Bar("HP", frame, new Vector2(108, -34), HpRed, sp, out Image hpFill, out Text hpText);
             Bar("KI", frame, new Vector2(108, -58), KiBlue, sp, out Image kiFill, out Text kiText);
 
-            Text tinhLuc = Txt("TinhLuc", frame, "Tinh Lực: 0", 14, Color.white, TextAnchor.MiddleLeft, FontStyle.Normal);
+            Text tinhLuc = Txt("TinhLuc", frame, "Tinh Lực: 0", 14, Color.white, TextAnchor.MiddleLeft);
             Place(tinhLuc.rectTransform, new Vector2(0, 1), new Vector2(108, -82), new Vector2(136, 20));
 
             // Hệ đang dùng (bản thử: phím Q đổi hệ)
@@ -98,11 +96,11 @@ namespace MaPhap.Editor
             Place(elementIcon.rectTransform, new Vector2(0, 1), new Vector2(250, -81), new Vector2(20, 20));
             elementIcon.preserveAspect = true;
             Text elementText = Txt("ElementName", frame, el != null ? "Hệ " + el.DisplayName : "", 14,
-                el != null ? el.EnergyColor : Color.white, TextAnchor.MiddleLeft, FontStyle.Bold);
+                GameUiTheme.Sand, TextAnchor.MiddleLeft);
             Place(elementText.rectTransform, new Vector2(0, 1), new Vector2(274, -82), new Vector2(80, 20));
 
             // Buff đang có, ngay dưới khung nhân vật
-            Text buffText = Txt("Buffs", r, "", 14, Gold, TextAnchor.UpperLeft, FontStyle.Bold);
+            Text buffText = Txt("Buffs", r, "", 14, Gold, TextAnchor.UpperLeft);
             Place(buffText.rectTransform, new Vector2(0, 1), new Vector2(16, -122), new Vector2(440, 40));
             hud.BindChoices(player.GetComponent<PlayerVariant>(), player.GetComponent<PlayerDomain>());
             hud.BindBuffs(player.GetComponent<CombatBuffs>(), buffText);
@@ -110,13 +108,13 @@ namespace MaPhap.Editor
             // ---------- Tên map + nút Menu (trên phải) ----------
             RectTransform mapPanel = Img("MapName", r, sp.Panel, Color.white, true).rectTransform;
             Place(mapPanel, new Vector2(1, 1), new Vector2(-112, -10), new Vector2(200, 38), new Vector2(1, 1));
-            Text mapText = Txt("Text", mapPanel, mapName, 16, Gold, TextAnchor.MiddleCenter, FontStyle.Bold);
+            Text mapText = Txt("Text", mapPanel, mapName, 16, Gold, TextAnchor.MiddleCenter);
             Stretch(mapText.rectTransform, 0);
             hud.BindMapName(mapText);
             Button menuButton = Btn("MenuButton", r, "Menu", sp.Button);
             Place((RectTransform)menuButton.transform, new Vector2(1, 1), new Vector2(-10, -10), new Vector2(94, 38), new Vector2(1, 1));
 
-            Text goldText = Txt("Gold", r, "Vàng: 0", 16, Gold, TextAnchor.MiddleRight, FontStyle.Bold);
+            Text goldText = Txt("Gold", r, "Vàng: 0", 16, Gold, TextAnchor.MiddleRight);
             Place(goldText.rectTransform, new Vector2(1, 1), new Vector2(-14, -52), new Vector2(300, 24), new Vector2(1, 1));
             hud.BindWallet(player.GetComponent<PlayerWallet>(), goldText);
 
@@ -128,16 +126,16 @@ namespace MaPhap.Editor
             Image tPortrait = Img("Portrait", tSlot, null, Color.white, false);
             Stretch(tPortrait.rectTransform, 7);
             tPortrait.preserveAspect = true;
-            Text tName = Txt("Name", target, "", 15, Gold, TextAnchor.MiddleLeft, FontStyle.Bold);
+            Text tName = Txt("Name", target, "", 15, Gold, TextAnchor.MiddleLeft);
             Place(tName.rectTransform, new Vector2(0, 1), new Vector2(88, -8), new Vector2(206, 20));
             tName.resizeTextForBestFit = true; // tên Siêu Quái dài
             tName.resizeTextMinSize = 10;
             tName.resizeTextMaxSize = 15;
             Bar("HP", target, new Vector2(88, -30), HpRed, sp, out Image tFill, out Text tHp);
             ((RectTransform)tFill.transform.parent).sizeDelta = new Vector2(204, 20);
-            Text tInfo = Txt("Info", target, "", 13, Color.white, TextAnchor.MiddleLeft, FontStyle.Normal);
+            Text tInfo = Txt("Info", target, "", 13, Color.white, TextAnchor.MiddleLeft);
             Place(tInfo.rectTransform, new Vector2(0, 1), new Vector2(88, -52), new Vector2(206, 18));
-            Text tStatus = Txt("Status", target, "", 13, new Color(0.75f, 0.9f, 1f), TextAnchor.MiddleLeft, FontStyle.Normal);
+            Text tStatus = Txt("Status", target, "", 13, GameUiTheme.Jade, TextAnchor.MiddleLeft);
             Place(tStatus.rectTransform, new Vector2(0, 1), new Vector2(88, -70), new Vector2(206, 18));
             root.AddComponent<TargetFrameView>().Bind(player.GetComponent<PlayerFocus>(), element, target.gameObject, tPortrait, tName, tFill, tHp, tInfo, tStatus);
             target.gameObject.SetActive(false);
@@ -181,7 +179,7 @@ namespace MaPhap.Editor
                 Place(lockIcon.rectTransform, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(24, 24), new Vector2(0.5f, 0.5f));
                 lockBg.gameObject.SetActive(!open);
 
-                Text key = Txt("Key", slot, (i + 1).ToString(), 13, Color.white, TextAnchor.UpperLeft, FontStyle.Bold);
+                Text key = Txt("Key", slot, (i + 1).ToString(), 13, Color.white, TextAnchor.UpperLeft);
                 Place(key.rectTransform, new Vector2(0, 1), new Vector2(5, -2), new Vector2(20, 18));
 
                 slots.Add(new SkillSlotView(icon, cd, lockBg.gameObject));
@@ -195,8 +193,8 @@ namespace MaPhap.Editor
             // ---------- Bảng Menu: dọc bên trái màn hình, khung gỗ, nội dung nền giấy ----------
             var bark = new Color32(79, 46, 33, 255);
             var leather = new Color32(134, 85, 53, 255);
-            var leaf = new Color32(33, 102, 63, 255);
-            var blue = new Color32(39, 75, 143, 255);
+            var leaf = GameUiTheme.GreenInk;
+            var itemInk = GameUiTheme.Ink;
             RectTransform menu = Img("MenuPanel", r, sp.White, bark, false).rectTransform;
             Place(menu, new Vector2(0, .5f), Vector2.zero, new Vector2(456, 720), new Vector2(0, .5f));
             menu.GetComponent<Image>().raycastTarget = true;
@@ -211,7 +209,7 @@ namespace MaPhap.Editor
             Text Label(Transform parent, string id, string label, float x, float y, float w, float h, int size,
                 TextAnchor align = TextAnchor.MiddleLeft)
             {
-                Text text = Txt(id, parent, label, size, Ink, align, FontStyle.Bold, false);
+                Text text = Txt(id, parent, label, size, Ink, align, false);
                 At(text.transform, x, y, w, h);
                 return text;
             }
@@ -254,7 +252,7 @@ namespace MaPhap.Editor
             At(face, 0, 0, 110, 116);
             face.gameObject.AddComponent<RectMask2D>();
             At(Img("Portrait", face, sp.Portrait, Color.white, false).transform, -12, -4, 132, 198);
-            var summary = Txt("Summary", header, "M1", 16, Color.white, TextAnchor.MiddleLeft, FontStyle.Bold);
+            var summary = Txt("Summary", header, "M1", 16, Color.white, TextAnchor.MiddleLeft);
             At(summary.transform, 116, 0, 282, 116);
             summary.supportRichText = true;
             var close = Btn("Close", header, "X", sp.Button, 18);
@@ -276,8 +274,8 @@ namespace MaPhap.Editor
                 tab.targetGraphic = fill.GetComponent<Image>();
                 var colors = tab.colors;
                 colors.fadeDuration = 0;
-                colors.disabledColor = new Color32(122, 240, 158, 255);
-                colors.pressedColor = new Color32(255, 188, 93, 255);
+                colors.disabledColor = GameUiTheme.Sand;
+                colors.pressedColor = GameUiTheme.Gold;
                 tab.colors = colors;
                 tabButtons.Add(tab);
                 pages.Add(Block(menu, "Win_" + ids[i], RowDark, 4, 183, 448, 490).gameObject);
@@ -285,10 +283,10 @@ namespace MaPhap.Editor
 
             var footer = Block(menu, "Wallet", leather, 4, 676, 448, 40);
             At(Img("Coin", footer, sp.MenuIcons[6], Color.white, false).transform, 2, -2, 44, 44);
-            Text bagGold = Txt("Gold", footer, "", 16, Gold, TextAnchor.MiddleLeft, FontStyle.Bold);
+            Text bagGold = Txt("Gold", footer, "", 16, Gold, TextAnchor.MiddleLeft);
             At(bagGold.transform, 45, 0, 214, 40);
             At(Img("Gem", footer, sp.MenuIcons[7], Color.white, false).transform, 255, -2, 44, 44);
-            At(Txt("Crystals", footer, "Tinh Thạch: —", 16, Gold, TextAnchor.MiddleLeft, FontStyle.Bold).transform,
+            At(Txt("Crystals", footer, "Tinh Thạch: —", 16, Gold, TextAnchor.MiddleLeft).transform,
                 298, 0, 148, 40);
 
             var bag = ListArea(pages[1].transform, 2282, out var bagScroll);
@@ -298,7 +296,7 @@ namespace MaPhap.Editor
                 var band = Block(bag, "Equipment_" + i, RowLight, 0, 62 * i, 440, 60);
                 var cell = Block(band, "Slot", RowDark, 2, 2, 56, 56);
                 Stretch(Img("Symbol", cell, sp.MenuIcons[i], Color.white, false).rectTransform, 1);
-                Label(band, "Item", gear[i], 70, 0, 340, 31, 18).color = blue;
+                Label(band, "Item", gear[i], 70, 0, 340, 31, 18).color = itemInk;
                 Label(band, "State", "Chưa trang bị", 70, 29, 340, 26, 15).color = InkSoft;
             }
             Label(bag, "Capacity", "Túi đồ     0 / 30 ô", 12, 372, 240, 48, 18);
@@ -316,10 +314,9 @@ namespace MaPhap.Editor
             {
                 var row = Block(training, "Row_" + StatLabels[i].type, RowLight, 0, i * 74, 440, 72);
                 Text value = Label(row, "Value", "", 10, 0, 367, 30, 17);
-                value.color = blue;
+                value.color = itemInk;
                 Text info = Label(row, "Info", "", 10, 27, 366, 42, 15);
                 info.color = leaf;
-                info.fontStyle = FontStyle.Normal;
                 Button open = Btn("Open", row, "+", sp.Button, 25);
                 At(open.transform, 380, 9, 54, 54);
                 rows.Add(new StatRowView(StatLabels[i].type, StatLabels[i].label, value, info, open));
@@ -341,7 +338,7 @@ namespace MaPhap.Editor
                 Stretch(icon.rectTransform, 6);
                 icons.Add(icon);
                 var nameText = Label(button.transform, "Name", "", 80, 2, 276, 45, 17);
-                nameText.color = blue;
+                nameText.color = itemInk;
                 skillNames.Add(nameText);
                 var cost = Label(button.transform, "Cost", "", 80, 45, 350, 26, 15);
                 cost.color = leaf;
@@ -375,7 +372,7 @@ namespace MaPhap.Editor
                 for (int i = 0; i < labels.Length; i++)
                 {
                     var band = Block(parent, "Entry_" + i, RowLight, 0, 56 + i * 68, 448, 66);
-                    Label(band, "Label", labels[i], 16, 0, 246, 66, 18).color = blue;
+                    Label(band, "Label", labels[i], 16, 0, 246, 66, 18).color = itemInk;
                     Label(band, "State", "Chưa mở", 268, 0, 164, 66, 15, TextAnchor.MiddleRight).color = InkSoft;
                 }
             }
@@ -390,9 +387,9 @@ namespace MaPhap.Editor
             dim.raycastTarget = true;
             RectTransform box = Img("Box", dim.transform, sp.Wood, Color.white, true).rectTransform;
             Place(box, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(460, 330), new Vector2(0.5f, 0.5f));
-            Text pTitle = Txt("Title", box, "Cộng HP gốc", 21, Gold, TextAnchor.MiddleCenter, FontStyle.Bold);
+            Text pTitle = Txt("Title", box, "Cộng HP gốc", 21, Gold, TextAnchor.MiddleCenter);
             Place(pTitle.rectTransform, new Vector2(0.5f, 1), new Vector2(0, -16), new Vector2(360, 30), new Vector2(0.5f, 1));
-            Text pInfo = Txt("Info", box, "", 15, Color.white, TextAnchor.MiddleCenter, FontStyle.Normal);
+            Text pInfo = Txt("Info", box, "", 15, Color.white, TextAnchor.MiddleCenter);
             Place(pInfo.rectTransform, new Vector2(0.5f, 1), new Vector2(0, -52), new Vector2(420, 24), new Vector2(0.5f, 1));
             var pButtons = new Button[UpgradePopupView.Counts.Length];
             var pTexts = new Text[UpgradePopupView.Counts.Length];
@@ -411,9 +408,9 @@ namespace MaPhap.Editor
             RectTransform death = Img("DeathPanel", r, sp.Wood, Color.white, true).rectTransform;
             death.GetComponent<Image>().raycastTarget = true;
             Place(death, new Vector2(0.5f, 0.5f), new Vector2(0, 70), new Vector2(440, 230), new Vector2(0.5f, 0.5f));
-            Text dTitle = Txt("Title", death, "Bạn đã kiệt sức", 24, Gold, TextAnchor.MiddleCenter, FontStyle.Bold);
+            Text dTitle = Txt("Title", death, "Bạn đã kiệt sức", 24, Gold, TextAnchor.MiddleCenter);
             Place(dTitle.rectTransform, new Vector2(0.5f, 1), new Vector2(0, -18), new Vector2(400, 32), new Vector2(0.5f, 1));
-            Text dInfo = Txt("Info", death, "Tinh Lực và Tinh Năng được giữ nguyên", 15, Color.white, TextAnchor.MiddleCenter, FontStyle.Normal);
+            Text dInfo = Txt("Info", death, "Tinh Lực và Tinh Năng được giữ nguyên", 15, Color.white, TextAnchor.MiddleCenter);
             Place(dInfo.rectTransform, new Vector2(0.5f, 1), new Vector2(0, -52), new Vector2(400, 24), new Vector2(0.5f, 1));
             Button goHome = Btn("GoHome", death, "Về nhà (miễn phí, HP và KI đầy)", sp.Button, 17);
             Place((RectTransform)goHome.transform, new Vector2(0.5f, 1), new Vector2(0, -88), new Vector2(380, 54), new Vector2(0.5f, 1));
@@ -454,10 +451,10 @@ namespace MaPhap.Editor
             fill.fillMethod = Image.FillMethod.Horizontal;
             fill.fillOrigin = (int)Image.OriginHorizontal.Left;
             fill.fillAmount = 1f;
-            Text tag = Txt("Label", back.transform, label, 12, Color.white, TextAnchor.MiddleLeft, FontStyle.Bold);
+            Text tag = Txt("Label", back.transform, label, 12, Color.white, TextAnchor.MiddleLeft);
             Stretch(tag.rectTransform, 0);
             tag.rectTransform.offsetMin = new Vector2(6, 0);
-            text = Txt("Value", back.transform, "0/0", 13, Color.white, TextAnchor.MiddleCenter, FontStyle.Bold);
+            text = Txt("Value", back.transform, "0/0", 13, Color.white, TextAnchor.MiddleCenter);
             Stretch(text.rectTransform, 0);
         }
 
@@ -479,26 +476,18 @@ namespace MaPhap.Editor
             return img;
         }
 
-        private static Text Txt(string name, Transform parent, string value, int size, Color color, TextAnchor align, FontStyle style,
+        private static Text Txt(string name, Transform parent, string value, int size, Color color, TextAnchor align,
             bool outline = true)
         {
             RectTransform rt = Node(name, parent);
             var t = rt.gameObject.AddComponent<Text>();
-            t.font = _font;
             t.text = value;
-            t.fontSize = size;
-            t.color = color;
+            GameUiTheme.Style(t,size,color);
             t.alignment = align;
-            t.fontStyle = style;
             t.raycastTarget = false;
             t.horizontalOverflow = HorizontalWrapMode.Wrap;
             t.verticalOverflow = VerticalWrapMode.Overflow;
-            if (outline)
-            {
-                var o = rt.gameObject.AddComponent<Outline>();
-                o.effectColor = new Color(0, 0, 0, 0.85f);
-                o.effectDistance = new Vector2(1, -1);
-            }
+            if (!outline && t.TryGetComponent<Shadow>(out var shade)) shade.enabled = false;
             return t;
         }
 
@@ -512,7 +501,7 @@ namespace MaPhap.Editor
             colors.highlightedColor = new Color(1f, 0.95f, 0.8f);
             b.colors = colors;
             b.navigation = new Navigation { mode = Navigation.Mode.None }; // bấm chuột xong, phím Enter/WASD không điều khiển nút nữa
-            Text t = Txt("Text", img.transform, label, fontSize, Color.white, TextAnchor.MiddleCenter, FontStyle.Bold);
+            Text t = Txt("Text", img.transform, label, fontSize, Color.white, TextAnchor.MiddleCenter);
             Stretch(t.rectTransform, 0);
             return b;
         }

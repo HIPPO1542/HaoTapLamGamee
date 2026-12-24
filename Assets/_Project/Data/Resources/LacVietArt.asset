@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: 199de0f7c2a748de8d04ededd936894a, type: 3}
+  m_Name: LacVietArt
+  _hero: {fileID: 11400000, guid: 9498a8ff7ad536a4e94ef012351c7b4f, type: 2}
+  _frame: {fileID: 21300000, guid: 515245055ff84e40b7d47ffac3193f55, type: 3}
+  _normal: {fileID: 21300000, guid: 7468f9b73dc147fb8734b0d2b3a2e5c7, type: 3}
+  _hover: {fileID: 21300000, guid: 7f22e1416a0644dca6fdf15b800bf27f, type: 3}
+  _pressed: {fileID: 21300000, guid: 7ecc8d62ffa24b818f6c361319739052, type: 3}
+  _lantern: {fileID: 21300000, guid: f8788fbd08f84a048a26c9abced4422d, type: 3}
+  _spark: {fileID: 21300000, guid: 473f75e31efc4bec8cc110fde57d892e, type: 3}
+  _crest: {fileID: 21300000, guid: e5029d3308564827bcf4d4b3b0bb1d4d, type: 3}
+  _title: {fileID: 21300000, guid: 3c989e1150f74f30b95bf049bb404ce5, type: 3}
+  _scenery:
+  - {fileID: 21300000, guid: 3623a9a664024176aeccee52f78aefa1, type: 3}
+  - {fileID: 21300000, guid: 0fa4ca4b962a40f3859b07db36cae7da, type: 3}
+  - {fileID: 21300000, guid: 44e73f21bd094a37bb8ebd253e70287c, type: 3}
+  - {fileID: 21300000, guid: 3308173628b84aeaa38b2ea6ede4ce94, type: 3}
+  - {fileID: 21300000, guid: 6f5f54ff14924231a74c30caaa960722, type: 3}
+  - {fileID: 21300000, guid: ef82083b2d0542c18ffd09800e8a7284, type: 3}
+  - {fileID: 21300000, guid: 2eecb7779b2a443a8ff065695bbdcb52, type: 3}

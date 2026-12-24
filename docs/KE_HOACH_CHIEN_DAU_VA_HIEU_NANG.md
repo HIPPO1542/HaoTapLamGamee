@@ -1,3 +1,5 @@
+> **Tư liệu lịch sử.** Tra [nguồn hiện hành theo chủ đề](INDEX.md) trước khi dùng thông số hoặc quy tắc trong bản này.
+
 # Kế hoạch triển khai · 5 hệ và hiệu năng giao tranh
 
 Đọc cùng [thiết kế chiến đấu](THIET_KE_CHIEN_DAU_5_HE.md), [PLAN](../PLAN.md) và [ngữ cảnh](NGU_CANH.md). Mốc khảo sát `5dbf7b9`. **[ĐỀ XUẤT]** Toàn bộ gói việc dưới đây đang chờ triển khai. Các cột nghiệm thu là yêu cầu cho lần làm sau. Chưa có phép đo sau thiết kế này.

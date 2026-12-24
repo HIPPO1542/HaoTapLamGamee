@@ -75,7 +75,7 @@ namespace MaPhap.World
         {
             bool air = _species is 0 or 3;
             float side = attacking ? (owner.x <= target.x ? -1f : 1f) : (ownerRight ? -1f : 1f);
-            float gap = attacking ? (air ? 3.4f : 1f) : (air ? 1.72f : 1.32f);
+            float gap = attacking ? (air ? 3.4f : 1f) : (_species == 0 ? 1.86f : air ? 1.72f : 1.32f);
             float goal = target.x + side * (striking ? gap * .62f : gap);
             bool place = !_placed || (_position - owner).sqrMagnitude > 225f;
             float dt = Time.deltaTime;
@@ -84,7 +84,7 @@ namespace MaPhap.World
             _lastOwnerX = owner.x;
             float beat = _clock * (_species == 2 ? 2.6f : _species == 1 ? 4.8f : 3.6f);
             float idle = Mathf.SmoothStep(0, 1, (_rest - .35f) * 2);
-            if (air) goal += idle * .26f * Mathf.Cos(beat * .7f);
+            if (air) goal += idle * (_species == 0 ? .10f : .26f) * Mathf.Cos(beat * .7f);
             else if (_species == 2)
             {
                 // Thỉnh thoảng tiến lại gần chủ, nghỉ rồi lùi về vị trí cũ.
@@ -102,7 +102,7 @@ namespace MaPhap.World
             float y, floor = float.NaN;
             if (air)
             {
-                float altitude = target.y + (attacking ? .3f : .68f)
+                float altitude = target.y + (attacking ? .3f : _species == 0 ? .92f : .68f)
                     + .15f * Mathf.Sin(beat) + .045f * Mathf.Sin(beat * 2.5f) - (striking ? .23f : 0);
                 y = place ? altitude : Mathf.MoveTowards(_position.y, altitude, dt * 9f);
                 _flap = Mathf.Repeat(_flap + dt * (_species == 3 ? 9f : 6f) + Mathf.Abs(dx) * .65f, poses.Length);

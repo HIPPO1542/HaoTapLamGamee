@@ -41,6 +41,9 @@ namespace MaPhap.Enemies
         private float _patrolX, _patrolPauseUntil;
         private readonly BossChannel _channel = new BossChannel();
         private int _channelTenths;
+        public float CastProgress => Mathf.Clamp01(1f - (Healing
+            ? _channel.Remaining(Time.time)/Mathf.Max(.01f,CombatTuning.Current.ChannelSeconds)
+            : (_hitAt-Time.time)/Mathf.Max(.01f,_definition.Windup)));
         public bool Healing => _channel.Active;
         public void ChillChannel() => _channel.Chill(Time.time);
 

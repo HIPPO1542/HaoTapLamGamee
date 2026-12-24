@@ -1,3 +1,5 @@
+> **Tư liệu lịch sử.** Tra [nguồn hiện hành theo chủ đề](../INDEX.md) trước khi dùng thông số hoặc quy tắc trong bản này.
+
 # TÀI LIỆU THIẾT KẾ HỆ THỐNG NHIỆM VỤ TOÀN DIỆN (CHUẨN CODE)
 
 **Dự án:** Ma Pháp Huyễn Giới 2D

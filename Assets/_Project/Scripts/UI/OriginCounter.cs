@@ -12,7 +12,9 @@ namespace MaPhap.UI
     {
         private OriginJourney _j;
         private HudController _hud;
-        private RectTransform _window;
+        private RectTransform _window, _cachedWindow;
+        private readonly UiPass _shop = new(), _rowsPass = new(), _dialogPass = new(), _samples = new();
+        private readonly UiPool<RectTransform> _extra = new();
         private string _npc;
         private Text _feedback, _balance, _capacity;
         private readonly Text[] _equipment = new Text[6], _items = new Text[OriginBag.Maximum + 1];
@@ -40,6 +42,8 @@ namespace MaPhap.UI
                 _hud.SetMenuOpen(false);
                 Show(null);
             });
+            Box(preview.transform,"Coin",-81,0,24,24,Color.white,hud.Icons[HudIcon.Gold]);
+            preview.GetComponentInChildren<Text>().rectTransform.sizeDelta=new Vector2(143,42);
             HudLayout.ButtonFace(preview.transform,hud.Frames.Paper);
             foreach (var child in hud.BagPage.GetComponentsInChildren<RectTransform>(true))
             {
@@ -73,7 +77,8 @@ namespace MaPhap.UI
             _numbers[row]=cell.Find("Index").GetComponent<Text>();
             _symbols[row]=Box(cell,"Symbol",0,0,43,43,Color.white);
             _symbols[row].preserveAspect=true;
-            _items[row] = Label(child,"",30,0,364,54,16,Ink,TextAnchor.MiddleLeft);
+            _items[row] = Label(child,"",0,-21,60,22,15,GameUiTheme.Ivory,TextAnchor.MiddleRight);
+            child.gameObject.AddComponent<BagHint>().Bind(_hud.BagPage);
             Click(child, () => Use(_ids[row],true,_special[row]));
         }
 
@@ -82,15 +87,16 @@ namespace MaPhap.UI
             while (_rows < size)
             {
                 var last = (RectTransform)_bag.Find("BagSlot_"+(_rows-1));
-                var row = Instantiate(last,_bag);
+                var row = _extra.Take(()=>Instantiate(last,_bag));
                 row.name = "BagSlot_"+_rows;
-                row.anchoredPosition = last.anchoredPosition+Vector2.down*62;
-                _bag.sizeDelta += Vector2.up*62;
+                HudLayout.GridCell(row,_rows);
+                _bag.sizeDelta = HudLayout.GridSize(_rows+1);
                 int index = _rows++;
                 _numbers[index] = row.Find("Cell/Index").GetComponent<Text>();
                 _numbers[index].text = (index+1).ToString();
                 _symbols[index] = row.Find("Cell/Symbol").GetComponent<Image>();
                 _items[index] = row.Find("Label").GetComponent<Text>();
+                row.GetComponent<BagHint>().Bind(_hud.BagPage);
                 var button = row.GetComponent<Button>();
                 button.onClick.RemoveAllListeners();
                 button.onClick.AddListener(()=>Use(_ids[index],true,_special[index]));
@@ -153,8 +159,10 @@ namespace MaPhap.UI
             for (int slot=0;slot<GearLabels.Length;slot++)
             {
                 if (!_equipment[slot]) continue;
+                _wornIcons[slot].transform.parent.GetComponent<Image>().color = GameUiTheme.Sand;
                 if (bag.SampleAt(slot) is CharacterItem worn)
                 {
+                    _wornIcons[slot].transform.parent.GetComponent<Image>().color = GameUiTheme.Rarity(worn.rarity);
                     _wornIcons[slot].sprite = InventoryIcons.Bag(worn.id, _hud.Icons);
                     _gearTitles[slot].text = worn.name;
                     _equipment[slot].text = worn.GearDetail + " • Tháo";
@@ -168,6 +176,7 @@ namespace MaPhap.UI
                     continue;
                 }
                 int id = OriginBag.GearId(P.Element,slot);
+                if (bag.Worn[slot]) _wornIcons[slot].transform.parent.GetComponent<Image>().color=InventoryIcons.Border(id);
                 _wornIcons[slot].sprite = InventoryIcons.Bag(id, _hud.Icons);
                 _wornIcons[slot].preserveAspect = true;
                 _gearTitles[slot].text=bag.Worn[slot] ? bag.Label(id,(bag.StoredMask & (1 << slot)) == 0) : GearLabels[slot];
@@ -202,6 +211,8 @@ namespace MaPhap.UI
                 _ids[row] = -1;
                 _numbers[row].enabled=true;
                 _symbols[row].enabled=false;
+                _items[row].transform.parent.GetComponent<Image>().color = GameUiTheme.Sand;
+                _items[row].transform.parent.GetComponent<BagHint>().Caption = "";
                 _items[row++].text = "";
             }
         }
@@ -213,7 +224,10 @@ namespace MaPhap.UI
             _numbers[row].enabled = false;
             _symbols[row].enabled = true;
             _symbols[row].sprite = InventoryIcons.Bag(id, _hud.Icons);
-            _items[row].text = caption;
+            _symbols[row].transform.parent.parent.GetComponent<Image>().color = InventoryIcons.Border(id);
+            int start = caption.IndexOf('×');
+            _items[row].text = start < 0 ? "" : caption.Substring(start).Split(' ','\n')[0];
+            _items[row].transform.parent.GetComponent<BagHint>().Caption = caption;
         }
 
 #if UNITY_EDITOR
@@ -231,16 +245,12 @@ namespace MaPhap.UI
         private void ShowSample(CharacterItem item)
         {
             if (item == null || _sampleCard) return;
+            using var pass = _samples.Begin();
             var card = Box(_hud.BagPage, "SampleDetail", 0, -20, 436, 440, Night);
             card.raycastTarget = true;
             _sampleCard = card.gameObject;
-            Color rim = item.rarity switch
-            {
-                "legendary" => Amber,
-                "epic" => new Color32(201, 147, 255, 255),
-                "rare" => new Color32(110, 196, 255, 255),
-                _ => new Color32(166, 180, 192, 255)
-            };
+            MaPhap.Placeholder.HudFrames.Paint(card,GameUiTheme.Frame);
+            Color rim = GameUiTheme.Rarity(item.rarity);
             Box(card.transform, "Rim", 0, 109, 124, 124, rim);
             Box(card.transform, "Inset", 0, 109, 120, 120, Ink);
             Box(card.transform, "Item", 0, 109, 96, 96, Color.white,
@@ -262,7 +272,7 @@ namespace MaPhap.UI
         private void CloseSample()
         {
             _sampleCard.SetActive(false);
-            Destroy(_sampleCard);
+
             _sampleCard = null;
         }
 #endif
@@ -272,8 +282,8 @@ namespace MaPhap.UI
             if (!Open) return;
             _hud.GetComponent<Canvas>().enabled=true;
             _panels=null;
-            _window.gameObject.SetActive(false);
-            Destroy(_window.gameObject);
+            UiTransition.Show(_window,false);
+
             _window = null;
         }
 
@@ -295,14 +305,20 @@ namespace MaPhap.UI
             Close();
             _npc = npc;
             _hud.GetComponent<Canvas>().enabled=false;
-            _window = CanvasRoot("Bến và chợ",45);
-            var shade = Box(_window,"Shade",0,0,0,0,new Color(0.02f,0.06f,0.1f,0.24f));
+            if (_hud.MenuOpen) _hud.SetMenuOpen(false);
+            if (!_cachedWindow) _cachedWindow = CanvasRoot("Bến và chợ",45);
+            _window = _cachedWindow;
+            UiTransition.Show(_window);
+            using var pass = _shop.Begin();
+            using (_rowsPass.Begin()) { }
+            using (_dialogPass.Begin()) { }
+            var shade = Box(_window,"Shade",0,0,0,0,GameUiTheme.Dim);
             shade.rectTransform.anchorMin = Vector2.zero;
             shade.rectTransform.anchorMax = Vector2.one;
             shade.raycastTarget = true;
             if (npc==null || ((npc==_j.Lore.Shop || npc==_j.Lore.Smith) && OriginBag.Served(P)))
             {
-                _panels=new CounterPanels(_window,_j,_hud,npc,Close);
+                _panels=new CounterPanels(_window,_j,_hud,npc,Close,_rowsPass,_dialogPass);
                 return;
             }
             var card = Box(_window,"Panel",0,0,810,610,Night).transform;

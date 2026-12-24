@@ -1,3 +1,5 @@
+> **Tư liệu lịch sử.** Tra [nguồn hiện hành theo chủ đề](../INDEX.md) trước khi dùng thông số hoặc quy tắc trong bản này.
+
 # ĐỀ XUẤT số liệu kỹ năng — Ma Pháp Huyễn Giới 2D
 
 > **Trạng thái: ĐỀ XUẤT, CHỜ HÀO DUYỆT. Chưa code.** Claude soạn ngày 15/12/2026.

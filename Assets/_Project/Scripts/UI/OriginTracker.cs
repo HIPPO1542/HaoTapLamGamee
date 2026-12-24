@@ -34,6 +34,9 @@ namespace MaPhap.UI
         private Vector2 _layoutSize;
         private bool _hasBuff;
         private GameObject _clue;
+        private string _lastPrompt;
+        private int _lastFruit=-1,_lastStored=-1,_lastCrystals=-1;
+        private long _lastCooldown=-1;
         private float _clueUntil;
 
         public void Bind(OriginJourney journey, HudController hud)
@@ -56,12 +59,16 @@ namespace MaPhap.UI
             var target=Box(detail,"Objective",0,122,426,80,Paper);
             HudFrames.Paint(target,hud.Frames.Well);
             Box(target.transform,"Pin",-182,0,36,36,Color.white,hud.Icons[HudIcon.Quest]);
-            _log=Label(target.transform,"",20,0,353,69,19,new Color32(9,82,76,255),TextAnchor.MiddleLeft);
-            _tips=Label(detail,"",0,14,394,120,17,Ink,TextAnchor.MiddleLeft);
+            _log=Label(target.transform,"",20,0,353,69,19,GameUiTheme.Ink,TextAnchor.MiddleLeft);
+            var rail=Box(detail,"Tiến độ Cụm 1",0,74,392,6,GameUiTheme.MutedInk);
+            _progress=Box(rail.transform,"Fill",0,0,0,0,GameUiTheme.Power);
+            _progress.rectTransform.anchorMin=Vector2.zero;
+            Box(detail,"Quà",-177,-123,42,42,Color.white,hud.Icons[HudIcon.Chest]);
+            _tips=Label(detail,"",0,10,394,112,17,Ink,TextAnchor.MiddleLeft);
             _tips.lineSpacing=1.12f;
             Box(detail,"Rule",0,-54,396,2,new Color32(197,150,85,255));
-            _reward=Label(detail,"Phần thưởng",0,-74,396,26,17,new Color32(136,67,23,255),TextAnchor.MiddleLeft);
-            _supplies=Label(detail,"",0,-127,396,76,17,Ink,TextAnchor.UpperLeft);
+            _reward=Label(detail,"Phần thưởng",0,-74,396,26,17,GameUiTheme.MutedInk,TextAnchor.MiddleLeft);
+            _supplies=Label(detail,"",26,-127,337,76,17,Ink,TextAnchor.UpperLeft);
             _capsule=Action(detail,"Capsule","Dùng viên nang   +5 ô",0,-127,350,46,Amber,()=>Redeem(-1));
             HudLayout.ButtonFace(_capsule.transform,hud.Frames.Amber);
             for (int i=0;i<_stones.Length;i++)
@@ -80,6 +87,7 @@ namespace MaPhap.UI
             HudLayout.ButtonFace(guide.transform,hud.Frames.Jade);
             var options=hud.transform.Find("MenuPanel/Win_ChucNang");
             var profiles=Action(options,"Profiles","Đổi nhân vật",0,-193,412,55,Mint,journey.Leave);
+            Box(profiles.transform,"Book",-166,0,33,33,Color.white,hud.Icons[HudIcon.Book]);
             HudLayout.ButtonFace(profiles.transform,hud.Frames.Jade);
             foreach (Text text in hud.GetComponentsInChildren<Text>(true))
                 if (text.name == "Crystals") _crystals = text;
@@ -90,6 +98,7 @@ namespace MaPhap.UI
             if (_hud) _hud.QuestOpened -= ShowJournal;
         }
 
+        private Image _progress;
         private void ShowJournal()
         {
             if (_ready) RefreshJournal(Direction() + _journey.Objective);
@@ -123,7 +132,7 @@ namespace MaPhap.UI
             _fruit = eat.GetComponentInChildren<Text>();
             _fruit.rectTransform.sizeDelta=new Vector2(120,28);
             _fruit.rectTransform.anchoredPosition=new Vector2(16,0);
-            _fruit.resizeTextMaxSize=16;
+            _fruit.resizeTextMaxSize=GameUiTheme.Body;
             var status=Box(_canvas,"Status",0,-155,446,44,Night);
             HudFrames.Paint(status,_hud.Frames.Glass);
             _status=Label(status.transform,"",0,0,420,38,17,Paper);
@@ -134,6 +143,8 @@ namespace MaPhap.UI
             Action(chest.transform, "Deposit", "Cất 1", -105, -28, 190, 48, Amber, () => _journey.StoreFruit(true));
             Action(chest.transform, "Withdraw", "Lấy 1", 105, -28, 190, 48, Mint, () => _journey.StoreFruit(false));
             _chest.SetActive(false);
+            _lastPrompt=null;
+            _lastFruit=_lastStored=_lastCrystals=-1;
             _ready = true;
             _nextRefresh = 0;
             Refresh();
@@ -163,6 +174,12 @@ namespace MaPhap.UI
         public void ShowDenClue(EnemyDefinition boss)
         {
             // Mẩu truyện trong lúc giao chiến. Không bắt người chơi đứng yên giữa bầy tinh anh.
+            if (_clue)
+            {
+                _clue.SetActive(true);
+                _clueUntil=Time.unscaledTime+6;
+                return;
+            }
             var panel = Box(_canvas,"Dấu răng trong đá",0,-106,650,100,Night);
             _clue = panel.gameObject;
             HudFrames.Paint(panel,_hud.Frames.Glass);
@@ -198,7 +215,7 @@ namespace MaPhap.UI
             Dialogue.Position();
             Rect safe = Screen.safeArea;
             var size = _canvas.rect.size;
-            bool buff = !string.IsNullOrEmpty(_hud.BuffText);
+            bool buff = _hud.HasConditions || !string.IsNullOrEmpty(_hud.BuffText);
             if (size.y <= 0 || (size == _layoutSize && safe == _safeArea && buff == _hasBuff)) return;
             _safeArea = safe;
             _layoutSize = size;
@@ -221,26 +238,38 @@ namespace MaPhap.UI
             string objective = _journey.Objective;
             string prompt = _journey.ActionText();
             _interact.gameObject.SetActive(prompt.Length != 0);
-            _action.text = "F    " + prompt;
+
             if (_journey.Home && prompt == "Hái Linh Thảo")
             {
                 p.Grow(OriginJourney.Now, _journey.Data);
-                _action.text += $"   {p.Ripe}/{_journey.Data.Capacity}";
+                prompt += $"   {p.Ripe}/{_journey.Data.Capacity}";
             }
-            if (_clue && Time.unscaledTime >= _clueUntil) Destroy(_clue);
+            if (_lastPrompt!=prompt)
+            {
+                _lastPrompt=prompt;
+                _action.text="F    "+prompt;
+            }
+            if (_clue && _clue.activeSelf && Time.unscaledTime >= _clueUntil) _clue.SetActive(false);
             string direction = Direction();
-            _spirit.Tick(objective,direction,!Visible || _clue || _chest.activeSelf);
+            _spirit.Tick(objective,direction,!Visible || (_clue && _clue.activeSelf) || _chest.activeSelf);
             long cooldown = Math.Max(0, p.CanEatAt - OriginJourney.Now);
-            _fruit.text = cooldown > 0 ? $"Linh Đan   {cooldown}s" : $"H   Linh Đan ×{p.Fruits}";
+            if (_lastCooldown!=cooldown || _lastFruit!=p.Fruits)
+                _fruit.text = cooldown > 0 ? $"Linh Đan   {cooldown}s" : $"H   Linh Đan ×{p.Fruits}";
             if (prompt != "Rương cá nhân") _chest.SetActive(false);
-            _chestCount.text = $"Linh Đan     Túi  {p.Fruits}     •     Rương  {p.StoredFruit}";
-            if (_crystals != null) _crystals.text = "Tinh Thạch: " + p.Crystals;
+            if (_lastFruit!=p.Fruits || _lastStored!=p.StoredFruit)
+                _chestCount.text = $"Linh Đan     Túi  {p.Fruits}     •     Rương  {p.StoredFruit}";
+            if (_crystals && _lastCrystals!=p.Crystals) _crystals.text = "Tinh Thạch: " + p.Crystals;
+            _lastCooldown=cooldown;
+            _lastFruit=p.Fruits;
+            _lastStored=p.StoredFruit;
+            _lastCrystals=p.Crystals;
             if (_hud.QuestPage.gameObject.activeInHierarchy) RefreshJournal(direction + objective);
         }
 
         private void RefreshJournal(string objective)
         {
             var p = _journey.Profile;
+            _progress.rectTransform.anchorMax=new Vector2(HudPresenter.ChapterProgress(p.Step,p.Quests.Stage),1);
             _chapter.text=_journey.Title;
             _place.text="Đang ở "+_hud.MapName;
             _log.text=objective;

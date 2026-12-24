@@ -2,7 +2,7 @@ Bản lưu lịch sử. Khi triển khai Cụm 1, ưu tiên [điều phối ngà
 
 # BÀN GIAO NGỮ CẢNH — Ma Pháp Huyễn Giới 2D
 
-> Dán toàn bộ file này vào tin nhắn đầu tiên trong Project **Game** (app Claude desktop) để Claude tiếp tục đúng hướng.
+> Bắt đầu phiên mới từ [mục lục hiện hành](INDEX.md).
 
 ## 1. Tình trạng hiện tại
 - Dự án **làm mới hoàn toàn**. Project Godot cũ đã bị xóa, không dùng lại code cũ.

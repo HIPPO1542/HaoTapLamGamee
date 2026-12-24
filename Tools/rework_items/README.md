@@ -2,16 +2,22 @@
 
 Use Python 3.10+ and original or authorized PNG files. Run these commands from the Unity project root. On Windows the existing Tools folder also resolves as tools.
 
-## Build a review set
+## Live catalog
 
-Place the PNGs directly in raw_items with numeric names matching iconID, for example 42.png. Put ItemTemplates.json in the same folder. Run in PowerShell.
+Run `py Tools/rework_items/generate_game_icons.py` with the dependencies below to rebuild the 159 original icons, catalog and previews in `item_review/redesign_v2/`. This generator uses the equipment and economy design tables. Review changes before promoting to `Assets/_Project/Data/Resources/data/items_full_catalog.json` and `assets/icons/` under the same Resources directory. Preserve the separate modular demo catalog and IDs.
+
+Leave `raw_items/` alone. It is private offline reference data, excluded from routine scans and generation. Preserve the separate 48-icon study in `item_review/curated/` and its script `curate_magic_items.py`. That script reads the private reference folder and overwrites review files. Exclude it from normal builds and tests.
+
+## Optional conversion of a separate authorized set
+
+Place the PNGs directly in item_input with numeric names matching icon (fallback iconID), for example 42.png. Put ItemTemplates.json in the same folder. Run in PowerShell.
 
 ```powershell
 py -m venv .venv-items
 .\.venv-items\Scripts\python.exe -m pip install -r Tools/rework_items/requirements.txt
 .\.venv-items\Scripts\python.exe Tools/rework_items/test_pipeline.py
-.\.venv-items\Scripts\python.exe Tools/rework_items/rework_icons.py --input raw_items --output item_review/assets/icons --size 32 --element hoa --rarity rare
-.\.venv-items\Scripts\python.exe Tools/rework_items/adapt_metadata.py --input raw_items/ItemTemplates.json --output item_review/data --element hoa --rarity rare
+.\.venv-items\Scripts\python.exe Tools/rework_items/rework_icons.py --input item_input --output item_review/assets/icons --size 32 --element hoa --rarity rare
+.\.venv-items\Scripts\python.exe Tools/rework_items/adapt_metadata.py --input item_input/ItemTemplates.json --output item_review/data --element hoa --rarity rare
 ```
 
 On Linux or macOS use python3 -m venv .venv-items and .venv-items/bin/python in place of the Windows executable.
@@ -41,7 +47,7 @@ The converter removes known third-party names, tags and URLs. Review remaining n
 Edit id, slot, iconID or partId under the original ID in id_map.json. Reapply the edits to a fresh folder.
 
 ```powershell
-.\.venv-items\Scripts\python.exe Tools/rework_items/adapt_metadata.py --input raw_items/ItemTemplates.json --output item_review/revised --id-map item_review/data/id_map.json --element hoa --rarity rare
+.\.venv-items\Scripts\python.exe Tools/rework_items/adapt_metadata.py --input item_input/ItemTemplates.json --output item_review/revised --id-map item_review/data/id_map.json --element hoa --rarity rare
 ```
 
-Merge reviewed rows into Assets/_Project/Data/Resources/data/items.json preserving existing IDs, including gear and demo items. Copy individual icons into Assets/_Project/Data/Resources/assets/icons and keep the grid outside Unity. Import as Sprite (Single) with Point, 32 PPU, no compression or mipmaps. Keep the generated Unity .meta files. The CLI leaves the live catalog untouched when using these commands.
+Check IDs against both catalogs before importing any reviewed rows. Copy individual icons into Assets/_Project/Data/Resources/assets/icons and keep the grid outside Unity. Import as Sprite (Single) with Point, 32 PPU, no compression or mipmaps. Keep the generated Unity .meta files. The CLI leaves the live catalog untouched when using these commands.

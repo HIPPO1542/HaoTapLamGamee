@@ -5,13 +5,13 @@ using UnityEngine;
 
 namespace MaPhap.UI
 {
-    /// <summary>Số sát thương nổi lên ở chỗ trúng đòn: trắng = quái mất máu, vàng to = chí mạng, đỏ = nhân vật mất máu.</summary>
+    /// <summary>Số sát thương nổi lên ở chỗ trúng đòn: đỏ khi mất máu, vàng khi chí mạng.</summary>
     [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
     public class DamageNumbers : MonoBehaviour
     {
-        private static readonly Color Normal = Color.white;
-        private static readonly Color Critical = new Color(1f, 0.82f, 0.2f);
-        private static readonly Color Hurt = new Color(1f, 0.35f, 0.3f);
+        private static readonly Color Normal = GameUiTheme.Warning;
+        private static readonly Color Critical = GameUiTheme.Gold;
+        private static readonly Color Hurt = GameUiTheme.Warning;
 
         private CombatNumberBatch _batch;
         private int _count;
@@ -58,8 +58,8 @@ namespace MaPhap.UI
                 attacker != PlayerMotor2D.Local.Stats && target.Stats != PlayerMotor2D.Local.Stats &&
                 Damageable.Find(attacker)?.GetComponent<PlayerMotor2D>() != null) return;
             // Lệch xen kẽ cả ngang lẫn dọc để nhiều số cùng lúc không dính vào nhau.
-            int lane = _count++ % 3;
-            var at = target.transform.position + new Vector3((lane - 1) * 0.5f, 0.2f + lane * 0.3f, 0f);
+            var at = target.transform.position + (Vector3)HudPresenter.DamageOffset(_count);
+            _count=(_count+1)%12;
             var color = target.TryGetComponent<PlayerMotor2D>(out _) ? Hurt : critical ? Critical : Normal;
             Display(at, "-" + NumberFormat.Full(dealt) + (critical ? "!" : ""), color, critical ? 0.12f : 0.085f);
         }

@@ -161,10 +161,9 @@ Nhân phí cơ bản với hệ số cấp trang bị. Phí này tách riêng v�
 | Mua NPC | 100% | 0% | 0% | 0% |
 | Quái thường | 94,5% | 5% | 0,45% | 0,05% |
 | Quái tinh anh | 89% | 8% | 2,5% | 0,5% |
-| Rương Chiến Công Top 1 | 84% | 10% | 5% | 1% |
 | Boss rơi trực tiếp | 78% | 15% | 6% | 1% |
 
-Xét vật phẩm trước. Khi nhận được trang bị, chọn đúng một mức sao theo nguồn cho từng món, độc lập giữa các món. Người nhặt sau khi hết quyền ưu tiên vẫn nhận món đã xác định. Bảng này không thay đổi tỷ lệ ra trang bị, phẩm chất hay loại trang bị. Rương Top 1 dùng dòng riêng kể cả khi người mở cũng là người kết liễu.
+Xét vật phẩm trước. Khi nhận được trang bị, chọn đúng một mức sao theo nguồn cho từng món, độc lập giữa các món. Người nhặt sau khi hết quyền ưu tiên vẫn nhận món đã xác định. Bảng này không thay đổi tỷ lệ ra trang bị, phẩm chất hay loại trang bị.
 
 ### Đục lỗ tại Thợ Rèn — ĐÃ CHỐT 17/12/2026
 

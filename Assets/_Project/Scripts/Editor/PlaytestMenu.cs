@@ -191,7 +191,7 @@ namespace MaPhap.Editor
             scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
             scaler.referenceResolution = new Vector2(1280, 720);
             scaler.matchWidthOrHeight = 0.5f;
-            Image back = Box(_bar.transform, new Color32(18, 39, 52, 210), 0f, 360f, 40f);
+            Image back = Box(_bar.transform, MaPhap.UI.GameUiTheme.Wood, 0f, 360f, 40f);
             back.rectTransform.anchorMin = back.rectTransform.anchorMax = back.rectTransform.pivot = new Vector2(0.5f, 1f);
             back.rectTransform.anchoredPosition = new Vector2(0f, -118f);
             Caption(Box(back.transform, Color.clear, -108f, 140f, 36f).transform, "Thử chiêu cấp");
@@ -226,11 +226,9 @@ namespace MaPhap.Editor
             label.rectTransform.anchorMin = Vector2.zero;
             label.rectTransform.anchorMax = Vector2.one;
             label.rectTransform.sizeDelta = Vector2.zero;
-            label.font = World.WorldLabel.Face;
-            label.fontSize = 17;
-            label.fontStyle = FontStyle.Bold;
+            MaPhap.UI.GameUiTheme.Style(label,17,MaPhap.UI.GameUiTheme.Ivory);
             label.alignment = TextAnchor.MiddleCenter;
-            label.color = Color.white;
+
             label.raycastTarget = false;
             label.text = text;
         }
@@ -239,7 +237,7 @@ namespace MaPhap.Editor
         {
             if (_bar == null) return;
             for (int i = 0; i < TrialLevels.Length; i++)
-                _levelButtons[i].color = TrialLevels[i] == Mathf.Max(1, _trialLevel) ? new Color(0.95f, 0.55f, 0.1f) : new Color(0.2f, 0.3f, 0.55f);
+                _levelButtons[i].color = TrialLevels[i] == Mathf.Max(1, _trialLevel) ? new Color(0.95f, 0.55f, 0.1f) : MaPhap.UI.GameUiTheme.MutedInk;
         }
 
         /// <summary>Đặt thẳng cấp cho cả 8 ô, bỏ qua trần đột phá (chỉ để thử trong Editor).</summary>

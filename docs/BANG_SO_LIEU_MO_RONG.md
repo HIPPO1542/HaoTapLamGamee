@@ -1,15 +1,12 @@
 # BẢNG SỐ LIỆU CHI TIẾT CÁC HỆ THỐNG MỞ RỘNG & BOSS CỤM 2 – 5
 
 > **Thiết kế đã chốt, chưa triển khai đầy đủ.** Ưu tiên [lịch Boss Trùm và săn Huyền Thú](BOSS_VA_HUYEN_THU.md) và [Linh Thú chiến đấu](LINH_THU.md). [Map ẩn](MAP_AN.md) ghi riêng trạng thái Unity hiện có.
-## Ma Pháp Huyễn Giới 2D — Bản chuẩn cân bằng cho Server & Inspector
+## I. Phạm vi các bảng boss
 
-> **Đồng bộ chặt chẽ với:** [trang-bi.md](nguon-claude/trang-bi.md) (**Giữ nguyên trần cường hóa +5 suốt toàn game**, Set 25 viên Đá Khảm, Boss 0% phản sát thương), [kinh-te.md](nguon-claude/kinh-te.md) (Giá Shop, Búa Đục Lỗ, Ngọc Tinh Cầu Cấp 1–10) và [THUONG_BOSS_CUM_1.md](THUONG_BOSS_CUM_1.md) (Cấu trúc 3 nguồn thưởng Boss: *Last Hit đồ đất 30s + Top 1 Rương Chiến Công + ≥5% HP Gói Tham Gia*).
+Tra [lịch trùm và Huyền Thú](BOSS_VA_HUYEN_THU.md), [thưởng trùm thế giới](THUONG_BOSS_CUM_1.md) và [Thủ Lĩnh](MAP_AN.md). Các phần II–V là thiết kế mở rộng, dùng cùng [trang bị](nguon-claude/trang-bi.md) và [kinh tế](nguon-claude/kinh-te.md).
 
----
-
-## I. Bảng tham khảo cũ về boss khu vực Cụm 2–5
-
-> Các bãi cố định, giờ hồi, rương và ngưỡng dưới đây không áp cho trùm thế giới, Huyền Thú hay map ẩn. Động Sau Thác có Thủ Lĩnh. Thủy Quái Chúa là mẫu trùm sự kiện tại bãi thường Cụm 1–4. Cụm 5 dành cho boss riêng.
+<details>
+<summary>Dữ liệu cũ để đối chiếu Cụm 5 và vật phẩm riêng. Không dùng các bảng này cấu hình trùm, bãi, giờ hồi hay phần thưởng.</summary>
 
 ### 1. Tổng Quan 4 Boss Chính Cụm 2 – 5
 | Boss | Vị trí | HP Gốc | Công Lực | Hồi sinh | Ngưỡng Tham Gia (5% HP) | Ngọc Tinh Cầu rơi | Trang Bị rơi |
@@ -33,15 +30,7 @@
 | **Tinh Thạch** *(1% – 3%)* | 1–2 viên *(1,5%)* | 2–3 viên *(2%)* | 3–5 viên *(2,5%)* | 5–8 viên *(3%)* |
 | **Vật phẩm Độc Quyền Boss** *(2%)* | *Vảy Thủy Chúa* *(trang trí Nhà)* | *Mảnh Khiên Đá Cổ* | *Nhựa Cổ Thụ* + **Mảnh Tinh Thể Dị Biến** *(100%)* | *Mảnh Chuông Vô Diện* + **Mảnh Quy Tắc** *(100%)* |
 
-### 3. Rương Chiến Công (Top 1 Sát Thương) & Gói Tham Gia (≥ 5% HP)
-- **Rương Chiến Công Top 1:**
-  - *Chắc chắn:* Vàng theo Cụm (×1,2 lượng Vàng đất) + 2 Đá Cường Hóa.
-  - *Mở thêm 1 dòng:* 35% Đá Cường Hóa (3–5v) · 30% Đá Khảm (2–4v) · 20% Trang bị cùng cấp Boss loại Tốt (+4%..+7%) · 12% Đá Bảo Vệ (1–2v) · 3% Tinh Thạch (2–5v tùy Cụm).
-- **Gói Tham Gia (≥ 5% HP):**
-  - *Chắc chắn:* 20% lượng Vàng gốc của Boss + 1 Dược Thủy đúng cấp.
-  - *Nhận thêm 1 dòng:* 80% 1–2 Dược Thủy · 12% 1 Đá Cường Hóa · 6% 1 Đá Khảm · 2% 1 Đá Bảo Vệ.
-
----
+</details>
 
 ## II. BẢNG PHÓ BẢN TỔ ĐỘI, PHÓ BẢN BANG & CHỈ SỐ BANG HỘI
 

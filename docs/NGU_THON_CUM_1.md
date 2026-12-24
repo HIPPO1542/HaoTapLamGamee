@@ -72,7 +72,7 @@ Sau nhiều thế hệ, các làng chỉ còn nhớ phần việc của mình. M
 
 ### 3. Trạm Vân Môn và luật chơi chung
 
-**Từ làng lên trạm.** Vị trí ngang theo từng bản đồ trong [VillageLayout](../Assets/_Project/Scripts/World/VillageLayout.cs). Độ cao được tính theo mặt đường. Đi về bên trái để về Nhà và bên phải để ra đồng. Riêng ở Xích Viêm, người mới lần theo lò gốm về phía tây để gặp Đạo Sư.
+**Từ làng lên trạm.** Vị trí ngang theo từng bản đồ trong [VillageLayout](../Assets/_Project/Scripts/World/Villages/VillageLayout.cs). Độ cao được tính theo mặt đường. Đi về bên trái để về Nhà và bên phải để ra đồng. Riêng ở Xích Viêm, người mới lần theo lò gốm về phía tây để gặp Đạo Sư.
 
 | Làng | Thợ rèn | Tiệm | Bến | Người coi bến | Trưởng làng | Đạo Sư | Đường đi |
 |---|---:|---:|---:|---:|---:|---:|---|
@@ -218,7 +218,7 @@ Sau MQ-02, Vân Chi cho chọn bất kỳ chuyến nào, mọi hệ đều nhậ
 
 ### 8. Quyền nhặt đồ và thưởng boss · 22/12/2026
 
-Boss khu vực và thế giới áp dụng [thưởng tăng dần mỗi 10% HP mất](THUONG_BOSS_CUM_1.md). Người kết liễu độc quyền nhặt đồ đất 30 giây. Không xếp hạng sát thương boss. Quái thường và tinh anh vẫn dành quyền nhặt cho Top 1 sát thương trong 15 giây.
+Trùm thế giới áp dụng [thưởng tăng dần mỗi 10% HP mất](THUONG_BOSS_CUM_1.md). Người kết liễu độc quyền nhặt đồ đất 30 giây. Không xếp hạng sát thương trùm thế giới. Quái thường và tinh anh vẫn dành quyền nhặt cho Top 1 sát thương trong 15 giây.
 
 Xem [mục 4 bản điều phối](CUM_1.md) về nhiệm vụ, khu và thời hạn đồ.
 

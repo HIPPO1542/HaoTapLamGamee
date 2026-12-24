@@ -5,7 +5,7 @@
 **Thiết kế mới, chưa triển khai đầy đủ.** Xem [Boss Trùm và Huyền Thú](docs/BOSS_VA_HUYEN_THU.md) và [Linh Thú](docs/LINH_THU.md) trước khi sửa game.
 
 MMORPG 2D cuộn ngang, Unity 6 LTS (Universal 2D, C#). Folder: `H:\Game`.
-Thiết kế đã chốt nằm trong file bàn giao. Không tự ý đổi lối chơi; ý tưởng mới ghi rõ **[ĐỀ XUẤT]** và chờ Hào duyệt.
+Tra [tài liệu hiện hành theo phạm vi](docs/INDEX.md). Các mốc đã qua bên dưới ghi lại lịch sử triển khai. Không tự ý đổi lối chơi; ý tưởng mới ghi rõ **[ĐỀ XUẤT]** và chờ Hào duyệt.
 
 ## Lộ trình bám sát từ 23/12/2026
 

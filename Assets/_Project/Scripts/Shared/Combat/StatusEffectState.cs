@@ -33,6 +33,16 @@ namespace MaPhap.Combat
         private float _chainUntil, _immuneUntil;
         private int _chainCount;
         private float _lockUntil;
+        // Read-only effect timers for clients. No expiry or tick is changed by a query.
+        public float Remaining(int effect, float now) => Math.Max(0f, (effect switch
+        {
+            0 => _bleedUntil, 1 => _poisonUntil, 2 => _frozenUntil, 3 => _burnUntil,
+            4 => _stunnedUntil, 5 => _paralyzedUntil, 6 => _rootedUntil, 7 => _witherUntil,
+            8 => _confusedUntil, 9 => _giapBreakUntil, 10 => _lockUntil,
+            11 => IsSlowed(now) ? _slowUntil : 0f, 12 => _attackSlowUntil, 13 => _noFlyUntil,
+            _ => 0f
+        }) - now);
+
         public bool SkillsLocked(float now) => now < _lockUntil;
         public bool LockSkills(float duration, float now)
         {

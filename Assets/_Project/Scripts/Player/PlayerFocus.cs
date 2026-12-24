@@ -123,7 +123,7 @@ namespace MaPhap.Player
             if (_marker == null || (_motor && _motor.IsRemote)) return;
             _marker.enabled = Current != null;
             bool auto = _auto != null && _auto.Active;
-            _marker.color = auto ? new Color(1f, 0.4f, 0.35f) : Chosen != null ? new Color(0.38f, 1f, 1f) : Color.white; // đỏ = đang tự đánh
+            _marker.color = auto ? UI.GameUiTheme.Warning : Chosen != null ? UI.GameUiTheme.Gold : UI.GameUiTheme.Ivory; // đỏ = đang tự đánh
             if (Current != null)
                 _marker.transform.position = Current.MarkerPosition + new Vector3(0f, Mathf.Sin(Time.time * 6f) * 0.05f, 0f);
         }
